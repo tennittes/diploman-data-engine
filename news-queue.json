@@ -4,8 +4,8 @@
       "type": "scored_brief",
       "id": "scored-gov-2026-11-30",
       "run_date_utc": "2026-11-30",
-      "status": "queued",
-      "published": false,
+      "status": "published",
+      "published": true,
       "publish_after_utc": "2026-11-30T00:00:00.000Z",
       "prepared_at_utc": "2026-11-30T09:59:26.509Z",
       "queued_at_utc": "2026-11-30T09:59:26.509Z",
@@ -21,7 +21,7 @@
       "lede_rule": "Sentence 1 describes the friction shock, security incident, or late-game decisive goal; Sentence 2 states the exact score or point impact.",
       "title": "Institutional Friction Pushes Lagos to 2.2 SIS as Lagos Leads PSI",
       "summary": "Lagos leads SIS friction readings (2.2) while Lagos tops PSI (9.3).",
-      "social_excerpt": "Institutional Friction Pushes Lagos to 2.2 SIS as Lagos Leads PSI\n\nLagos leads SIS friction readings (2.2) while Lagos tops PSI (9.3).\n\nRead the full 37-jurisdiction brief: https://www.diplomantimes.com",
+      "social_excerpt": "Institutional Friction Pushes Lagos to 2.2 SIS as Lagos Leads PSI\n\nLagos leads SIS friction readings (2.2) while Lagos tops PSI (9.3).\n\nRead the full 37-jurisdiction brief: https://www.diplomantimes.com/2026/11/institutional-friction-pushes-lagos-to.html",
       "labels": [
         "News Report",
         "Diploman Times",
@@ -40,7 +40,13 @@
         "On the State Instability Score side, notable readings include Lagos (2.2 SIS, 0), Imo (2.2 SIS, 0), and Osun (2.2 SIS, 0), highlighting jurisdictions where secondary risk or instability indicators behave differently from top PSI totals.",
         "Lower-ranked jurisdictions on the PSI board include Ebonyi (5.9 PSI, 0), Yobe (6.0 PSI, 0), and Sokoto (6.0 PSI, 0), illustrating the spread between frontrunners and trailing states as of 2026-11-30.",
         "Regional distribution across geopolitical zones spans SW (6), SE (5), SS (6), NC (7), NW (7), NE (6), capturing broad subnational comparisons without relying on single-location snapshots."
-      ]
+      ],
+      "published_utc_date": "2026-11-30",
+      "published_at_utc": "2026-11-30T11:16:25Z",
+      "blogger_draft": false,
+      "blogger_post_id": "4697778973471135285",
+      "url": "https://www.diplomantimes.com/2026/11/institutional-friction-pushes-lagos-to.html",
+      "permalink": "https://www.diplomantimes.com/2026/11/institutional-friction-pushes-lagos-to.html"
     },
     {
       "type": "scored_brief",
