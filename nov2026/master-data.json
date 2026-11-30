@@ -5314,6 +5314,358 @@
           "whyItMatters": "Ensures uninterrupted civil defence leadership continuity across Nasarawa State."
         },
         "intent": "Maintaining seamless inter-agency security command transition."
+      },
+      {
+        "dayNumber": 30,
+        "stateKey": "LAGOS",
+        "stateName": "Lagos State",
+        "displayDate": "Monday, November 30, 2026",
+        "headline": "Intervenes in Magodo-Shangisa Land Dispute, Safely Demolishes 4 Floors of Fire-Damaged GNI House, Unveils 30+ Event December Tourism Calendar, Inducts 300+ Students into DSVA Safety Clubs & Declares 3-Day Mourning for Sen. Adebule",
+        "psi": 9.3,
+        "intensity": "OPTIMUM",
+        "momentum": "Accelerating",
+        "impactMatrix": {
+          "headline": "Intervenes in Magodo-Shangisa Land Dispute, Safely Demolishes 4 Floors of Fire-Damaged GNI House, Unveils 30+ Event December Tourism Calendar, Inducts 300+ Students into DSVA Safety Clubs & Declares 3-Day Mourning for Sen. Adebule",
+          "whatHappened": "Attorney-General Lawal Pedro, SAN, brokered a one-week truce and suspect release in the Magodo Residents vs. Shangisa Landlords access dispute; LASEMA confirmed casualty-free top-down demolition of four floors of the 25-storey fire-gutted Great Nigeria Insurance House on Martins Street; Tourism Commissioner Toke Benson-Awoyinka unveiled a 30+ event December 2026 Tourism, Arts, Culture and Entertainment Calendar; DSVA inducted 300+ Education District II students into Kings and Queens anti-SGBV clubs; and Gov. Babajide Sanwo-Olu declared three days of mourning with flags at half-mast following the death of Lagos West Senator and former Deputy Governor Idiat Oluranti Adebule.",
+          "whyItMatters": "Combines proactive legal dispute resolution, high-rise urban safety engineering, December tourism economy mobilization, and youth SGBV prevention while honouring a prominent former state leader."
+        },
+        "intent": "Safeguarding urban public safety, resolving land judgment disputes through dialogue, activating December tourism, and protecting school-age youth."
+      },
+      {
+        "dayNumber": 30,
+        "stateKey": "IMO",
+        "stateName": "Imo State",
+        "displayDate": "Monday, November 30, 2026",
+        "headline": "Launches 'Treat-First, Claim-Later' Mama-Pikin Maternal Health Insurance & Graduates 10,000 Digital Trainees Under IDEA 2.0 Blueprint",
+        "psi": 9.1,
+        "intensity": "OPTIMUM",
+        "momentum": "Accelerating",
+        "impactMatrix": {
+          "headline": "Launches 'Treat-First, Claim-Later' Mama-Pikin Maternal Health Insurance & Graduates 10,000 Digital Trainees Under IDEA 2.0 Blueprint",
+          "whatHappened": "Gov. Hope Uzodimma officially launched the NHIA-backed Mama-Pikin Health Insurance Programme (piloting at Heartland Specialist Hospital, Owerri) on a 'treat-first, claim-later' model covering emergency Caesarean sections, pre-eclampsia, haemorrhage, and premature births, and graduated 10,000 youths in Cohort 4 of Skill-Up Imo alongside unveiling the Imo Digital Economy Agenda (IDEA) 2.0 Blueprint.",
+          "whyItMatters": "Removes financial barriers to life-saving emergency maternal and neonatal care while scaling certified digital talent into a structured state tech economy."
+        },
+        "intent": "Eliminating preventable maternal and newborn deaths and expanding Imo's certified digital workforce."
+      },
+      {
+        "dayNumber": 30,
+        "stateKey": "OSUN",
+        "stateName": "Osun State",
+        "displayDate": "Monday, November 30, 2026",
+        "headline": "Kickstarts Second Term with Free Cataract Surgery Outreach in Ede, Forms Governor-in-Council with Reappointed Top Aides & Clarifies NRC Control of Freedom Park",
+        "psi": 8.9,
+        "intensity": "HIGH",
+        "momentum": "Accelerating",
+        "impactMatrix": {
+          "headline": "Kickstarts Second Term with Free Cataract Surgery Outreach in Ede, Forms Governor-in-Council with Reappointed Top Aides & Clarifies NRC Control of Freedom Park",
+          "whatHappened": "Gov. Ademola Adeleke launched his second term with a free cataract surgery campaign starting in Ede (Dec 3–5 screening and overnight surgeries across nine federal constituencies, building on 75,000+ first-term Imole outreach beneficiaries), swore in reappointed SSG Teslim Igbalaye, CoS Kazeem Akinleye, and Spokesperson Olawale Rasheed as an interim Governor-in-Council, and clarified that the Nigerian Railway Corporation (NRC)—not the Osun Government—controls Freedom Park, Osogbo.",
+          "whyItMatters": "Pairs immediate preventative blindness healthcare delivery with seamless executive continuity at the start of a new term."
+        },
+        "intent": "Delivering accessible eye surgery outreach, maintaining administrative continuity, and clarifying federal-state facility jurisdiction."
+      },
+      {
+        "dayNumber": 30,
+        "stateKey": "CROSS RIVER",
+        "stateName": "Cross River State",
+        "displayDate": "Monday, November 30, 2026",
+        "headline": "NEMA & CR-SEMA Equip 2025 Flood Victims with Tricycles & Business Tools, Lands Ministry Audits Odukpani Army Relocation & Environment Explores Climate Finance",
+        "psi": 8.8,
+        "intensity": "HIGH",
+        "momentum": "Accelerating",
+        "impactMatrix": {
+          "headline": "NEMA & CR-SEMA Equip 2025 Flood Victims with Tricycles & Business Tools, Lands Ministry Audits Odukpani Army Relocation & Environment Explores Climate Finance",
+          "whatHappened": "NEMA and CR-SEMA distributed tricycles, sewing machines, grinding machines, and food relief to enumerated 2025 flood victims; Lands Commissioner Dr. Erasmus Ekpang demanded survey plans and C of O records to resolve the Odukpani Army facility relocation; and Environment Commissioner Barr. Bassey Offiong Mensah met the Assembly Environment Committee following COP31 and Turkey engagements to unlock international climate and biodiversity finance.",
+          "whyItMatters": "Transitions flood-affected households from emergency relief to income generation while tightening land governance and climate-finance readiness."
+        },
+        "intent": "Rebuilding flood-disrupted livelihoods, regularizing military land relocation documentation, and mobilizing international climate finance."
+      },
+      {
+        "dayNumber": 30,
+        "stateKey": "ENUGU",
+        "stateName": "Enugu State",
+        "displayDate": "Monday, November 30, 2026",
+        "headline": "President Tinubu Commissions 300-Bed Enugu International Hospital as South-East Leaders Adopt Enugu Declaration on National Collaboration",
+        "psi": 8.7,
+        "intensity": "HIGH",
+        "momentum": "Accelerating",
+        "impactMatrix": {
+          "headline": "President Tinubu Commissions 300-Bed Enugu International Hospital as South-East Leaders Adopt Enugu Declaration on National Collaboration",
+          "whatHappened": "President Bola Ahmed Tinubu officially commissioned Gov. Peter Mbah's flagship 300-bed Enugu International Hospital along Rangers Avenue, while South-East leaders adopted the Enugu Declaration at Michael Okpara Square reaffirming regional collaboration, national unity, and shared development.",
+          "whyItMatters": "Establishes a premier specialist medical facility in Enugu while anchoring federal-regional development alignment."
+        },
+        "intent": "Upgrading specialist healthcare capacity and strengthening South-East federal development partnerships."
+      },
+      {
+        "dayNumber": 30,
+        "stateKey": "DELTA",
+        "stateName": "Delta State",
+        "displayDate": "Monday, November 30, 2026",
+        "headline": "Gov. Oborevwori & First Lady Oluremi Tinubu Commission 20-Year Trans-Warri–Ode-Itsekiri Bridges; Police Arrest 4 Over Ughelli Campaign Killings",
+        "psi": 8.6,
+        "intensity": "HIGH",
+        "momentum": "Accelerating",
+        "impactMatrix": {
+          "headline": "Gov. Oborevwori & First Lady Oluremi Tinubu Commission 20-Year Trans-Warri–Ode-Itsekiri Bridges; Police Arrest 4 Over Ughelli Campaign Killings",
+          "whatHappened": "Gov. Sheriff Oborevwori and First Lady Senator Oluremi Tinubu commissioned the Trans-Warri–Ode-Itsekiri Bridges and Access Roads (completing a 20-year riverine infrastructure project initiated in 2006), while Delta State Police arrested four suspects, launched a manhunt for 14 others over NDC campaign killings in Uduere (Ughelli North), and maintained their investigative invitation to Sen. Ovie Omo-Agege.",
+          "whyItMatters": "Connects riverine Itsekiri communities to regional markets after two decades while enforcing impartial criminal accountability for campaign violence."
+        },
+        "intent": "Completing strategic riverine bridge connectivity and enforcing law and order against political violence."
+      },
+      {
+        "dayNumber": 30,
+        "stateKey": "EDO",
+        "stateName": "Edo State",
+        "displayDate": "Monday, November 30, 2026",
+        "headline": "Gov. Okpebholo Inspects 120km+ Esan Road Projects for Dry-Season Acceleration & EDOHERMA Shuts Defiant Unlicensed Maternity Clinics",
+        "psi": 8.4,
+        "intensity": "HIGH",
+        "momentum": "Advancing",
+        "impactMatrix": {
+          "headline": "Gov. Okpebholo Inspects 120km+ Esan Road Projects for Dry-Season Acceleration & EDOHERMA Shuts Defiant Unlicensed Maternity Clinics",
+          "whatHappened": "Gov. Monday Okpebholo inspected major Esan road corridors—including the 31.73km Ekpoma–Uromi–Ubiaja Road, 33.53km Utako–Idumu-Aligbe–Idumu-Ekhuere stretch, and 55.10km Ewu–Uromi–Ekpon Road—pushing pre-Christmas dualisation and asphalt works during the dry season, while EDOHERMA CEO Dr. Adesuwa Urhoghide-Edigin sealed two maternity clinics in Egbaen and Use communities for defying prior closure orders.",
+          "whyItMatters": "Accelerates inter-community road delivery across Esanland during dry weather while enforcing strict healthcare licensing standards to protect patients."
+        },
+        "intent": "Maximizing dry-season road construction output and enforcing medical facility licensing compliance."
+      },
+      {
+        "dayNumber": 30,
+        "stateKey": "PLATEAU",
+        "stateName": "Plateau State",
+        "displayDate": "Monday, November 30, 2026",
+        "headline": "Passes Out 1,000 Newly Trained Plateau Forest Guards & Opens 15,000-Worshipper Unity Christmas Carols Ahead of December Month of Tourism",
+        "psi": 8.3,
+        "intensity": "HIGH",
+        "momentum": "Advancing",
+        "impactMatrix": {
+          "headline": "Passes Out 1,000 Newly Trained Plateau Forest Guards & Opens 15,000-Worshipper Unity Christmas Carols Ahead of December Month of Tourism",
+          "whatHappened": "Gov. Caleb Mutfwang presided over the passing-out parade of 1,000 newly trained Plateau State Forest Guards (955 men and 45 women) at Polo Field, Jos, following an eight-week Presidential Forest Guard Initiative course, and opened the third Plateau Unity Christmas Carols and Praise Festival hosting 15,000 worshippers and former President Goodluck Jonathan ahead of Plateau's December Month of Tourism.",
+          "whyItMatters": "Strengthens rural community protection against banditry and farm attacks while positioning Plateau as a peaceful December cultural tourism destination."
+        },
+        "intent": "Deploying trained forest security personnel and promoting social cohesion and cultural tourism."
+      },
+      {
+        "dayNumber": 30,
+        "stateKey": "NIGER",
+        "stateName": "Niger State",
+        "displayDate": "Monday, November 30, 2026",
+        "headline": "Gov. Bago Breaks Ground on 265-Shop Solar-Powered Agaie Ultra-Modern Market to Convert Weekly Hub into Daily Agro-Trade Centre",
+        "psi": 8.0,
+        "intensity": "HIGH",
+        "momentum": "Advancing",
+        "impactMatrix": {
+          "headline": "Gov. Bago Breaks Ground on 265-Shop Solar-Powered Agaie Ultra-Modern Market to Convert Weekly Hub into Daily Agro-Trade Centre",
+          "whatHappened": "Gov. Mohammed Umaru Bago performed the groundbreaking of the Agaie Ultra-Modern Market—scheduled for completion in nine months with 12 storey blocks, 265 shops, solar streetlights and boreholes, a police station, fire unit, and banking hall—to transform Agaie's Sunday shea-nut and palm-oil market into a daily commercial hub.",
+          "whyItMatters": "Upgrades rural agro-commodity trading infrastructure with integrated security, fire safety, and banking facilities."
+        },
+        "intent": "Modernizing rural agricultural market infrastructure and expanding daily commercial enterprise."
+      },
+      {
+        "dayNumber": 30,
+        "stateKey": "NASARAWA",
+        "stateName": "Nasarawa State",
+        "displayDate": "Monday, November 30, 2026",
+        "headline": "Gov. Sule Inspects Akwanga Dalhatu Araf Specialist Hospital Ahead of January 2027 Completion & Joins INEC BVAS Mock Accreditation",
+        "psi": 7.8,
+        "intensity": "HIGH",
+        "momentum": "Advancing",
+        "impactMatrix": {
+          "headline": "Gov. Sule Inspects Akwanga Dalhatu Araf Specialist Hospital Ahead of January 2027 Completion & Joins INEC BVAS Mock Accreditation",
+          "whatHappened": "Gov. Abdullahi Sule inspected Phase One of Dalhatu Araf Specialist Hospital in Akwanga ahead of its January 2027 completion target to verify construction quality, and participated in INEC's nationwide BVAS mock accreditation and result-upload exercise at his polling unit in Gudi.",
+          "whyItMatters": "Ensures timely delivery of specialist medical care in Akwanga while modeling civic participation in electoral technology testing."
+        },
+        "intent": "Driving timely completion of specialist healthcare infrastructure and supporting electoral readiness."
+      },
+      {
+        "dayNumber": 30,
+        "stateKey": "ZAMFARA",
+        "stateName": "Zamfara State",
+        "displayDate": "Monday, November 30, 2026",
+        "headline": "381 of 500 Zamfara Teachers Pass TRCN Exam Following State-Backed CBT Prep as Board Enforces Mandatory Licensing for Promotion",
+        "psi": 7.6,
+        "intensity": "HIGH",
+        "momentum": "Advancing",
+        "impactMatrix": {
+          "headline": "381 of 500 Zamfara Teachers Pass TRCN Exam Following State-Backed CBT Prep as Board Enforces Mandatory Licensing for Promotion",
+          "whatHappened": "TRCN Zamfara Office commended Teachers' Service Board Executive Chairman Hajiya Ummu Yusuf Anka after 381 of 500 teachers passed the TRCN Professional Qualifying Examination following state-organized CBT mock sessions, while the Board confirmed TRCN certification is now mandatory for teacher promotion under Gov. Dauda Lawal's Education Emergency.",
+          "whyItMatters": "Elevates classroom teaching standards and enforces professional licensing across Zamfara's public school system."
+        },
+        "intent": "Enforcing professional teacher certification and improving classroom instruction quality."
+      },
+      {
+        "dayNumber": 30,
+        "stateKey": "OGUN",
+        "stateName": "Ogun State",
+        "displayDate": "Monday, November 30, 2026",
+        "headline": "Announces ₦500M Remoland Youth Endowment Fund, Presents Staff of Office to 22nd Alaperu of Iperu & Unveils High Court and Market Projects",
+        "psi": 7.5,
+        "intensity": "HIGH",
+        "momentum": "Advancing",
+        "impactMatrix": {
+          "headline": "Announces ₦500M Remoland Youth Endowment Fund, Presents Staff of Office to 22nd Alaperu of Iperu & Unveils High Court and Market Projects",
+          "whatHappened": "At the 40th Iperu Akesan Day celebration (where Sen. Solomon Adeola donated ₦100m), the Ogun State Government announced a ₦500 million youth endowment fund for Remoland administered by the Akarigbo, presented the staff of office to the 22nd Alaperu of Iperu, Oba Taiwo Adenaike Ogunbona, and unveiled plans for an Iperu High Court, Oja Ale Market reconstruction, and a new palace.",
+          "whyItMatters": "Combines traditional institution stabilization and justice/market infrastructure with dedicated youth enterprise funding across Remoland."
+        },
+        "intent": "Empowering Remoland youths, upgrading judicial and commercial facilities, and strengthening traditional governance."
+      },
+      {
+        "dayNumber": 30,
+        "stateKey": "TARABA",
+        "stateName": "Taraba State",
+        "displayDate": "Monday, November 30, 2026",
+        "headline": "Gov. Kefas Flags Off Construction of 26km Nwuwha–Ruwan Sanyi–Gidan Udi Rural Road in Donga LGA",
+        "psi": 7.3,
+        "intensity": "HIGH",
+        "momentum": "Advancing",
+        "impactMatrix": {
+          "headline": "Gov. Kefas Flags Off Construction of 26km Nwuwha–Ruwan Sanyi–Gidan Udi Rural Road in Donga LGA",
+          "whatHappened": "Gov. Agbu Kefas flagged off construction of the 26-kilometre Nwuwha–Ruwan Sanyi–Gidan Udi Road in Donga LGA to connect agricultural communities to markets, schools, and healthcare facilities under strict Works Ministry supervision.",
+          "whyItMatters": "Opens rural agricultural corridors in southern Taraba and lowers transport costs for farmers and residents."
+        },
+        "intent": "Expanding rural road connectivity to boost agricultural market access and community integration."
+      },
+      {
+        "dayNumber": 30,
+        "stateKey": "GOMBE",
+        "stateName": "Gombe State",
+        "displayDate": "Monday, November 30, 2026",
+        "headline": "Federal & State Fire Services Contain Residential & Vehicle Fires in Gombe, Saving ₦72M in Property with Zero Casualties",
+        "psi": 6.9,
+        "intensity": "MODERATE",
+        "momentum": "Steady",
+        "impactMatrix": {
+          "headline": "Federal & State Fire Services Contain Residential & Vehicle Fires in Gombe, Saving ₦72M in Property with Zero Casualties",
+          "whatHappened": "Federal Fire Service Gombe Command, alongside the State Fire Service, extinguished a dawn fire affecting two residential buildings in Doma Bogo (Akko LGA) saving ₦70m in property and a vehicle fire along Bauchi Road saving ₦2m in property, with zero casualties recorded in either incident.",
+          "whyItMatters": "Demonstrates rapid emergency response coordination that prevented loss of life and preserved ₦72 million in private assets."
+        },
+        "intent": "Delivering rapid fire emergency response and safeguarding lives and property."
+      },
+      {
+        "dayNumber": 30,
+        "stateKey": "KEBBI",
+        "stateName": "Kebbi State",
+        "displayDate": "Monday, November 30, 2026",
+        "headline": "Gov. Idris Participates in INEC Mock Accreditation & Result Upload Simulation in Birnin Kebbi Ahead of Jan 2027 Polls",
+        "psi": 6.7,
+        "intensity": "MODERATE",
+        "momentum": "Steady",
+        "impactMatrix": {
+          "headline": "Gov. Idris Participates in INEC Mock Accreditation & Result Upload Simulation in Birnin Kebbi Ahead of Jan 2027 Polls",
+          "whatHappened": "Gov. Nasir Idris participated in INEC's nationwide Mock Accreditation and Result Upload Exercise at Nasarawa II polling unit in Birnin Kebbi LGA, commending INEC's technical preparedness ahead of the January 16, 2027 general election.",
+          "whyItMatters": "Reinforces public confidence in election technology testing and peaceful electoral preparation."
+        },
+        "intent": "Supporting electoral technology verification and peaceful 2027 election preparations."
+      },
+      {
+        "dayNumber": 30,
+        "stateKey": "ANAMBRA",
+        "stateName": "Anambra State",
+        "displayDate": "Monday, November 30, 2026",
+        "headline": "Gov. Soludo Commissions 3.6km Umuhu-Ukpor–Ofufe–Ozubulu Road Built Under PPCP Model",
+        "psi": 6.6,
+        "intensity": "MODERATE",
+        "momentum": "Steady",
+        "impactMatrix": {
+          "headline": "Gov. Soludo Commissions 3.6km Umuhu-Ukpor–Ofufe–Ozubulu Road Built Under PPCP Model",
+          "whatHappened": "Gov. Chukwuma Soludo commissioned the 3.6km Umuhu-Ukpor–Ofufe–Ozubulu road constructed by philanthropist Chief Chukwuka Okonkwo under Anambra's Public-Private-Community-Partnership (PPCP) framework.",
+          "whyItMatters": "Demonstrates effective community-private co-investment in local road infrastructure."
+        },
+        "intent": "Leveraging Public-Private-Community-Partnerships to accelerate local road delivery."
+      },
+      {
+        "dayNumber": 30,
+        "stateKey": "BAYELSA",
+        "stateName": "Bayelsa State",
+        "displayDate": "Monday, November 30, 2026",
+        "headline": "Gov. Diri Leads South-South & NDDC Delegation in London to Celebrate UK's First Black-Owned MVNO Telecom Launch (HIS Mobile)",
+        "psi": 6.5,
+        "intensity": "MODERATE",
+        "momentum": "Steady",
+        "impactMatrix": {
+          "headline": "Gov. Diri Leads South-South & NDDC Delegation in London to Celebrate UK's First Black-Owned MVNO Telecom Launch (HIS Mobile)",
+          "whatHappened": "Gov. Douye Diri, alongside NDDC representatives and Ijaw leaders in London, celebrated Niger Delta innovator Sylvester Oweibode Garry on launching HIS Mobile as the first Black-owned licensed Mobile Virtual Network Operator in the UK.",
+          "whyItMatters": "Promotes diaspora tech entrepreneurship and international business linkages for Niger Delta youths."
+        },
+        "intent": "Championing Niger Delta diaspora technological innovation and global entrepreneurship."
+      },
+      {
+        "dayNumber": 30,
+        "stateKey": "ADAMAWA",
+        "stateName": "Adamawa State",
+        "displayDate": "Monday, November 30, 2026",
+        "headline": "Adamawa Christian Pilgrims Offer National Peace & 2027 Election Prayers at Jerusalem's Wailing Wall as Flight Two Arrives in Jordan",
+        "psi": 6.4,
+        "intensity": "MODERATE",
+        "momentum": "Steady",
+        "impactMatrix": {
+          "headline": "Adamawa Christian Pilgrims Offer National Peace & 2027 Election Prayers at Jerusalem's Wailing Wall as Flight Two Arrives in Jordan",
+          "whatHappened": "Seven organized groups under Adamawa Flight One toured sacred sites in Jerusalem and offered collective prayers at the Wailing Wall for national security and peaceful 2027 elections, while Flight Two pilgrims arrived safely in Amman, Jordan, and visited Mount Nebo.",
+          "whyItMatters": "Reflects coordinated state pilgrimage welfare management and interfaith civic peace advocacy."
+        },
+        "intent": "Coordinating safe international pilgrimage operations and promoting national unity prayers."
+      },
+      {
+        "dayNumber": 30,
+        "stateKey": "RIVERS",
+        "stateName": "Rivers State",
+        "displayDate": "Monday, November 30, 2026",
+        "headline": "Gov. Fubara Urges Preservation of Indigenous Cultural Heritage at Bonny Iria Womanhood Thanksgiving",
+        "psi": 6.2,
+        "intensity": "MODERATE",
+        "momentum": "Steady",
+        "impactMatrix": {
+          "headline": "Gov. Fubara Urges Preservation of Indigenous Cultural Heritage at Bonny Iria Womanhood Thanksgiving",
+          "whatHappened": "Represented by SSG Dr. Dagogo Wokoma at St. Clement's Anglican Church, Bonny, during Mrs. Charity Ezekiel-Hart's Iria womanhood thanksgiving, Gov. Siminalayi Fubara urged Rivers communities to preserve indigenous traditions that strengthen unity and intergenerational values.",
+          "whyItMatters": "Supports cultural continuity and communal cohesion across coastal Ibani communities."
+        },
+        "intent": "Promoting indigenous cultural preservation and communal unity."
+      },
+      {
+        "dayNumber": 30,
+        "stateKey": "KATSINA",
+        "stateName": "Katsina State",
+        "displayDate": "Monday, November 30, 2026",
+        "headline": "Gov. Radda Hails Katsina Journalist Hannatu Mohammed on Election as NAWOJ Zone A Vice President",
+        "psi": 6.1,
+        "intensity": "MODERATE",
+        "momentum": "Steady",
+        "impactMatrix": {
+          "headline": "Gov. Radda Hails Katsina Journalist Hannatu Mohammed on Election as NAWOJ Zone A Vice President",
+          "whatHappened": "Gov. Dikko Umaru Radda congratulated Katsina journalist Hajiya Hannatu Mohammed on winning the Zone A Vice Presidency of the Nigeria Association of Women Journalists (NAWOJ) covering seven North-West states, praising her advocacy against gender-based violence.",
+          "whyItMatters": "Encourages women's leadership in media and anti-GBV advocacy across the North-West."
+        },
+        "intent": "Recognizing women's media leadership and gender-equity advocacy."
+      },
+      {
+        "dayNumber": 30,
+        "stateKey": "ABIA",
+        "stateName": "Abia State",
+        "displayDate": "Monday, November 30, 2026",
+        "headline": "Abia Government Clarifies Gov. Otti's Protocol Attendance at Enugu Hospital Commissioning with President Tinubu",
+        "psi": 6.0,
+        "intensity": "MODERATE",
+        "momentum": "Steady",
+        "impactMatrix": {
+          "headline": "Abia Government Clarifies Gov. Otti's Protocol Attendance at Enugu Hospital Commissioning with President Tinubu",
+          "whatHappened": "Special Adviser Ferdinand Ekeoma clarified that Gov. Alex Otti attended the Enugu International Hospital commissioning alongside fellow South-East governors strictly on official inter-governmental protocol at Gov. Peter Mbah's invitation and departed before any partisan rally.",
+          "whyItMatters": "Maintains constructive federal-state protocol relations while countering partisan misinformation."
+        },
+        "intent": "Upholding non-partisan inter-governmental protocol and public communication clarity."
+      },
+      {
+        "dayNumber": 30,
+        "stateKey": "EBONYI",
+        "stateName": "Ebonyi State",
+        "displayDate": "Monday, November 30, 2026",
+        "headline": "Ebonyi Government Rebuts Amasiri Persecution Claims, Reaffirms Inclusive Development & Peace in Afikpo Corridor",
+        "psi": 5.9,
+        "intensity": "MODERATE",
+        "momentum": "Steady",
+        "impactMatrix": {
+          "headline": "Ebonyi Government Rebuts Amasiri Persecution Claims, Reaffirms Inclusive Development & Peace in Afikpo Corridor",
+          "whatHappened": "Chief Press Secretary Dr. Monday Uzor refuted social media claims alleging Gov. Francis Nwifuru threatened Amasiri over 2027 votes, highlighting non-partisan peace mediation in the Amasiri/Okporojo clashes alongside ongoing Mater/Ngodo Road, Ogboro Ehi/Oyoyo Road, and Ndibe Bridge projects.",
+          "whyItMatters": "De-escalates communal suspicion in Afikpo/Amasiri by reaffirming non-discriminatory infrastructure delivery and truce mediation."
+        },
+        "intent": "Countering communal misinformation and sustaining peacebuilding and infrastructure inclusion."
       }
   ],
   "globalCodeData_B2": {
@@ -13098,6 +13450,502 @@
             "body": "Nasarawa Gov. Sule welcomed incoming NSCDC State Commandant Bala Bawa Bodinga alongside outgoing Commandant Brah Samson Umoru."
           },
           "securityAnalysis": "Nasarawa State (6.0 PSI / SIS 2.3 / SECURE) reinforces civil defence command continuity across the state."
+        }
+      ]
+    },
+    "30": {
+      "date": "2026-11-30",
+      "formattedDate": "November 30, 2026",
+      "metadata": {
+        "compositePsi": 7.6,
+        "activeJurisdictionsCount": 22,
+        "unlistedJurisdictionsCount": 15,
+        "unlistedNote": "The 15 unlisted jurisdictions remained monitored under baseline administrative maintenance during this active reporting cycle.",
+        "methodologyNote": "Scores are calculated based on direct executive action, fiscal allocation, structural reform scope, and grassroots public impact."
+      },
+      "reportTitles": {
+        "headlines": {
+          "title": "Diploman Times • Today’s Governance Intelligence Headlines Editorial for 22 Active Jurisdictions Across Nigeria",
+          "subtitle": "Consolidated Policy Signal Index (PSI) & State Instability Score (SIS) Daily Briefing.",
+          "summary": "Subnational executive velocity on November 30, 2026, recorded a 7.6 net PSI composite average across 22 active jurisdictions, headlined by Lagos State's Magodo-Shangisa dispute intervention, casualty-free GNI House demolition, 30+ event December Tourism Calendar, 300+ DSVA student inductions, and 3-day mourning for Sen. Idiat Adebule; Imo State's 'treat-first, claim-later' Mama-Pikin maternal health insurance launch and graduation of 10,000 Skill-Up Imo youths under IDEA 2.0; Osun State's second-term launch with free cataract surgeries in Ede and Governor-in-Council inauguration; Cross River State's NEMA/CR-SEMA flood livelihood recovery tools and Odukpani Army land audit; and Enugu State's commissioning of the 300-bed Enugu International Hospital by President Tinubu alongside the Enugu Declaration."
+        },
+        "security": {
+          "title": "Subnational Risk Profile Highlights Plateau 1,000 Forest Guards Passing-Out, Delta Ughelli Campaign Killings Arrests, Lagos Magodo De-Escalation & EDOHERMA Clinic Closures",
+          "summary": "Comprehensive subnational risk assessment evaluating State Instability Scores (SIS), Investment Decision Profiles, and structural capital deployment across Nigeria's economic zones."
+        },
+        "policy": {
+          "title": "Subnational Executive Execution Reaches 7.6 Baseline Across 300-Bed Specialist Hospitals, Mama-Pikin Maternal Insurance, 10,000 Tech Graduates, and 20-Year Riverine Bridges",
+          "summary": "Nigeria's state leadership demonstrates broad-based execution across 22 jurisdictions spanning healthcare transformation, digital workforce scaling, arterial bridges, and community security."
+        }
+      },
+      "macroAnalysis": {
+        "policy": {
+          "introduction": "Subnational executive governance across Nigeria recorded an active composite Policy Signal Index (PSI) baseline average of 7.6 on November 30, 2026, across 22 active jurisdictions. State governments prioritized specialist and maternal healthcare expansion, digital workforce certification, riverine and dry-season road infrastructure, agro-commercial markets, and December cultural tourism.",
+          "emergingPatterns": "Key executive trends emphasize healthcare access, digital talent pipelines, and major physical connectivity—led by Lagos State's unveiling of a 30+ event December 2026 Tourism Calendar, casualty-free top-down demolition of four floors of the fire-damaged GNI House, induction of 300+ students into DSVA safety clubs, mediation in the Magodo-Shangisa land dispute, and three-day state mourning for late Senator Idiat Adebule; Imo State's launch of the NHIA-backed 'treat-first, claim-later' Mama-Pikin Health Insurance Programme and graduation of 10,000 Cohort 4 youths under the IDEA 2.0 Blueprint; and Osun State's second-term rollout of free cataract surgeries in Ede alongside swearing in a three-member Governor-in-Council. Simultaneously, President Bola Ahmed Tinubu commissioned Enugu's 300-bed International Hospital as South-East leaders adopted the Enugu Declaration; Delta Gov. Sheriff Oborevwori and First Lady Oluremi Tinubu commissioned the 20-year Trans-Warri–Ode-Itsekiri Bridges; Edo Gov. Monday Okpebholo inspected over 120km of Esan road corridors for dry-season acceleration; Niger Gov. Mohammed Umaru Bago broke ground on a 265-shop solar-powered Agaie Ultra-Modern Market; Nasarawa Gov. Abdullahi Sule inspected Akwanga's Dalhatu Araf Specialist Hospital ahead of January 2027 completion; Zamfara recorded a 76.2% pass rate (381/500) in TRCN teacher licensing exams; Ogun announced a ₦500m Remoland youth endowment fund; Taraba flagged off the 26km Nwuwha–Ruwan Sanyi–Gidan Udi Road; and Cross River distributed NEMA/CR-SEMA livelihood equipment to 2025 flood victims.",
+          "strategicOutlook": "Sustaining momentum requires timely NHIA claims reimbursement for Imo's Mama-Pikin hospital network, pre-Christmas asphalt completion across Edo's Esan road corridors, nine-month delivery of Niger's Agaie market, and smooth crowd and traffic management across Lagos and Plateau December tourism calendars.",
+          "conclusion": "The subnational governance landscape reflects strong multi-sector execution across 22 active states, pairing high-impact healthcare and digital skills programmes with landmark bridges and urban safety governance."
+        },
+        "security": {
+          "introduction": "Operational security, regulatory enforcement, and electoral readiness benchmarks across active subnational corridors focused on community forest guard deployment, criminal accountability for campaign violence, land-dispute mediation, and INEC BVAS simulations on November 30, 2026.",
+          "emergingPatterns": "In Plateau State, Governor Caleb Mutfwang passed out 1,000 newly trained Forest Guards (955 men and 45 women) after an eight-week Presidential Forest Guard Initiative course in Jos to protect rural communities and farmlands. In Delta State, Police arrested four suspects and launched a manhunt for 14 others over killings during the NDC campaign in Uduere, Ughelli North, while maintaining an investigative invitation to Senator Ovie Omo-Agege. In Lagos State, Attorney-General Lawal Pedro, SAN, de-escalated tensions between the Magodo Residents Association and Shangisa Landlords Association by securing a one-week truck suspension, continued police presence, and release of detained suspects pending a final access resolution. Meanwhile, Edo's EDOHERMA sealed two unlicensed maternity clinics in Egbaen and Use communities; Cross River's Lands Ministry initiated a documentary audit of the Odukpani Army facility relocation; Gombe's Federal and State Fire Services extinguished residential and vehicle fires saving ₦72 million in property with zero casualties; Ebonyi's government rebutted communal persecution rumours in the Afikpo/Amasiri corridor; and Governors Abdullahi Sule (Nasarawa) and Nasir Idris (Kebbi) participated in INEC's nationwide BVAS mock accreditation and result-upload simulation.",
+          "strategicOutlook": "Residents and investors benefit from expanded rural forest security in Plateau, proactive legal dispute mediation in Lagos, strict healthcare facility regulation in Edo, and verified electoral technology testing ahead of January 2027 polls.",
+          "conclusion": "Proactive mediation, disciplined regulatory enforcement, and structured security deployment continue to reinforce subnational stability."
+        }
+      },
+      "corridorGroups": [
+        {
+          "groupTitle": "Specialist & Maternal Healthcare, Digital Economy, and Education Corridors",
+          "states": ["Imo", "Enugu", "Osun", "Nasarawa", "Zamfara"]
+        },
+        {
+          "groupTitle": "Riverine Bridges, Dry-Season Road Corridors, Agro-Markets, and December Tourism",
+          "states": ["Lagos", "Delta", "Edo", "Niger", "Ogun", "Taraba", "Anambra", "Bayelsa", "Rivers"]
+        },
+        {
+          "groupTitle": "Forest Guards, Criminal & Regulatory Enforcement, Flood Recovery, and Electoral Readiness",
+          "states": ["Cross River", "Plateau", "Gombe", "Kebbi", "Adamawa", "Katsina", "Abia", "Ebonyi"]
+        }
+      ],
+      "jurisdictions": [
+        {
+          "state": "Lagos",
+          "governor": "Babajide Sanwo-Olu",
+          "metrics": {
+            "psiScore": 9.3,
+            "psiSignalLevel": "OPTIMUM SIGNAL",
+            "psiMomentum": "Accelerating",
+            "sisScore": 1.2,
+            "sisStatus": "SECURE",
+            "alphaProfile": "High-Alpha",
+            "investmentDecision": "Prime Alpha Opportunity"
+          },
+          "headline": "Intervenes in Magodo-Shangisa Land Dispute, Safely Demolishes 4 Floors of Fire-Damaged GNI House, Unveils 30+ Event December Tourism Calendar, Inducts 300+ Students into DSVA Safety Clubs & Declares 3-Day Mourning for Sen. Adebule",
+          "impactVector": "Attorney-General Lawal Pedro, SAN, brokered a one-week truce and suspect release in the Magodo Residents vs. Shangisa Landlords access dispute; LASEMA confirmed casualty-free top-down demolition of four floors of the 25-storey fire-gutted Great Nigeria Insurance House on Martins Street; Tourism Commissioner Toke Benson-Awoyinka unveiled a 30+ event December 2026 Tourism, Arts, Culture and Entertainment Calendar; DSVA inducted 300+ Education District II students into Kings and Queens anti-SGBV clubs; and Gov. Babajide Sanwo-Olu declared three days of mourning with flags at half-mast following the death of Lagos West Senator and former Deputy Governor Idiat Oluranti Adebule.",
+          "policyBreakdown": {
+            "category": "Magodo Dispute Mediation, Safe GNI Demolition, December Calendar & DSVA Clubs",
+            "body": "Lagos mediated the Magodo-Shangisa land dispute, safely demolished four floors of fire-damaged GNI House, unveiled a 30+ event December calendar, inducted 300+ DSVA students, and declared three days of mourning for Sen. Adebule."
+          },
+          "securityAnalysis": "Lagos State (9.3 PSI / SIS 1.2 / SECURE) prevents escalation at Magodo Estate through legal mediation and enforces strict exclusion zones around the Martins Street high-rise demolition."
+        },
+        {
+          "state": "Imo",
+          "governor": "Hope Uzodimma",
+          "metrics": {
+            "psiScore": 9.1,
+            "psiSignalLevel": "OPTIMUM SIGNAL",
+            "psiMomentum": "Accelerating",
+            "sisScore": 3.4,
+            "sisStatus": "MONITORED",
+            "alphaProfile": "Growth-Oriented",
+            "investmentDecision": "Expansion with Optimization"
+          },
+          "headline": "Launches 'Treat-First, Claim-Later' Mama-Pikin Maternal Health Insurance & Graduates 10,000 Digital Trainees Under IDEA 2.0 Blueprint",
+          "impactVector": "Gov. Hope Uzodimma officially launched the NHIA-backed Mama-Pikin Health Insurance Programme (piloting at Heartland Specialist Hospital, Owerri) on a 'treat-first, claim-later' model covering emergency Caesarean sections, pre-eclampsia, haemorrhage, and premature births, and graduated 10,000 youths in Cohort 4 of Skill-Up Imo alongside unveiling the Imo Digital Economy Agenda (IDEA) 2.0 Blueprint.",
+          "policyBreakdown": {
+            "category": "Mama-Pikin Maternal Health Insurance & 10,000 Skill-Up Imo Graduates (IDEA 2.0)",
+            "body": "Imo Gov. Uzodimma launched the 'treat-first, claim-later' Mama-Pikin maternal health insurance scheme and graduated 10,000 youths under IDEA 2.0."
+          },
+          "securityAnalysis": "Imo State (9.1 PSI / SIS 3.4 / MONITORED) strengthens human security by removing financial barriers to emergency obstetric care and creating digital youth employment pathways."
+        },
+        {
+          "state": "Osun",
+          "governor": "Ademola Adeleke",
+          "metrics": {
+            "psiScore": 8.9,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Accelerating",
+            "sisScore": 1.6,
+            "sisStatus": "SECURE",
+            "alphaProfile": "Growth-Oriented",
+            "investmentDecision": "Growth Beta Opportunity"
+          },
+          "headline": "Kickstarts Second Term with Free Cataract Surgery Outreach in Ede, Forms Governor-in-Council with Reappointed Top Aides & Clarifies NRC Control of Freedom Park",
+          "impactVector": "Gov. Ademola Adeleke launched his second term with a free cataract surgery campaign starting in Ede (Dec 3–5 screening and overnight surgeries across nine federal constituencies, building on 75,000+ first-term Imole outreach beneficiaries), swore in reappointed SSG Teslim Igbalaye, CoS Kazeem Akinleye, and Spokesperson Olawale Rasheed as an interim Governor-in-Council, and clarified that the Nigerian Railway Corporation (NRC)—not the Osun Government—controls Freedom Park, Osogbo.",
+          "policyBreakdown": {
+            "category": "Imole Free Cataract Surgery Outreach & Governor-in-Council Swearing-In",
+            "body": "Osun Gov. Adeleke kickstarted his second term with free cataract surgeries in Ede, swore in a three-member Governor-in-Council, and clarified NRC authority over Freedom Park."
+          },
+          "securityAnalysis": "Osun State (8.9 PSI / SIS 1.6 / SECURE) maintains institutional continuity at the start of Governor Adeleke's second term while clarifying federal-state jurisdiction over public venues."
+        },
+        {
+          "state": "Cross River",
+          "governor": "Bassey Edet Otu",
+          "metrics": {
+            "psiScore": 8.8,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Accelerating",
+            "sisScore": 1.8,
+            "sisStatus": "SECURE",
+            "alphaProfile": "High-Alpha",
+            "investmentDecision": "Prime Alpha Opportunity"
+          },
+          "headline": "NEMA & CR-SEMA Equip 2025 Flood Victims with Tricycles & Business Tools, Lands Ministry Audits Odukpani Army Relocation & Environment Explores Climate Finance",
+          "impactVector": "NEMA and CR-SEMA distributed tricycles, sewing machines, grinding machines, and food relief to enumerated 2025 flood victims; Lands Commissioner Dr. Erasmus Ekpang demanded survey plans and C of O records to resolve the Odukpani Army facility relocation; and Environment Commissioner Barr. Bassey Offiong Mensah met the Assembly Environment Committee following COP31 and Turkey engagements to unlock international climate and biodiversity finance.",
+          "policyBreakdown": {
+            "category": "Flood Livelihood Recovery Tools, Odukpani Army Land Audit & Climate Finance",
+            "body": "Cross River distributed NEMA/CR-SEMA livelihood tools to flood victims, audited Odukpani Army relocation documents, and explored international climate finance."
+          },
+          "securityAnalysis": "Cross River State (8.8 PSI / SIS 1.8 / SECURE) resolves military land allocation records transparently while supporting economic recovery for flood-displaced households."
+        },
+        {
+          "state": "Enugu",
+          "governor": "Peter Mbah",
+          "metrics": {
+            "psiScore": 8.7,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Accelerating",
+            "sisScore": 1.5,
+            "sisStatus": "SECURE",
+            "alphaProfile": "High-Alpha",
+            "investmentDecision": "Prime Alpha Opportunity"
+          },
+          "headline": "President Tinubu Commissions 300-Bed Enugu International Hospital as South-East Leaders Adopt Enugu Declaration on National Collaboration",
+          "impactVector": "President Bola Ahmed Tinubu officially commissioned Gov. Peter Mbah's flagship 300-bed Enugu International Hospital along Rangers Avenue, while South-East leaders adopted the Enugu Declaration at Michael Okpara Square reaffirming regional collaboration, national unity, and shared development.",
+          "policyBreakdown": {
+            "category": "300-Bed Enugu International Hospital Commissioning & Enugu Declaration",
+            "body": "President Tinubu commissioned the 300-bed Enugu International Hospital as South-East leaders adopted the Enugu Declaration at Michael Okpara Square."
+          },
+          "securityAnalysis": "Enugu State (8.7 PSI / SIS 1.5 / SECURE) hosts high-level federal-regional engagements smoothly while expanding tertiary healthcare infrastructure."
+        },
+        {
+          "state": "Delta",
+          "governor": "Sheriff Oborevwori",
+          "metrics": {
+            "psiScore": 8.6,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Accelerating",
+            "sisScore": 2.9,
+            "sisStatus": "SECURE",
+            "alphaProfile": "High-Alpha",
+            "investmentDecision": "Prime Alpha Opportunity"
+          },
+          "headline": "Gov. Oborevwori & First Lady Oluremi Tinubu Commission 20-Year Trans-Warri–Ode-Itsekiri Bridges; Police Arrest 4 Over Ughelli Campaign Killings",
+          "impactVector": "Gov. Sheriff Oborevwori and First Lady Senator Oluremi Tinubu commissioned the Trans-Warri–Ode-Itsekiri Bridges and Access Roads (completing a 20-year riverine infrastructure project initiated in 2006), while Delta State Police arrested four suspects, launched a manhunt for 14 others over NDC campaign killings in Uduere (Ughelli North), and maintained their investigative invitation to Sen. Ovie Omo-Agege.",
+          "policyBreakdown": {
+            "category": "Trans-Warri–Ode-Itsekiri Bridges Commissioning & Ughelli Police Crackdown",
+            "body": "Delta Gov. Oborevwori and First Lady Oluremi Tinubu commissioned the Trans-Warri–Ode-Itsekiri Bridges while Police arrested four suspects over Ughelli campaign killings."
+          },
+          "securityAnalysis": "Delta State (8.6 PSI / SIS 2.9 / SECURE) enforces impartial law enforcement against political campaign violence while integrating riverine communities via bridge infrastructure."
+        },
+        {
+          "state": "Edo",
+          "governor": "Monday Okpebholo",
+          "metrics": {
+            "psiScore": 8.4,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 2.2,
+            "sisStatus": "SECURE",
+            "alphaProfile": "Growth-Oriented",
+            "investmentDecision": "Growth Beta Opportunity"
+          },
+          "headline": "Gov. Okpebholo Inspects 120km+ Esan Road Projects for Dry-Season Acceleration & EDOHERMA Shuts Defiant Unlicensed Maternity Clinics",
+          "impactVector": "Gov. Monday Okpebholo inspected major Esan road corridors—including the 31.73km Ekpoma–Uromi–Ubiaja Road, 33.53km Utako–Idumu-Aligbe–Idumu-Ekhuere stretch, and 55.10km Ewu–Uromi–Ekpon Road—pushing pre-Christmas dualisation and asphalt works during the dry season, while EDOHERMA CEO Dr. Adesuwa Urhoghide-Edigin sealed two maternity clinics in Egbaen and Use communities for defying prior closure orders.",
+          "policyBreakdown": {
+            "category": "120km+ Esan Dry-Season Road Inspection & EDOHERMA Clinic Closures",
+            "body": "Edo Gov. Okpebholo inspected over 120km of Esan road corridors for dry-season acceleration while EDOHERMA sealed two defiant unlicensed maternity clinics."
+          },
+          "securityAnalysis": "Edo State (8.4 PSI / SIS 2.2 / SECURE) enforces strict patient-safety compliance by shutting down unlicensed medical facilities operating in defiance of regulatory orders."
+        },
+        {
+          "state": "Plateau",
+          "governor": "Caleb Mutfwang",
+          "metrics": {
+            "psiScore": 8.3,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 2.6,
+            "sisStatus": "SECURE",
+            "alphaProfile": "Defensive-Growth",
+            "investmentDecision": "Value with Stabilization"
+          },
+          "headline": "Passes Out 1,000 Newly Trained Plateau Forest Guards & Opens 15,000-Worshipper Unity Christmas Carols Ahead of December Month of Tourism",
+          "impactVector": "Gov. Caleb Mutfwang presided over the passing-out parade of 1,000 newly trained Plateau State Forest Guards (955 men and 45 women) at Polo Field, Jos, following an eight-week Presidential Forest Guard Initiative course, and opened the third Plateau Unity Christmas Carols and Praise Festival hosting 15,000 worshippers and former President Goodluck Jonathan ahead of Plateau's December Month of Tourism.",
+          "policyBreakdown": {
+            "category": "1,000 Plateau Forest Guards Passing-Out & 15,000-Worshipper Unity Carols",
+            "body": "Plateau Gov. Mutfwang passed out 1,000 trained Forest Guards in Jos and opened the 15,000-worshipper Unity Christmas Carols ahead of December Month of Tourism."
+          },
+          "securityAnalysis": "Plateau State (8.3 PSI / SIS 2.6 / SECURE) deploys 1,000 federally approved Forest Guards to protect rural communities and farmlands."
+        },
+        {
+          "state": "Niger",
+          "governor": "Mohammed Umaru Bago",
+          "metrics": {
+            "psiScore": 8.0,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 3.0,
+            "sisStatus": "MONITORED",
+            "alphaProfile": "Defensive-Growth",
+            "investmentDecision": "Value with Stabilization"
+          },
+          "headline": "Gov. Bago Breaks Ground on 265-Shop Solar-Powered Agaie Ultra-Modern Market to Convert Weekly Hub into Daily Agro-Trade Centre",
+          "impactVector": "Gov. Mohammed Umaru Bago performed the groundbreaking of the Agaie Ultra-Modern Market—scheduled for completion in nine months with 12 storey blocks, 265 shops, solar streetlights and boreholes, a police station, fire unit, and banking hall—to transform Agaie's Sunday shea-nut and palm-oil market into a daily commercial hub.",
+          "policyBreakdown": {
+            "category": "265-Shop Solar-Powered Agaie Ultra-Modern Market Groundbreaking",
+            "body": "Niger Gov. Bago broke ground on a 265-shop solar-powered Agaie Ultra-Modern Market with police, fire, and banking facilities to be completed in nine months."
+          },
+          "securityAnalysis": "Niger State (8.0 PSI / SIS 3.0 / MONITORED) embeds a dedicated police station, fire service unit, and perimeter fencing directly into the Agaie market design."
+        },
+        {
+          "state": "Nasarawa",
+          "governor": "Abdullahi Sule",
+          "metrics": {
+            "psiScore": 7.8,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 2.3,
+            "sisStatus": "SECURE",
+            "alphaProfile": "Defensive-Growth",
+            "investmentDecision": "Emerging Gamma Opportunity"
+          },
+          "headline": "Gov. Sule Inspects Akwanga Dalhatu Araf Specialist Hospital Ahead of January 2027 Completion & Joins INEC BVAS Mock Accreditation",
+          "impactVector": "Gov. Abdullahi Sule inspected Phase One of Dalhatu Araf Specialist Hospital in Akwanga ahead of its January 2027 completion target to verify construction quality, and participated in INEC's nationwide BVAS mock accreditation and result-upload exercise at his polling unit in Gudi.",
+          "policyBreakdown": {
+            "category": "Akwanga Specialist Hospital Inspection & INEC BVAS Mock Accreditation",
+            "body": "Nasarawa Gov. Sule inspected Phase One of Dalhatu Araf Specialist Hospital in Akwanga ahead of Jan 2027 completion and joined INEC's BVAS mock exercise."
+          },
+          "securityAnalysis": "Nasarawa State (7.8 PSI / SIS 2.3 / SECURE) supports peaceful electoral technology testing while advancing specialist healthcare delivery in Akwanga."
+        },
+        {
+          "state": "Zamfara",
+          "governor": "Dauda Lawal",
+          "metrics": {
+            "psiScore": 7.6,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 4.2,
+            "sisStatus": "MONITORED",
+            "alphaProfile": "Defensive-Growth",
+            "investmentDecision": "Value with Stabilization"
+          },
+          "headline": "381 of 500 Zamfara Teachers Pass TRCN Exam Following State-Backed CBT Prep as Board Enforces Mandatory Licensing for Promotion",
+          "impactVector": "TRCN Zamfara Office commended Teachers' Service Board Executive Chairman Hajiya Ummu Yusuf Anka after 381 of 500 teachers passed the TRCN Professional Qualifying Examination following state-organized CBT mock sessions, while the Board confirmed TRCN certification is now mandatory for teacher promotion under Gov. Dauda Lawal's Education Emergency.",
+          "policyBreakdown": {
+            "category": "TRCN Teacher Licensing Milestone (381/500 Pass) & Mandatory Promotion Policy",
+            "body": "Zamfara recorded 381 passes out of 500 teachers in TRCN exams following state CBT prep and made TRCN licensing mandatory for promotion."
+          },
+          "securityAnalysis": "Zamfara State (7.6 PSI / SIS 4.2 / MONITORED) institutionalizes human-capital recovery under its State of Emergency on Education."
+        },
+        {
+          "state": "Ogun",
+          "governor": "Dapo Abiodun",
+          "metrics": {
+            "psiScore": 7.5,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 1.3,
+            "sisStatus": "SECURE",
+            "alphaProfile": "High-Alpha",
+            "investmentDecision": "Prime Alpha Opportunity"
+          },
+          "headline": "Announces ₦500M Remoland Youth Endowment Fund, Presents Staff of Office to 22nd Alaperu of Iperu & Unveils High Court and Market Projects",
+          "impactVector": "At the 40th Iperu Akesan Day celebration (where Sen. Solomon Adeola donated ₦100m), the Ogun State Government announced a ₦500 million youth endowment fund for Remoland administered by the Akarigbo, presented the staff of office to the 22nd Alaperu of Iperu, Oba Taiwo Adenaike Ogunbona, and unveiled plans for an Iperu High Court, Oja Ale Market reconstruction, and a new palace.",
+          "policyBreakdown": {
+            "category": "₦500M Remoland Youth Endowment, 22nd Alaperu Staff of Office & Iperu High Court",
+            "body": "Ogun announced a ₦500m Remoland youth endowment fund, presented staff of office to the 22nd Alaperu of Iperu, and unveiled High Court and market reconstruction plans."
+          },
+          "securityAnalysis": "Ogun State (7.5 PSI / SIS 1.3 / SECURE) reinforces traditional leadership stability and judicial access across Remoland."
+        },
+        {
+          "state": "Taraba",
+          "governor": "Agbu Kefas",
+          "metrics": {
+            "psiScore": 7.3,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 3.0,
+            "sisStatus": "MONITORED",
+            "alphaProfile": "Defensive-Growth",
+            "investmentDecision": "Value with Stabilization"
+          },
+          "headline": "Gov. Kefas Flags Off Construction of 26km Nwuwha–Ruwan Sanyi–Gidan Udi Rural Road in Donga LGA",
+          "impactVector": "Gov. Agbu Kefas flagged off construction of the 26-kilometre Nwuwha–Ruwan Sanyi–Gidan Udi Road in Donga LGA to connect agricultural communities to markets, schools, and healthcare facilities under strict Works Ministry supervision.",
+          "policyBreakdown": {
+            "category": "26km Nwuwha–Ruwan Sanyi–Gidan Udi Rural Road Flag-Off in Donga",
+            "body": "Taraba Gov. Kefas flagged off construction of the 26km Nwuwha–Ruwan Sanyi–Gidan Udi Road in Donga LGA to boost agricultural connectivity."
+          },
+          "securityAnalysis": "Taraba State (7.3 PSI / SIS 3.0 / MONITORED) improves rural mobility and community integration across Donga LGA."
+        },
+        {
+          "state": "Gombe",
+          "governor": "Muhammadu Inuwa Yahaya",
+          "metrics": {
+            "psiScore": 6.9,
+            "psiSignalLevel": "MODERATE SIGNAL",
+            "psiMomentum": "Steady",
+            "sisScore": 2.3,
+            "sisStatus": "SECURE",
+            "alphaProfile": "Defensive-Growth",
+            "investmentDecision": "Emerging Gamma Opportunity"
+          },
+          "headline": "Federal & State Fire Services Contain Residential & Vehicle Fires in Gombe, Saving ₦72M in Property with Zero Casualties",
+          "impactVector": "Federal Fire Service Gombe Command, alongside the State Fire Service, extinguished a dawn fire affecting two residential buildings in Doma Bogo (Akko LGA) saving ₦70m in property and a vehicle fire along Bauchi Road saving ₦2m in property, with zero casualties recorded in either incident.",
+          "policyBreakdown": {
+            "category": "Joint Fire Emergency Response Saving ₦72M in Residential & Vehicle Assets",
+            "body": "Federal and State Fire Services in Gombe extinguished residential and vehicle fires, saving ₦72m in property with zero casualties."
+          },
+          "securityAnalysis": "Gombe State (6.9 PSI / SIS 2.3 / SECURE) demonstrates rapid sub-two-minute and joint fire-service emergency response."
+        },
+        {
+          "state": "Kebbi",
+          "governor": "Nasir Idris",
+          "metrics": {
+            "psiScore": 6.7,
+            "psiSignalLevel": "MODERATE SIGNAL",
+            "psiMomentum": "Steady",
+            "sisScore": 2.7,
+            "sisStatus": "SECURE",
+            "alphaProfile": "Defensive-Growth",
+            "investmentDecision": "Emerging Gamma Opportunity"
+          },
+          "headline": "Gov. Idris Participates in INEC Mock Accreditation & Result Upload Simulation in Birnin Kebbi Ahead of Jan 2027 Polls",
+          "impactVector": "Gov. Nasir Idris participated in INEC's nationwide Mock Accreditation and Result Upload Exercise at Nasarawa II polling unit in Birnin Kebbi LGA, commending INEC's technical preparedness ahead of the January 16, 2027 general election.",
+          "policyBreakdown": {
+            "category": "INEC Mock Accreditation & Result Upload Participation",
+            "body": "Kebbi Gov. Idris joined INEC's Mock Accreditation and Result Upload Exercise in Birnin Kebbi ahead of the January 16, 2027 election."
+          },
+          "securityAnalysis": "Kebbi State (6.7 PSI / SIS 2.7 / SECURE) builds voter confidence in electronic accreditation and result transmission systems."
+        },
+        {
+          "state": "Anambra",
+          "governor": "Chukwuma Soludo",
+          "metrics": {
+            "psiScore": 6.6,
+            "psiSignalLevel": "MODERATE SIGNAL",
+            "psiMomentum": "Steady",
+            "sisScore": 1.9,
+            "sisStatus": "SECURE",
+            "alphaProfile": "High-Alpha",
+            "investmentDecision": "Prime Alpha Opportunity"
+          },
+          "headline": "Gov. Soludo Commissions 3.6km Umuhu-Ukpor–Ofufe–Ozubulu Road Built Under PPCP Model",
+          "impactVector": "Gov. Chukwuma Soludo commissioned the 3.6km Umuhu-Ukpor–Ofufe–Ozubulu road constructed by philanthropist Chief Chukwuka Okonkwo under Anambra's Public-Private-Community-Partnership (PPCP) framework.",
+          "policyBreakdown": {
+            "category": "3.6km Umuhu-Ukpor–Ofufe–Ozubulu PPCP Road Commissioning",
+            "body": "Anambra Gov. Soludo commissioned the 3.6km Umuhu-Ukpor–Ofufe–Ozubulu road delivered under the state's PPCP framework."
+          },
+          "securityAnalysis": "Anambra State (6.6 PSI / SIS 1.9 / SECURE) sustains community-driven infrastructure partnerships."
+        },
+        {
+          "state": "Bayelsa",
+          "governor": "Douye Diri",
+          "metrics": {
+            "psiScore": 6.5,
+            "psiSignalLevel": "MODERATE SIGNAL",
+            "psiMomentum": "Steady",
+            "sisScore": 2.8,
+            "sisStatus": "SECURE",
+            "alphaProfile": "Growth-Oriented",
+            "investmentDecision": "Growth Beta Opportunity"
+          },
+          "headline": "Gov. Diri Leads South-South & NDDC Delegation in London to Celebrate UK's First Black-Owned MVNO Telecom Launch (HIS Mobile)",
+          "impactVector": "Gov. Douye Diri, alongside NDDC representatives and Ijaw leaders in London, celebrated Niger Delta innovator Sylvester Oweibode Garry on launching HIS Mobile as the first Black-owned licensed Mobile Virtual Network Operator in the UK.",
+          "policyBreakdown": {
+            "category": "Diaspora Telecom Innovation Recognition (HIS Mobile UK Launch)",
+            "body": "Bayelsa Gov. Diri joined NDDC and Ijaw leaders in London to celebrate Sylvester Garry's launch of HIS Mobile, the UK's first Black-owned MVNO."
+          },
+          "securityAnalysis": "Bayelsa State (6.5 PSI / SIS 2.8 / SECURE) promotes international diaspora enterprise linkages for Niger Delta youths."
+        },
+        {
+          "state": "Adamawa",
+          "governor": "Ahmadu Umaru Fintiri",
+          "metrics": {
+            "psiScore": 6.4,
+            "psiSignalLevel": "MODERATE SIGNAL",
+            "psiMomentum": "Steady",
+            "sisScore": 3.1,
+            "sisStatus": "MONITORED",
+            "alphaProfile": "Defensive-Growth",
+            "investmentDecision": "Value with Stabilization"
+          },
+          "headline": "Adamawa Christian Pilgrims Offer National Peace & 2027 Election Prayers at Jerusalem's Wailing Wall as Flight Two Arrives in Jordan",
+          "impactVector": "Seven organized groups under Adamawa Flight One toured sacred sites in Jerusalem and offered collective prayers at the Wailing Wall for national security and peaceful 2027 elections, while Flight Two pilgrims arrived safely in Amman, Jordan, and visited Mount Nebo.",
+          "policyBreakdown": {
+            "category": "Holy Land Pilgrimage Coordination & 2027 Election Peace Intercession",
+            "body": "Adamawa Flight One pilgrims prayed for national peace at Jerusalem's Wailing Wall while Flight Two arrived safely in Jordan and visited Mount Nebo."
+          },
+          "securityAnalysis": "Adamawa State (6.4 PSI / SIS 3.1 / MONITORED) manages multi-batch international pilgrimage logistics smoothly."
+        },
+        {
+          "state": "Rivers",
+          "governor": "Siminalayi Fubara",
+          "metrics": {
+            "psiScore": 6.2,
+            "psiSignalLevel": "MODERATE SIGNAL",
+            "psiMomentum": "Steady",
+            "sisScore": 2.3,
+            "sisStatus": "SECURE",
+            "alphaProfile": "High-Alpha",
+            "investmentDecision": "Prime Alpha Opportunity"
+          },
+          "headline": "Gov. Fubara Urges Preservation of Indigenous Cultural Heritage at Bonny Iria Womanhood Thanksgiving",
+          "impactVector": "Represented by SSG Dr. Dagogo Wokoma at St. Clement's Anglican Church, Bonny, during Mrs. Charity Ezekiel-Hart's Iria womanhood thanksgiving, Gov. Siminalayi Fubara urged Rivers communities to preserve indigenous traditions that strengthen unity and intergenerational values.",
+          "policyBreakdown": {
+            "category": "Indigenous Cultural Heritage Preservation (Bonny Iria Celebration)",
+            "body": "Rivers Gov. Fubara urged communities to preserve indigenous cultural practices during the Bonny Iria womanhood thanksgiving service."
+          },
+          "securityAnalysis": "Rivers State (6.2 PSI / SIS 2.3 / SECURE) reinforces communal identity and social harmony in Bonny Kingdom."
+        },
+        {
+          "state": "Katsina",
+          "governor": "Dikko Umaru Radda",
+          "metrics": {
+            "psiScore": 6.1,
+            "psiSignalLevel": "MODERATE SIGNAL",
+            "psiMomentum": "Steady",
+            "sisScore": 4.1,
+            "sisStatus": "MONITORED",
+            "alphaProfile": "Growth-Oriented",
+            "investmentDecision": "Expansion with Optimization"
+          },
+          "headline": "Gov. Radda Hails Katsina Journalist Hannatu Mohammed on Election as NAWOJ Zone A Vice President",
+          "impactVector": "Gov. Dikko Umaru Radda congratulated Katsina journalist Hajiya Hannatu Mohammed on winning the Zone A Vice Presidency of the Nigeria Association of Women Journalists (NAWOJ) covering seven North-West states, praising her advocacy against gender-based violence.",
+          "policyBreakdown": {
+            "category": "Women's Media Leadership & Anti-GBV Advocacy Recognition",
+            "body": "Katsina Gov. Radda congratulated Hajiya Hannatu Mohammed on her election as NAWOJ Zone A Vice President."
+          },
+          "securityAnalysis": "Katsina State (6.1 PSI / SIS 4.1 / MONITORED) supports gender-based violence advocacy and professional journalism across Zone A."
+        },
+        {
+          "state": "Abia",
+          "governor": "Alex Otti",
+          "metrics": {
+            "psiScore": 6.0,
+            "psiSignalLevel": "MODERATE SIGNAL",
+            "psiMomentum": "Steady",
+            "sisScore": 1.9,
+            "sisStatus": "SECURE",
+            "alphaProfile": "High-Alpha",
+            "investmentDecision": "Prime Alpha Opportunity"
+          },
+          "headline": "Abia Government Clarifies Gov. Otti's Protocol Attendance at Enugu Hospital Commissioning with President Tinubu",
+          "impactVector": "Special Adviser Ferdinand Ekeoma clarified that Gov. Alex Otti attended the Enugu International Hospital commissioning alongside fellow South-East governors strictly on official inter-governmental protocol at Gov. Peter Mbah's invitation and departed before any partisan rally.",
+          "policyBreakdown": {
+            "category": "Inter-Governmental Protocol & Federal-State Relations Clarification",
+            "body": "Abia Government clarified that Gov. Otti attended Enugu's hospital commissioning with President Tinubu strictly on inter-governmental protocol."
+          },
+          "securityAnalysis": "Abia State (6.0 PSI / SIS 1.9 / SECURE) maintains constructive federal-state protocol relations while countering partisan misinformation."
+        },
+        {
+          "state": "Ebonyi",
+          "governor": "Francis Ogbonna Nwifuru",
+          "metrics": {
+            "psiScore": 5.9,
+            "psiSignalLevel": "MODERATE SIGNAL",
+            "psiMomentum": "Steady",
+            "sisScore": 2.2,
+            "sisStatus": "SECURE",
+            "alphaProfile": "High-Alpha",
+            "investmentDecision": "Prime Alpha Opportunity"
+          },
+          "headline": "Ebonyi Government Rebuts Amasiri Persecution Claims, Reaffirms Inclusive Development & Peace in Afikpo Corridor",
+          "impactVector": "Chief Press Secretary Dr. Monday Uzor refuted social media claims alleging Gov. Francis Nwifuru threatened Amasiri over 2027 votes, highlighting non-partisan peace mediation in the Amasiri/Okporojo clashes alongside ongoing Mater/Ngodo Road, Ogboro Ehi/Oyoyo Road, and Ndibe Bridge projects.",
+          "policyBreakdown": {
+            "category": "Communal Peace Reassurance & Inclusive Infrastructure Statement (Afikpo/Amasiri)",
+            "body": "Ebonyi Government refuted Amasiri persecution rumours, affirming non-partisan peace mediation and ongoing road and bridge works."
+          },
+          "securityAnalysis": "Ebonyi State (5.9 PSI / SIS 2.2 / SECURE) counters ethnic profiling and sustains peacebuilding in the Amasiri/Okporojo corridor."
         }
       ]
     }
@@ -23452,6 +24300,524 @@
       },
       {
         "dayNumber": 27,
+        "stateName": "Yobe",
+        "zone": "North-East",
+        "psi": 3.0,
+        "sis": 4.5,
+        "focus": "Baseline Fiscal & Public Service Oversight",
+        "dailyBrief": "Sustained routine governance operations across state ministries.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "MONITORED",
+        "alphaProfile": "Defensive-Growth",
+        "investmentDecision": "Value with Stabilization"
+      },
+      {
+        "dayNumber": 30,
+        "stateName": "Lagos",
+        "zone": "South-West",
+        "psi": 9.3,
+        "sis": 1.2,
+        "focus": "Magodo Land Dispute Mediation, Safe GNI Demolition, 30+ Event December Calendar, DSVA Clubs & Sen. Adebule Mourning",
+        "dailyBrief": "Attorney-General Lawal Pedro, SAN, brokered a one-week truce and suspect release in the Magodo Residents vs. Shangisa Landlords access dispute; LASEMA confirmed casualty-free top-down demolition of four floors of the 25-storey fire-gutted Great Nigeria Insurance House on Martins Street; Tourism Commissioner Toke Benson-Awoyinka unveiled a 30+ event December 2026 Tourism, Arts, Culture and Entertainment Calendar; DSVA inducted 300+ Education District II students into Kings and Queens anti-SGBV clubs; and Gov. Babajide Sanwo-Olu declared three days of mourning with flags at half-mast following the death of Lagos West Senator and former Deputy Governor Idiat Oluranti Adebule.",
+        "psiSignalLevel": "OPTIMUM SIGNAL",
+        "psiMomentum": "Accelerating",
+        "sisStatus": "SECURE",
+        "alphaProfile": "High-Alpha",
+        "investmentDecision": "Prime Alpha Opportunity"
+      },
+      {
+        "dayNumber": 30,
+        "stateName": "Imo",
+        "zone": "South-East",
+        "psi": 9.1,
+        "sis": 3.4,
+        "focus": "'Treat-First, Claim-Later' Mama-Pikin Maternal Health Insurance & 10,000 Skill-Up Imo Graduates (IDEA 2.0)",
+        "dailyBrief": "Gov. Hope Uzodimma officially launched the NHIA-backed Mama-Pikin Health Insurance Programme (piloting at Heartland Specialist Hospital, Owerri) on a 'treat-first, claim-later' model covering emergency Caesarean sections, pre-eclampsia, haemorrhage, and premature births, and graduated 10,000 youths in Cohort 4 of Skill-Up Imo alongside unveiling the Imo Digital Economy Agenda (IDEA) 2.0 Blueprint.",
+        "psiSignalLevel": "OPTIMUM SIGNAL",
+        "psiMomentum": "Accelerating",
+        "sisStatus": "MONITORED",
+        "alphaProfile": "Growth-Oriented",
+        "investmentDecision": "Expansion with Optimization"
+      },
+      {
+        "dayNumber": 30,
+        "stateName": "Osun",
+        "zone": "South-West",
+        "psi": 8.9,
+        "sis": 1.6,
+        "focus": "Second-Term Free Cataract Surgery Outreach in Ede, Governor-in-Council Swearing-In & NRC Freedom Park Clarification",
+        "dailyBrief": "Gov. Ademola Adeleke launched his second term with a free cataract surgery campaign starting in Ede (Dec 3–5 screening and overnight surgeries across nine federal constituencies, building on 75,000+ first-term Imole outreach beneficiaries), swore in reappointed SSG Teslim Igbalaye, CoS Kazeem Akinleye, and Spokesperson Olawale Rasheed as an interim Governor-in-Council, and clarified that the Nigerian Railway Corporation (NRC)—not the Osun Government—controls Freedom Park, Osogbo.",
+        "psiSignalLevel": "HIGH SIGNAL",
+        "psiMomentum": "Accelerating",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Growth-Oriented",
+        "investmentDecision": "Growth Beta Opportunity"
+      },
+      {
+        "dayNumber": 30,
+        "stateName": "Cross River",
+        "zone": "South-South",
+        "psi": 8.8,
+        "sis": 1.8,
+        "focus": "NEMA/CR-SEMA Flood Livelihood Recovery Tools, Odukpani Army Land Audit & International Climate Finance",
+        "dailyBrief": "NEMA and CR-SEMA distributed tricycles, sewing machines, grinding machines, and food relief to enumerated 2025 flood victims; Lands Commissioner Dr. Erasmus Ekpang demanded survey plans and C of O records to resolve the Odukpani Army facility relocation; and Environment Commissioner Barr. Bassey Offiong Mensah met the Assembly Environment Committee following COP31 and Turkey engagements to unlock international climate and biodiversity finance.",
+        "psiSignalLevel": "HIGH SIGNAL",
+        "psiMomentum": "Accelerating",
+        "sisStatus": "SECURE",
+        "alphaProfile": "High-Alpha",
+        "investmentDecision": "Prime Alpha Opportunity"
+      },
+      {
+        "dayNumber": 30,
+        "stateName": "Enugu",
+        "zone": "South-East",
+        "psi": 8.7,
+        "sis": 1.5,
+        "focus": "300-Bed Enugu International Hospital Commissioning by President Tinubu & Enugu Declaration",
+        "dailyBrief": "President Bola Ahmed Tinubu officially commissioned Gov. Peter Mbah's flagship 300-bed Enugu International Hospital along Rangers Avenue, while South-East leaders adopted the Enugu Declaration at Michael Okpara Square reaffirming regional collaboration, national unity, and shared development.",
+        "psiSignalLevel": "HIGH SIGNAL",
+        "psiMomentum": "Accelerating",
+        "sisStatus": "SECURE",
+        "alphaProfile": "High-Alpha",
+        "investmentDecision": "Prime Alpha Opportunity"
+      },
+      {
+        "dayNumber": 30,
+        "stateName": "Delta",
+        "zone": "South-South",
+        "psi": 8.6,
+        "sis": 2.9,
+        "focus": "20-Year Trans-Warri–Ode-Itsekiri Bridges Commissioning & Police Arrests Over Ughelli Campaign Killings",
+        "dailyBrief": "Gov. Sheriff Oborevwori and First Lady Senator Oluremi Tinubu commissioned the Trans-Warri–Ode-Itsekiri Bridges and Access Roads (completing a 20-year riverine infrastructure project initiated in 2006), while Delta State Police arrested four suspects, launched a manhunt for 14 others over NDC campaign killings in Uduere (Ughelli North), and maintained their investigative invitation to Sen. Ovie Omo-Agege.",
+        "psiSignalLevel": "HIGH SIGNAL",
+        "psiMomentum": "Accelerating",
+        "sisStatus": "SECURE",
+        "alphaProfile": "High-Alpha",
+        "investmentDecision": "Prime Alpha Opportunity"
+      },
+      {
+        "dayNumber": 30,
+        "stateName": "Edo",
+        "zone": "South-South",
+        "psi": 8.4,
+        "sis": 2.2,
+        "focus": "120km+ Esan Dry-Season Road Inspection & EDOHERMA Closure of Defiant Unlicensed Clinics",
+        "dailyBrief": "Gov. Monday Okpebholo inspected major Esan road corridors—including the 31.73km Ekpoma–Uromi–Ubiaja Road, 33.53km Utako–Idumu-Aligbe–Idumu-Ekhuere stretch, and 55.10km Ewu–Uromi–Ekpon Road—pushing pre-Christmas dualisation and asphalt works during the dry season, while EDOHERMA CEO Dr. Adesuwa Urhoghide-Edigin sealed two maternity clinics in Egbaen and Use communities for defying prior closure orders.",
+        "psiSignalLevel": "HIGH SIGNAL",
+        "psiMomentum": "Advancing",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Growth-Oriented",
+        "investmentDecision": "Growth Beta Opportunity"
+      },
+      {
+        "dayNumber": 30,
+        "stateName": "Plateau",
+        "zone": "North-Central",
+        "psi": 8.3,
+        "sis": 2.6,
+        "focus": "1,000 Newly Trained Forest Guards Passing-Out & 15,000-Worshipper Unity Christmas Carols",
+        "dailyBrief": "Gov. Caleb Mutfwang presided over the passing-out parade of 1,000 newly trained Plateau State Forest Guards (955 men and 45 women) at Polo Field, Jos, following an eight-week Presidential Forest Guard Initiative course, and opened the third Plateau Unity Christmas Carols and Praise Festival hosting 15,000 worshippers and former President Goodluck Jonathan ahead of Plateau's December Month of Tourism.",
+        "psiSignalLevel": "HIGH SIGNAL",
+        "psiMomentum": "Advancing",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Defensive-Growth",
+        "investmentDecision": "Value with Stabilization"
+      },
+      {
+        "dayNumber": 30,
+        "stateName": "Niger",
+        "zone": "North-Central",
+        "psi": 8.0,
+        "sis": 3.0,
+        "focus": "265-Shop Solar-Powered Agaie Ultra-Modern Market Groundbreaking",
+        "dailyBrief": "Gov. Mohammed Umaru Bago performed the groundbreaking of the Agaie Ultra-Modern Market—scheduled for completion in nine months with 12 storey blocks, 265 shops, solar streetlights and boreholes, a police station, fire unit, and banking hall—to transform Agaie's Sunday shea-nut and palm-oil market into a daily commercial hub.",
+        "psiSignalLevel": "HIGH SIGNAL",
+        "psiMomentum": "Advancing",
+        "sisStatus": "MONITORED",
+        "alphaProfile": "Defensive-Growth",
+        "investmentDecision": "Value with Stabilization"
+      },
+      {
+        "dayNumber": 30,
+        "stateName": "Nasarawa",
+        "zone": "North-Central",
+        "psi": 7.8,
+        "sis": 2.3,
+        "focus": "Akwanga Dalhatu Araf Specialist Hospital Inspection & INEC BVAS Mock Accreditation",
+        "dailyBrief": "Gov. Abdullahi Sule inspected Phase One of Dalhatu Araf Specialist Hospital in Akwanga ahead of its January 2027 completion target to verify construction quality, and participated in INEC's nationwide BVAS mock accreditation and result-upload exercise at his polling unit in Gudi.",
+        "psiSignalLevel": "HIGH SIGNAL",
+        "psiMomentum": "Advancing",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Defensive-Growth",
+        "investmentDecision": "Emerging Gamma Opportunity"
+      },
+      {
+        "dayNumber": 30,
+        "stateName": "Zamfara",
+        "zone": "North-West",
+        "psi": 7.6,
+        "sis": 4.2,
+        "focus": "381/500 Teachers Pass TRCN Exam Following CBT Prep & Mandatory Promotion Licensing",
+        "dailyBrief": "TRCN Zamfara Office commended Teachers' Service Board Executive Chairman Hajiya Ummu Yusuf Anka after 381 of 500 teachers passed the TRCN Professional Qualifying Examination following state-organized CBT mock sessions, while the Board confirmed TRCN certification is now mandatory for teacher promotion under Gov. Dauda Lawal's Education Emergency.",
+        "psiSignalLevel": "HIGH SIGNAL",
+        "psiMomentum": "Advancing",
+        "sisStatus": "MONITORED",
+        "alphaProfile": "Defensive-Growth",
+        "investmentDecision": "Value with Stabilization"
+      },
+      {
+        "dayNumber": 30,
+        "stateName": "Ogun",
+        "zone": "South-West",
+        "psi": 7.5,
+        "sis": 1.3,
+        "focus": "₦500M Remoland Youth Endowment Fund, 22nd Alaperu Staff of Office & Iperu High Court/Market Plans",
+        "dailyBrief": "At the 40th Iperu Akesan Day celebration (where Sen. Solomon Adeola donated ₦100m), the Ogun State Government announced a ₦500 million youth endowment fund for Remoland administered by the Akarigbo, presented the staff of office to the 22nd Alaperu of Iperu, Oba Taiwo Adenaike Ogunbona, and unveiled plans for an Iperu High Court, Oja Ale Market reconstruction, and a new palace.",
+        "psiSignalLevel": "HIGH SIGNAL",
+        "psiMomentum": "Advancing",
+        "sisStatus": "SECURE",
+        "alphaProfile": "High-Alpha",
+        "investmentDecision": "Prime Alpha Opportunity"
+      },
+      {
+        "dayNumber": 30,
+        "stateName": "Taraba",
+        "zone": "North-East",
+        "psi": 7.3,
+        "sis": 3.0,
+        "focus": "26km Nwuwha–Ruwan Sanyi–Gidan Udi Rural Road Flag-Off in Donga LGA",
+        "dailyBrief": "Gov. Agbu Kefas flagged off construction of the 26-kilometre Nwuwha–Ruwan Sanyi–Gidan Udi Road in Donga LGA to connect agricultural communities to markets, schools, and healthcare facilities under strict Works Ministry supervision.",
+        "psiSignalLevel": "HIGH SIGNAL",
+        "psiMomentum": "Advancing",
+        "sisStatus": "MONITORED",
+        "alphaProfile": "Defensive-Growth",
+        "investmentDecision": "Value with Stabilization"
+      },
+      {
+        "dayNumber": 30,
+        "stateName": "Gombe",
+        "zone": "North-East",
+        "psi": 6.9,
+        "sis": 2.3,
+        "focus": "Federal & State Fire Services Extinguish Residential & Vehicle Fires, Saving ₦72M in Property",
+        "dailyBrief": "Federal Fire Service Gombe Command, alongside the State Fire Service, extinguished a dawn fire affecting two residential buildings in Doma Bogo (Akko LGA) saving ₦70m in property and a vehicle fire along Bauchi Road saving ₦2m in property, with zero casualties recorded in either incident.",
+        "psiSignalLevel": "MODERATE SIGNAL",
+        "psiMomentum": "Steady",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Defensive-Growth",
+        "investmentDecision": "Emerging Gamma Opportunity"
+      },
+      {
+        "dayNumber": 30,
+        "stateName": "Kebbi",
+        "zone": "North-West",
+        "psi": 6.7,
+        "sis": 2.7,
+        "focus": "INEC Mock Accreditation & Result Upload Simulation in Birnin Kebbi",
+        "dailyBrief": "Gov. Nasir Idris participated in INEC's nationwide Mock Accreditation and Result Upload Exercise at Nasarawa II polling unit in Birnin Kebbi LGA, commending INEC's technical preparedness ahead of the January 16, 2027 general election.",
+        "psiSignalLevel": "MODERATE SIGNAL",
+        "psiMomentum": "Steady",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Defensive-Growth",
+        "investmentDecision": "Emerging Gamma Opportunity"
+      },
+      {
+        "dayNumber": 30,
+        "stateName": "Anambra",
+        "zone": "South-East",
+        "psi": 6.6,
+        "sis": 1.9,
+        "focus": "3.6km Umuhu-Ukpor–Ofufe–Ozubulu PPCP Road Commissioning",
+        "dailyBrief": "Gov. Chukwuma Soludo commissioned the 3.6km Umuhu-Ukpor–Ofufe–Ozubulu road constructed by philanthropist Chief Chukwuka Okonkwo under Anambra's Public-Private-Community-Partnership (PPCP) framework.",
+        "psiSignalLevel": "MODERATE SIGNAL",
+        "psiMomentum": "Steady",
+        "sisStatus": "SECURE",
+        "alphaProfile": "High-Alpha",
+        "investmentDecision": "Prime Alpha Opportunity"
+      },
+      {
+        "dayNumber": 30,
+        "stateName": "Bayelsa",
+        "zone": "South-South",
+        "psi": 6.5,
+        "sis": 2.8,
+        "focus": "London Celebration of UK's First Black-Owned MVNO Telecom Launch (HIS Mobile)",
+        "dailyBrief": "Gov. Douye Diri, alongside NDDC representatives and Ijaw leaders in London, celebrated Niger Delta innovator Sylvester Oweibode Garry on launching HIS Mobile as the first Black-owned licensed Mobile Virtual Network Operator in the UK.",
+        "psiSignalLevel": "MODERATE SIGNAL",
+        "psiMomentum": "Steady",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Growth-Oriented",
+        "investmentDecision": "Growth Beta Opportunity"
+      },
+      {
+        "dayNumber": 30,
+        "stateName": "Adamawa",
+        "zone": "North-East",
+        "psi": 6.4,
+        "sis": 3.1,
+        "focus": "Holy Land Pilgrimage Prayers at Jerusalem Wailing Wall & Flight Two Arrival in Jordan",
+        "dailyBrief": "Seven organized groups under Adamawa Flight One toured sacred sites in Jerusalem and offered collective prayers at the Wailing Wall for national security and peaceful 2027 elections, while Flight Two pilgrims arrived safely in Amman, Jordan, and visited Mount Nebo.",
+        "psiSignalLevel": "MODERATE SIGNAL",
+        "psiMomentum": "Steady",
+        "sisStatus": "MONITORED",
+        "alphaProfile": "Defensive-Growth",
+        "investmentDecision": "Value with Stabilization"
+      },
+      {
+        "dayNumber": 30,
+        "stateName": "Rivers",
+        "zone": "South-South",
+        "psi": 6.2,
+        "sis": 2.3,
+        "focus": "Indigenous Cultural Heritage Preservation at Bonny Iria Womanhood Thanksgiving",
+        "dailyBrief": "Represented by SSG Dr. Dagogo Wokoma at St. Clement's Anglican Church, Bonny, during Mrs. Charity Ezekiel-Hart's Iria womanhood thanksgiving, Gov. Siminalayi Fubara urged Rivers communities to preserve indigenous traditions that strengthen unity and intergenerational values.",
+        "psiSignalLevel": "MODERATE SIGNAL",
+        "psiMomentum": "Steady",
+        "sisStatus": "SECURE",
+        "alphaProfile": "High-Alpha",
+        "investmentDecision": "Prime Alpha Opportunity"
+      },
+      {
+        "dayNumber": 30,
+        "stateName": "Katsina",
+        "zone": "North-West",
+        "psi": 6.1,
+        "sis": 4.1,
+        "focus": "Recognition of Katsina Journalist Hannatu Mohammed as NAWOJ Zone A Vice President",
+        "dailyBrief": "Gov. Dikko Umaru Radda congratulated Katsina journalist Hajiya Hannatu Mohammed on winning the Zone A Vice Presidency of the Nigeria Association of Women Journalists (NAWOJ) covering seven North-West states, praising her advocacy against gender-based violence.",
+        "psiSignalLevel": "MODERATE SIGNAL",
+        "psiMomentum": "Steady",
+        "sisStatus": "MONITORED",
+        "alphaProfile": "Growth-Oriented",
+        "investmentDecision": "Expansion with Optimization"
+      },
+      {
+        "dayNumber": 30,
+        "stateName": "Abia",
+        "zone": "South-East",
+        "psi": 6.0,
+        "sis": 1.9,
+        "focus": "Protocol Clarification on Gov. Otti's Attendance at Enugu Hospital Commissioning",
+        "dailyBrief": "Special Adviser Ferdinand Ekeoma clarified that Gov. Alex Otti attended the Enugu International Hospital commissioning alongside fellow South-East governors strictly on official inter-governmental protocol at Gov. Peter Mbah's invitation and departed before any partisan rally.",
+        "psiSignalLevel": "MODERATE SIGNAL",
+        "psiMomentum": "Steady",
+        "sisStatus": "SECURE",
+        "alphaProfile": "High-Alpha",
+        "investmentDecision": "Prime Alpha Opportunity"
+      },
+      {
+        "dayNumber": 30,
+        "stateName": "Ebonyi",
+        "zone": "South-East",
+        "psi": 5.9,
+        "sis": 2.2,
+        "focus": "Rebuttal of Amasiri Persecution Claims & Reaffirmation of Peace in Afikpo Corridor",
+        "dailyBrief": "Chief Press Secretary Dr. Monday Uzor refuted social media claims alleging Gov. Francis Nwifuru threatened Amasiri over 2027 votes, highlighting non-partisan peace mediation in the Amasiri/Okporojo clashes alongside ongoing Mater/Ngodo Road, Ogboro Ehi/Oyoyo Road, and Ndibe Bridge projects.",
+        "psiSignalLevel": "MODERATE SIGNAL",
+        "psiMomentum": "Steady",
+        "sisStatus": "SECURE",
+        "alphaProfile": "High-Alpha",
+        "investmentDecision": "Prime Alpha Opportunity"
+      },
+      {
+        "dayNumber": 30,
+        "stateName": "Akwa Ibom",
+        "zone": "South-South",
+        "psi": 3.0,
+        "sis": 1.7,
+        "focus": "Baseline Industrial & Infrastructure Administration",
+        "dailyBrief": "Sustained routine administrative governance across state ministries and industrial development agencies.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Growth-Oriented",
+        "investmentDecision": "Growth Beta Opportunity"
+      },
+      {
+        "dayNumber": 30,
+        "stateName": "Bauchi",
+        "zone": "North-East",
+        "psi": 3.0,
+        "sis": 2.3,
+        "focus": "Baseline Fiscal & Healthcare Administration",
+        "dailyBrief": "Sustained routine administrative governance across state ministries and healthcare agencies.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Defensive-Growth",
+        "investmentDecision": "Emerging Gamma Opportunity"
+      },
+      {
+        "dayNumber": 30,
+        "stateName": "Benue",
+        "zone": "North-Central",
+        "psi": 3.0,
+        "sis": 3.5,
+        "focus": "Baseline Agricultural & Civil Service Operations",
+        "dailyBrief": "Sustained routine administrative operations across state agricultural and public service agencies.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "MONITORED",
+        "alphaProfile": "Defensive-Growth",
+        "investmentDecision": "Value with Stabilization"
+      },
+      {
+        "dayNumber": 30,
+        "stateName": "Borno",
+        "zone": "North-East",
+        "psi": 3.0,
+        "sis": 5.2,
+        "focus": "Baseline Humanitarian & Reconstruction Oversight",
+        "dailyBrief": "Maintained routine administrative governance across state ministries and stabilization committees.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "MONITORED",
+        "alphaProfile": "Defensive-Growth",
+        "investmentDecision": "Value with Stabilization"
+      },
+      {
+        "dayNumber": 30,
+        "stateName": "Ekiti",
+        "zone": "South-West",
+        "psi": 3.0,
+        "sis": 1.5,
+        "focus": "Baseline Agribusiness & Civil Service Administration",
+        "dailyBrief": "Sustained routine governance operations across agriculture and youth empowerment ministries.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Defensive-Growth",
+        "investmentDecision": "Emerging Gamma Opportunity"
+      },
+      {
+        "dayNumber": 30,
+        "stateName": "FCT Abuja",
+        "zone": "North-Central",
+        "psi": 3.0,
+        "sis": 1.4,
+        "focus": "Baseline Capital Territory Land & Civic Administration",
+        "dailyBrief": "Operated under standard municipal and land administration protocols.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "SECURE",
+        "alphaProfile": "High-Alpha",
+        "investmentDecision": "Prime Alpha Opportunity"
+      },
+      {
+        "dayNumber": 30,
+        "stateName": "Jigawa",
+        "zone": "North-West",
+        "psi": 3.0,
+        "sis": 1.8,
+        "focus": "Baseline Education & Rural Welfare Administration",
+        "dailyBrief": "Sustained routine administrative governance across education and social welfare ministries.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Defensive-Growth",
+        "investmentDecision": "Emerging Gamma Opportunity"
+      },
+      {
+        "dayNumber": 30,
+        "stateName": "Kaduna",
+        "zone": "North-West",
+        "psi": 3.0,
+        "sis": 3.7,
+        "focus": "Baseline Township Road & Metropolitan Oversight",
+        "dailyBrief": "Sustained routine administrative functions across state infrastructure and transport agencies.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "MONITORED",
+        "alphaProfile": "Growth-Oriented",
+        "investmentDecision": "Expansion with Optimization"
+      },
+      {
+        "dayNumber": 30,
+        "stateName": "Kano",
+        "zone": "North-West",
+        "psi": 3.0,
+        "sis": 2.0,
+        "focus": "Baseline Pension & Primary Healthcare Oversight",
+        "dailyBrief": "Sustained routine administrative operations across health, pension, and commerce ministries.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Growth-Oriented",
+        "investmentDecision": "Growth Beta Opportunity"
+      },
+      {
+        "dayNumber": 30,
+        "stateName": "Kogi",
+        "zone": "North-Central",
+        "psi": 3.0,
+        "sis": 2.2,
+        "focus": "Baseline Health & Institutional Oversight",
+        "dailyBrief": "Sustained routine administrative operations across state health and civil service ministries.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Growth-Oriented",
+        "investmentDecision": "Growth Beta Opportunity"
+      },
+      {
+        "dayNumber": 30,
+        "stateName": "Kwara",
+        "zone": "South-West",
+        "psi": 3.0,
+        "sis": 1.6,
+        "focus": "Baseline Youth Sports & Civil Service Oversight",
+        "dailyBrief": "Sustained routine administrative operations across state ministries and youth agencies.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Growth-Oriented",
+        "investmentDecision": "Growth Beta Opportunity"
+      },
+      {
+        "dayNumber": 30,
+        "stateName": "Ondo",
+        "zone": "South-West",
+        "psi": 3.0,
+        "sis": 1.3,
+        "focus": "Baseline Health Insurance & Education Oversight",
+        "dailyBrief": "Sustained routine governance operations across executive agencies.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Growth-Oriented",
+        "investmentDecision": "Growth Beta Opportunity"
+      },
+      {
+        "dayNumber": 30,
+        "stateName": "Oyo",
+        "zone": "South-West",
+        "psi": 3.0,
+        "sis": 1.6,
+        "focus": "Baseline Energy & Infrastructure Administration",
+        "dailyBrief": "Sustained routine administrative operations across state power and infrastructure agencies.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Growth-Oriented",
+        "investmentDecision": "Growth Beta Opportunity"
+      },
+      {
+        "dayNumber": 30,
+        "stateName": "Sokoto",
+        "zone": "North-West",
+        "psi": 3.0,
+        "sis": 4.2,
+        "focus": "Baseline Rural Electrification & Health Oversight",
+        "dailyBrief": "Continued routine administrative functions across state ministries.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "MONITORED",
+        "alphaProfile": "Defensive-Growth",
+        "investmentDecision": "Value with Stabilization"
+      },
+      {
+        "dayNumber": 30,
         "stateName": "Yobe",
         "zone": "North-East",
         "psi": 3.0,
