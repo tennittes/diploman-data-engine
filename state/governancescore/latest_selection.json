@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "run_date_utc": "2026-11-27",
+  "run_date_utc": "2026-11-30",
   "vertical": "governancescore",
   "domain": "https://governancescore.diplomantimes.com/",
   "is_thursday_rollover": false,
-  "selected_angle_id": "14",
-  "angle_name": "bottom_tier_drag_watch",
-  "family": "zonal_tier_league_clusters",
-  "opening_class": "cluster_first",
-  "headline_skeleton": "[State A], [State B], and [State C] Trail Subnational Policy Median at Foot of PSI Table",
-  "lede_rule": "Sentence 1 identifies the lowest-ranked entities lagging the baseline or median; Sentence 2 notes the score gap and any secondary indicator.",
+  "selected_angle_id": "20",
+  "angle_name": "friction_incident_or_late_shock",
+  "family": "operational_event_triggers",
+  "opening_class": "process_first",
+  "headline_skeleton": "[Institutional Dispute] Pushes [State] Instability Reading to [Score] SIS",
+  "lede_rule": "Sentence 1 describes the friction shock, security incident, or late-game decisive goal; Sentence 2 states the exact score or point impact.",
   "weak_points_context": {
     "has_divergence": false,
     "top_club": null,
@@ -22,9 +22,11 @@
     "05",
     "12",
     "22",
-    "23"
+    "23",
+    "14"
   ],
   "excluded_recent_families": [
-    "temporal_rollover_trajectory"
+    "temporal_rollover_trajectory",
+    "zonal_tier_league_clusters"
   ]
 }

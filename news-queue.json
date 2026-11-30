@@ -2,6 +2,48 @@
   "newsReports": [
     {
       "type": "scored_brief",
+      "id": "scored-gov-2026-11-30",
+      "run_date_utc": "2026-11-30",
+      "status": "queued",
+      "published": false,
+      "publish_after_utc": "2026-11-30T00:00:00.000Z",
+      "prepared_at_utc": "2026-11-30T09:59:26.509Z",
+      "queued_at_utc": "2026-11-30T09:59:26.509Z",
+      "target_url": "https://www.diplomantimes.com",
+      "vertical": "governancescore",
+      "state": "Lagos",
+      "source_domain": "https://governancescore.diplomantimes.com/",
+      "angle_id": "20",
+      "angle_name": "friction_incident_or_late_shock",
+      "angle_family": "operational_event_triggers",
+      "opening_class": "process_first",
+      "headline_skeleton": "[Institutional Dispute] Pushes [State] Instability Reading to [Score] SIS",
+      "lede_rule": "Sentence 1 describes the friction shock, security incident, or late-game decisive goal; Sentence 2 states the exact score or point impact.",
+      "title": "Institutional Friction Pushes Lagos to 2.2 SIS as Lagos Leads PSI",
+      "summary": "Lagos leads SIS friction readings (2.2) while Lagos tops PSI (9.3).",
+      "social_excerpt": "Institutional Friction Pushes Lagos to 2.2 SIS as Lagos Leads PSI\n\nLagos leads SIS friction readings (2.2) while Lagos tops PSI (9.3).\n\nRead the full 37-jurisdiction brief: https://www.diplomantimes.com",
+      "labels": [
+        "News Report",
+        "Diploman Times",
+        "Governance Score",
+        "Lagos",
+        "Angle 20"
+      ],
+      "featured_image": {
+        "src": "",
+        "alt": "Lagos Governance Score Telemetry",
+        "target_url": "https://www.diplomantimes.com"
+      },
+      "lead_narrative": "Localized friction pushes Lagos to the top of the State Instability Score watch list at 2.2 SIS on 2026-11-30, even as Lagos maintains the overall Policy Signal Index lead at 9.3 PSI.",
+      "story_body": [
+        "Leading Policy Signal Index positions across the 37 jurisdictions on 2026-11-30 stand at 1. Lagos (9.3 PSI, 0), 2. Imo (9.1 PSI, 0), and 3. Osun (8.9 PSI, 0). Lagos holds a 0.2-point margin over Imo in the primary ranking.",
+        "On the State Instability Score side, notable readings include Lagos (2.2 SIS, 0), Imo (2.2 SIS, 0), and Osun (2.2 SIS, 0), highlighting jurisdictions where secondary risk or instability indicators behave differently from top PSI totals.",
+        "Lower-ranked jurisdictions on the PSI board include Ebonyi (5.9 PSI, 0), Yobe (6.0 PSI, 0), and Sokoto (6.0 PSI, 0), illustrating the spread between frontrunners and trailing states as of 2026-11-30.",
+        "Regional distribution across geopolitical zones spans SW (6), SE (5), SS (6), NC (7), NW (7), NE (6), capturing broad subnational comparisons without relying on single-location snapshots."
+      ]
+    },
+    {
+      "type": "scored_brief",
       "id": "scored-gov-2026-11-27",
       "run_date_utc": "2026-11-27",
       "published": true,

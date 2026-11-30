@@ -45,6 +45,14 @@
       "angle_name": "bottom_tier_drag_watch",
       "family": "zonal_tier_league_clusters",
       "opening_class": "cluster_first"
+    },
+    {
+      "run_date_utc": "2026-11-30",
+      "vertical": "governancescore",
+      "angle_id": "20",
+      "angle_name": "friction_incident_or_late_shock",
+      "family": "operational_event_triggers",
+      "opening_class": "process_first"
     }
   ]
 }

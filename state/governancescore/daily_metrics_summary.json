@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "run_date_utc": "2026-11-27",
+  "run_date_utc": "2026-11-30",
   "vertical": "governancescore",
   "jurisdiction_count": 37,
-  "top_primary_entity": "Zamfara",
-  "top_primary_score": 9.2,
-  "maxPositiveDelta": 2.3,
-  "maxNegativeDelta": -2.7,
-  "flatTopWatchCount": 0,
+  "top_primary_entity": "Lagos",
+  "top_primary_score": 9.3,
+  "maxPositiveDelta": 0,
+  "maxNegativeDelta": 0,
+  "flatTopWatchCount": 3,
   "hasPostSpikeReversion": false,
   "creepStreakDays": 5,
   "hasPrimarySecondarySplit": false,
@@ -15,130 +15,94 @@
   "hasThroughputGap": false,
   "hasStabilityLead": false,
   "hasDualTopTier": true,
-  "maxZoneClusterCount": 2,
+  "maxZoneClusterCount": 0,
   "hasCorridorOrDerbyDriver": false,
-  "isTopMarginTight": true,
+  "isTopMarginTight": false,
   "hasBottomTierDrag": false,
-  "hasTierCrossover": true,
+  "hasTierCrossover": false,
   "hasFiscalOrFundingTrigger": true,
   "hasLeadershipOrTacticalShift": false,
   "hasAccountabilityOrDisciplineEvent": false,
-  "hasExecutionOrSweepMilestone": true,
-  "hasFrictionOrLateShock": true,
+  "hasExecutionOrSweepMilestone": false,
+  "hasFrictionOrLateShock": false,
   "hasFiveDayCrossover": true,
   "hasMidweekShift": false,
   "leaderStreakRuns": 1,
   "leaders": {
     "primary_top3": [
       {
-        "entity": "Zamfara",
-        "zone": "NW",
-        "score": 9.2,
-        "delta": 2.3
-      },
-      {
-        "entity": "Cross River",
-        "zone": "SS",
-        "score": 9,
-        "delta": 0.3
-      },
-      {
         "entity": "Lagos",
         "zone": "SW",
+        "score": 9.3,
+        "delta": 0
+      },
+      {
+        "entity": "Imo",
+        "zone": "SE",
+        "score": 9.1,
+        "delta": 0
+      },
+      {
+        "entity": "Osun",
+        "zone": "SW",
         "score": 8.9,
-        "delta": -0.2
+        "delta": 0
       }
     ],
     "secondary_top3": [
       {
-        "entity": "Zamfara",
-        "zone": "NW",
-        "score": 2.2,
-        "delta": 2.2
-      },
-      {
-        "entity": "Cross River",
-        "zone": "SS",
-        "score": 2.2,
-        "delta": 2.2
-      },
-      {
         "entity": "Lagos",
         "zone": "SW",
         "score": 2.2,
-        "delta": 2.2
+        "delta": 0
+      },
+      {
+        "entity": "Imo",
+        "zone": "SE",
+        "score": 2.2,
+        "delta": 0
+      },
+      {
+        "entity": "Osun",
+        "zone": "SW",
+        "score": 2.2,
+        "delta": 0
       }
     ]
   },
   "jurisdictions": [
     {
-      "entity": "Zamfara",
-      "zone": "NW",
-      "headline": "Commissions 1,000 Forest Guards, Proposes ₦10M Per-Ward Security Grants Across 147 Wards, Revives Road Agency ZAROMA & Delivers Crash Relief",
-      "PSI": 9.2,
-      "PSI_delta": 2.3,
+      "entity": "Lagos",
+      "zone": "SW",
+      "headline": "Intervenes in Magodo-Shangisa Land Dispute, Safely Demolishes 4 Floors of Fire-Damaged GNI House, Unveils 30+ Event December Tourism Calendar, Inducts 300+ Students into DSVA Safety Clubs & Declares 3-Day Mourning for Sen. Adebule",
+      "PSI": 9.3,
+      "PSI_delta": 0,
       "SIS": 2.2,
-      "SIS_delta": 2.2
+      "SIS_delta": 0
+    },
+    {
+      "entity": "Imo",
+      "zone": "SE",
+      "headline": "Launches 'Treat-First, Claim-Later' Mama-Pikin Maternal Health Insurance & Graduates 10,000 Digital Trainees Under IDEA 2.0 Blueprint",
+      "PSI": 9.1,
+      "PSI_delta": 0,
+      "SIS": 2.2,
+      "SIS_delta": 0
+    },
+    {
+      "entity": "Osun",
+      "zone": "SW",
+      "headline": "Kickstarts Second Term with Free Cataract Surgery Outreach in Ede, Forms Governor-in-Council with Reappointed Top Aides & Clarifies NRC Control of Freedom Park",
+      "PSI": 8.9,
+      "PSI_delta": 0,
+      "SIS": 2.2,
+      "SIS_delta": 0
     },
     {
       "entity": "Cross River",
       "zone": "SS",
-      "headline": "Launches Mastercard-Backed ICT Training for 2,500 Young Women (2,000 Guaranteed Jobs), Inspects ₦165M Obubra PHC & Supports Obudu Quadruplets",
-      "PSI": 9,
-      "PSI_delta": 0.3,
-      "SIS": 2.2,
-      "SIS_delta": 2.2
-    },
-    {
-      "entity": "Lagos",
-      "zone": "SW",
-      "headline": "Graduates 1,200 Up-Skilled Artisans with Tools, Hosts 2,500+ at Lagos Job Fair 2026, Equips PLHIV Entrepreneurs & Trains Teachers on Resilience",
-      "PSI": 8.9,
-      "PSI_delta": -0.2,
-      "SIS": 2.2,
-      "SIS_delta": 2.2
-    },
-    {
-      "entity": "Edo",
-      "zone": "SS",
-      "headline": "Flags Off 10.89km Evbareke Market Road & 19 Streets, Launches State-Local Civil Service Council, Trains Principals on Security & Pays Twin Medical Bills",
+      "headline": "NEMA & CR-SEMA Equip 2025 Flood Victims with Tricycles & Business Tools, Lands Ministry Audits Odukpani Army Relocation & Environment Explores Climate Finance",
       "PSI": 8.8,
-      "PSI_delta": 1,
-      "SIS": 2.2,
-      "SIS_delta": 2.2
-    },
-    {
-      "entity": "Katsina",
-      "zone": "NW",
-      "headline": "Katsina GDP Expands 11.53% to ₦10.13 Trillion as Gov. Radda Wins National Security Governance Award",
-      "PSI": 8.6,
-      "PSI_delta": 0,
-      "SIS": 2.2,
-      "SIS_delta": 0
-    },
-    {
-      "entity": "Akwa Ibom",
-      "zone": "SS",
-      "headline": "Gov. Eno Advances NSIA–OCP 2.5M MTPA Ammonia & Fertilizer Plant in Ikot Abasi and Plans Creative Village with ISFF",
-      "PSI": 8.5,
-      "PSI_delta": 0,
-      "SIS": 2.2,
-      "SIS_delta": 0
-    },
-    {
-      "entity": "Gombe",
-      "zone": "NE",
-      "headline": "Flags Off 12.7km Tudu Kwaya–Panguru Road, Commissions Billiri West LCDA Secretariat & Validates 3-Year UNICEF M&E Roadmap",
-      "PSI": 8.3,
-      "PSI_delta": 0.7,
-      "SIS": 2.2,
-      "SIS_delta": 2.2
-    },
-    {
-      "entity": "Niger",
-      "zone": "NC",
-      "headline": "Gov. Bago Visits Borgu Clash Victims with ₦148M Relief & Orders Inquiry; Receives Judicial Panel Report on 37 Miners' Deaths",
-      "PSI": 8.1,
       "PSI_delta": 0,
       "SIS": 2.2,
       "SIS_delta": 0
@@ -146,26 +110,26 @@
     {
       "entity": "Enugu",
       "zone": "SE",
-      "headline": "Gov. Mbah Inspects Marriott-Managed Enugu Five-Star Hotel & Opens 40km Rural Connectivity Dual Carriageway",
-      "PSI": 7.9,
-      "PSI_delta": 1.9,
-      "SIS": 2.2,
-      "SIS_delta": 2.2
-    },
-    {
-      "entity": "Jigawa",
-      "zone": "NW",
-      "headline": "Gov. Namadi Accelerates Tsangaya Education Reform & Almajiri Begging-Free Zone Initiative with 3 Mega Boarding Schools",
-      "PSI": 7.6,
+      "headline": "President Tinubu Commissions 300-Bed Enugu International Hospital as South-East Leaders Adopt Enugu Declaration on National Collaboration",
+      "PSI": 8.7,
       "PSI_delta": 0,
       "SIS": 2.2,
       "SIS_delta": 0
     },
     {
-      "entity": "Anambra",
-      "zone": "SE",
-      "headline": "VP Shettima & Gov. Soludo Commission Ekwulobia Flyover Complex & Hold Stakeholders Town Hall in Isuofia",
-      "PSI": 7.5,
+      "entity": "Delta",
+      "zone": "SS",
+      "headline": "Gov. Oborevwori & First Lady Oluremi Tinubu Commission 20-Year Trans-Warri–Ode-Itsekiri Bridges; Police Arrest 4 Over Ughelli Campaign Killings",
+      "PSI": 8.6,
+      "PSI_delta": 0,
+      "SIS": 2.2,
+      "SIS_delta": 0
+    },
+    {
+      "entity": "Edo",
+      "zone": "SS",
+      "headline": "Gov. Okpebholo Inspects 120km+ Esan Road Projects for Dry-Season Acceleration & EDOHERMA Shuts Defiant Unlicensed Maternity Clinics",
+      "PSI": 8.4,
       "PSI_delta": 0,
       "SIS": 2.2,
       "SIS_delta": 0
@@ -173,53 +137,89 @@
     {
       "entity": "Plateau",
       "zone": "NC",
-      "headline": "Gov. Mutfwang Orders Security Action After Deadly Tafi Gani Attack in Bassa LGA as EXCO Mourns Governor's Brother",
-      "PSI": 7.1,
+      "headline": "Passes Out 1,000 Newly Trained Plateau Forest Guards & Opens 15,000-Worshipper Unity Christmas Carols Ahead of December Month of Tourism",
+      "PSI": 8.3,
       "PSI_delta": 0,
       "SIS": 2.2,
       "SIS_delta": 0
     },
     {
-      "entity": "Abia",
-      "zone": "SE",
-      "headline": "Ministry of Trade & ACCIMA Open 10-Day Aba International Trade Fair 2026 ('Aba Beyond Borders')",
-      "PSI": 6.9,
-      "PSI_delta": -0.3,
+      "entity": "Niger",
+      "zone": "NC",
+      "headline": "Gov. Bago Breaks Ground on 265-Shop Solar-Powered Agaie Ultra-Modern Market to Convert Weekly Hub into Daily Agro-Trade Centre",
+      "PSI": 8,
+      "PSI_delta": 0,
       "SIS": 2.2,
-      "SIS_delta": 2.2
+      "SIS_delta": 0
     },
     {
-      "entity": "Oyo",
+      "entity": "Nasarawa",
+      "zone": "NC",
+      "headline": "Gov. Sule Inspects Akwanga Dalhatu Araf Specialist Hospital Ahead of January 2027 Completion & Joins INEC BVAS Mock Accreditation",
+      "PSI": 7.8,
+      "PSI_delta": 0,
+      "SIS": 2.2,
+      "SIS_delta": 0
+    },
+    {
+      "entity": "Zamfara",
+      "zone": "NW",
+      "headline": "381 of 500 Zamfara Teachers Pass TRCN Exam Following State-Backed CBT Prep as Board Enforces Mandatory Licensing for Promotion",
+      "PSI": 7.6,
+      "PSI_delta": 0,
+      "SIS": 2.2,
+      "SIS_delta": 0
+    },
+    {
+      "entity": "Ogun",
       "zone": "SW",
-      "headline": "Oyo Advances Construction of 12MW Independent Gas Power Plant & 30km 33kV Transmission Line",
-      "PSI": 6.8,
-      "PSI_delta": -0.6,
+      "headline": "Announces ₦500M Remoland Youth Endowment Fund, Presents Staff of Office to 22nd Alaperu of Iperu & Unveils High Court and Market Projects",
+      "PSI": 7.5,
+      "PSI_delta": 0,
       "SIS": 2.2,
-      "SIS_delta": 2.2
+      "SIS_delta": 0
     },
     {
-      "entity": "Osun",
-      "zone": "SW",
-      "headline": "Gov. Adeleke Directs Police to Halt Planned Infiltration by Proscribed NURTW Ahead of Second-Term Inauguration",
-      "PSI": 6.6,
-      "PSI_delta": -0.2,
-      "SIS": 2.2,
-      "SIS_delta": 2.2
-    },
-    {
-      "entity": "Borno",
+      "entity": "Taraba",
       "zone": "NE",
-      "headline": "Gov. Zulum Mourns Biu–Damaturu Road Crash Victims & Reschedules Southern Borno Zonal Rally to Dec 2",
-      "PSI": 6.5,
+      "headline": "Gov. Kefas Flags Off Construction of 26km Nwuwha–Ruwan Sanyi–Gidan Udi Rural Road in Donga LGA",
+      "PSI": 7.3,
       "PSI_delta": 0,
       "SIS": 2.2,
       "SIS_delta": 0
     },
     {
-      "entity": "Rivers",
+      "entity": "Gombe",
+      "zone": "NE",
+      "headline": "Federal & State Fire Services Contain Residential & Vehicle Fires in Gombe, Saving ₦72M in Property with Zero Casualties",
+      "PSI": 6.9,
+      "PSI_delta": 0,
+      "SIS": 2.2,
+      "SIS_delta": 0
+    },
+    {
+      "entity": "Kebbi",
+      "zone": "NW",
+      "headline": "Gov. Idris Participates in INEC Mock Accreditation & Result Upload Simulation in Birnin Kebbi Ahead of Jan 2027 Polls",
+      "PSI": 6.7,
+      "PSI_delta": 0,
+      "SIS": 2.2,
+      "SIS_delta": 0
+    },
+    {
+      "entity": "Anambra",
+      "zone": "SE",
+      "headline": "Gov. Soludo Commissions 3.6km Umuhu-Ukpor–Ofufe–Ozubulu Road Built Under PPCP Model",
+      "PSI": 6.6,
+      "PSI_delta": 0,
+      "SIS": 2.2,
+      "SIS_delta": 0
+    },
+    {
+      "entity": "Bayelsa",
       "zone": "SS",
-      "headline": "Gov. Fubara Hosts Rivers Hoopers Basketball Team to Celebrate Historic 7th Consecutive National Title",
-      "PSI": 6.3,
+      "headline": "Gov. Diri Leads South-South & NDDC Delegation in London to Celebrate UK's First Black-Owned MVNO Telecom Launch (HIS Mobile)",
+      "PSI": 6.5,
       "PSI_delta": 0,
       "SIS": 2.2,
       "SIS_delta": 0
@@ -227,16 +227,43 @@
     {
       "entity": "Adamawa",
       "zone": "NE",
-      "headline": "Deputy Gov. Farauta Bids Farewell to First Batch of 2026 Christian Pilgrims Departing Yola for Israel & Jordan",
-      "PSI": 6.2,
-      "PSI_delta": -2.7,
+      "headline": "Adamawa Christian Pilgrims Offer National Peace & 2027 Election Prayers at Jerusalem's Wailing Wall as Flight Two Arrives in Jordan",
+      "PSI": 6.4,
+      "PSI_delta": 0,
       "SIS": 2.2,
-      "SIS_delta": 2.2
+      "SIS_delta": 0
     },
     {
-      "entity": "Nasarawa",
-      "zone": "NC",
-      "headline": "Gov. Sule Formally Welcomes Incoming NSCDC State Commandant Bala Bawa Bodinga in Lafia",
+      "entity": "Rivers",
+      "zone": "SS",
+      "headline": "Gov. Fubara Urges Preservation of Indigenous Cultural Heritage at Bonny Iria Womanhood Thanksgiving",
+      "PSI": 6.2,
+      "PSI_delta": 0,
+      "SIS": 2.2,
+      "SIS_delta": 0
+    },
+    {
+      "entity": "Katsina",
+      "zone": "NW",
+      "headline": "Gov. Radda Hails Katsina Journalist Hannatu Mohammed on Election as NAWOJ Zone A Vice President",
+      "PSI": 6.1,
+      "PSI_delta": 0,
+      "SIS": 2.2,
+      "SIS_delta": 0
+    },
+    {
+      "entity": "Abia",
+      "zone": "SE",
+      "headline": "Abia Government Clarifies Gov. Otti's Protocol Attendance at Enugu Hospital Commissioning with President Tinubu",
+      "PSI": 6,
+      "PSI_delta": 0,
+      "SIS": 2.2,
+      "SIS_delta": 0
+    },
+    {
+      "entity": "Akwa Ibom",
+      "zone": "SS",
+      "headline": "",
       "PSI": 6,
       "PSI_delta": 0,
       "SIS": 2.2,
@@ -245,15 +272,6 @@
     {
       "entity": "Bauchi",
       "zone": "NE",
-      "headline": "",
-      "PSI": 6,
-      "PSI_delta": 0,
-      "SIS": 2.2,
-      "SIS_delta": 0
-    },
-    {
-      "entity": "Bayelsa",
-      "zone": "SS",
       "headline": "",
       "PSI": 6,
       "PSI_delta": 0,
@@ -270,17 +288,8 @@
       "SIS_delta": 0
     },
     {
-      "entity": "Delta",
-      "zone": "SS",
-      "headline": "",
-      "PSI": 6,
-      "PSI_delta": 0,
-      "SIS": 2.2,
-      "SIS_delta": 0
-    },
-    {
-      "entity": "Ebonyi",
-      "zone": "SE",
+      "entity": "Borno",
+      "zone": "NE",
       "headline": "",
       "PSI": 6,
       "PSI_delta": 0,
@@ -306,8 +315,8 @@
       "SIS_delta": 0
     },
     {
-      "entity": "Imo",
-      "zone": "SE",
+      "entity": "Jigawa",
+      "zone": "NW",
       "headline": "",
       "PSI": 6,
       "PSI_delta": 0,
@@ -325,15 +334,6 @@
     },
     {
       "entity": "Kano",
-      "zone": "NW",
-      "headline": "",
-      "PSI": 6,
-      "PSI_delta": 0,
-      "SIS": 2.2,
-      "SIS_delta": 0
-    },
-    {
-      "entity": "Kebbi",
       "zone": "NW",
       "headline": "",
       "PSI": 6,
@@ -360,7 +360,7 @@
       "SIS_delta": 0
     },
     {
-      "entity": "Ogun",
+      "entity": "Ondo",
       "zone": "SW",
       "headline": "",
       "PSI": 6,
@@ -369,7 +369,7 @@
       "SIS_delta": 0
     },
     {
-      "entity": "Ondo",
+      "entity": "Oyo",
       "zone": "SW",
       "headline": "",
       "PSI": 6,
@@ -387,7 +387,7 @@
       "SIS_delta": 0
     },
     {
-      "entity": "Taraba",
+      "entity": "Yobe",
       "zone": "NE",
       "headline": "",
       "PSI": 6,
@@ -396,10 +396,10 @@
       "SIS_delta": 0
     },
     {
-      "entity": "Yobe",
-      "zone": "NE",
-      "headline": "",
-      "PSI": 6,
+      "entity": "Ebonyi",
+      "zone": "SE",
+      "headline": "Ebonyi Government Rebuts Amasiri Persecution Claims, Reaffirms Inclusive Development & Peace in Afikpo Corridor",
+      "PSI": 5.9,
       "PSI_delta": 0,
       "SIS": 2.2,
       "SIS_delta": 0
