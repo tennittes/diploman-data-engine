@@ -2,6 +2,48 @@
   "newsReports": [
     {
       "type": "scored_brief",
+      "id": "scored-gov-2026-12-01",
+      "run_date_utc": "2026-12-01",
+      "status": "queued",
+      "published": false,
+      "publish_after_utc": "2026-12-01T00:00:00.000Z",
+      "prepared_at_utc": "2026-12-01T09:51:34.252Z",
+      "queued_at_utc": "2026-12-01T09:51:34.252Z",
+      "target_url": "https://www.diplomantimes.com",
+      "vertical": "governancescore",
+      "state": "Edo",
+      "source_domain": "https://governancescore.diplomantimes.com/",
+      "angle_id": "10",
+      "angle_name": "dual_metric_outperformance",
+      "angle_family": "paired_metric_tension",
+      "opening_class": "entity_first",
+      "headline_skeleton": "[State] Sweeps Top Tier on Both Policy Output ([Score] PSI) and Stability ([Score] SIS)",
+      "lede_rule": "Sentence 1 highlights top-tier performance across both primary and secondary metrics simultaneously; Sentence 2 gives the exact scores and nearest challengers.",
+      "title": "Edo Sweeps Top Tier on Both Policy Output (8.9 PSI) and Stability",
+      "summary": "Edo holds the federation-wide PSI lead at 8.9 ahead of Adamawa (8.8).",
+      "social_excerpt": "Edo Sweeps Top Tier on Both Policy Output (8.9 PSI) and Stability\n\nEdo holds the federation-wide PSI lead at 8.9 ahead of Adamawa (8.8).\n\nRead the full 37-jurisdiction brief: https://www.diplomantimes.com",
+      "labels": [
+        "News Report",
+        "Diploman Times",
+        "Governance Score",
+        "Edo",
+        "Angle 10"
+      ],
+      "featured_image": {
+        "src": "",
+        "alt": "Edo Governance Score Telemetry",
+        "target_url": "https://www.diplomantimes.com"
+      },
+      "lead_narrative": "Edo commands the top tier across the 37 jurisdictions at 8.9 PSI on 2026-12-01, outpacing runner-up Adamawa (8.8 PSI) and third-placed Imo (8.7 PSI).",
+      "story_body": [
+        "Leading Policy Signal Index positions across the 37 jurisdictions on 2026-12-01 stand at 1. Edo (8.9 PSI, 0), 2. Adamawa (8.8 PSI, 0), and 3. Imo (8.7 PSI, 0). Edo holds a 0.1-point margin over Adamawa in the primary ranking.",
+        "On the State Instability Score side, notable readings include Edo (2.2 SIS, 0), Adamawa (2.2 SIS, 0), and Imo (2.2 SIS, 0), highlighting jurisdictions where secondary risk or instability indicators behave differently from top PSI totals.",
+        "Lower-ranked jurisdictions on the PSI board include Zamfara (6.0 PSI, 0), Taraba (6.0 PSI, 0), and Sokoto (6.0 PSI, 0), illustrating the spread between frontrunners and trailing states as of 2026-12-01.",
+        "Regional distribution across geopolitical zones spans SS (6), NE (6), SE (5), NW (7), SW (6), NC (7), capturing broad subnational comparisons without relying on single-location snapshots."
+      ]
+    },
+    {
+      "type": "scored_brief",
       "id": "scored-gov-2026-11-30",
       "run_date_utc": "2026-11-30",
       "status": "published",
