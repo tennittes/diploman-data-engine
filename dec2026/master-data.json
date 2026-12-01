@@ -245,10 +245,882 @@
       }
 ],
   "globalCodeData_B2": {
-
-    
+"1": {
+      "date": "2026-12-01",
+      "formattedDate": "December 1, 2026",
+      "metadata": {
+        "compositePsi": 8.0,
+        "activeJurisdictionsCount": 15,
+        "unlistedJurisdictionsCount": 22,
+        "unlistedNote": "The 22 unlisted jurisdictions remained monitored under baseline administrative maintenance during this active reporting cycle.",
+        "methodologyNote": "Scores are calculated based on direct executive action, fiscal allocation, structural reform scope, and grassroots public impact."
+      },
+      "reportTitles": {
+        "headlines": {
+          "title": "Diploman Times • Today’s Governance Intelligence Headlines Editorial for 15 Active Jurisdictions Across Nigeria",
+          "subtitle": "Consolidated Policy Signal Index (PSI) & State Instability Score (SIS) Daily Briefing.",
+          "summary": "Subnational executive velocity on December 1, 2026, recorded an 8.0 net PSI composite average across 15 active jurisdictions, headlined by Edo State's dry-season inspection of 120km+ Esan road corridors and statewide NEMA/EdoSEMA post-flood relief flag-off; Adamawa State's swearing-in of 10 NJC-approved judges and 38km Mararaban Kiri–Shelleng road asphalting; Imo State's free robotic hernia and gallbladder surgery launch and Owerri–Okigwe dual carriageway reconstruction; Enugu State's delivery of an additional Embraer 190 aircraft for Enugu Air and maiden sponsored Christian pilgrimage orientation; and Katsina State's APC leadership reconciliation, confirmation of substantive Head of Service, and major constituency empowerment rollout."
+        },
+        "security": {
+          "title": "Subnational Risk Profile Highlights Delta Ughelli North Curfew Adjustment, Abia Anti-Arbitrary Detention Directive, Osun LG Fund Legal Clarification & Plateau IDP WASH Intervention",
+          "summary": "Comprehensive subnational risk assessment evaluating State Instability Scores (SIS), Investment Decision Profiles, and structural capital deployment across Nigeria's economic zones."
+        },
+        "policy": {
+          "title": "Subnational Executive Execution Reaches 8.0 Baseline Across 10-Judge Judicial Expansion, Free Robotic Surgery, ₦30Bn Rural Projects, and ₦250,000 E-Wallet Enterprise Grants",
+          "summary": "Nigeria's state leadership demonstrates high-impact execution across 15 jurisdictions spanning judicial strengthening, advanced surgical care, arterial roads, fleet expansion, and direct micro-enterprise grants."
+        }
+      },
+      "macroAnalysis": {
+        "policy": {
+          "introduction": "Subnational executive governance across Nigeria recorded an active composite Policy Signal Index (PSI) baseline average of 8.0 on December 1, 2026, across 15 active jurisdictions. State governments prioritized dry-season road construction, judicial bench expansion, specialist robotic and pediatric healthcare, regional aviation fleet growth, and direct e-wallet enterprise grants.",
+          "emergingPatterns": "Key executive trends emphasize rapid dry-season infrastructure delivery, healthcare modernization, and economic empowerment—led by Edo State's inspection of over 120km of Esan roads for pre-Christmas asphalt works alongside statewide NEMA/EdoSEMA post-flood livelihood distribution across 18 LGAs; Adamawa State's swearing-in of 10 NJC-approved judges and steady asphalting on the 38km Mararaban Kiri–Shelleng Road; Imo State's launch of free robotic surgery for hernia and gallbladder patients in New Owerri alongside reconstruction of the Owerri–Okigwe dual carriageway; Enugu State's delivery of an additional Embraer 190 aircraft for Enugu Air and orientation for the state's maiden sponsored Christian pilgrimage batch; and Katsina State's confirmation of substantive Head of Service Mallam Mas'ud Mustapha Banye, swearing-in of three Permanent Secretaries, and Rep. Usman Banye's distribution of 50+ vehicles and 1,000+ motorcycles. Simultaneously, Kano Gov. Abba Kabir Yusuf commissioned over ₦30 billion in Rogo LGA projects and delivered 17 transformers in Kumbotso; Delta Gov. Sheriff Oborevwori initiated stakeholder rollout of ₦250,000 e-wallet grants for 15,000 beneficiaries; Lagos Gov. Babajide Sanwo-Olu charged 57 council Chairmen and Vice-Chairmen on grassroots fiscal accountability while LAWMA audited Badagry waste facilities; Akwa Ibom Gov. Umo Eno unveiled the Mbopo pageant and 31-LGA Ibom Kitchen showcase for Christmas Unplugged 4.0; Abia Gov. Alex Otti prepared to open the Aba International Trade Fair; and Gombe reaffirmed institutionalisation of the SARMAAN child azithromycin programme across all 11 LGAs.",
+          "strategicOutlook": "Sustaining momentum requires timely pre-Christmas completion of Edo's Esan road sections, transparent biometric/banking onboarding for Delta's 15,000 e-wallet beneficiaries, seamless operational integration of Enugu Air's expanded Embraer fleet, and sustained rural WASH infrastructure delivery in Plateau's Bokkos and Vom corridors.",
+          "conclusion": "The subnational governance landscape reflects decisive year-end capital execution across 15 active jurisdictions, pairing major physical and judicial reforms with targeted social and healthcare interventions."
+        },
+        "security": {
+          "introduction": "Operational security, civil rights protection, public health advisories, and political stabilization across active subnational corridors focused on curfew calibration, anti-arbitrary detention directives, party reconciliation, and IDP sanitation relief on December 1, 2026.",
+          "emergingPatterns": "In Delta State, SSG Dr. Kingsley Eze Emu adjusted daily curfew hours in Ughelli North LGA to 10:00pm–6:00am to balance ongoing security operations with commuter mobility. In Abia State, Gov. Alex Otti reaffirmed that no citizen will be harassed or detained for dissenting political views, directing an immediate review of delays in releasing bailed detainee Emenike Okorie. In Katsina State, Gov. Dikko Umaru Radda and Presidential Special Adviser Alhaji Ibrahim Kabir Masari formally reconciled in Abuja ahead of President Tinubu's December 2 visit, urging party supporters to avoid divisive rhetoric. Meanwhile, Osun State refuted AGF allegations over local government funds by citing Court of Appeal rulings and backing President Tinubu's political mediation; Plateau's PRUWASSA partnered with CHAN to address critical water and toilet shortages affecting over 2,000 IDPs in Bokkos and typhoid hotspots in Vom; Lagos's LASPA warned motorists against indiscriminate festive-season parking; Oyo State issued a public heat wave advisory as temperatures reached 39°C–40°C; and Yobe Gov. Mai Mala Buni joined Muslim intellectuals and imams in prayers for peaceful 2027 elections.",
+          "strategicOutlook": "Residents and businesses benefit from calibrated curfew easing in Ughelli North, explicit executive protection of political expression in Abia, political de-escalation in Katsina and Osun, and targeted WASH emergency intervention for displaced communities in Plateau.",
+          "conclusion": "Institutional dispute resolution, civil liberty protections, and proactive public health advisories continue to anchor subnational stability."
+        }
+      },
+      "corridorGroups": [
+        {
+          "groupTitle": "Dry-Season Roads, Aviation Fleet Expansion, Judicial Reform & ₦30Bn Rural Infrastructure",
+          "states": ["Edo", "Adamawa", "Enugu", "Kano", "Abia"]
+        },
+        {
+          "groupTitle": "Robotic Surgery, Child Survival, Extreme-Heat Health & IDP WASH Relief",
+          "states": ["Imo", "Gombe", "Plateau", "Oyo"]
+        },
+        {
+          "groupTitle": "E-Wallet Grants, Council Accountability, Political Unity, Cultural Tourism & Curfew Management",
+          "states": ["Katsina", "Delta", "Lagos", "Akwa Ibom", "Osun", "Yobe"]
+        }
+      ],
+      "jurisdictions": [
+        {
+          "state": "Edo",
+          "governor": "Monday Okpebholo",
+          "metrics": {
+            "psiScore": 8.9,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Accelerating",
+            "sisScore": 2.2,
+            "sisStatus": "SECURE",
+            "alphaProfile": "Growth-Oriented",
+            "investmentDecision": "Growth Beta Opportunity"
+          },
+          "headline": "Gov. Okpebholo Inspects Esan Dry-Season Road Corridors & Flags Off NEMA/EdoSEMA Post-Flood Relief Across 18 LGAs",
+          "impactVector": "Gov. Monday Okpebholo inspected major Esan road corridors—including the 31.73km Ekpoma–Uromi–Ubiaja Road, 33.53km Utako–Idumu-Aligbe–Idumu-Ekhuere stretch, and 55.10km Ewu–Uromi–Ekpon Road—pushing pre-Christmas dualisation and asphalt works during the dry season; flagged off NEMA and EdoSEMA post-flood relief distribution (tricycles, sewing machines, water pumps, grinding machines, and food items) for 2025 flood victims across all 18 LGAs; and joined dignitaries at Christ Embassy in Benin City for a thanksgiving service honouring late Deaconess Angel Oyakhilome.",
+          "policyBreakdown": {
+            "category": "120km+ Esan Dry-Season Road Inspection & Statewide NEMA/EdoSEMA Flood Relief",
+            "body": "Edo Gov. Okpebholo inspected over 120km of Esan roads for pre-Christmas dry-season asphalt works and flagged off NEMA/EdoSEMA livelihood relief across 18 LGAs."
+          },
+          "securityAnalysis": "Edo State (8.9 PSI / SIS 2.2 / SECURE) stabilizes flood-displaced households across all three senatorial districts through equitable livelihood equipment distribution."
+        },
+        {
+          "state": "Adamawa",
+          "governor": "Ahmadu Umaru Fintiri",
+          "metrics": {
+            "psiScore": 8.8,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Accelerating",
+            "sisScore": 3.1,
+            "sisStatus": "MONITORED",
+            "alphaProfile": "Defensive-Growth",
+            "investmentDecision": "Value with Stabilization"
+          },
+          "headline": "Gov. Fintiri Swears In 10 NJC-Approved Judges & Advances Asphalting on 38km Mararaban Kiri–Shelleng Road",
+          "impactVector": "Gov. Ahmadu Umaru Fintiri swore in 10 newly appointed NJC-approved judges—seven High Court judges, one Sharia Court of Appeal Khadi, and two Customary Court of Appeal judges—charging them to uphold judicial independence and integrity, while the Ministry of Works advanced asphalting and hydraulic works in Kiri town along the 38-kilometre Mararaban Kiri to Shelleng Road.",
+          "policyBreakdown": {
+            "category": "Swearing-In of 10 NJC Judges & 38km Mararaban Kiri–Shelleng Road Asphalting",
+            "body": "Adamawa Gov. Fintiri swore in 10 NJC-approved judges to speed up justice delivery while Works advanced asphalting on the 38km Mararaban Kiri–Shelleng Road."
+          },
+          "securityAnalysis": "Adamawa State (8.8 PSI / SIS 3.1 / MONITORED) strengthens rule-of-law institutions and separation of powers through its largest single judicial bench expansion."
+        },
+        {
+          "state": "Imo",
+          "governor": "Hope Uzodimma",
+          "metrics": {
+            "psiScore": 8.7,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Accelerating",
+            "sisScore": 3.4,
+            "sisStatus": "MONITORED",
+            "alphaProfile": "Growth-Oriented",
+            "investmentDecision": "Expansion with Optimization"
+          },
+          "headline": "Launches Free Robotic Surgery for Hernia & Gallbladder Patients and Advances Owerri–Okigwe Dual Carriageway Reconstruction",
+          "impactVector": "The Imo State Government announced a free robotic surgery programme starting December 2, 2026, at the Imo Robotic Surgery and Oncology Centre in Umuguma, New Owerri (led by Prof. Ekwueme and a team from Florida, USA, for the first ten eligible hernia and gallbladder patients), alongside advancing the phased reconstruction and expansion of the strategic Owerri–Okigwe dual carriageway.",
+          "policyBreakdown": {
+            "category": "Free Robotic Surgery Programme & Owerri–Okigwe Dual Carriageway Reconstruction",
+            "body": "Imo launched free robotic hernia and gallbladder surgeries in New Owerri with US-based specialists while advancing the Owerri–Okigwe dual carriageway."
+          },
+          "securityAnalysis": "Imo State (8.7 PSI / SIS 3.4 / MONITORED) enhances human security and commercial transit reliability along the Owerri–Okigwe gateway."
+        },
+        {
+          "state": "Enugu",
+          "governor": "Peter Mbah",
+          "metrics": {
+            "psiScore": 8.6,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Accelerating",
+            "sisScore": 1.5,
+            "sisStatus": "SECURE",
+            "alphaProfile": "High-Alpha",
+            "investmentDecision": "Prime Alpha Opportunity"
+          },
+          "headline": "Enugu Air Takes Delivery of Additional Embraer 190 Aircraft & Gov. Mbah Sponsors Maiden Batch of Christian Pilgrims to Israel and Jordan",
+          "impactVector": "State-owned Enugu Air took delivery of an additional Embraer 190 aircraft on November 30, 2026, to expand domestic and regional flight capacity, while the Enugu State Christian Pilgrims Welfare Board and NCPC held orientation for the maiden batch of Christian pilgrims to Israel and Jordan fully sponsored under Gov. Peter Mbah's administration.",
+          "policyBreakdown": {
+            "category": "Enugu Air Embraer 190 Fleet Expansion & Maiden Sponsored Christian Pilgrimage Orientation",
+            "body": "Enugu Air took delivery of an additional Embraer 190 aircraft while the state held orientation for its maiden batch of fully sponsored Christian pilgrims."
+          },
+          "securityAnalysis": "Enugu State (8.6 PSI / SIS 1.5 / SECURE) enforces strict pre-departure medical, security, and anti-abscondment orientation for international pilgrims."
+        },
+        {
+          "state": "Katsina",
+          "governor": "Dikko Umaru Radda",
+          "metrics": {
+            "psiScore": 8.5,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Accelerating",
+            "sisScore": 4.1,
+            "sisStatus": "MONITORED",
+            "alphaProfile": "Growth-Oriented",
+            "investmentDecision": "Expansion with Optimization"
+          },
+          "headline": "Gov. Radda Reconciles with Presidential Aide Masari Ahead of Tinubu Visit, Confirms Substantive Head of Service & Hails Rep. Banye Empowerment",
+          "impactVector": "Gov. Dikko Umaru Radda and Presidential Special Adviser Alhaji Ibrahim Kabir Masari reconciled in Abuja and agreed to travel together to Katsina on December 1 ahead of President Tinubu's visit; Gov. Radda confirmed Mallam Mas'ud Mustapha Banye as substantive Head of Service and swore in three merit-selected Permanent Secretaries; and he commended Rep. Usman Murtala Banye for distributing over 50 vehicles, 1,000+ motorcycles, 200 refrigerators, 200 sewing machines, and 200 solar irrigation pumps.",
+          "policyBreakdown": {
+            "category": "APC Leadership Reconciliation, Substantive HoS Confirmation & Constituency Empowerment",
+            "body": "Katsina Gov. Radda reconciled with Presidential Aide Masari ahead of President Tinubu's visit, confirmed substantive HoS Banye, and hailed Rep. Banye's empowerment."
+          },
+          "securityAnalysis": "Katsina State (8.5 PSI / SIS 4.1 / MONITORED) reduces intra-party political tension ahead of a presidential visit and enforces non-resale pledges on empowerment tools."
+        },
+        {
+          "state": "Kano",
+          "governor": "Abba Kabir Yusuf",
+          "metrics": {
+            "psiScore": 8.4,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 2.0,
+            "sisStatus": "SECURE",
+            "alphaProfile": "Growth-Oriented",
+            "investmentDecision": "Growth Beta Opportunity"
+          },
+          "headline": "Gov. Yusuf Commissions Over ₦30Bn Projects in Rogo LGA & Deploys 17 Relief and Replacement Transformers Across Kumbotso",
+          "impactVector": "Gov. Abba Kabir Yusuf commissioned projects worth over ₦30 billion in Rogo LGA—including a 5km Rogo road, the Rogo–Bari–Falgore–Mahangi road, and foundation-laying for the School of Health Science and Technology—while delivering 17 relief and replacement electricity transformers across communities in Kumbotso LGA.",
+          "policyBreakdown": {
+            "category": "Over ₦30Bn Rogo LGA Project Commissioning & 17 Kumbotso Electricity Transformers",
+            "body": "Kano Gov. Yusuf commissioned over ₦30bn in Rogo LGA road and health-school projects and deployed 17 relief and replacement transformers in Kumbotso."
+          },
+          "securityAnalysis": "Kano State (8.4 PSI / SIS 2.0 / SECURE) strengthens rural economic inclusion and community power supply across Rogo and Kumbotso LGAs."
+        },
+        {
+          "state": "Delta",
+          "governor": "Sheriff Oborevwori",
+          "metrics": {
+            "psiScore": 8.2,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 2.9,
+            "sisStatus": "SECURE",
+            "alphaProfile": "High-Alpha",
+            "investmentDecision": "Prime Alpha Opportunity"
+          },
+          "headline": "Gov. Oborevwori Engages Stakeholders on ₦250,000 E-Wallet Grants for 15,000 Beneficiaries & Relaxes Ughelli North Curfew to 10pm–6am",
+          "impactVector": "Gov. Sheriff Oborevwori met traditional rulers, religious leaders, youths, market women, and artisans in Asaba to roll out transparent beneficiary selection for ₦250,000 electronic-wallet social investment grants to 15,000 small business owners, traders, youths, and persons with disabilities, while SSG Dr. Kingsley Eze Emu announced an adjustment of Ughelli North's daily curfew to 10:00pm–6:00am.",
+          "policyBreakdown": {
+            "category": "₦250,000 E-Wallet Grants for 15,000 Beneficiaries & Ughelli North Curfew Revision",
+            "body": "Delta Gov. Oborevwori engaged stakeholders on ₦250,000 e-wallet grants for 15,000 beneficiaries while relaxing Ughelli North's daily curfew to 10pm–6am."
+          },
+          "securityAnalysis": "Delta State (8.2 PSI / SIS 2.9 / SECURE) calibrates Ughelli North curfew hours to 10:00pm–6:00am while maintaining security patrols to protect lives and property."
+        },
+        {
+          "state": "Lagos",
+          "governor": "Babajide Sanwo-Olu",
+          "metrics": {
+            "psiScore": 8.1,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 1.2,
+            "sisStatus": "SECURE",
+            "alphaProfile": "High-Alpha",
+            "investmentDecision": "Prime Alpha Opportunity"
+          },
+          "headline": "Gov. Sanwo-Olu Charges 57 Council Chairmen & Vice-Chairmen on Grassroots Accountability, LASPA Issues Festive Parking Warning & LAWMA Audits Badagry Sites",
+          "impactVector": "Represented by SSG Barr. Abimbola Hundeyin at a local government retreat, Gov. Babajide Sanwo-Olu charged Chairmen and Vice-Chairmen across all 57 LGAs/LCDAs on fiscal prudence, inner-road and PHC delivery, and executive harmony; LASPA GM Mrs. Adebisi Adelabu warned motorists against indiscriminate festive-season parking; and LAWMA Acting MD Olajuwon Akinyemi inspected the Iya-Afin dumpsite and Erekiti Material Recovery Facility in Badagry.",
+          "policyBreakdown": {
+            "category": "57-Council Accountability Charge, LASPA Festive Parking Compliance & LAWMA Badagry Audit",
+            "body": "Lagos charged 57 council Chairmen and Vice-Chairmen on grassroots accountability, warned against indiscriminate festive parking, and audited Badagry waste facilities."
+          },
+          "securityAnalysis": "Lagos State (8.1 PSI / SIS 1.2 / SECURE) reinforces local governance discipline, festive-period traffic enforcement, and municipal sanitation resilience."
+        },
+        {
+          "state": "Plateau",
+          "governor": "Caleb Mutfwang",
+          "metrics": {
+            "psiScore": 7.9,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 2.6,
+            "sisStatus": "SECURE",
+            "alphaProfile": "Defensive-Growth",
+            "investmentDecision": "Value with Stabilization"
+          },
+          "headline": "Hosts Obasanjo, Jonathan & Osinbajo at Unity Christmas Carols Finale & PRUWASSA Partners with CHAN on WASH Crisis for 2,000+ Bokkos IDPs",
+          "impactVector": "Gov. Caleb Mutfwang hosted former Presidents Olusegun Obasanjo and Goodluck Jonathan alongside former VP Yemi Osinbajo at the grand finale of the 2026 Plateau Unity Christmas Carols and Praise Festival in Jos, while PRUWASSA pledged technical support to CHAN for a two-phase water, sanitation, and hygiene intervention targeting Vom and over 2,000 IDPs in Bokkos.",
+          "policyBreakdown": {
+            "category": "Unity Christmas Carols Grand Finale & PRUWASSA–CHAN IDP WASH Intervention",
+            "body": "Plateau hosted Obasanjo, Jonathan, and Osinbajo at its Unity Christmas Carols finale while PRUWASSA partnered with CHAN to address WASH needs for 2,000+ Bokkos IDPs."
+          },
+          "securityAnalysis": "Plateau State (7.9 PSI / SIS 2.6 / SECURE) mitigates cholera and typhoid risks among displaced communities in Bokkos and Vom while fostering inter-ethnic unity."
+        },
+        {
+          "state": "Akwa Ibom",
+          "governor": "Umo Eno",
+          "metrics": {
+            "psiScore": 7.6,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 1.7,
+            "sisStatus": "SECURE",
+            "alphaProfile": "Growth-Oriented",
+            "investmentDecision": "Growth Beta Opportunity"
+          },
+          "headline": "Gov. Eno Unveils Mbopo Cultural Pageant with Car & ₦22M Prizes Alongside 31-LGA Ibom Kitchen Culinary Showcase for Christmas Unplugged 4.0",
+          "impactVector": "At the opening of Christmas Unplugged 4.0, Gov. Umo Eno introduced the Mbopo Akwa Ibom cultural pageant (offering a brand-new car and ₦10m for the winner, ₦7m for first runner-up, and ₦5m for second runner-up on December 20) alongside the 33-day Ibom Kitchen showcase at Unity Park, Uyo, featuring five indigenous dishes from each of the 31 LGAs with chef Hilda Baci as ambassador.",
+          "policyBreakdown": {
+            "category": "Mbopo Akwa Ibom Cultural Revival & 31-LGA Ibom Kitchen Culinary Showcase",
+            "body": "Akwa Ibom Gov. Eno unveiled the Mbopo pageant with a car and ₦22m cash prizes alongside the 33-day Ibom Kitchen culinary showcase across all 31 LGAs."
+          },
+          "securityAnalysis": "Akwa Ibom State (7.6 PSI / SIS 1.7 / SECURE) leverages peaceful cultural and culinary tourism at Unity Park to stimulate local hospitality commerce."
+        },
+        {
+          "state": "Abia",
+          "governor": "Alex Otti",
+          "metrics": {
+            "psiScore": 7.5,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 1.9,
+            "sisStatus": "SECURE",
+            "alphaProfile": "High-Alpha",
+            "investmentDecision": "Prime Alpha Opportunity"
+          },
+          "headline": "Gov. Otti Opens Aba International Trade Fair & Reaffirms Zero Political Harassment or Arbitrary Detention in Abia",
+          "impactVector": "Gov. Alex Otti was scheduled to perform the opening ceremony of the Aba International Trade Fair at Ogbonnaya Onu Polytechnic, Aba, on December 1, after declaring at St. Anthony and Jude Catholic Parish, Umungasi, that no Abian will be harassed or detained for dissenting political views and ordering a review of delays in releasing bailed detainee Emenike Okorie.",
+          "policyBreakdown": {
+            "category": "Aba International Trade Fair Opening & Civil Liberties / Anti-Harassment Directive",
+            "body": "Abia Gov. Otti scheduled the opening of the Aba International Trade Fair while reaffirming zero political harassment or arbitrary detention in the state."
+          },
+          "securityAnalysis": "Abia State (7.5 PSI / SIS 1.9 / SECURE) prohibits partisan misuse of security agencies and enforces judicial bail compliance."
+        },
+        {
+          "state": "Osun",
+          "governor": "Ademola Adeleke",
+          "metrics": {
+            "psiScore": 7.1,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 1.6,
+            "sisStatus": "SECURE",
+            "alphaProfile": "Growth-Oriented",
+            "investmentDecision": "Growth Beta Opportunity"
+          },
+          "headline": "Osun Government Rebuts AGF Claims Over Diverted LG Funds, Cites Court Orders & Backs President Tinubu's Mediation",
+          "impactVector": "Through Spokesperson Mallam Olawale Rasheed, the Osun State Government refuted allegations by Asiwaju Grassroots Foundation (AGF) over local government fund access, detailing Court of Appeal rulings sacking APC council chairmen, protective court orders preventing unauthorized withdrawals, and full support for President Bola Ahmed Tinubu's ongoing political resolution.",
+          "policyBreakdown": {
+            "category": "Legal Clarification on Local Government Funds & Support for Presidential Mediation",
+            "body": "Osun rebutted AGF allegations over local government funds, citing Court of Appeal rulings and protective court orders while backing President Tinubu's mediation."
+          },
+          "securityAnalysis": "Osun State (7.1 PSI / SIS 1.6 / SECURE) maintains institutional stability by adhering to judicial orders and supporting federal-state political resolution."
+        },
+        {
+          "state": "Gombe",
+          "governor": "Muhammadu Inuwa Yahaya",
+          "metrics": {
+            "psiScore": 7.0,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 2.3,
+            "sisStatus": "SECURE",
+            "alphaProfile": "Defensive-Growth",
+            "investmentDecision": "Emerging Gamma Opportunity"
+          },
+          "headline": "Gombe Reaffirms Institutionalisation of SARMAAN Child Azithromycin Programme Across All 11 LGAs After Fourth Round",
+          "impactVector": "Gombe State Primary Health Care Development Agency Executive Secretary Dr. Abdul Rahman Shuaibu reaffirmed government integration of the SARMAAN mass azithromycin administration programme into state health planning across all 11 LGAs following the completion of its fourth implementation round for children aged 1–59 months.",
+          "policyBreakdown": {
+            "category": "Institutionalisation of SARMAAN Child Survival Programme Across 11 LGAs",
+            "body": "Gombe reaffirmed integrating the SARMAAN mass azithromycin child survival programme into state health planning across all 11 LGAs."
+          },
+          "securityAnalysis": "Gombe State (7.0 PSI / SIS 2.3 / SECURE) strengthens preventive pediatric public health coverage across hard-to-reach rural communities."
+        },
+        {
+          "state": "Oyo",
+          "governor": "Seyi Makinde",
+          "metrics": {
+            "psiScore": 6.8,
+            "psiSignalLevel": "MODERATE SIGNAL",
+            "psiMomentum": "Steady",
+            "sisScore": 1.6,
+            "sisStatus": "SECURE",
+            "alphaProfile": "Growth-Oriented",
+            "investmentDecision": "Growth Beta Opportunity"
+          },
+          "headline": "Oyo Government Issues Heat Wave Health Advisory as Dry-Season Temperatures Reach 39°C–40°C",
+          "impactVector": "Following NiMet forecasts of 39°C–40°C temperatures across Oyo State after hitting 39°C on Sunday, Environment Commissioner Hon. Ademola Aderinto issued a public health advisory urging hydration, light clothing, shade, and reduced direct sun exposure between 10:00 a.m. and 4:00 p.m. to prevent heat exhaustion and heat stroke.",
+          "policyBreakdown": {
+            "category": "Extreme Heat Wave Public Health Advisory (39°C–40°C Forecast)",
+            "body": "Oyo issued a public heat wave advisory urging hydration and daytime sun precautions as dry-season temperatures reach 39°C–40°C."
+          },
+          "securityAnalysis": "Oyo State (6.8 PSI / SIS 1.6 / SECURE) mitigates climate-driven heat exhaustion and heat stroke risks through early meteorological public advisories."
+        },
+        {
+          "state": "Yobe",
+          "governor": "Mai Mala Buni",
+          "metrics": {
+            "psiScore": 6.5,
+            "psiSignalLevel": "MODERATE SIGNAL",
+            "psiMomentum": "Steady",
+            "sisScore": 4.5,
+            "sisStatus": "MONITORED",
+            "alphaProfile": "Defensive-Growth",
+            "investmentDecision": "Value with Stabilization"
+          },
+          "headline": "Gov. Buni Joins Yobe Muslim Intellectuals and Imams in National Peace & 2027 Election Prayer Session",
+          "impactVector": "At a special prayer session organized by the Muslim Intellectuals Forum and the Office of the Special Adviser to the President on Political Affairs, Gov. Mai Mala Buni urged Yobe clerics and scholars to preach peace, tolerance, and rotational equity ahead of the 2027 elections while backing President Bola Ahmed Tinubu's second-term bid.",
+          "policyBreakdown": {
+            "category": "Clerical & Intellectual Forum for National Peace and Peaceful 2027 Elections",
+            "body": "Yobe Gov. Buni joined Muslim intellectuals and imams in prayers for national peace and urged clerics to preach tolerance ahead of the 2027 elections."
+          },
+          "securityAnalysis": "Yobe State (6.5 PSI / SIS 4.5 / MONITORED) mobilizes religious scholars and community leaders to denounce electoral violence and promote peaceful coexistence."
+        }
       ]
     }
   },
 
   "globalCodeData_B3": [  
+{
+        "dayNumber": 1,
+        "stateName": "Edo",
+        "zone": "South-South",
+        "psi": 8.9,
+        "sis": 2.2,
+        "focus": "120km+ Esan Dry-Season Road Inspection & Statewide NEMA/EdoSEMA Flood Relief Across 18 LGAs",
+        "dailyBrief": "Gov. Monday Okpebholo inspected major Esan road corridors—including the 31.73km Ekpoma–Uromi–Ubiaja Road, 33.53km Utako–Idumu-Aligbe–Idumu-Ekhuere stretch, and 55.10km Ewu–Uromi–Ekpon Road—pushing pre-Christmas dualisation and asphalt works during the dry season; flagged off NEMA and EdoSEMA post-flood relief distribution (tricycles, sewing machines, water pumps, grinding machines, and food items) for 2025 flood victims across all 18 LGAs; and joined dignitaries at Christ Embassy in Benin City for a thanksgiving service honouring late Deaconess Angel Oyakhilome.",
+        "psiSignalLevel": "HIGH SIGNAL",
+        "psiMomentum": "Accelerating",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Growth-Oriented",
+        "investmentDecision": "Growth Beta Opportunity"
+      },
+      {
+        "dayNumber": 1,
+        "stateName": "Adamawa",
+        "zone": "North-East",
+        "psi": 8.8,
+        "sis": 3.1,
+        "focus": "Swearing-In of 10 NJC-Approved Judges & 38km Mararaban Kiri–Shelleng Road Asphalting",
+        "dailyBrief": "Gov. Ahmadu Umaru Fintiri swore in 10 newly appointed NJC-approved judges—seven High Court judges, one Sharia Court of Appeal Khadi, and two Customary Court of Appeal judges—charging them to uphold judicial independence and integrity, while the Ministry of Works advanced asphalting and hydraulic works in Kiri town along the 38-kilometre Mararaban Kiri to Shelleng Road.",
+        "psiSignalLevel": "HIGH SIGNAL",
+        "psiMomentum": "Accelerating",
+        "sisStatus": "MONITORED",
+        "alphaProfile": "Defensive-Growth",
+        "investmentDecision": "Value with Stabilization"
+      },
+      {
+        "dayNumber": 1,
+        "stateName": "Imo",
+        "zone": "South-East",
+        "psi": 8.7,
+        "sis": 3.4,
+        "focus": "Free Robotic Hernia & Gallbladder Surgery Launch & Owerri–Okigwe Dual Carriageway Reconstruction",
+        "dailyBrief": "The Imo State Government announced a free robotic surgery programme starting December 2, 2026, at the Imo Robotic Surgery and Oncology Centre in Umuguma, New Owerri (led by Prof. Ekwueme and a team from Florida, USA, for the first ten eligible hernia and gallbladder patients), alongside advancing the phased reconstruction and expansion of the strategic Owerri–Okigwe dual carriageway.",
+        "psiSignalLevel": "OPTIMUM SIGNAL",
+        "psiMomentum": "Accelerating",
+        "sisStatus": "MONITORED",
+        "alphaProfile": "Growth-Oriented",
+        "investmentDecision": "Expansion with Optimization"
+      },
+      {
+        "dayNumber": 1,
+        "stateName": "Enugu",
+        "zone": "South-East",
+        "psi": 8.6,
+        "sis": 1.5,
+        "focus": "Enugu Air Embraer 190 Aircraft Delivery & Maiden Sponsored Christian Pilgrimage Orientation",
+        "dailyBrief": "State-owned Enugu Air took delivery of an additional Embraer 190 aircraft on November 30, 2026, to expand domestic and regional flight capacity, while the Enugu State Christian Pilgrims Welfare Board and NCPC held orientation for the maiden batch of Christian pilgrims to Israel and Jordan fully sponsored under Gov. Peter Mbah's administration.",
+        "psiSignalLevel": "HIGH SIGNAL",
+        "psiMomentum": "Accelerating",
+        "sisStatus": "SECURE",
+        "alphaProfile": "High-Alpha",
+        "investmentDecision": "Prime Alpha Opportunity"
+      },
+      {
+        "dayNumber": 1,
+        "stateName": "Katsina",
+        "zone": "North-West",
+        "psi": 8.5,
+        "sis": 4.1,
+        "focus": "APC Leadership Reconciliation, Substantive HoS Confirmation & Rep. Banye Empowerment",
+        "dailyBrief": "Gov. Dikko Umaru Radda and Presidential Special Adviser Alhaji Ibrahim Kabir Masari reconciled in Abuja and agreed to travel together to Katsina on December 1 ahead of President Tinubu's visit; Gov. Radda confirmed Mallam Mas'ud Mustapha Banye as substantive Head of Service and swore in three merit-selected Permanent Secretaries; and he commended Rep. Usman Murtala Banye for distributing over 50 vehicles, 1,000+ motorcycles, 200 refrigerators, 200 sewing machines, and 200 solar irrigation pumps.",
+        "psiSignalLevel": "OPTIMUM SIGNAL",
+        "psiMomentum": "Accelerating",
+        "sisStatus": "MONITORED",
+        "alphaProfile": "Growth-Oriented",
+        "investmentDecision": "Expansion with Optimization"
+      },
+      {
+        "dayNumber": 1,
+        "stateName": "Kano",
+        "zone": "North-West",
+        "psi": 8.4,
+        "sis": 2.0,
+        "focus": "Over ₦30Bn Rogo LGA Project Commissioning & 17 Electricity Transformers in Kumbotso",
+        "dailyBrief": "Gov. Abba Kabir Yusuf commissioned projects worth over ₦30 billion in Rogo LGA—including a 5km Rogo road, the Rogo–Bari–Falgore–Mahangi road, and foundation-laying for the School of Health Science and Technology—while delivering 17 relief and replacement electricity transformers across communities in Kumbotso LGA.",
+        "psiSignalLevel": "HIGH SIGNAL",
+        "psiMomentum": "Advancing",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Growth-Oriented",
+        "investmentDecision": "Growth Beta Opportunity"
+      },
+      {
+        "dayNumber": 1,
+        "stateName": "Delta",
+        "zone": "South-South",
+        "psi": 8.2,
+        "sis": 2.9,
+        "focus": "₦250,000 E-Wallet Grants for 15,000 Beneficiaries & Ughelli North Curfew Adjustment",
+        "dailyBrief": "Gov. Sheriff Oborevwori met traditional rulers, religious leaders, youths, market women, and artisans in Asaba to roll out transparent beneficiary selection for ₦250,000 electronic-wallet social investment grants to 15,000 small business owners, traders, youths, and persons with disabilities, while SSG Dr. Kingsley Eze Emu announced an adjustment of Ughelli North's daily curfew to 10:00pm–6:00am.",
+        "psiSignalLevel": "HIGH SIGNAL",
+        "psiMomentum": "Advancing",
+        "sisStatus": "SECURE",
+        "alphaProfile": "High-Alpha",
+        "investmentDecision": "Prime Alpha Opportunity"
+      },
+      {
+        "dayNumber": 1,
+        "stateName": "Lagos",
+        "zone": "South-West",
+        "psi": 8.1,
+        "sis": 1.2,
+        "focus": "57-Council Accountability Charge, LASPA Festive Parking Compliance & LAWMA Badagry Audit",
+        "dailyBrief": "Represented by SSG Barr. Abimbola Hundeyin at a local government retreat, Gov. Babajide Sanwo-Olu charged Chairmen and Vice-Chairmen across all 57 LGAs/LCDAs on fiscal prudence, inner-road and PHC delivery, and executive harmony; LASPA GM Mrs. Adebisi Adelabu warned motorists against indiscriminate festive-season parking; and LAWMA Acting MD Olajuwon Akinyemi inspected the Iya-Afin dumpsite and Erekiti Material Recovery Facility in Badagry.",
+        "psiSignalLevel": "HIGH SIGNAL",
+        "psiMomentum": "Advancing",
+        "sisStatus": "SECURE",
+        "alphaProfile": "High-Alpha",
+        "investmentDecision": "Prime Alpha Opportunity"
+      },
+      {
+        "dayNumber": 1,
+        "stateName": "Plateau",
+        "zone": "North-Central",
+        "psi": 7.9,
+        "sis": 2.6,
+        "focus": "Unity Christmas Carols Grand Finale with Obasanjo & PRUWASSA–CHAN IDP WASH Relief",
+        "dailyBrief": "Gov. Caleb Mutfwang hosted former Presidents Olusegun Obasanjo and Goodluck Jonathan alongside former VP Yemi Osinbajo at the grand finale of the 2026 Plateau Unity Christmas Carols and Praise Festival in Jos, while PRUWASSA pledged technical support to CHAN for a two-phase water, sanitation, and hygiene intervention targeting Vom and over 2,000 IDPs in Bokkos.",
+        "psiSignalLevel": "HIGH SIGNAL",
+        "psiMomentum": "Advancing",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Defensive-Growth",
+        "investmentDecision": "Value with Stabilization"
+      },
+      {
+        "dayNumber": 1,
+        "stateName": "Akwa Ibom",
+        "zone": "South-South",
+        "psi": 7.6,
+        "sis": 1.7,
+        "focus": "Mbopo Cultural Pageant (Car & ₦22M Prizes) & 31-LGA Ibom Kitchen Culinary Showcase",
+        "dailyBrief": "At the opening of Christmas Unplugged 4.0, Gov. Umo Eno introduced the Mbopo Akwa Ibom cultural pageant (offering a brand-new car and ₦10m for the winner, ₦7m for first runner-up, and ₦5m for second runner-up on December 20) alongside the 33-day Ibom Kitchen showcase at Unity Park, Uyo, featuring five indigenous dishes from each of the 31 LGAs with chef Hilda Baci as ambassador.",
+        "psiSignalLevel": "HIGH SIGNAL",
+        "psiMomentum": "Advancing",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Growth-Oriented",
+        "investmentDecision": "Growth Beta Opportunity"
+      },
+      {
+        "dayNumber": 1,
+        "stateName": "Abia",
+        "zone": "South-East",
+        "psi": 7.5,
+        "sis": 1.9,
+        "focus": "Aba International Trade Fair Opening & Civil Liberties / Anti-Harassment Directive",
+        "dailyBrief": "Gov. Alex Otti was scheduled to perform the opening ceremony of the Aba International Trade Fair at Ogbonnaya Onu Polytechnic, Aba, on December 1, after declaring at St. Anthony and Jude Catholic Parish, Umungasi, that no Abian will be harassed or detained for dissenting political views and ordering a review of delays in releasing bailed detainee Emenike Okorie.",
+        "psiSignalLevel": "HIGH SIGNAL",
+        "psiMomentum": "Advancing",
+        "sisStatus": "SECURE",
+        "alphaProfile": "High-Alpha",
+        "investmentDecision": "Prime Alpha Opportunity"
+      },
+      {
+        "dayNumber": 1,
+        "stateName": "Osun",
+        "zone": "South-West",
+        "psi": 7.1,
+        "sis": 1.6,
+        "focus": "Rebuttal of AGF Claims on LG Funds & Support for President Tinubu's Mediation",
+        "dailyBrief": "Through Spokesperson Mallam Olawale Rasheed, the Osun State Government refuted allegations by Asiwaju Grassroots Foundation (AGF) over local government fund access, detailing Court of Appeal rulings sacking APC council chairmen, protective court orders preventing unauthorized withdrawals, and full support for President Bola Ahmed Tinubu's ongoing political resolution.",
+        "psiSignalLevel": "HIGH SIGNAL",
+        "psiMomentum": "Advancing",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Growth-Oriented",
+        "investmentDecision": "Growth Beta Opportunity"
+      },
+      {
+        "dayNumber": 1,
+        "stateName": "Gombe",
+        "zone": "North-East",
+        "psi": 7.0,
+        "sis": 2.3,
+        "focus": "Institutionalisation of SARMAAN Child Azithromycin Programme Across All 11 LGAs",
+        "dailyBrief": "Gombe State Primary Health Care Development Agency Executive Secretary Dr. Abdul Rahman Shuaibu reaffirmed government integration of the SARMAAN mass azithromycin administration programme into state health planning across all 11 LGAs following the completion of its fourth implementation round for children aged 1–59 months.",
+        "psiSignalLevel": "HIGH SIGNAL",
+        "psiMomentum": "Advancing",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Defensive-Growth",
+        "investmentDecision": "Emerging Gamma Opportunity"
+      },
+      {
+        "dayNumber": 1,
+        "stateName": "Oyo",
+        "zone": "South-West",
+        "psi": 6.8,
+        "sis": 1.6,
+        "focus": "Extreme Heat Wave Public Health Advisory (39°C–40°C Forecast)",
+        "dailyBrief": "Following NiMet forecasts of 39°C–40°C temperatures across Oyo State after hitting 39°C on Sunday, Environment Commissioner Hon. Ademola Aderinto issued a public health advisory urging hydration, light clothing, shade, and reduced direct sun exposure between 10:00 a.m. and 4:00 p.m. to prevent heat exhaustion and heat stroke.",
+        "psiSignalLevel": "MODERATE SIGNAL",
+        "psiMomentum": "Steady",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Growth-Oriented",
+        "investmentDecision": "Growth Beta Opportunity"
+      },
+      {
+        "dayNumber": 1,
+        "stateName": "Yobe",
+        "zone": "North-East",
+        "psi": 6.5,
+        "sis": 4.5,
+        "focus": "National Peace & 2027 Election Prayer Session with Muslim Intellectuals and Imams",
+        "dailyBrief": "At a special prayer session organized by the Muslim Intellectuals Forum and the Office of the Special Adviser to the President on Political Affairs, Gov. Mai Mala Buni urged Yobe clerics and scholars to preach peace, tolerance, and rotational equity ahead of the 2027 elections while backing President Bola Ahmed Tinubu's second-term bid.",
+        "psiSignalLevel": "MODERATE SIGNAL",
+        "psiMomentum": "Steady",
+        "sisStatus": "MONITORED",
+        "alphaProfile": "Defensive-Growth",
+        "investmentDecision": "Value with Stabilization"
+      },
+      {
+        "dayNumber": 1,
+        "stateName": "Anambra",
+        "zone": "South-East",
+        "psi": 3.0,
+        "sis": 1.9,
+        "focus": "Baseline Infrastructure & Digital Economy Oversight",
+        "dailyBrief": "Sustained routine administrative governance across state ministries and public service agencies.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "SECURE",
+        "alphaProfile": "High-Alpha",
+        "investmentDecision": "Prime Alpha Opportunity"
+      },
+      {
+        "dayNumber": 1,
+        "stateName": "Bauchi",
+        "zone": "North-East",
+        "psi": 3.0,
+        "sis": 2.3,
+        "focus": "Baseline Fiscal & Healthcare Administration",
+        "dailyBrief": "Sustained routine administrative governance across state ministries and healthcare agencies.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Defensive-Growth",
+        "investmentDecision": "Emerging Gamma Opportunity"
+      },
+      {
+        "dayNumber": 1,
+        "stateName": "Bayelsa",
+        "zone": "South-South",
+        "psi": 3.0,
+        "sis": 2.8,
+        "focus": "Baseline Marine & Civil Service Administration",
+        "dailyBrief": "Sustained routine administrative governance across state ministries and public service agencies.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Growth-Oriented",
+        "investmentDecision": "Growth Beta Opportunity"
+      },
+      {
+        "dayNumber": 1,
+        "stateName": "Benue",
+        "zone": "North-Central",
+        "psi": 3.0,
+        "sis": 3.5,
+        "focus": "Baseline Agricultural & Civil Service Operations",
+        "dailyBrief": "Sustained routine administrative operations across state agricultural and public service agencies.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "MONITORED",
+        "alphaProfile": "Defensive-Growth",
+        "investmentDecision": "Value with Stabilization"
+      },
+      {
+        "dayNumber": 1,
+        "stateName": "Borno",
+        "zone": "North-East",
+        "psi": 3.0,
+        "sis": 5.2,
+        "focus": "Baseline Humanitarian & Reconstruction Oversight",
+        "dailyBrief": "Maintained routine administrative governance across state ministries and stabilization committees.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "MONITORED",
+        "alphaProfile": "Defensive-Growth",
+        "investmentDecision": "Value with Stabilization"
+      },
+      {
+        "dayNumber": 1,
+        "stateName": "Cross River",
+        "zone": "South-South",
+        "psi": 3.0,
+        "sis": 1.8,
+        "focus": "Baseline Tourism & Civil Service Administration",
+        "dailyBrief": "Sustained routine administrative operations across state tourism, lands, and civil service ministries.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "SECURE",
+        "alphaProfile": "High-Alpha",
+        "investmentDecision": "Prime Alpha Opportunity"
+      },
+      {
+        "dayNumber": 1,
+        "stateName": "Ebonyi",
+        "zone": "South-East",
+        "psi": 3.0,
+        "sis": 2.2,
+        "focus": "Baseline Works & Rural Development Administration",
+        "dailyBrief": "Sustained routine administrative operations across state works and public service agencies.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "SECURE",
+        "alphaProfile": "High-Alpha",
+        "investmentDecision": "Prime Alpha Opportunity"
+      },
+      {
+        "dayNumber": 1,
+        "stateName": "Ekiti",
+        "zone": "South-West",
+        "psi": 3.0,
+        "sis": 1.5,
+        "focus": "Baseline Agribusiness & Civil Service Administration",
+        "dailyBrief": "Sustained routine governance operations across agriculture and youth empowerment ministries.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Defensive-Growth",
+        "investmentDecision": "Emerging Gamma Opportunity"
+      },
+      {
+        "dayNumber": 1,
+        "stateName": "FCT Abuja",
+        "zone": "North-Central",
+        "psi": 3.0,
+        "sis": 1.4,
+        "focus": "Baseline Capital Territory Land & Civic Administration",
+        "dailyBrief": "Operated under standard municipal and land administration protocols.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "SECURE",
+        "alphaProfile": "High-Alpha",
+        "investmentDecision": "Prime Alpha Opportunity"
+      },
+      {
+        "dayNumber": 1,
+        "stateName": "Jigawa",
+        "zone": "North-West",
+        "psi": 3.0,
+        "sis": 1.8,
+        "focus": "Baseline Education & Rural Welfare Administration",
+        "dailyBrief": "Sustained routine administrative governance across education and social welfare ministries.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Defensive-Growth",
+        "investmentDecision": "Emerging Gamma Opportunity"
+      },
+      {
+        "dayNumber": 1,
+        "stateName": "Kaduna",
+        "zone": "North-West",
+        "psi": 3.0,
+        "sis": 3.7,
+        "focus": "Baseline Township Road & Metropolitan Oversight",
+        "dailyBrief": "Sustained routine administrative functions across state infrastructure and transport agencies.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "MONITORED",
+        "alphaProfile": "Growth-Oriented",
+        "investmentDecision": "Expansion with Optimization"
+      },
+      {
+        "dayNumber": 1,
+        "stateName": "Kebbi",
+        "zone": "North-West",
+        "psi": 3.0,
+        "sis": 2.7,
+        "focus": "Baseline Agricultural & Civic Administration",
+        "dailyBrief": "Sustained routine administrative functions across state agricultural and public service agencies.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Defensive-Growth",
+        "investmentDecision": "Emerging Gamma Opportunity"
+      },
+      {
+        "dayNumber": 1,
+        "stateName": "Kogi",
+        "zone": "North-Central",
+        "psi": 3.0,
+        "sis": 2.2,
+        "focus": "Baseline Health & Institutional Oversight",
+        "dailyBrief": "Sustained routine administrative operations across state health and civil service ministries.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Growth-Oriented",
+        "investmentDecision": "Growth Beta Opportunity"
+      },
+      {
+        "dayNumber": 1,
+        "stateName": "Kwara",
+        "zone": "South-West",
+        "psi": 3.0,
+        "sis": 1.6,
+        "focus": "Baseline Youth Sports & Civil Service Oversight",
+        "dailyBrief": "Sustained routine administrative operations across state ministries and youth agencies.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Growth-Oriented",
+        "investmentDecision": "Growth Beta Opportunity"
+      },
+      {
+        "dayNumber": 1,
+        "stateName": "Nasarawa",
+        "zone": "North-Central",
+        "psi": 3.0,
+        "sis": 2.3,
+        "focus": "Baseline Healthcare & Civil Service Oversight",
+        "dailyBrief": "Sustained routine administrative operations across state healthcare and infrastructure agencies.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Defensive-Growth",
+        "investmentDecision": "Emerging Gamma Opportunity"
+      },
+      {
+        "dayNumber": 1,
+        "stateName": "Niger",
+        "zone": "North-Central",
+        "psi": 3.0,
+        "sis": 3.0,
+        "focus": "Baseline Agro-Commercial & Infrastructure Oversight",
+        "dailyBrief": "Sustained routine administrative operations across state agriculture and works ministries.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "MONITORED",
+        "alphaProfile": "Defensive-Growth",
+        "investmentDecision": "Value with Stabilization"
+      },
+      {
+        "dayNumber": 1,
+        "stateName": "Ogun",
+        "zone": "South-West",
+        "psi": 3.0,
+        "sis": 1.3,
+        "focus": "Baseline Industrial & Civic Administration",
+        "dailyBrief": "Sustained routine administrative governance across state ministries and development agencies.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "SECURE",
+        "alphaProfile": "High-Alpha",
+        "investmentDecision": "Prime Alpha Opportunity"
+      },
+      {
+        "dayNumber": 1,
+        "stateName": "Ondo",
+        "zone": "South-West",
+        "psi": 3.0,
+        "sis": 1.3,
+        "focus": "Baseline Health Insurance & Education Oversight",
+        "dailyBrief": "Sustained routine governance operations across executive agencies.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Growth-Oriented",
+        "investmentDecision": "Growth Beta Opportunity"
+      },
+      {
+        "dayNumber": 1,
+        "stateName": "Rivers",
+        "zone": "South-South",
+        "psi": 3.0,
+        "sis": 2.3,
+        "focus": "Baseline Civic & Cultural Administration",
+        "dailyBrief": "Sustained routine administrative operations across state ministries and public agencies.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "SECURE",
+        "alphaProfile": "High-Alpha",
+        "investmentDecision": "Prime Alpha Opportunity"
+      },
+      {
+        "dayNumber": 1,
+        "stateName": "Sokoto",
+        "zone": "North-West",
+        "psi": 3.0,
+        "sis": 4.2,
+        "focus": "Baseline Rural Electrification & Health Oversight",
+        "dailyBrief": "Continued routine administrative functions across state ministries.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "MONITORED",
+        "alphaProfile": "Defensive-Growth",
+        "investmentDecision": "Value with Stabilization"
+      },
+      {
+        "dayNumber": 1,
+        "stateName": "Taraba",
+        "zone": "North-East",
+        "psi": 3.0,
+        "sis": 3.0,
+        "focus": "Baseline Rural Roads & Education Administration",
+        "dailyBrief": "Sustained routine administrative governance across state works and education agencies.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "MONITORED",
+        "alphaProfile": "Defensive-Growth",
+        "investmentDecision": "Value with Stabilization"
+      },
+      {
+        "dayNumber": 1,
+        "stateName": "Zamfara",
+        "zone": "North-West",
+        "psi": 3.0,
+        "sis": 4.2,
+        "focus": "Baseline Education & Civil Service Administration",
+        "dailyBrief": "Sustained routine administrative governance across state education and public service agencies.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "MONITORED",
+        "alphaProfile": "Defensive-Growth",
+        "investmentDecision": "Value with Stabilization"
+      }
+   ]
+}
