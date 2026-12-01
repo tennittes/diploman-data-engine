@@ -538,6 +538,7 @@ def save_and_push_repo_queue(repo_dir, queue_file_path, data):
                 ["git", "-C", repo_dir, "commit", "-m", "auto: mark published briefs on Diploman Times [skip ci]"],
                 check=True,
             )
+            subprocess.run(["git", "-C", repo_dir, "pull", "--rebase", "--autostash"], check=True)
             subprocess.run(["git", "-C", repo_dir, "push"], check=True)
             print(f"[git] Pushed queue update to {repo_dir} ({rel_path})")
         else:
@@ -557,6 +558,7 @@ def _global_candidate_sort_key(candidate):
     priority = VERTICAL_PUBLISH_ORDER.get(v_key, 99)
     run_date = _get_item_schedule_date(item)
     return (priority, -_parse_sort_num(run_date), candidate.get("list_index", 0))
+
 
 def _sleep_with_heartbeat(seconds_to_wait, reason_label):
     """Sleeps in 60-second chunks so GitHub Actions logs show live countdown progress."""
