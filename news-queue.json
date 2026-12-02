@@ -4,8 +4,8 @@
       "type": "scored_brief",
       "id": "scored-gov-2026-12-02",
       "run_date_utc": "2026-12-02",
-      "status": "queued",
-      "published": false,
+      "status": "published",
+      "published": true,
       "publish_after_utc": "2026-12-02T00:00:00.000Z",
       "prepared_at_utc": "2026-12-02T14:59:21.397Z",
       "queued_at_utc": "2026-12-02T14:59:21.397Z",
@@ -21,7 +21,7 @@
       "lede_rule": "Sentence 1 identifies the geopolitical zone or league cluster driving broad movement; Sentence 2 specifies the leading states, commands, or clubs and their scores.",
       "title": "SS States Drive Subnational Policy Gains Behind Cross River",
       "summary": "SS leads geopolitical zone averages while Plateau holds first place at 9.1 PSI.",
-      "social_excerpt": "SS States Drive Subnational Policy Gains Behind Cross River\n\nSS leads geopolitical zone averages while Plateau holds first place at 9.1 PSI.\n\nRead the full 37-jurisdiction brief: https://www.diplomantimes.com",
+      "social_excerpt": "SS States Drive Subnational Policy Gains Behind Cross River\n\nSS leads geopolitical zone averages while Plateau holds first place at 9.1 PSI.\n\nRead the full 37-jurisdiction brief: https://www.diplomantimes.com/2026/12/ss-states-drive-subnational-policy.html",
       "labels": [
         "News Report",
         "Diploman Times",
@@ -40,7 +40,13 @@
         "On the State Instability Score side, notable readings include Plateau (2.2 SIS, +2.2), Enugu (2.2 SIS, +2.2), and Cross River (2.2 SIS, 0), highlighting jurisdictions where secondary risk or instability indicators behave differently from top PSI totals.",
         "Lower-ranked jurisdictions on the PSI board include Zamfara (6.0 PSI, 0), Yobe (6.0 PSI, 0), and Taraba (6.0 PSI, 0), illustrating the spread between frontrunners and trailing states as of 2026-12-02.",
         "Regional distribution across geopolitical zones spans NC (7), SE (5), SS (6), NE (6), NW (7), SW (6), capturing broad subnational comparisons without relying on single-location snapshots."
-      ]
+      ],
+      "published_utc_date": "2026-12-02",
+      "published_at_utc": "2026-12-02T16:52:17Z",
+      "blogger_draft": false,
+      "blogger_post_id": "2677099595702263652",
+      "url": "https://www.diplomantimes.com/2026/12/ss-states-drive-subnational-policy.html",
+      "permalink": "https://www.diplomantimes.com/2026/12/ss-states-drive-subnational-policy.html"
     },
     {
       "type": "scored_brief",
