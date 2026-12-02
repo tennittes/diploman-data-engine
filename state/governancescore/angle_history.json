@@ -69,6 +69,14 @@
       "angle_name": "zonal_or_league_wide_sweep",
       "family": "zonal_tier_league_clusters",
       "opening_class": "cluster_first"
+    },
+    {
+      "run_date_utc": "2026-12-03",
+      "vertical": "governancescore",
+      "angle_id": "23",
+      "angle_name": "thursday_weekly_rollover_anchor",
+      "family": "temporal_rollover_trajectory",
+      "opening_class": "rollover_first"
     }
   ]
 }

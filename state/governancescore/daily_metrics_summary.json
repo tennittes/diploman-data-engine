@@ -1,23 +1,23 @@
 {
   "schema_version": "1.0.0",
-  "run_date_utc": "2026-12-02",
+  "run_date_utc": "2026-12-03",
   "vertical": "governancescore",
   "jurisdiction_count": 37,
-  "top_primary_entity": "Plateau",
-  "top_primary_score": 9.1,
-  "maxPositiveDelta": 1.2,
-  "maxNegativeDelta": -1.5,
-  "flatTopWatchCount": 1,
+  "top_primary_entity": "Enugu",
+  "top_primary_score": 9.2,
+  "maxPositiveDelta": 1,
+  "maxNegativeDelta": -1.3,
+  "flatTopWatchCount": 2,
   "hasPostSpikeReversion": false,
-  "creepStreakDays": 2,
+  "creepStreakDays": 3,
   "hasPrimarySecondarySplit": false,
   "hasInverseDivergence": false,
   "hasThroughputGap": false,
   "hasStabilityLead": false,
   "hasDualTopTier": true,
-  "maxZoneClusterCount": 2,
+  "maxZoneClusterCount": 1,
   "hasCorridorOrDerbyDriver": false,
-  "isTopMarginTight": false,
+  "isTopMarginTight": true,
   "hasBottomTierDrag": false,
   "hasTierCrossover": false,
   "hasFiscalOrFundingTrigger": true,
@@ -31,40 +31,40 @@
   "leaders": {
     "primary_top3": [
       {
-        "entity": "Plateau",
-        "zone": "NC",
-        "score": 9.1,
-        "delta": 1.2
-      },
-      {
         "entity": "Enugu",
         "zone": "SE",
-        "score": 9,
-        "delta": 0.4
+        "score": 9.2,
+        "delta": 0.2
       },
       {
-        "entity": "Cross River",
-        "zone": "SS",
-        "score": 8.7,
+        "entity": "Benue",
+        "zone": "NC",
+        "score": 9,
+        "delta": 0
+      },
+      {
+        "entity": "Taraba",
+        "zone": "NE",
+        "score": 8.9,
         "delta": 0
       }
     ],
     "secondary_top3": [
       {
-        "entity": "Plateau",
-        "zone": "NC",
-        "score": 2.2,
-        "delta": 2.2
-      },
-      {
         "entity": "Enugu",
         "zone": "SE",
         "score": 2.2,
         "delta": 2.2
       },
       {
-        "entity": "Cross River",
-        "zone": "SS",
+        "entity": "Benue",
+        "zone": "NC",
+        "score": 2.2,
+        "delta": 0
+      },
+      {
+        "entity": "Taraba",
+        "zone": "NE",
         "score": 2.2,
         "delta": 0
       }
@@ -72,37 +72,100 @@
   },
   "jurisdictions": [
     {
-      "entity": "Plateau",
-      "zone": "NC",
-      "headline": "Gov. Mutfwang Presents ₦708.6Bn 2027 'Budget of Transition' (53.63% Capital Share) & Commits to Integrating Routine HIV Care Across PHCs",
-      "PSI": 9.1,
-      "PSI_delta": 1.2,
-      "SIS": 2.2,
-      "SIS_delta": 2.2
-    },
-    {
       "entity": "Enugu",
       "zone": "SE",
-      "headline": "Gov. Mbah & Minister Tegbe Break Ground on 660MW Coal-Fired Power Plant in Ezeagu Toward 3,600MW Hub & $30Bn Economy",
-      "PSI": 9,
-      "PSI_delta": 0.4,
+      "headline": "Gov. Mbah Commissions 4 Smart Green Schools & 2 Type-2 PHCs in Enugu South, Launches Empowerment for 750 Women & 1,000 Youths, and Highlights ₦32Bn Pension Clearance",
+      "PSI": 9.2,
+      "PSI_delta": 0.2,
       "SIS": 2.2,
       "SIS_delta": 2.2
     },
     {
-      "entity": "Cross River",
-      "zone": "SS",
-      "headline": "Gov. Otu Flags Off 32 Days of Christmas Festivities, Pledges Zero New HIV Infections by 2030 & Engages Afi Mountain Conservation Communities",
+      "entity": "Benue",
+      "zone": "NC",
+      "headline": "VP Shettima & Gov. Alia Commission Revived Taraku Mills, Makurdi High-Level Interchange & 13 Intra-City Roads Under Urban Renewal Phase II",
+      "PSI": 9,
+      "PSI_delta": 0,
+      "SIS": 2.2,
+      "SIS_delta": 0
+    },
+    {
+      "entity": "Taraba",
+      "zone": "NE",
+      "headline": "Taraba Secures 40 Electric Taxis, 4 Buses, 1,200 Electric Tricycles & 6MW Solar Mini-Grids Through Gov. Kefas–NEDC Partnership",
+      "PSI": 8.9,
+      "PSI_delta": 0,
+      "SIS": 2.2,
+      "SIS_delta": 0
+    },
+    {
+      "entity": "Nasarawa",
+      "zone": "NC",
+      "headline": "Gov. Sule Presents ₦582.35Bn 2027 'Budget of Strategic Transition and Shared Prosperity' with ₦308.16Bn Capital Allocation",
       "PSI": 8.7,
       "PSI_delta": 0,
       "SIS": 2.2,
       "SIS_delta": 0
     },
     {
-      "entity": "Rivers",
-      "zone": "SS",
-      "headline": "Gov. Fubara Welcomes Ethiopian Airlines' Maiden Direct Addis Ababa–Port Harcourt Flight, Reopening International Aviation Hub",
+      "entity": "FCT",
+      "zone": "NC",
+      "headline": "FCT Minister Wike Inspects Kaura, Tungan Madaki–Zuba & Kagini Corridors Ahead of Mid-December Commissioning of 10 Completed Road Projects",
       "PSI": 8.5,
+      "PSI_delta": 0.3,
+      "SIS": 2.2,
+      "SIS_delta": 2.2
+    },
+    {
+      "entity": "Edo",
+      "zone": "SS",
+      "headline": "Gov. Okpebholo Inaugurates State-Local Government Service Collaboration Council, Assembly Clears Commissioner & Auditor-General, and Waste Board Audits Akpakpava Dump",
+      "PSI": 8.4,
+      "PSI_delta": 1,
+      "SIS": 2.2,
+      "SIS_delta": 2.2
+    },
+    {
+      "entity": "Lagos",
+      "zone": "SW",
+      "headline": "LASG & Akodo Community Reach Consensus on Ibeju-Lekki Land & Compensation; LAWMA Clears Illegal Traders Along Lagos–Badagry Expressway",
+      "PSI": 8.2,
+      "PSI_delta": 0.5,
+      "SIS": 2.2,
+      "SIS_delta": 2.2
+    },
+    {
+      "entity": "Bayelsa",
+      "zone": "SS",
+      "headline": "Gov. Diri Rewards FIFA U-17 Women's World Cup Champions Flamingos with ₦100M & Grants ₦10M Each to 4 Bayelsa Queens Indigenes",
+      "PSI": 8,
+      "PSI_delta": 0,
+      "SIS": 2.2,
+      "SIS_delta": 2.2
+    },
+    {
+      "entity": "Plateau",
+      "zone": "NC",
+      "headline": "Plateau Showcases Commercial Artemisia Anti-Malarial Exports & Solid Minerals at 47th Kano Trade Fair; Engages ECOWAS Economic Team",
+      "PSI": 7.8,
+      "PSI_delta": -1.3,
+      "SIS": 2.2,
+      "SIS_delta": 2.2
+    },
+    {
+      "entity": "Abia",
+      "zone": "SE",
+      "headline": "Gov. Otti Flags Off Eke-Ukwu–Eziama Achara–Ndundu Road Construction in Uturu, Isuikwuato LGA",
+      "PSI": 7.6,
+      "PSI_delta": -0.2,
+      "SIS": 2.2,
+      "SIS_delta": 2.2
+    },
+    {
+      "entity": "Oyo",
+      "zone": "SW",
+      "headline": "OYRLEA Declares Crackdown on Noise Pollution in Ibadan, Orders Clubs, Lounges & Worship Centres to Soundproof or Face Closure",
+      "PSI": 7.3,
       "PSI_delta": 0,
       "SIS": 2.2,
       "SIS_delta": 0
@@ -110,101 +173,29 @@
     {
       "entity": "Adamawa",
       "zone": "NE",
-      "headline": "Adamawa Achieves 98% HIV Viral Suppression Rate on World AIDS Day & Reaffirms Inclusive Governance Record",
-      "PSI": 8.3,
-      "PSI_delta": -0.5,
-      "SIS": 2.2,
-      "SIS_delta": 2.2
-    },
-    {
-      "entity": "FCT",
-      "zone": "NC",
-      "headline": "FCT Minister Wike Reviews Completed & Ongoing Arterial Roads, Southern Parkway & Ring Road 1 Interchange Projects",
-      "PSI": 8.2,
-      "PSI_delta": 0,
-      "SIS": 2.2,
-      "SIS_delta": 0
-    },
-    {
-      "entity": "Bayelsa",
-      "zone": "SS",
-      "headline": "Gov. Diri Opens 15th Practical Nigerian Content Forum in Yenagoa, Urging Local Manufacturing & Tech Transfer Toward 70% Target",
-      "PSI": 8,
-      "PSI_delta": 0,
-      "SIS": 2.2,
-      "SIS_delta": 0
-    },
-    {
-      "entity": "Kebbi",
-      "zone": "NW",
-      "headline": "Gov. Idris Flags Off Distribution of 20,700 School Chairs Across 21 LGAs & Prepares Free Dry-Season Fertiliser and Water Pumps",
-      "PSI": 7.9,
-      "PSI_delta": 0,
-      "SIS": 2.2,
-      "SIS_delta": 0
-    },
-    {
-      "entity": "Abia",
-      "zone": "SE",
-      "headline": "Gov. Otti Declares Open 3rd Aba International Trade Fair & Partners with Belgium's Revive VZW and ABSUTH on Medical Outreach",
-      "PSI": 7.8,
-      "PSI_delta": 0.3,
-      "SIS": 2.2,
-      "SIS_delta": 2.2
-    },
-    {
-      "entity": "Lagos",
-      "zone": "SW",
-      "headline": "LASCOPA Launches Statewide Retail Crackdown on Hidden Prices & Counterfeits as HoS Reviews GL 12–16 Promotion Interviews",
-      "PSI": 7.7,
-      "PSI_delta": -0.4,
+      "headline": "Ministry of Works Technical Team Conducts Physical & Hydraulic Alignment Assessment for 14km Gyawana Road",
+      "PSI": 7.1,
+      "PSI_delta": -1.2,
       "SIS": 2.2,
       "SIS_delta": 2.2
     },
     {
       "entity": "Kaduna",
       "zone": "NW",
-      "headline": "Kaduna Begins Cheque Disbursement Under ₦360M Annual Group Life Sinking Fund for 140+ Families of Deceased Civil Servants",
-      "PSI": 7.5,
-      "PSI_delta": 0,
-      "SIS": 2.2,
-      "SIS_delta": 0
-    },
-    {
-      "entity": "Edo",
-      "zone": "SS",
-      "headline": "Oil & Gas Ministry Engages Edo Refinery on Expansion to 16,000 BPSD & Usugbenu Industrial Park; First Lady's Office Sends Scout Nominee to Singapore",
-      "PSI": 7.4,
-      "PSI_delta": -1.5,
+      "headline": "Information Commissioner Maiyaki Urges People-Centred Development Reporting & Responsible AI Use at 10th Africa Media Conference",
+      "PSI": 6.7,
+      "PSI_delta": -0.8,
       "SIS": 2.2,
       "SIS_delta": 2.2
     },
     {
       "entity": "Akwa Ibom",
       "zone": "SS",
-      "headline": "Gov. Eno Inspects Ikot Ekpe Offot CNG Bus Terminal in Uyo & Orders Revised Dry-Season Delivery Timeline",
-      "PSI": 7.1,
-      "PSI_delta": -0.5,
-      "SIS": 2.2,
-      "SIS_delta": 2.2
-    },
-    {
-      "entity": "Jigawa",
-      "zone": "NW",
-      "headline": "Gov. Namadi Launches Kukayasku–Mallam Abba–Katuka–Kwalandi Road & Maigatari Mini Stadium",
-      "PSI": 6.9,
+      "headline": "",
+      "PSI": 6,
       "PSI_delta": 0,
       "SIS": 2.2,
       "SIS_delta": 0
-    },
-    {
-      "entity": "Osun",
-      "zone": "SW",
-      "headline": "Gov. Adeleke Confirms Elder Ayanleye Aina Remains Head of Service Pending Vetting of Successor",
-      "PSI": 6.4,
-      "PSI_delta": -0.7,
-      "SIS": 2.2,
-      "SIS_delta": 2.2
     },
     {
       "entity": "Anambra",
@@ -225,8 +216,8 @@
       "SIS_delta": 0
     },
     {
-      "entity": "Benue",
-      "zone": "NC",
+      "entity": "Borno",
+      "zone": "NE",
       "headline": "",
       "PSI": 6,
       "PSI_delta": 0,
@@ -234,8 +225,8 @@
       "SIS_delta": 0
     },
     {
-      "entity": "Borno",
-      "zone": "NE",
+      "entity": "Cross River",
+      "zone": "SS",
       "headline": "",
       "PSI": 6,
       "PSI_delta": 0,
@@ -288,6 +279,15 @@
       "SIS_delta": 0
     },
     {
+      "entity": "Jigawa",
+      "zone": "NW",
+      "headline": "",
+      "PSI": 6,
+      "PSI_delta": 0,
+      "SIS": 2.2,
+      "SIS_delta": 0
+    },
+    {
       "entity": "Kano",
       "zone": "NW",
       "headline": "",
@@ -306,6 +306,15 @@
       "SIS_delta": 0
     },
     {
+      "entity": "Kebbi",
+      "zone": "NW",
+      "headline": "",
+      "PSI": 6,
+      "PSI_delta": 0,
+      "SIS": 2.2,
+      "SIS_delta": 0
+    },
+    {
       "entity": "Kogi",
       "zone": "NC",
       "headline": "",
@@ -316,15 +325,6 @@
     },
     {
       "entity": "Kwara",
-      "zone": "NC",
-      "headline": "",
-      "PSI": 6,
-      "PSI_delta": 0,
-      "SIS": 2.2,
-      "SIS_delta": 0
-    },
-    {
-      "entity": "Nasarawa",
       "zone": "NC",
       "headline": "",
       "PSI": 6,
@@ -360,8 +360,17 @@
       "SIS_delta": 0
     },
     {
-      "entity": "Oyo",
+      "entity": "Osun",
       "zone": "SW",
+      "headline": "",
+      "PSI": 6,
+      "PSI_delta": 0,
+      "SIS": 2.2,
+      "SIS_delta": 0
+    },
+    {
+      "entity": "Rivers",
+      "zone": "SS",
       "headline": "",
       "PSI": 6,
       "PSI_delta": 0,
@@ -371,15 +380,6 @@
     {
       "entity": "Sokoto",
       "zone": "NW",
-      "headline": "",
-      "PSI": 6,
-      "PSI_delta": 0,
-      "SIS": 2.2,
-      "SIS_delta": 0
-    },
-    {
-      "entity": "Taraba",
-      "zone": "NE",
       "headline": "",
       "PSI": 6,
       "PSI_delta": 0,
