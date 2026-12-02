@@ -840,6 +840,362 @@
           "securityAnalysis": "Yobe State (6.5 PSI / SIS 4.5 / MONITORED) mobilizes religious scholars and community leaders to denounce electoral violence and promote peaceful coexistence."
         }
       ]
+    },
+    "2": {
+      "date": "2026-12-02",
+      "formattedDate": "December 2, 2026",
+      "metadata": {
+        "compositePsi": 7.9,
+        "activeJurisdictionsCount": 15,
+        "unlistedJurisdictionsCount": 22,
+        "unlistedNote": "The 22 unlisted jurisdictions remained monitored under baseline administrative maintenance during this active reporting cycle.",
+        "methodologyNote": "Scores are calculated based on direct executive action, fiscal allocation, structural reform scope, and grassroots public impact."
+      },
+      "reportTitles": {
+        "headlines": {
+          "title": "Diploman Times • Today’s Governance Intelligence Headlines Editorial for 15 Active Jurisdictions Across Nigeria",
+          "subtitle": "Consolidated Policy Signal Index (PSI) & State Instability Score (SIS) Daily Briefing.",
+          "summary": "Subnational executive velocity on December 2, 2026, recorded a 7.9 net PSI composite average across 15 active jurisdictions, headlined by Plateau State's ₦708.6bn 2027 'Budget of Transition' (53.63% capital share) and primary-care HIV integration directive; Enugu State's groundbreaking for a 660MW coal-fired power plant in Ezeagu toward a 3,600MW hub and $30bn economy; Cross River State's flag-off of 32 Days of Christmas festivities, 2030 zero-new-HIV-infection pledge, and Afi Mountain conservation partnership; Rivers State's reception of Ethiopian Airlines' inaugural direct Addis Ababa–Port Harcourt flight; and Adamawa State's 98% HIV viral suppression milestone."
+        },
+        "security": {
+          "title": "Subnational Risk Profile Highlights LASCOPA Statewide Price & Counterfeit Crackdown, Kaduna ₦360M Group Life Benefits Rollout, HIV Stigma Elimination & Inter-Religious Cohesion",
+          "summary": "Comprehensive subnational risk assessment evaluating State Instability Scores (SIS), Investment Decision Profiles, and structural capital deployment across Nigeria's economic zones."
+        },
+        "policy": {
+          "title": "Subnational Executive Execution Reaches 7.9 Baseline Across ₦708.6Bn Capital-Led Budget, 660MW Baseload Power Groundbreaking, International Aviation Reopening & 98% HIV Suppression",
+          "summary": "Nigeria's state leadership demonstrates strong fiscal and industrial execution across 15 jurisdictions spanning baseload power, international aviation, modular refining, and public health."
+        }
+      },
+      "macroAnalysis": {
+        "policy": {
+          "introduction": "Subnational executive governance across Nigeria recorded an active composite Policy Signal Index (PSI) baseline average of 7.9 on December 2, 2026, across 15 active jurisdictions. State governments prioritized capital-heavy 2027 budgeting, baseload power generation, international aviation connectivity, modular refining expansion, and World AIDS Day public health milestones.",
+          "emergingPatterns": "Key executive trends emphasize industrial energy capacity, international connectivity, and public health resilience—led by Plateau State's presentation of a ₦708.64 billion 2027 Appropriation Bill allocating 53.63% (₦380.04bn) to capital expenditure alongside integrating routine HIV services across PHCs; Enugu State's groundbreaking by Gov. Peter Mbah and Power Minister Joseph Tegbe for a 660MW coal-fired power plant in Ezeagu targeting 3,600MW capacity and a $30bn economy within 18–24 months; Cross River State's launch of 32 Days of Christmas festivities alongside 2030 HIV elimination targets and Afi Mountain conservation collaboration; Rivers State's welcoming of Ethiopian Airlines' inaugural direct Addis Ababa–Port Harcourt flight; and Adamawa State's achievement of 98% HIV viral suppression despite implementing-partner funding transitions. Simultaneously, FCT Minister Nyesom Wike reviewed completed and ongoing arterial road and interchange projects in Abuja; Bayelsa Gov. Douye Diri opened the 15th Practical Nigerian Content Forum in Yenagoa pushing local manufacturing toward a 70% content target; Kebbi Gov. Nasir Idris flagged off 20,700 school chairs across 21 LGAs and announced free dry-season fertiliser and water pumps; Abia Gov. Alex Otti opened the 3rd Aba International Trade Fair and prepared a medical outreach with Revive VZW (Belgium) and ABSUTH; Edo's Oil and Gas Ministry engaged Edo Refinery on expanding to 16,000 BPSD and developing an Esan Industrial Park; Akwa Ibom Gov. Umo Eno ordered an accelerated dry-season timeline for Uyo's CNG Bus Terminal; Jigawa Gov. Umar Namadi launched the Kukayasku–Kwalandi road and Maigatari Mini Stadium; and Osun Gov. Ademola Adeleke confirmed Head of Service continuity during vetting.",
+          "strategicOutlook": "Sustaining momentum requires disciplined 18–24 month execution on Enugu's 660MW power project, rapid legislative passage of Plateau's capital-led 2027 budget, sustained domestic HIV programme financing as external grants taper, and pipeline infrastructure support for Edo's expanding modular refining sector.",
+          "conclusion": "The subnational governance landscape reflects strategic long-term capital positioning across 15 active jurisdictions, pairing energy and transport breakthroughs with measurable public health gains."
+        },
+        "security": {
+          "introduction": "Consumer market enforcement, civil service social protection, public health anti-stigma directives, and political cohesion benchmarks shaped subnational stability across active jurisdictions on December 2, 2026.",
+          "emergingPatterns": "In Lagos State, LASCOPA CEO Afolabi Solebo launched a statewide compliance crackdown on supermarkets and retail outlets failing to display shelf prices or stocking counterfeit goods under the 2025 Consumer Protection Law, while Head of Service Bode Agoro oversaw GL 12–16 civil service promotion interviews. In Kaduna State, Head of Service Jummai Bako commenced cheque disbursements to over 140 families of deceased civil servants under the ₦360 million annual Group Life Sinking Fund co-financed by the state and 23 LGAs. Across Adamawa, Cross River, and Plateau states, World AIDS Day commemorations emphasized eliminating healthcare stigma, protecting human rights, and maintaining safe festive celebrations through January 2027, while Adamawa stakeholders reaffirmed Gov. Ahmadu Umaru Fintiri's inclusive multi-religious governance record.",
+          "strategicOutlook": "Consumers and civil servants benefit from strict price-transparency enforcement in Lagos, predictable death-benefit payouts in Kaduna, and sustained HIV treatment continuity across northern and southern states.",
+          "conclusion": "Regulatory consumer protection, social security institutionalization, and inclusive public health governance continue to reinforce subnational stability."
+        }
+      },
+      "corridorGroups": [
+        {
+          "groupTitle": "2027 Capital Budgets, Baseload Power, Modular Refining & International Aviation Corridors",
+          "states": ["Plateau", "Enugu", "Rivers", "FCT Abuja", "Bayelsa", "Edo", "Akwa Ibom"]
+        },
+        {
+          "groupTitle": "98% HIV Viral Suppression, World AIDS Day Elimination Targets & Medical Outreach",
+          "states": ["Adamawa", "Cross River", "Abia"]
+        },
+        {
+          "groupTitle": "Consumer Price Enforcement, Civil Service Social Security, Education & Rural Roads",
+          "states": ["Kebbi", "Lagos", "Kaduna", "Jigawa", "Osun"]
+        }
+      ],
+      "jurisdictions": [
+        {
+          "state": "Plateau",
+          "governor": "Caleb Mutfwang",
+          "metrics": {
+            "psiScore": 9.1,
+            "psiSignalLevel": "OPTIMUM SIGNAL",
+            "psiMomentum": "Accelerating",
+            "sisScore": 2.6,
+            "sisStatus": "SECURE",
+            "alphaProfile": "Defensive-Growth",
+            "investmentDecision": "Value with Stabilization"
+          },
+          "headline": "Gov. Mutfwang Presents ₦708.6Bn 2027 'Budget of Transition' (53.63% Capital Share) & Commits to Integrating Routine HIV Care Across PHCs",
+          "impactVector": "Gov. Caleb Mutfwang presented a proposed ₦708.64 billion 2027 Appropriation Bill to the Plateau State House of Assembly—allocating ₦380.04bn (53.63%) to capital projects including ₦86.58bn for Works/Transport and ₦66.23bn for Water, Sanitation, and Energy—and marked World AIDS Day in Jos by directing routine HIV testing and treatment integration across primary healthcare centres to end stigma.",
+          "policyBreakdown": {
+            "category": "₦708.6Bn 2027 Appropriation Bill & Primary-Care HIV Integration Directive",
+            "body": "Plateau Gov. Mutfwang presented a ₦708.6bn 2027 budget (53.63% capital share) and directed routine HIV testing and treatment integration across PHCs."
+          },
+          "securityAnalysis": "Plateau State (9.1 PSI / SIS 2.6 / SECURE) pairs fiscal prudence and capital infrastructure funding with stigma-free public health access across 900+ facilities."
+        },
+        {
+          "state": "Enugu",
+          "governor": "Peter Mbah",
+          "metrics": {
+            "psiScore": 9.0,
+            "psiSignalLevel": "OPTIMUM SIGNAL",
+            "psiMomentum": "Accelerating",
+            "sisScore": 1.5,
+            "sisStatus": "SECURE",
+            "alphaProfile": "High-Alpha",
+            "investmentDecision": "Prime Alpha Opportunity"
+          },
+          "headline": "Gov. Mbah & Minister Tegbe Break Ground on 660MW Coal-Fired Power Plant in Ezeagu Toward 3,600MW Hub & $30Bn Economy",
+          "impactVector": "Gov. Peter Mbah and Minister of Power Chief Joseph Olasunkanmi Tegbe (representing President Bola Ahmed Tinubu) performed the groundbreaking for a 660MW coal-fired power plant at Amansiodo, Oghe, Ezeagu LGA—anchoring Enugu's target of 3,600MW generation capacity, a $30bn economy, and reliable electricity delivery within 18–24 months.",
+          "policyBreakdown": {
+            "category": "660MW Coal-Fired Power Plant Groundbreaking in Ezeagu LGA",
+            "body": "Enugu Gov. Mbah and Power Minister Tegbe broke ground on a 660MW coal-fired power plant in Ezeagu targeting 3,600MW capacity and a $30bn economy."
+          },
+          "securityAnalysis": "Enugu State (9.0 PSI / SIS 1.5 / SECURE) incorporates host-community employment priority and environmental safeguards into its baseload power expansion."
+        },
+        {
+          "state": "Cross River",
+          "governor": "Bassey Edet Otu",
+          "metrics": {
+            "psiScore": 8.7,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Accelerating",
+            "sisScore": 1.8,
+            "sisStatus": "SECURE",
+            "alphaProfile": "High-Alpha",
+            "investmentDecision": "Prime Alpha Opportunity"
+          },
+          "headline": "Gov. Otu Flags Off 32 Days of Christmas Festivities, Pledges Zero New HIV Infections by 2030 & Engages Afi Mountain Conservation Communities",
+          "impactVector": "Gov. Bassey Edet Otu lit the Christmas Tree at Millennium Park and opened the Calabar Festival Village to launch Cross River's 32 Days of Christmas festivities (running through Jan 5, 2027); pledged expanded HIV testing, treatment, and anti-discrimination support on World AIDS Day to eliminate new infections by 2030; and Tourism Commissioner Chief Ayuk Obi Afor partnered with the Afi Mountain Conservation Association representing 16 landlord communities.",
+          "policyBreakdown": {
+            "category": "32 Days of Christmas Flag-Off, 2030 HIV Elimination Pledge & Afi Mountain Ecotourism",
+            "body": "Cross River launched 32 Days of Christmas festivities, pledged zero new HIV infections by 2030, and partnered with 16 Afi Mountain conservation communities."
+          },
+          "securityAnalysis": "Cross River State (8.7 PSI / SIS 1.8 / SECURE) deploys security agencies and volunteers for safe festive tourism while protecting people living with HIV from discrimination."
+        },
+        {
+          "state": "Rivers",
+          "governor": "Siminalayi Fubara",
+          "metrics": {
+            "psiScore": 8.5,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Accelerating",
+            "sisScore": 2.3,
+            "sisStatus": "SECURE",
+            "alphaProfile": "High-Alpha",
+            "investmentDecision": "Prime Alpha Opportunity"
+          },
+          "headline": "Gov. Fubara Welcomes Ethiopian Airlines' Maiden Direct Addis Ababa–Port Harcourt Flight, Reopening International Aviation Hub",
+          "impactVector": "Gov. Siminalayi Fubara hailed the arrival of Ethiopian Airlines' inaugural direct flight (ET945, carrying 89 passengers and 10 crew) from Addis Ababa to Port Harcourt International Airport—making Port Harcourt the carrier's fifth Nigerian destination following state-supported airport infrastructure upgrades and FAAN certification.",
+          "policyBreakdown": {
+            "category": "Inaugural Ethiopian Airlines Direct Addis Ababa–Port Harcourt Flight",
+            "body": "Rivers Gov. Fubara welcomed Ethiopian Airlines' maiden direct flight from Addis Ababa to Port Harcourt, reopening direct international air connectivity."
+          },
+          "securityAnalysis": "Rivers State (8.5 PSI / SIS 2.3 / SECURE) leverages airport facility upgrades and FAAN certification to restore international commercial aviation."
+        },
+        {
+          "state": "Adamawa",
+          "governor": "Ahmadu Umaru Fintiri",
+          "metrics": {
+            "psiScore": 8.3,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 3.1,
+            "sisStatus": "MONITORED",
+            "alphaProfile": "Defensive-Growth",
+            "investmentDecision": "Value with Stabilization"
+          },
+          "headline": "Adamawa Achieves 98% HIV Viral Suppression Rate on World AIDS Day & Reaffirms Inclusive Governance Record",
+          "impactVector": "ADSACA Executive Secretary Dr. Boniface Gundiri announced during the 2026 World AIDS Day commemoration in Yola that Adamawa achieved 98% HIV viral suppression (up from 93–94%) with uninterrupted service delivery despite implementing-partner transitions, while a detailed rejoinder defended Gov. Ahmadu Umaru Fintiri's inclusive multi-religious governance and appointment record.",
+          "policyBreakdown": {
+            "category": "98% HIV Viral Suppression Achievement & Multi-Religious Governance Record",
+            "body": "Adamawa recorded 98% HIV viral suppression with uninterrupted care transitions on World AIDS Day while reaffirming inclusive multi-religious governance."
+          },
+          "securityAnalysis": "Adamawa State (8.3 PSI / SIS 3.1 / MONITORED) preserves social cohesion across religious lines while sustaining near-universal HIV viral suppression."
+        },
+        {
+          "state": "FCT Abuja",
+          "governor": "Nyesom Wike (Minister)",
+          "metrics": {
+            "psiScore": 8.2,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 1.4,
+            "sisStatus": "SECURE",
+            "alphaProfile": "High-Alpha",
+            "investmentDecision": "Prime Alpha Opportunity"
+          },
+          "headline": "FCT Minister Wike Reviews Completed & Ongoing Arterial Roads, Southern Parkway & Ring Road 1 Interchange Projects",
+          "impactVector": "FCT Minister Ezenwo Nyesom Wike reviewed capital infrastructure delivery across Abuja—including Arterial Road CO1 (N5) in Life Camp, Southern Parkway (Bola Ahmed Tinubu Way) service carriageways, and the Inner Southern Expressway interchange across Ring Road 1—commending major contractors for on-schedule execution.",
+          "policyBreakdown": {
+            "category": "Arterial Road CO1, Southern Parkway & Ring Road 1 Interchange Inspection",
+            "body": "FCT Minister Wike reviewed completed and ongoing arterial road and interchange projects across Abuja, commending contractors for on-schedule delivery."
+          },
+          "securityAnalysis": "FCT Abuja (8.2 PSI / SIS 1.4 / SECURE) strengthens urban mobility and contractor accountability across city districts and satellite towns."
+        },
+        {
+          "state": "Bayelsa",
+          "governor": "Douye Diri",
+          "metrics": {
+            "psiScore": 8.0,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 2.8,
+            "sisStatus": "SECURE",
+            "alphaProfile": "Growth-Oriented",
+            "investmentDecision": "Growth Beta Opportunity"
+          },
+          "headline": "Gov. Diri Opens 15th Practical Nigerian Content Forum in Yenagoa, Urging Local Manufacturing & Tech Transfer Toward 70% Target",
+          "impactVector": "Represented by Deputy Gov. Dr. Peter Akpe, Gov. Douye Diri declared open the 15th Practical Nigerian Content Forum in Yenagoa alongside Petroleum Ministers Heineken Lokpobiri and Ekperikpe Ekpo, challenging oil and gas operators to transition from 61% to 70% local content by 2027 through local equipment manufacturing, technology transfer, and graduate apprenticeships.",
+          "policyBreakdown": {
+            "category": "15th Practical Nigerian Content Forum & 70% Local Content Industrial Push",
+            "body": "Bayelsa Gov. Diri opened the 15th Practical Nigerian Content Forum in Yenagoa, urging oil firms to prioritize local manufacturing and technology transfer."
+          },
+          "securityAnalysis": "Bayelsa State (8.0 PSI / SIS 2.8 / SECURE) anchors host-community economic participation and youth technical apprenticeships in the energy sector."
+        },
+        {
+          "state": "Kebbi",
+          "governor": "Nasir Idris",
+          "metrics": {
+            "psiScore": 7.9,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 2.7,
+            "sisStatus": "SECURE",
+            "alphaProfile": "Defensive-Growth",
+            "investmentDecision": "Emerging Gamma Opportunity"
+          },
+          "headline": "Gov. Idris Flags Off Distribution of 20,700 School Chairs Across 21 LGAs & Prepares Free Dry-Season Fertiliser and Water Pumps",
+          "impactVector": "Gov. Nasir Idris flagged off the distribution of 20,700 school chairs to primary and secondary schools across all 21 LGAs in Birnin Kebbi and announced the rollout next week of free dry-season fertiliser and water pumps to farmers alongside rural electrification engagements.",
+          "policyBreakdown": {
+            "category": "20,700 School Chairs Distribution (21 LGAs) & Free Dry-Season Farm Inputs",
+            "body": "Kebbi Gov. Idris flagged off 20,700 school chairs across 21 LGAs and announced next week's rollout of free dry-season fertiliser and water pumps."
+          },
+          "securityAnalysis": "Kebbi State (7.9 PSI / SIS 2.7 / SECURE) strengthens rural food security and public school infrastructure across all 21 local government areas."
+        },
+        {
+          "state": "Abia",
+          "governor": "Alex Otti",
+          "metrics": {
+            "psiScore": 7.8,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Accelerating",
+            "sisScore": 1.9,
+            "sisStatus": "SECURE",
+            "alphaProfile": "High-Alpha",
+            "investmentDecision": "Prime Alpha Opportunity"
+          },
+          "headline": "Gov. Otti Declares Open 3rd Aba International Trade Fair & Partners with Belgium's Revive VZW and ABSUTH on Medical Outreach",
+          "impactVector": "Gov. Alex Otti declared open the third Aba International Trade Fair at Ogbonnaya Onu Polytechnic and toured locally manufactured goods and SME exhibits, while the Ministry of Health finalized preparations with Revive VZW (Belgium) and ABSUTH for an upcoming statewide medical outreach.",
+          "policyBreakdown": {
+            "category": "3rd Aba International Trade Fair Opening & Revive VZW–ABSUTH Medical Outreach",
+            "body": "Abia Gov. Otti declared open the 3rd Aba International Trade Fair while Health finalized preparations with Belgium's Revive VZW and ABSUTH for a medical outreach."
+          },
+          "securityAnalysis": "Abia State (7.8 PSI / SIS 1.9 / SECURE) promotes SME commercial expansion in Aba alongside international medical collaboration."
+        },
+        {
+          "state": "Lagos",
+          "governor": "Babajide Sanwo-Olu",
+          "metrics": {
+            "psiScore": 7.7,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 1.2,
+            "sisStatus": "SECURE",
+            "alphaProfile": "High-Alpha",
+            "investmentDecision": "Prime Alpha Opportunity"
+          },
+          "headline": "LASCOPA Launches Statewide Retail Crackdown on Hidden Prices & Counterfeits as HoS Reviews GL 12–16 Promotion Interviews",
+          "impactVector": "LASCOPA CEO Afolabi Solebo announced a statewide compliance crackdown on supermarkets and retail outlets failing to display shelf prices or selling counterfeit products under the 2025 Consumer Protection Law, while Lagos Head of Service Bode Agoro inspected Y2026 promotion oral interviews for Grade Levels 12–16 civil servants at PSSDC Magodo.",
+          "policyBreakdown": {
+            "category": "LASCOPA Retail Price & Anti-Counterfeit Crackdown and GL 12–16 Promotion Exercise",
+            "body": "Lagos LASCOPA launched a statewide crackdown on hidden retail prices and counterfeits as HoS Agoro inspected GL 12–16 promotion oral interviews."
+          },
+          "securityAnalysis": "Lagos State (7.7 PSI / SIS 1.2 / SECURE) enforces consumer protection statutes against exploitative pricing and counterfeit goods."
+        },
+        {
+          "state": "Kaduna",
+          "governor": "Uba Sani",
+          "metrics": {
+            "psiScore": 7.5,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 3.7,
+            "sisStatus": "MONITORED",
+            "alphaProfile": "Growth-Oriented",
+            "investmentDecision": "Expansion with Optimization"
+          },
+          "headline": "Kaduna Begins Cheque Disbursement Under ₦360M Annual Group Life Sinking Fund for 140+ Families of Deceased Civil Servants",
+          "impactVector": "Kaduna Head of Service Mrs. Jummai C. Bako commenced cheque presentations to over 140 families of civil servants who died in active service under the Group Life Sinking Fund Scheme—backed by a ₦360 million annual seed fund co-financed 40% by the State and 60% by the 23 LGAs under the 2023 Social Security Law.",
+          "policyBreakdown": {
+            "category": "₦360M Annual Group Life Sinking Fund Disbursement to 140+ Bereaved Families",
+            "body": "Kaduna commenced cheque disbursements under its ₦360m annual Group Life Sinking Fund to over 140 families of deceased civil servants."
+          },
+          "securityAnalysis": "Kaduna State (7.5 PSI / SIS 3.7 / MONITORED) institutionalizes joint state-LGA social security funding for bereaved civil service families."
+        },
+        {
+          "state": "Edo",
+          "governor": "Monday Okpebholo",
+          "metrics": {
+            "psiScore": 7.4,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 2.2,
+            "sisStatus": "SECURE",
+            "alphaProfile": "Growth-Oriented",
+            "investmentDecision": "Growth Beta Opportunity"
+          },
+          "headline": "Oil & Gas Ministry Engages Edo Refinery on Expansion to 16,000 BPSD & Usugbenu Industrial Park; First Lady's Office Sends Scout Nominee to Singapore",
+          "impactVector": "Oil and Gas Commissioner Hon. Andrew Momodu visited Edo Refinery and Petrochemicals in Ologbo—reviewing its approved expansion from 6,000 to 16,000 BPSD, CNG opportunities, and planned Esan Industrial Park in Usugbenu—while First Lady Office Coordinator Mrs. Edesili Okpebholo Anani hosted Edo Scout nominee Miss Angel Ogheneyoma Obukohwo ahead of the 5th World Scout Education Congress in Singapore.",
+          "policyBreakdown": {
+            "category": "Edo Refinery 16,000 BPSD Expansion & Usugbenu Industrial Park Engagement",
+            "body": "Edo Oil & Gas Ministry engaged Edo Refinery on its 16,000 BPSD expansion and Usugbenu Industrial Park while First Lady's Office sent a Scout nominee to Singapore."
+          },
+          "securityAnalysis": "Edo State (7.4 PSI / SIS 2.2 / SECURE) reinforces host-community CSR commitments and pipeline safety alongside industrial refining expansion."
+        },
+        {
+          "state": "Akwa Ibom",
+          "governor": "Umo Eno",
+          "metrics": {
+            "psiScore": 7.1,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 1.7,
+            "sisStatus": "SECURE",
+            "alphaProfile": "Growth-Oriented",
+            "investmentDecision": "Growth Beta Opportunity"
+          },
+          "headline": "Gov. Eno Inspects Ikot Ekpe Offot CNG Bus Terminal in Uyo & Orders Revised Dry-Season Delivery Timeline",
+          "impactVector": "Gov. Umo Eno inspected the ongoing Compressed Natural Gas (CNG) Bus Terminal project at Ikot Ekpe Offot, Uyo, commending work quality while directing contractors to leverage the dry season and submit an accelerated completion timeline before Thursday.",
+          "policyBreakdown": {
+            "category": "Ikot Ekpe Offot CNG Bus Terminal Inspection & Timeline Acceleration",
+            "body": "Akwa Ibom Gov. Eno inspected the Ikot Ekpe Offot CNG Bus Terminal in Uyo and requested a revised dry-season delivery schedule."
+          },
+          "securityAnalysis": "Akwa Ibom State (7.1 PSI / SIS 1.7 / SECURE) enforces contractor schedule discipline for clean public transit infrastructure."
+        },
+        {
+          "state": "Jigawa",
+          "governor": "Umar Namadi",
+          "metrics": {
+            "psiScore": 6.9,
+            "psiSignalLevel": "MODERATE SIGNAL",
+            "psiMomentum": "Steady",
+            "sisScore": 1.8,
+            "sisStatus": "SECURE",
+            "alphaProfile": "Defensive-Growth",
+            "investmentDecision": "Emerging Gamma Opportunity"
+          },
+          "headline": "Gov. Namadi Launches Kukayasku–Mallam Abba–Katuka–Kwalandi Road & Maigatari Mini Stadium",
+          "impactVector": "Gov. Umar Namadi scheduled the commissioning of the state-developed Kukayasku–Mallam Abba–Katuka–Kwalandi road alongside the Maigatari Mini Stadium built by Federal Representative Hon. Nazif Sani ahead of a public accountability rally in Maigatari.",
+          "policyBreakdown": {
+            "category": "Kukayasku–Kwalandi Road & Maigatari Mini Stadium Commissioning",
+            "body": "Jigawa Gov. Namadi scheduled the commissioning of the Kukayasku–Kwalandi road and the Maigatari Mini Stadium."
+          },
+          "securityAnalysis": "Jigawa State (6.9 PSI / SIS 1.8 / SECURE) strengthens youth sports engagement and rural road connectivity in Maigatari."
+        },
+        {
+          "state": "Osun",
+          "governor": "Ademola Adeleke",
+          "metrics": {
+            "psiScore": 6.4,
+            "psiSignalLevel": "MODERATE SIGNAL",
+            "psiMomentum": "Steady",
+            "sisScore": 1.6,
+            "sisStatus": "SECURE",
+            "alphaProfile": "Growth-Oriented",
+            "investmentDecision": "Growth Beta Opportunity"
+          },
+          "headline": "Gov. Adeleke Confirms Elder Ayanleye Aina Remains Head of Service Pending Vetting of Successor",
+          "impactVector": "Gov. Ademola Adeleke clarified that Elder Ayanleye Aina remains substantive Head of Service until ongoing vetting for a successor is finalized, directing uninterrupted administrative cooperation across the state civil service.",
+          "policyBreakdown": {
+            "category": "Head of Service Administrative Continuity Directive",
+            "body": "Osun Gov. Adeleke confirmed Elder Ayanleye Aina remains Head of Service until vetting for a successor is completed."
+          },
+          "securityAnalysis": "Osun State (6.4 PSI / SIS 1.6 / SECURE) eliminates administrative ambiguity at the top of the civil service."
+        }
+      ]
     }
   },
 
@@ -1350,6 +1706,524 @@
       },
       {
         "dayNumber": 1,
+        "stateName": "Zamfara",
+        "zone": "North-West",
+        "psi": 3.0,
+        "sis": 4.2,
+        "focus": "Baseline Education & Civil Service Administration",
+        "dailyBrief": "Sustained routine administrative governance across state education and public service agencies.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "MONITORED",
+        "alphaProfile": "Defensive-Growth",
+        "investmentDecision": "Value with Stabilization"
+      },
+      {
+        "dayNumber": 2,
+        "stateName": "Plateau",
+        "zone": "North-Central",
+        "psi": 9.1,
+        "sis": 2.6,
+        "focus": "₦708.6Bn 2027 'Budget of Transition' (53.63% Capital Share) & Primary-Care HIV Integration",
+        "dailyBrief": "Gov. Caleb Mutfwang presented a proposed ₦708.64 billion 2027 Appropriation Bill to the Plateau State House of Assembly—allocating ₦380.04bn (53.63%) to capital projects including ₦86.58bn for Works/Transport and ₦66.23bn for Water, Sanitation, and Energy—and marked World AIDS Day in Jos by directing routine HIV testing and treatment integration across primary healthcare centres to end stigma.",
+        "psiSignalLevel": "OPTIMUM SIGNAL",
+        "psiMomentum": "Accelerating",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Defensive-Growth",
+        "investmentDecision": "Value with Stabilization"
+      },
+      {
+        "dayNumber": 2,
+        "stateName": "Enugu",
+        "zone": "South-East",
+        "psi": 9.0,
+        "sis": 1.5,
+        "focus": "660MW Coal-Fired Power Plant Groundbreaking in Ezeagu Toward 3,600MW Hub & $30Bn Economy",
+        "dailyBrief": "Gov. Peter Mbah and Minister of Power Chief Joseph Olasunkanmi Tegbe (representing President Bola Ahmed Tinubu) performed the groundbreaking for a 660MW coal-fired power plant at Amansiodo, Oghe, Ezeagu LGA—anchoring Enugu's target of 3,600MW generation capacity, a $30bn economy, and reliable electricity delivery within 18–24 months.",
+        "psiSignalLevel": "OPTIMUM SIGNAL",
+        "psiMomentum": "Accelerating",
+        "sisStatus": "SECURE",
+        "alphaProfile": "High-Alpha",
+        "investmentDecision": "Prime Alpha Opportunity"
+      },
+      {
+        "dayNumber": 2,
+        "stateName": "Cross River",
+        "zone": "South-South",
+        "psi": 8.7,
+        "sis": 1.8,
+        "focus": "32 Days of Christmas Festivities, 2030 Zero-New-HIV Pledge & Afi Mountain Ecotourism",
+        "dailyBrief": "Gov. Bassey Edet Otu lit the Christmas Tree at Millennium Park and opened the Calabar Festival Village to launch Cross River's 32 Days of Christmas festivities (running through Jan 5, 2027); pledged expanded HIV testing, treatment, and anti-discrimination support on World AIDS Day to eliminate new infections by 2030; and Tourism Commissioner Chief Ayuk Obi Afor partnered with the Afi Mountain Conservation Association representing 16 landlord communities.",
+        "psiSignalLevel": "HIGH SIGNAL",
+        "psiMomentum": "Accelerating",
+        "sisStatus": "SECURE",
+        "alphaProfile": "High-Alpha",
+        "investmentDecision": "Prime Alpha Opportunity"
+      },
+      {
+        "dayNumber": 2,
+        "stateName": "Rivers",
+        "zone": "South-South",
+        "psi": 8.5,
+        "sis": 2.3,
+        "focus": "Ethiopian Airlines Inaugural Direct Addis Ababa–Port Harcourt Flight",
+        "dailyBrief": "Gov. Siminalayi Fubara hailed the arrival of Ethiopian Airlines' inaugural direct flight (ET945, carrying 89 passengers and 10 crew) from Addis Ababa to Port Harcourt International Airport-making Port Harcourt the carrier's fifth Nigerian destination following state-supported airport infrastructure upgrades and FAAN certification.",
+        "psiSignalLevel": "OPTIMUM SIGNAL",
+        "psiMomentum": "Accelerating",
+        "sisStatus": "SECURE",
+        "alphaProfile": "High-Alpha",
+        "investmentDecision": "Prime Alpha Opportunity"
+      },
+      {
+        "dayNumber": 2,
+        "stateName": "Adamawa",
+        "zone": "North-East",
+        "psi": 8.3,
+        "sis": 3.1,
+        "focus": "98% HIV Viral Suppression Milestone & Multi-Religious Governance Record",
+        "dailyBrief": "ADSACA Executive Secretary Dr. Boniface Gundiri announced during the 2026 World AIDS Day commemoration in Yola that Adamawa achieved 98% HIV viral suppression (up from 93–94%) with uninterrupted service delivery despite implementing-partner transitions, while a detailed rejoinder defended Gov. Ahmadu Umaru Fintiri's inclusive multi-religious governance and appointment record.",
+        "psiSignalLevel": "HIGH SIGNAL",
+        "psiMomentum": "Advancing",
+        "sisStatus": "MONITORED",
+        "alphaProfile": "Defensive-Growth",
+        "investmentDecision": "Value with Stabilization"
+      },
+      {
+        "dayNumber": 2,
+        "stateName": "FCT Abuja",
+        "zone": "North-Central",
+        "psi": 8.2,
+        "sis": 1.4,
+        "focus": "Review of Arterial Road CO1, Southern Parkway & Ring Road 1 Interchange Projects",
+        "dailyBrief": "FCT Minister Ezenwo Nyesom Wike reviewed capital infrastructure delivery across Abuja-including Arterial Road CO1 (N5) in Life Camp, Southern Parkway (Bola Ahmed Tinubu Way) service carriageways, and the Inner Southern Expressway interchange across Ring Road 1-commending major contractors for on-schedule execution.",
+        "psiSignalLevel": "HIGH SIGNAL",
+        "psiMomentum": "Advancing",
+        "sisStatus": "SECURE",
+        "alphaProfile": "High-Alpha",
+        "investmentDecision": "Prime Alpha Opportunity"
+      },
+      {
+        "dayNumber": 2,
+        "stateName": "Bayelsa",
+        "zone": "South-South",
+        "psi": 8.0,
+        "sis": 2.8,
+        "focus": "15th Practical Nigerian Content Forum & Local Manufacturing Push Toward 70% Target",
+        "dailyBrief": "Represented by Deputy Gov. Dr. Peter Akpe, Gov. Douye Diri declared open the 15th Practical Nigerian Content Forum in Yenagoa alongside Petroleum Ministers Heineken Lokpobiri and Ekperikpe Ekpo, challenging oil and gas operators to transition from 61% to 70% local content by 2027 through local equipment manufacturing, technology transfer, and graduate apprenticeships.",
+        "psiSignalLevel": "HIGH SIGNAL",
+        "psiMomentum": "Advancing",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Growth-Oriented",
+        "investmentDecision": "Growth Beta Opportunity"
+      },
+      {
+        "dayNumber": 2,
+        "stateName": "Kebbi",
+        "zone": "North-West",
+        "psi": 7.9,
+        "sis": 2.7,
+        "focus": "Distribution of 20,700 School Chairs Across 21 LGAs & Free Dry-Season Farm Inputs",
+        "dailyBrief": "Gov. Nasir Idris flagged off the distribution of 20,700 school chairs to primary and secondary schools across all 21 LGAs in Birnin Kebbi and announced the rollout next week of free dry-season fertiliser and water pumps to farmers alongside rural electrification engagements.",
+        "psiSignalLevel": "HIGH SIGNAL",
+        "psiMomentum": "Advancing",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Defensive-Growth",
+        "investmentDecision": "Emerging Gamma Opportunity"
+      },
+      {
+        "dayNumber": 2,
+        "stateName": "Abia",
+        "zone": "South-East",
+        "psi": 7.8,
+        "sis": 1.9,
+        "focus": "3rd Aba International Trade Fair Opening & Revive VZW–ABSUTH Medical Outreach",
+        "dailyBrief": "Gov. Alex Otti declared open the third Aba International Trade Fair at Ogbonnaya Onu Polytechnic and toured locally manufactured goods and SME exhibits, while the Ministry of Health finalized preparations with Revive VZW (Belgium) and ABSUTH for an upcoming statewide medical outreach.",
+        "psiSignalLevel": "HIGH SIGNAL",
+        "psiMomentum": "Accelerating",
+        "sisStatus": "SECURE",
+        "alphaProfile": "High-Alpha",
+        "investmentDecision": "Prime Alpha Opportunity"
+      },
+      {
+        "dayNumber": 2,
+        "stateName": "Lagos",
+        "zone": "South-West",
+        "psi": 7.7,
+        "sis": 1.2,
+        "focus": "LASCOPA Retail Price & Anti-Counterfeit Crackdown and GL 12–16 Promotion Exercise",
+        "dailyBrief": "LASCOPA CEO Afolabi Solebo announced a statewide compliance crackdown on supermarkets and retail outlets failing to display shelf prices or selling counterfeit products under the 2025 Consumer Protection Law, while Lagos Head of Service Bode Agoro inspected Y2026 promotion oral interviews for Grade Levels 12–16 civil servants at PSSDC Magodo.",
+        "psiSignalLevel": "HIGH SIGNAL",
+        "psiMomentum": "Advancing",
+        "sisStatus": "SECURE",
+        "alphaProfile": "High-Alpha",
+        "investmentDecision": "Prime Alpha Opportunity"
+      },
+      {
+        "dayNumber": 2,
+        "stateName": "Kaduna",
+        "zone": "North-West",
+        "psi": 7.5,
+        "sis": 3.7,
+        "focus": "₦360M Annual Group Life Sinking Fund Disbursement to 140+ Bereaved Families",
+        "dailyBrief": "Kaduna Head of Service Mrs. Jummai C. Bako commenced cheque presentations to over 140 families of civil servants who died in active service under the Group Life Sinking Fund Scheme—backed by a ₦360 million annual seed fund co-financed 40% by the State and 60% by the 23 LGAs under the 2023 Social Security Law.",
+        "psiSignalLevel": "HIGH SIGNAL",
+        "psiMomentum": "Advancing",
+        "sisStatus": "MONITORED",
+        "alphaProfile": "Growth-Oriented",
+        "investmentDecision": "Expansion with Optimization"
+      },
+      {
+        "dayNumber": 2,
+        "stateName": "Edo",
+        "zone": "South-South",
+        "psi": 7.4,
+        "sis": 2.2,
+        "focus": "Edo Refinery 16,000 BPSD Expansion, Usugbenu Industrial Park & Singapore Scout Nominee",
+        "dailyBrief": "Oil and Gas Commissioner Hon. Andrew Momodu visited Edo Refinery and Petrochemicals in Ologbo—reviewing its approved expansion from 6,000 to 16,000 BPSD, CNG opportunities, and planned Esan Industrial Park in Usugbenu—while First Lady Office Coordinator Mrs. Edesili Okpebholo Anani hosted Edo Scout nominee Miss Angel Ogheneyoma Obukohwo ahead of the 5th World Scout Education Congress in Singapore.",
+        "psiSignalLevel": "HIGH SIGNAL",
+        "psiMomentum": "Advancing",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Growth-Oriented",
+        "investmentDecision": "Growth Beta Opportunity"
+      },
+      {
+        "dayNumber": 2,
+        "stateName": "Akwa Ibom",
+        "zone": "South-South",
+        "psi": 7.1,
+        "sis": 1.7,
+        "focus": "Ikot Ekpe Offot CNG Bus Terminal Inspection & Dry-Season Timeline Acceleration",
+        "dailyBrief": "Gov. Umo Eno inspected the ongoing Compressed Natural Gas (CNG) Bus Terminal project at Ikot Ekpe Offot, Uyo, commending work quality while directing contractors to leverage the dry season and submit an accelerated completion timeline before Thursday.",
+        "psiSignalLevel": "HIGH SIGNAL",
+        "psiMomentum": "Advancing",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Growth-Oriented",
+        "investmentDecision": "Growth Beta Opportunity"
+      },
+      {
+        "dayNumber": 2,
+        "stateName": "Jigawa",
+        "zone": "North-West",
+        "psi": 6.9,
+        "sis": 1.8,
+        "focus": "Kukayasku–Kwalandi Road & Maigatari Mini Stadium Commissioning",
+        "dailyBrief": "Gov. Umar Namadi scheduled the commissioning of the state-developed Kukayasku–Mallam Abba–Katuka–Kwalandi road alongside the Maigatari Mini Stadium built by Federal Representative Hon. Nazif Sani ahead of a public accountability rally in Maigatari.",
+        "psiSignalLevel": "MODERATE SIGNAL",
+        "psiMomentum": "Steady",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Defensive-Growth",
+        "investmentDecision": "Emerging Gamma Opportunity"
+      },
+      {
+        "dayNumber": 2,
+        "stateName": "Osun",
+        "zone": "South-West",
+        "psi": 6.4,
+        "sis": 1.6,
+        "focus": "Head of Service Administrative Continuity Confirmation",
+        "dailyBrief": "Gov. Ademola Adeleke clarified that Elder Ayanleye Aina remains substantive Head of Service until ongoing vetting for a successor is finalized, directing uninterrupted administrative cooperation across the state civil service.",
+        "psiSignalLevel": "MODERATE SIGNAL",
+        "psiMomentum": "Steady",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Growth-Oriented",
+        "investmentDecision": "Growth Beta Opportunity"
+      },
+      {
+        "dayNumber": 2,
+        "stateName": "Anambra",
+        "zone": "South-East",
+        "psi": 3.0,
+        "sis": 1.9,
+        "focus": "Baseline Infrastructure & Digital Economy Oversight",
+        "dailyBrief": "Sustained routine administrative governance across state ministries and public service agencies.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "SECURE",
+        "alphaProfile": "High-Alpha",
+        "investmentDecision": "Prime Alpha Opportunity"
+      },
+      {
+        "dayNumber": 2,
+        "stateName": "Bauchi",
+        "zone": "North-East",
+        "psi": 3.0,
+        "sis": 2.3,
+        "focus": "Baseline Fiscal & Healthcare Administration",
+        "dailyBrief": "Sustained routine administrative governance across state ministries and healthcare agencies.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Defensive-Growth",
+        "investmentDecision": "Emerging Gamma Opportunity"
+      },
+      {
+        "dayNumber": 2,
+        "stateName": "Benue",
+        "zone": "North-Central",
+        "psi": 3.0,
+        "sis": 3.5,
+        "focus": "Baseline Agricultural & Civil Service Operations",
+        "dailyBrief": "Sustained routine administrative operations across state agricultural and public service agencies.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "MONITORED",
+        "alphaProfile": "Defensive-Growth",
+        "investmentDecision": "Value with Stabilization"
+      },
+      {
+        "dayNumber": 2,
+        "stateName": "Borno",
+        "zone": "North-East",
+        "psi": 3.0,
+        "sis": 5.2,
+        "focus": "Baseline Humanitarian & Reconstruction Oversight",
+        "dailyBrief": "Maintained routine administrative governance across state ministries and stabilization committees.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "MONITORED",
+        "alphaProfile": "Defensive-Growth",
+        "investmentDecision": "Value with Stabilization"
+      },
+      {
+        "dayNumber": 2,
+        "stateName": "Delta",
+        "zone": "South-South",
+        "psi": 3.0,
+        "sis": 2.9,
+        "focus": "Baseline Infrastructure & Social Investment Oversight",
+        "dailyBrief": "Sustained routine administrative operations across state ministries and public agencies.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "SECURE",
+        "alphaProfile": "High-Alpha",
+        "investmentDecision": "Prime Alpha Opportunity"
+      },
+      {
+        "dayNumber": 2,
+        "stateName": "Ebonyi",
+        "zone": "South-East",
+        "psi": 3.0,
+        "sis": 2.2,
+        "focus": "Baseline Works & Rural Development Administration",
+        "dailyBrief": "Sustained routine administrative operations across state works and public service agencies.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "SECURE",
+        "alphaProfile": "High-Alpha",
+        "investmentDecision": "Prime Alpha Opportunity"
+      },
+      {
+        "dayNumber": 2,
+        "stateName": "Ekiti",
+        "zone": "South-West",
+        "psi": 3.0,
+        "sis": 1.5,
+        "focus": "Baseline Agribusiness & Civil Service Administration",
+        "dailyBrief": "Sustained routine governance operations across agriculture and youth empowerment ministries.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Defensive-Growth",
+        "investmentDecision": "Emerging Gamma Opportunity"
+      },
+      {
+        "dayNumber": 2,
+        "stateName": "Gombe",
+        "zone": "North-East",
+        "psi": 3.0,
+        "sis": 2.3,
+        "focus": "Baseline Primary Healthcare & Emergency Administration",
+        "dailyBrief": "Sustained routine administrative governance across state health and civil service agencies.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Defensive-Growth",
+        "investmentDecision": "Emerging Gamma Opportunity"
+      },
+      {
+        "dayNumber": 2,
+        "stateName": "Imo",
+        "zone": "South-East",
+        "psi": 3.0,
+        "sis": 3.4,
+        "focus": "Baseline Healthcare & Digital Economy Administration",
+        "dailyBrief": "Sustained routine administrative operations across state health, works, and digital economy ministries.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "MONITORED",
+        "alphaProfile": "Growth-Oriented",
+        "investmentDecision": "Expansion with Optimization"
+      },
+      {
+        "dayNumber": 2,
+        "stateName": "Kano",
+        "zone": "North-West",
+        "psi": 3.0,
+        "sis": 2.0,
+        "focus": "Baseline Infrastructure & Power Oversight",
+        "dailyBrief": "Sustained routine administrative operations across health, works, and commerce ministries.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Growth-Oriented",
+        "investmentDecision": "Growth Beta Opportunity"
+      },
+      {
+        "dayNumber": 2,
+        "stateName": "Katsina",
+        "zone": "North-West",
+        "psi": 3.0,
+        "sis": 4.1,
+        "focus": "Baseline Civil Service & Rural Empowerment Oversight",
+        "dailyBrief": "Sustained routine administrative operations across state ministries and public service agencies.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "MONITORED",
+        "alphaProfile": "Growth-Oriented",
+        "investmentDecision": "Expansion with Optimization"
+      },
+      {
+        "dayNumber": 2,
+        "stateName": "Kogi",
+        "zone": "North-Central",
+        "psi": 3.0,
+        "sis": 2.2,
+        "focus": "Baseline Health & Institutional Oversight",
+        "dailyBrief": "Sustained routine administrative operations across state health and civil service ministries.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Growth-Oriented",
+        "investmentDecision": "Growth Beta Opportunity"
+      },
+      {
+        "dayNumber": 2,
+        "stateName": "Kwara",
+        "zone": "South-West",
+        "psi": 3.0,
+        "sis": 1.6,
+        "focus": "Baseline Youth Sports & Civil Service Oversight",
+        "dailyBrief": "Sustained routine administrative operations across state ministries and youth agencies.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Growth-Oriented",
+        "investmentDecision": "Growth Beta Opportunity"
+      },
+      {
+        "dayNumber": 2,
+        "stateName": "Nasarawa",
+        "zone": "North-Central",
+        "psi": 3.0,
+        "sis": 2.3,
+        "focus": "Baseline Healthcare & Civil Service Oversight",
+        "dailyBrief": "Sustained routine administrative operations across state healthcare and infrastructure agencies.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Defensive-Growth",
+        "investmentDecision": "Emerging Gamma Opportunity"
+      },
+      {
+        "dayNumber": 2,
+        "stateName": "Niger",
+        "zone": "North-Central",
+        "psi": 3.0,
+        "sis": 3.0,
+        "focus": "Baseline Agro-Commercial & Infrastructure Oversight",
+        "dailyBrief": "Sustained routine administrative operations across state agriculture and works ministries.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "MONITORED",
+        "alphaProfile": "Defensive-Growth",
+        "investmentDecision": "Value with Stabilization"
+      },
+      {
+        "dayNumber": 2,
+        "stateName": "Ogun",
+        "zone": "South-West",
+        "psi": 3.0,
+        "sis": 1.3,
+        "focus": "Baseline Industrial & Civic Administration",
+        "dailyBrief": "Sustained routine administrative governance across state ministries and development agencies.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "SECURE",
+        "alphaProfile": "High-Alpha",
+        "investmentDecision": "Prime Alpha Opportunity"
+      },
+      {
+        "dayNumber": 2,
+        "stateName": "Ondo",
+        "zone": "South-West",
+        "psi": 3.0,
+        "sis": 1.3,
+        "focus": "Baseline Health Insurance & Education Oversight",
+        "dailyBrief": "Sustained routine governance operations across executive agencies.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Growth-Oriented",
+        "investmentDecision": "Growth Beta Opportunity"
+      },
+      {
+        "dayNumber": 2,
+        "stateName": "Oyo",
+        "zone": "South-West",
+        "psi": 3.0,
+        "sis": 1.6,
+        "focus": "Baseline Environment & Public Health Administration",
+        "dailyBrief": "Sustained routine administrative operations across state environment and health agencies.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Growth-Oriented",
+        "investmentDecision": "Growth Beta Opportunity"
+      },
+      {
+        "dayNumber": 2,
+        "stateName": "Sokoto",
+        "zone": "North-West",
+        "psi": 3.0,
+        "sis": 4.2,
+        "focus": "Baseline Rural Electrification & Health Oversight",
+        "dailyBrief": "Continued routine administrative functions across state ministries.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "MONITORED",
+        "alphaProfile": "Defensive-Growth",
+        "investmentDecision": "Value with Stabilization"
+      },
+      {
+        "dayNumber": 2,
+        "stateName": "Taraba",
+        "zone": "North-East",
+        "psi": 3.0,
+        "sis": 3.0,
+        "focus": "Baseline Rural Roads & Education Administration",
+        "dailyBrief": "Sustained routine administrative governance across state works and education agencies.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "MONITORED",
+        "alphaProfile": "Defensive-Growth",
+        "investmentDecision": "Value with Stabilization"
+      },
+      {
+        "dayNumber": 2,
+        "stateName": "Yobe",
+        "zone": "North-East",
+        "psi": 3.0,
+        "sis": 4.5,
+        "focus": "Baseline Civic & Public Service Administration",
+        "dailyBrief": "Sustained routine governance operations across state ministries.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "MONITORED",
+        "alphaProfile": "Defensive-Growth",
+        "investmentDecision": "Value with Stabilization"
+      },
+      {
+        "dayNumber": 2,
         "stateName": "Zamfara",
         "zone": "North-West",
         "psi": 3.0,
