@@ -2,6 +2,48 @@
   "newsReports": [
     {
       "type": "scored_brief",
+      "id": "scored-gov-2026-12-02",
+      "run_date_utc": "2026-12-02",
+      "status": "queued",
+      "published": false,
+      "publish_after_utc": "2026-12-02T00:00:00.000Z",
+      "prepared_at_utc": "2026-12-02T14:55:45.951Z",
+      "queued_at_utc": "2026-12-02T14:55:45.951Z",
+      "target_url": "https://www.diplomantimes.com",
+      "vertical": "governancescore",
+      "state": "Plateau",
+      "source_domain": "https://governancescore.diplomantimes.com/",
+      "angle_id": "11",
+      "angle_name": "zonal_or_league_wide_sweep",
+      "angle_family": "zonal_tier_league_clusters",
+      "opening_class": "cluster_first",
+      "headline_skeleton": "[Zone] States Drive National Policy Gains as [State A] and [State B] Advance",
+      "lede_rule": "Sentence 1 identifies the geopolitical zone or league cluster driving broad movement; Sentence 2 specifies the leading states, commands, or clubs and their scores.",
+      "title": "SS States Drive Subnational Policy Gains Behind Cross River",
+      "summary": "SS leads geopolitical zone averages while Plateau holds first place at 9.1 PSI.",
+      "social_excerpt": "SS States Drive Subnational Policy Gains Behind Cross River\n\nSS leads geopolitical zone averages while Plateau holds first place at 9.1 PSI.\n\nRead the full 37-jurisdiction brief: https://www.diplomantimes.com",
+      "labels": [
+        "News Report",
+        "Diploman Times",
+        "Governance Score",
+        "Plateau",
+        "Angle 11"
+      ],
+      "featured_image": {
+        "src": "",
+        "alt": "Plateau Governance Score Telemetry",
+        "target_url": "https://www.diplomantimes.com"
+      },
+      "lead_narrative": "Geopolitical zone aggregation on 2026-12-02 puts SS at the forefront of subnational Policy Signal Index telemetry, anchored by Cross River alongside national frontrunner Plateau (9.1 PSI).",
+      "story_body": [
+        "Leading Policy Signal Index positions across the 37 jurisdictions on 2026-12-02 stand at 1. Plateau (9.1 PSI, +1.2), 2. Enugu (9.0 PSI, +0.4), and 3. Cross River (8.7 PSI, 0). Plateau holds a 0.1-point margin over Enugu in the primary ranking.",
+        "On the State Instability Score side, notable readings include Plateau (2.2 SIS, +2.2), Enugu (2.2 SIS, +2.2), and Cross River (2.2 SIS, 0), highlighting jurisdictions where secondary risk or instability indicators behave differently from top PSI totals.",
+        "Lower-ranked jurisdictions on the PSI board include Zamfara (6.0 PSI, 0), Yobe (6.0 PSI, 0), and Taraba (6.0 PSI, 0), illustrating the spread between frontrunners and trailing states as of 2026-12-02.",
+        "Regional distribution across geopolitical zones spans NC (7), SE (5), SS (6), NE (6), NW (7), SW (6), capturing broad subnational comparisons without relying on single-location snapshots."
+      ]
+    },
+    {
+      "type": "scored_brief",
       "id": "scored-gov-2026-12-01",
       "run_date_utc": "2026-12-01",
       "status": "published",
