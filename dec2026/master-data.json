@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-11-25",
-  "activeMonth": "November 2026",
+  "lastUpdated": "2026-12-02",
+  "activeMonth": "December 2026",
 
   "globalCodeData_B1": [
 {
@@ -242,6 +242,246 @@
           "whyItMatters": "Engages religious and intellectual leaders to promote peaceful coexistence and non-violent electoral participation."
         },
         "intent": "Promoting religious tolerance, peaceful coexistence, and non-violent 2027 political engagement."
+      },
+      {
+        "dayNumber": 2,
+        "stateKey": "PLATEAU",
+        "stateName": "Plateau State",
+        "displayDate": "Wednesday, December 2, 2026",
+        "headline": "Gov. Mutfwang Presents ₦708.6Bn 2027 'Budget of Transition' (53.63% Capital Share) & Commits to Integrating Routine HIV Care Across PHCs",
+        "psi": 9.1,
+        "intensity": "OPTIMUM",
+        "momentum": "Accelerating",
+        "impactMatrix": {
+          "headline": "Gov. Mutfwang Presents ₦708.6Bn 2027 'Budget of Transition' (53.63% Capital Share) & Commits to Integrating Routine HIV Care Across PHCs",
+          "whatHappened": "Gov. Caleb Mutfwang presented a proposed ₦708.64 billion 2027 Appropriation Bill to the Plateau State House of Assembly-allocating ₦380.04bn (53.63%) to capital projects including ₦86.58bn for Works/Transport and ₦66.23bn for Water, Sanitation, and Energy-and marked World AIDS Day in Jos by directing routine HIV testing and treatment integration across primary healthcare centres to end stigma.",
+          "whyItMatters": "Prioritizes fiscal prudence and majority capital expenditure alongside stigma-free HIV care integration across more than 900 health facilities."
+        },
+        "intent": "Sustaining capital infrastructure investment with fiscal discipline while expanding stigma-free HIV prevention and treatment."
+      },
+      {
+        "dayNumber": 2,
+        "stateKey": "ENUGU",
+        "stateName": "Enugu State",
+        "displayDate": "Wednesday, December 2, 2026",
+        "headline": "Gov. Mbah & Minister Tegbe Break Ground on 660MW Coal-Fired Power Plant in Ezeagu Toward 3,600MW Hub & $30Bn Economy",
+        "psi": 9.0,
+        "intensity": "OPTIMUM",
+        "momentum": "Accelerating",
+        "impactMatrix": {
+          "headline": "Gov. Mbah & Minister Tegbe Break Ground on 660MW Coal-Fired Power Plant in Ezeagu Toward 3,600MW Hub & $30Bn Economy",
+          "whatHappened": "Gov. Peter Mbah and Minister of Power Chief Joseph Olasunkanmi Tegbe (representing President Bola Ahmed Tinubu) performed the groundbreaking for a 660MW coal-fired power plant at Amansiodo, Oghe, Ezeagu LGA—anchoring Enugu's target of 3,600MW generation capacity, a $30bn economy, and reliable electricity delivery within 18–24 months.",
+          "whyItMatters": "Establishes baseload industrial power generation capacity backed by federal-state alignment to drive manufacturing and job creation."
+        },
+        "intent": "Unlocking baseload power generation to catalyze industrialization and grow Enugu's economy to $30 billion."
+      },
+      {
+        "dayNumber": 2,
+        "stateKey": "CROSS RIVER",
+        "stateName": "Cross River State",
+        "displayDate": "Wednesday, December 2, 2026",
+        "headline": "Gov. Otu Flags Off 32 Days of Christmas Festivities, Pledges Zero New HIV Infections by 2030 & Engages Afi Mountain Conservation Communities",
+        "psi": 8.7,
+        "intensity": "HIGH",
+        "momentum": "Accelerating",
+        "impactMatrix": {
+          "headline": "Gov. Otu Flags Off 32 Days of Christmas Festivities, Pledges Zero New HIV Infections by 2030 & Engages Afi Mountain Conservation Communities",
+          "whatHappened": "Gov. Bassey Edet Otu lit the Christmas Tree at Millennium Park and opened the Calabar Festival Village to launch Cross River's 32 Days of Christmas festivities (running through Jan 5, 2027); pledged expanded HIV testing, treatment, and anti-discrimination support on World AIDS Day to eliminate new infections by 2030; and Tourism Commissioner Chief Ayuk Obi Afor partnered with the Afi Mountain Conservation Association representing 16 landlord communities.",
+          "whyItMatters": "Integrates festive tourism mobilization and community ecotourism conservation with public health vigilance and HIV stigma elimination."
+        },
+        "intent": "Driving safe cultural and eco-tourism while sustaining HIV elimination targets through 2030."
+      },
+      {
+        "dayNumber": 2,
+        "stateKey": "RIVERS",
+        "stateName": "Rivers State",
+        "displayDate": "Wednesday, December 2, 2026",
+        "headline": "Gov. Fubara Welcomes Ethiopian Airlines' Maiden Direct Addis Ababa–Port Harcourt Flight, Reopening International Aviation Hub",
+        "psi": 8.5,
+        "intensity": "HIGH",
+        "momentum": "Accelerating",
+        "impactMatrix": {
+          "headline": "Gov. Fubara Welcomes Ethiopian Airlines' Maiden Direct Addis Ababa–Port Harcourt Flight, Reopening International Aviation Hub",
+          "whatHappened": "Gov. Siminalayi Fubara hailed the arrival of Ethiopian Airlines' inaugural direct flight (ET945, carrying 89 passengers and 10 crew) from Addis Ababa to Port Harcourt International Airport—making Port Harcourt the carrier's fifth Nigerian destination following state-supported airport infrastructure upgrades and FAAN certification.",
+          "whyItMatters": "Restores direct international air connectivity for Rivers State's oil, gas, commerce, and tourism sectors without domestic transit delays."
+        },
+        "intent": "Reopening Rivers State's international aviation gateway to boost commerce, investment, and tourism."
+      },
+      {
+        "dayNumber": 2,
+        "stateKey": "ADAMAWA",
+        "stateName": "Adamawa State",
+        "displayDate": "Wednesday, December 2, 2026",
+        "headline": "Adamawa Achieves 98% HIV Viral Suppression Rate on World AIDS Day & Reaffirms Inclusive Governance Record",
+        "psi": 8.3,
+        "intensity": "HIGH",
+        "momentum": "Advancing",
+        "impactMatrix": {
+          "headline": "Adamawa Achieves 98% HIV Viral Suppression Rate on World AIDS Day & Reaffirms Inclusive Governance Record",
+          "whatHappened": "ADSACA Executive Secretary Dr. Boniface Gundiri announced during the 2026 World AIDS Day commemoration in Yola that Adamawa achieved 98% HIV viral suppression (up from 93–94%) with uninterrupted service delivery despite implementing-partner transitions, while a detailed rejoinder defended Gov. Ahmadu Umaru Fintiri's inclusive multi-religious governance and appointment record.",
+          "whyItMatters": "Demonstrates near-universal HIV treatment efficacy and domestic health-system resilience alongside religious harmony."
+        },
+        "intent": "Sustaining 98% HIV viral suppression toward 2030 elimination goals while preserving inter-religious harmony."
+      },
+      {
+        "dayNumber": 2,
+        "stateKey": "FCT ABUJA",
+        "stateName": "FCT Abuja",
+        "displayDate": "Wednesday, December 2, 2026",
+        "headline": "FCT Minister Wike Reviews Completed & Ongoing Arterial Roads, Southern Parkway & Ring Road 1 Interchange Projects",
+        "psi": 8.2,
+        "intensity": "HIGH",
+        "momentum": "Advancing",
+        "impactMatrix": {
+          "headline": "FCT Minister Wike Reviews Completed & Ongoing Arterial Roads, Southern Parkway & Ring Road 1 Interchange Projects",
+          "whatHappened": "FCT Minister Ezenwo Nyesom Wike reviewed capital infrastructure delivery across Abuja—including Arterial Road CO1 (N5) in Life Camp, Southern Parkway (Bola Ahmed Tinubu Way) service carriageways, and the Inner Southern Expressway interchange across Ring Road 1—commending major contractors for on-schedule execution.",
+          "whyItMatters": "Accelerates metropolitan traffic decongestion and tangible urban infrastructure delivery across Abuja districts and satellite towns."
+        },
+        "intent": "Delivering on-schedule arterial road and interchange infrastructure across the Federal Capital Territory."
+      },
+      {
+        "dayNumber": 2,
+        "stateKey": "BAYELSA",
+        "stateName": "Bayelsa State",
+        "displayDate": "Wednesday, December 2, 2026",
+        "headline": "Gov. Diri Opens 15th Practical Nigerian Content Forum in Yenagoa, Urging Local Manufacturing & Tech Transfer Toward 70% Target",
+        "psi": 8.0,
+        "intensity": "HIGH",
+        "momentum": "Advancing",
+        "impactMatrix": {
+          "headline": "Gov. Diri Opens 15th Practical Nigerian Content Forum in Yenagoa, Urging Local Manufacturing & Tech Transfer Toward 70% Target",
+          "whatHappened": "Represented by Deputy Gov. Dr. Peter Akpe, Gov. Douye Diri declared open the 15th Practical Nigerian Content Forum in Yenagoa alongside Petroleum Ministers Heineken Lokpobiri and Ekperikpe Ekpo, challenging oil and gas operators to transition from 61% to 70% local content by 2027 through local equipment manufacturing, technology transfer, and graduate apprenticeships.",
+          "whyItMatters": "Aligns subnational industrial policy with federal energy reforms to capture value from a $50bn+ oil and gas investment pipeline."
+        },
+        "intent": "Deepening indigenous manufacturing, technology transfer, and youth technical skills in the oil and gas value chain."
+      },
+      {
+        "dayNumber": 2,
+        "stateKey": "KEBBI",
+        "stateName": "Kebbi State",
+        "displayDate": "Wednesday, December 2, 2026",
+        "headline": "Gov. Idris Flags Off Distribution of 20,700 School Chairs Across 21 LGAs & Prepares Free Dry-Season Fertiliser and Water Pumps",
+        "psi": 7.9,
+        "intensity": "HIGH",
+        "momentum": "Advancing",
+        "impactMatrix": {
+          "headline": "Gov. Idris Flags Off Distribution of 20,700 School Chairs Across 21 LGAs & Prepares Free Dry-Season Fertiliser and Water Pumps",
+          "whatHappened": "Gov. Nasir Idris flagged off the distribution of 20,700 school chairs to primary and secondary schools across all 21 LGAs in Birnin Kebbi and announced the rollout next week of free dry-season fertiliser and water pumps to farmers alongside rural electrification engagements.",
+          "whyItMatters": "Improves classroom learning environments statewide while equipping dry-season farmers for higher agricultural yields."
+        },
+        "intent": "Upgrading classroom seating across 21 LGAs and supporting dry-season agricultural productivity."
+      },
+      {
+        "dayNumber": 2,
+        "stateKey": "ABIA",
+        "stateName": "Abia State",
+        "displayDate": "Wednesday, December 2, 2026",
+        "headline": "Gov. Otti Declares Open 3rd Aba International Trade Fair & Partners with Belgium's Revive VZW and ABSUTH on Medical Outreach",
+        "psi": 7.8,
+        "intensity": "HIGH",
+        "momentum": "Accelerating",
+        "impactMatrix": {
+          "headline": "Gov. Otti Declares Open 3rd Aba International Trade Fair & Partners with Belgium's Revive VZW and ABSUTH on Medical Outreach",
+          "whatHappened": "Gov. Alex Otti declared open the third Aba International Trade Fair at Ogbonnaya Onu Polytechnic and toured locally manufactured goods and SME exhibits, while the Ministry of Health finalized preparations with Revive VZW (Belgium) and ABSUTH for an upcoming statewide medical outreach.",
+          "whyItMatters": "Stimulates indigenous manufacturing and SME market linkages in Aba while expanding specialized healthcare access through international partnership."
+        },
+        "intent": "Accelerating SME commercial growth in Aba and delivering collaborative specialist healthcare outreach."
+      },
+      {
+        "dayNumber": 2,
+        "stateKey": "LAGOS",
+        "stateName": "Lagos State",
+        "displayDate": "Wednesday, December 2, 2026",
+        "headline": "LASCOPA Launches Statewide Retail Crackdown on Hidden Prices & Counterfeits as HoS Reviews GL 12–16 Promotion Interviews",
+        "psi": 7.7,
+        "intensity": "HIGH",
+        "momentum": "Advancing",
+        "impactMatrix": {
+          "headline": "LASCOPA Launches Statewide Retail Crackdown on Hidden Prices & Counterfeits as HoS Reviews GL 12–16 Promotion Interviews",
+          "whatHappened": "LASCOPA CEO Afolabi Solebo announced a statewide compliance crackdown on supermarkets and retail outlets failing to display shelf prices or selling counterfeit products under the 2025 Consumer Protection Law, while Lagos Head of Service Bode Agoro inspected Y2026 promotion oral interviews for Grade Levels 12–16 civil servants at PSSDC Magodo.",
+          "whyItMatters": "Protects consumers from arbitrary festive pricing and counterfeit goods while upholding merit-based civil service career progression."
+        },
+        "intent": "Enforcing transparent retail pricing and consumer safety alongside meritocratic public service advancement."
+      },
+      {
+        "dayNumber": 2,
+        "stateKey": "KADUNA",
+        "stateName": "Kaduna State",
+        "displayDate": "Wednesday, December 2, 2026",
+        "headline": "Kaduna Begins Cheque Disbursement Under ₦360M Annual Group Life Sinking Fund for 140+ Families of Deceased Civil Servants",
+        "psi": 7.5,
+        "intensity": "HIGH",
+        "momentum": "Advancing",
+        "impactMatrix": {
+          "headline": "Kaduna Begins Cheque Disbursement Under ₦360M Annual Group Life Sinking Fund for 140+ Families of Deceased Civil Servants",
+          "whatHappened": "Kaduna Head of Service Mrs. Jummai C. Bako commenced cheque presentations to over 140 families of civil servants who died in active service under the Group Life Sinking Fund Scheme—backed by a ₦360 million annual seed fund co-financed 40% by the State and 60% by the 23 LGAs under the 2023 Social Security Law.",
+          "whyItMatters": "Eliminates prolonged benefit delays and provides structured financial relief to dependants of deceased public servants."
+        },
+        "intent": "Institutionalizing timely social security and death-benefit disbursements for civil servants' dependants."
+      },
+      {
+        "dayNumber": 2,
+        "stateKey": "EDO",
+        "stateName": "Edo State",
+        "displayDate": "Wednesday, December 2, 2026",
+        "headline": "Oil & Gas Ministry Engages Edo Refinery on Expansion to 16,000 BPSD & Usugbenu Industrial Park; First Lady's Office Sends Scout Nominee to Singapore",
+        "psi": 7.4,
+        "intensity": "HIGH",
+        "momentum": "Advancing",
+        "impactMatrix": {
+          "headline": "Oil & Gas Ministry Engages Edo Refinery on Expansion to 16,000 BPSD & Usugbenu Industrial Park; First Lady's Office Sends Scout Nominee to Singapore",
+          "whatHappened": "Oil and Gas Commissioner Hon. Andrew Momodu visited Edo Refinery and Petrochemicals in Ologbo—reviewing its approved expansion from 6,000 to 16,000 BPSD, CNG opportunities, and planned Esan Industrial Park in Usugbenu—while First Lady Office Coordinator Mrs. Edesili Okpebholo Anani hosted Edo Scout nominee Miss Angel Ogheneyoma Obukohwo ahead of the 5th World Scout Education Congress in Singapore.",
+          "whyItMatters": "Aligns modular refining expansion and CNG adoption with state industrial policy while promoting international youth representation."
+        },
+        "intent": "Supporting modular refinery expansion, CNG adoption, and global youth leadership representation."
+      },
+      {
+        "dayNumber": 2,
+        "stateKey": "AKWA IBOM",
+        "stateName": "Akwa Ibom State",
+        "displayDate": "Wednesday, December 2, 2026",
+        "headline": "Gov. Eno Inspects Ikot Ekpe Offot CNG Bus Terminal in Uyo & Orders Revised Dry-Season Delivery Timeline",
+        "psi": 7.1,
+        "intensity": "HIGH",
+        "momentum": "Advancing",
+        "impactMatrix": {
+          "headline": "Gov. Eno Inspects Ikot Ekpe Offot CNG Bus Terminal in Uyo & Orders Revised Dry-Season Delivery Timeline",
+          "whatHappened": "Gov. Umo Eno inspected the ongoing Compressed Natural Gas (CNG) Bus Terminal project at Ikot Ekpe Offot, Uyo, commending work quality while directing contractors to leverage the dry season and submit an accelerated completion timeline before Thursday.",
+          "whyItMatters": "Advances cleaner, cost-effective mass public transit infrastructure in Uyo under the ARISE Agenda."
+        },
+        "intent": "Expediting CNG mass transit terminal completion during the dry season."
+      },
+      {
+        "dayNumber": 2,
+        "stateKey": "JIGAWA",
+        "stateName": "Jigawa State",
+        "displayDate": "Wednesday, December 2, 2026",
+        "headline": "Gov. Namadi Launches Kukayasku–Mallam Abba–Katuka–Kwalandi Road & Maigatari Mini Stadium",
+        "psi": 6.9,
+        "intensity": "MODERATE",
+        "momentum": "Steady",
+        "impactMatrix": {
+          "headline": "Gov. Namadi Launches Kukayasku–Mallam Abba–Katuka–Kwalandi Road & Maigatari Mini Stadium",
+          "whatHappened": "Gov. Umar Namadi scheduled the commissioning of the state-developed Kukayasku–Mallam Abba–Katuka–Kwalandi road alongside the Maigatari Mini Stadium built by Federal Representative Hon. Nazif Sani ahead of a public accountability rally in Maigatari.",
+          "whyItMatters": "Combines state rural road delivery with constituency sports infrastructure in Maigatari."
+        },
+        "intent": "Delivering rural road connectivity and community youth sports facilities in Maigatari."
+      },
+      {
+        "dayNumber": 2,
+        "stateKey": "OSUN",
+        "stateName": "Osun State",
+        "displayDate": "Wednesday, December 2, 2026",
+        "headline": "Gov. Adeleke Confirms Elder Ayanleye Aina Remains Head of Service Pending Vetting of Successor",
+        "psi": 6.4,
+        "intensity": "MODERATE",
+        "momentum": "Steady",
+        "impactMatrix": {
+          "headline": "Gov. Adeleke Confirms Elder Ayanleye Aina Remains Head of Service Pending Vetting of Successor",
+          "whatHappened": "Gov. Ademola Adeleke clarified that Elder Ayanleye Aina remains substantive Head of Service until ongoing vetting for a successor is finalized, directing uninterrupted administrative cooperation across the state civil service.",
+          "whyItMatters": "Prevents bureaucratic uncertainty and ensures smooth continuity at the apex of Osun's civil service."
+        },
+        "intent": "Maintaining administrative clarity and civil service continuity during leadership transition vetting."
       }
 ],
   "globalCodeData_B2": {
