@@ -91,6 +91,45 @@ def get_blogger_service():
     return build("blogger", "v3", credentials=creds)
 
 
+def _is_transient_connection_error(err):
+    if isinstance(err, (BrokenPipeError, ConnectionResetError, ConnectionAbortedError, TimeoutError)):
+        return True
+    err_str = str(err).lower()
+    return any(
+        token in err_str
+        for token in (
+            "broken pipe",
+            "errno 32",
+            "connection reset",
+            "connection aborted",
+            "eof occurred",
+            "timed out",
+            "remote end closed connection",
+        )
+    )
+
+
+def _insert_blogger_post_with_retry(body, is_draft, title, max_attempts=3):
+    for attempt in range(1, max_attempts + 1):
+        try:
+            service = get_blogger_service()
+            return (
+                service.posts()
+                .insert(blogId=BLOG_ID, body=body, isDraft=is_draft)
+                .execute(num_retries=3)
+            )
+        except Exception as err:
+            if _is_transient_connection_error(err) and attempt < max_attempts:
+                backoff_sec = attempt * 5
+                print(
+                    f"[retry] Transient connection error publishing '{title}' "
+                    f"(attempt {attempt}/{max_attempts}): {err}. Reconnecting in {backoff_sec}s..."
+                )
+                time.sleep(backoff_sec)
+                continue
+            raise
+
+
 def _parse_iso_utc(iso_str):
     if not iso_str:
         return None
@@ -115,7 +154,7 @@ def get_live_post_state_for_utc_date(service, target_utc_date):
     already_live = set()
     latest_published_dt = None
     try:
-        res = service.posts().list(blogId=BLOG_ID, maxResults=12, fetchBodies=False).execute()
+        res = service.posts().list(blogId=BLOG_ID, maxResults=12, fetchBodies=False).execute(num_retries=3)
         for post in res.get("items", []):
             pub_raw = str(post.get("published", ""))
             if not pub_raw.startswith(target_utc_date):
@@ -596,14 +635,14 @@ def publish_across_repos(
     governors_registry = load_governors_registry(search_roots=repo_dirs)
     commissioners_registry = load_commissioners_registry(search_roots=repo_dirs)
     print(f"[registry] Loaded governors={len(governors_registry)} keys, commissioners={len(commissioners_registry)} keys")
-    service = get_blogger_service()
 
     # Check live blog posts so a vertical never double-publishes on the same UTC date
     # and retrieve the timestamp of the most recent live post today for dynamic interval pacing.
     vertical_daily_counts = {v: 0 for v in ALLOWED_VERTICALS}
     last_live_post_dt = None
     if not is_draft:
-        already_live, last_live_post_dt = get_live_post_state_for_utc_date(service, today_utc)
+        state_service = get_blogger_service()
+        already_live, last_live_post_dt = get_live_post_state_for_utc_date(state_service, today_utc)
         for v_key in already_live:
             vertical_daily_counts[v_key] = max_per_vertical_daily
             print(f"[guard] {VERTICAL_CONFIG[v_key]['label']} already published on {today_utc} UTC; locking slot.")
@@ -685,13 +724,7 @@ def publish_across_repos(
 
     # Phase 2: Sort globally across all repos:
     # 1) footballtally -> 2) policingintel -> 3) governancescore
-    unified_candidates.sort(
-        key=lambda c: (
-            VERTICAL_PUBLISH_ORDER.get(str(c["item"].get("vertical") or "").strip().lower(), 99),
-            -_parse_sort_num(_get_item_schedule_date(c["item"])),
-            c["list_index"],
-        )
-    )
+    unified_candidates.sort(key=_global_candidate_sort_key)
 
     print(
         "[plan] Ordered publication queue: "
@@ -760,7 +793,7 @@ def publish_across_repos(
         }
 
         try:
-            result = service.posts().insert(blogId=BLOG_ID, body=body, isDraft=is_draft).execute()
+            result = _insert_blogger_post_with_retry(body=body, is_draft=is_draft, title=title, max_attempts=3)
             post_url = result.get("url")
             published_now_dt = datetime.datetime.now(datetime.timezone.utc)
             published_now_iso = published_now_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
