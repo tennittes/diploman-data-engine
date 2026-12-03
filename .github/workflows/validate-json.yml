@@ -5,12 +5,19 @@ on:
     branches:
       - main
     paths:
-      - 'data/*.json'
-  pull_request:
-    branches:
-      - main
-    paths:
-      - 'data/*.json'
+      - "data/*.json"
+      - "*202*/master-data.json"
+    paths-ignore:
+      - "news-queue.json"
+      - "state/**"
+      - "dist/**"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: diploman-data-engine-main-write
+  cancel-in-progress: false
 
 jobs:
   validate-and-clean:
@@ -18,21 +25,22 @@ jobs:
 
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
-          node-version: '20'
+          node-version: "22"
 
       - name: Run Sanitizer & Schema Validator
         run: |
           node -e '
           const fs = require("fs");
-          const filePath = "./data/master-data.json";
+          const candidates = ["./data/master-data.json", "./dec2026/master-data.json"];
+          const filePath = candidates.find((p) => fs.existsSync(p));
 
-          if (!fs.existsSync(filePath)) {
-            console.error("Target file not found!");
+          if (!filePath) {
+            console.error("Target master-data.json not found in expected paths!");
             process.exit(1);
           }
 
@@ -42,7 +50,7 @@ jobs:
           let data;
           try {
             data = JSON.parse(content);
-          } catch(e) {
+          } catch (e) {
             console.error("JSON Parsing Error:", e.message);
             process.exit(1);
           }
@@ -56,12 +64,18 @@ jobs:
           }
 
           fs.writeFileSync(filePath, JSON.stringify(data, null, 2));
-          console.log("Successfully validated and stripped comments from master-data.json");
+          console.log(`Successfully validated and stripped comments from ${filePath}`);
           '
 
       - name: Commit & Push Clean JSON (If Modified)
         run: |
           git config --global user.name "github-actions[bot]"
-          git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/master-data.json
-          git diff --quiet && git diff --staged --quiet || (git commit -m "auto: strip comments and format master-data.json" && git push)
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --staged --quiet; then
+            echo "No changes in master-data.json to commit."
+          else
+            git commit -m "auto: strip comments and format master-data.json [skip ci]"
+            git pull --rebase --autostash
+            git push
+          fi
