@@ -1,23 +1,17 @@
-import os
-import json
-import glob
-import textwrap
-import subprocess
-import re
-import urllib.request
-import urllib.error
-import time
-import datetime
 import argparse
+import datetime
+import glob
+import json
+import os
+import re
+import subprocess
+import textwrap
+import time
+import urllib.error
+import urllib.request
+
 from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
-
-CLIENT_ID = os.environ.get("BLOGGER_CLIENT_ID")
-CLIENT_SECRET = os.environ.get("BLOGGER_CLIENT_SECRET")
-REFRESH_TOKEN = os.environ.get("BLOGGER_REFRESH_TOKEN")
-BLOG_ID = os.environ.get("BLOGGER_BLOG_ID")
-TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN")
-TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID")
 
 DIPLOMAN_TIMES_URL = "https://www.diplomantimes.com"
 
@@ -28,30 +22,39 @@ VERTICAL_HOMEPAGE_URLS = {
 }
 
 # Strict publication priority order:
-# 1. Football Tally (T+0m) -> 2. Policing Intel (T+30m) -> 3. Governance Score (T+60m)
+# 1. Football Tally (6am-8am WAT / 05:00-07:00 UTC)
+# 2. Policing Intel (12pm-2pm WAT / 11:00-13:00 UTC)
+# 3. Governance Score (4pm-6pm WAT / 15:00-17:00 UTC)
 VERTICAL_PUBLISH_ORDER = {
     "footballtally": 1,
     "policingintel": 2,
     "governancescore": 3,
 }
+
 VERTICAL_CONFIG = {
     "governancescore": {
         "label": "Governance Score",
         "default_alt": "Diploman Times Governance Score Telemetry",
         "aria_label": "Diploman Times Governance Policy Intelligence",
         "social_cta": "Read the full 37-jurisdiction brief:",
+        "window_wat": "06:00-08:00 WAT" if False else "16:00-18:00 WAT",
+        "window_utc": "15:00-17:00 UTC",
     },
     "policingintel": {
         "label": "Policing Intel",
         "default_alt": "Diploman Times Policing Intel Telemetry",
         "aria_label": "Diploman Times Policing Intelligence",
         "social_cta": "Read the full 37-jurisdiction brief:",
+        "window_wat": "12:00-14:00 WAT",
+        "window_utc": "11:00-13:00 UTC",
     },
     "footballtally": {
         "label": "Football Tally",
         "default_alt": "Diploman Times Football Tally Standings",
         "aria_label": "Diploman Times Football Tally Analytics",
         "social_cta": "Read the full multi-league telemetry brief:",
+        "window_wat": "06:00-08:00 WAT",
+        "window_utc": "05:00-07:00 UTC",
     },
 }
 
@@ -73,6 +76,10 @@ GOVERNOR_ALIASES = {
 }
 
 
+def _env(name):
+    return os.environ.get(name)
+
+
 def is_allowed_vertical(item):
     if not isinstance(item, dict):
         return False
@@ -82,10 +89,10 @@ def is_allowed_vertical(item):
 def get_blogger_service():
     creds = Credentials(
         token=None,
-        refresh_token=REFRESH_TOKEN,
+        refresh_token=_env("BLOGGER_REFRESH_TOKEN"),
         token_uri="https://oauth2.googleapis.com/token",
-        client_id=CLIENT_ID,
-        client_secret=CLIENT_SECRET,
+        client_id=_env("BLOGGER_CLIENT_ID"),
+        client_secret=_env("BLOGGER_CLIENT_SECRET"),
         scopes=["https://www.googleapis.com/auth/blogger"],
     )
     return build("blogger", "v3", credentials=creds)
@@ -110,12 +117,13 @@ def _is_transient_connection_error(err):
 
 
 def _insert_blogger_post_with_retry(body, is_draft, title, max_attempts=3):
+    blog_id = _env("BLOGGER_BLOG_ID")
     for attempt in range(1, max_attempts + 1):
         try:
             service = get_blogger_service()
             return (
                 service.posts()
-                .insert(blogId=BLOG_ID, body=body, isDraft=is_draft)
+                .insert(blogId=blog_id, body=body, isDraft=is_draft)
                 .execute(num_retries=3)
             )
         except Exception as err:
@@ -153,8 +161,9 @@ def get_live_post_state_for_utc_date(service, target_utc_date):
     """
     already_live = set()
     latest_published_dt = None
+    blog_id = _env("BLOGGER_BLOG_ID")
     try:
-        res = service.posts().list(blogId=BLOG_ID, maxResults=12, fetchBodies=False).execute(num_retries=3)
+        res = service.posts().list(blogId=blog_id, maxResults=12, fetchBodies=False).execute(num_retries=3)
         for post in res.get("items", []):
             pub_raw = str(post.get("published", ""))
             if not pub_raw.startswith(target_utc_date):
@@ -181,7 +190,7 @@ def optimize_blogger_images(html_content):
 
 
 def format_human_date(iso_date_str):
-    """Formats YYYY-MM-DD as 'Nov 24, 2026' without leading zero on day."""
+    """Formats YYYY-MM-DD as 'Dec 3, 2026' without leading zero on day."""
     try:
         dt = datetime.datetime.strptime(str(iso_date_str).strip()[:10], "%Y-%m-%d")
         return f"{dt.strftime('%b')} {dt.day}, {dt.year}"
@@ -320,8 +329,8 @@ def build_social_excerpt(item, share_url=None):
 
 def send_telegram_alert(text):
     """Posts the finalized social excerpt to the configured Telegram channel."""
-    token = str(TELEGRAM_BOT_TOKEN or "").strip()
-    chat_id = str(TELEGRAM_CHAT_ID or "").strip()
+    token = str(_env("TELEGRAM_BOT_TOKEN") or "").strip()
+    chat_id = str(_env("TELEGRAM_CHAT_ID") or "").strip()
     if not token or not chat_id:
         print("[telegram] Skipped: TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID not configured.")
         return False
@@ -509,7 +518,7 @@ def _get_item_schedule_date(item):
     return ""
 
 
-def _is_item_due(item, today_utc):
+def _is_item_due(item, today_utc, now_utc=None, respect_publish_after=False):
     if not is_allowed_vertical(item) or item.get("published", False):
         return False
     sched_date = _get_item_schedule_date(item)
@@ -518,12 +527,16 @@ def _is_item_due(item, today_utc):
     status = str(item.get("status") or "").strip().lower()
     if status == "scheduled_future" and not sched_date:
         return False
+    if respect_publish_after and now_utc is not None:
+        publish_after_dt = _parse_iso_utc(item.get("publish_after_utc"))
+        if publish_after_dt and now_utc < publish_after_dt:
+            return False
     return True
 
 
-def find_queue_file_in_repo(repo_dir, override_folder=None, today_utc=None):
+def find_queue_file_in_repo(repo_dir, override_folder=None, today_utc=None, now_utc=None, respect_publish_after=False):
     """Locates the active news-queue.json inside a given repository directory."""
-    now = datetime.datetime.now(datetime.timezone.utc)
+    now = now_utc or datetime.datetime.now(datetime.timezone.utc)
     today_str = today_utc or now.strftime("%Y-%m-%d")
     month_key = now.strftime("%b").lower()
     current_month_folder = override_folder or f"{month_key}{now.year}"
@@ -535,7 +548,10 @@ def find_queue_file_in_repo(repo_dir, override_folder=None, today_utc=None):
             with open(path, "r", encoding="utf-8") as f:
                 content = json.load(f)
                 items = content.get("newsReports", []) if isinstance(content, dict) else content
-                return any(_is_item_due(item, today_str) for item in items)
+                return any(
+                    _is_item_due(item, today_str, now_utc=now, respect_publish_after=respect_publish_after)
+                    for item in items
+                )
         except Exception:
             return False
 
@@ -558,8 +574,9 @@ def find_queue_file_in_repo(repo_dir, override_folder=None, today_utc=None):
 
 def save_and_push_repo_queue(repo_dir, queue_file_path, data):
     """Writes updated news-queue.json immediately and pushes back to its Git repository."""
+    payload = data if isinstance(data, dict) else {"newsReports": data}
     with open(queue_file_path, "w", encoding="utf-8") as f:
-        json.dump(data, f, indent=2)
+        json.dump(payload, f, indent=2)
     print(f"Updated queue state in {queue_file_path}")
     try:
         rel_path = os.path.relpath(queue_file_path, repo_dir)
@@ -621,7 +638,8 @@ def publish_across_repos(
     vertical="all",
     is_draft=False,
     max_per_vertical_daily=1,
-    stagger_minutes=30,
+    stagger_minutes=0,
+    respect_publish_after=False,
 ):
     requested_vertical = str(vertical or "all").strip().lower()
     if requested_vertical != "all" and requested_vertical not in ALLOWED_VERTICALS:
@@ -636,8 +654,6 @@ def publish_across_repos(
     commissioners_registry = load_commissioners_registry(search_roots=repo_dirs)
     print(f"[registry] Loaded governors={len(governors_registry)} keys, commissioners={len(commissioners_registry)} keys")
 
-    # Check live blog posts so a vertical never double-publishes on the same UTC date
-    # and retrieve the timestamp of the most recent live post today for dynamic interval pacing.
     vertical_daily_counts = {v: 0 for v in ALLOWED_VERTICALS}
     last_live_post_dt = None
     if not is_draft:
@@ -649,7 +665,6 @@ def publish_across_repos(
         if last_live_post_dt:
             print(f"[stagger] Most recent live post today was at {last_live_post_dt.isoformat()}.")
 
-    # Phase 1: Collect all due candidates across every repository into one unified pool
     repo_contexts = {}
     unified_candidates = []
 
@@ -658,7 +673,13 @@ def publish_across_repos(
             print(f"Skipping missing repo directory: {repo_dir}")
             continue
 
-        queue_path = find_queue_file_in_repo(repo_dir, override_folder=target_folder, today_utc=today_utc)
+        queue_path = find_queue_file_in_repo(
+            repo_dir,
+            override_folder=target_folder,
+            today_utc=today_utc,
+            now_utc=now_utc,
+            respect_publish_after=respect_publish_after,
+        )
         if not queue_path:
             print(f"No news-queue.json found in {repo_dir}")
             continue
@@ -682,7 +703,6 @@ def publish_across_repos(
             "repo_dir": repo_dir,
             "queue_path": queue_path,
             "data": data,
-            "modified": False,
         }
 
         for entry in items:
@@ -694,17 +714,23 @@ def publish_across_repos(
         for idx, entry in enumerate(items):
             if not is_allowed_vertical(entry) or entry.get("published", False):
                 continue
-            if not _is_item_due(entry, today_utc):
-                held_future_count += 1
-                sched_date = _get_item_schedule_date(entry) or "unspecified"
-                print(
-                    f"[hold] Holding preloaded {entry.get('vertical')} brief '{entry.get('title')}' "
-                    f"(scheduled for {sched_date} UTC; current UTC date is {today_utc})."
-                )
-                continue
-
             v_key = str(entry.get("vertical", "")).strip().lower()
             if requested_vertical != "all" and v_key != requested_vertical:
+                continue
+
+            if not _is_item_due(
+                entry,
+                today_utc,
+                now_utc=now_utc,
+                respect_publish_after=respect_publish_after,
+            ):
+                held_future_count += 1
+                sched_date = _get_item_schedule_date(entry) or "unspecified"
+                publish_after_str = entry.get("publish_after_utc") or "none"
+                print(
+                    f"[hold] Holding {entry.get('vertical')} brief '{entry.get('title')}' "
+                    f"(run_date={sched_date} UTC, publish_after_utc={publish_after_str}, now={now_utc.strftime('%Y-%m-%dT%H:%M:%SZ')})."
+                )
                 continue
 
             unified_candidates.append(
@@ -716,14 +742,12 @@ def publish_across_repos(
             )
 
         if held_future_count:
-            print(f"[queue] {held_future_count} future-dated brief(s) held in {queue_path} for > {today_utc} UTC.")
+            print(f"[queue] {held_future_count} brief(s) held in {queue_path}.")
 
     if not unified_candidates:
-        print(f"[queue] No due unpublished items found across checked repos for <= {today_utc} UTC.")
+        print(f"[queue] No due unpublished items found across checked repos for {today_utc} UTC.")
         return
 
-    # Phase 2: Sort globally across all repos:
-    # 1) footballtally -> 2) policingintel -> 3) governancescore
     unified_candidates.sort(key=_global_candidate_sort_key)
 
     print(
@@ -734,7 +758,6 @@ def publish_across_repos(
         )
     )
 
-    # Phase 3: Publish sequentially with dynamic 30-minute spacing and immediate per-repo commit/push
     total_published = 0
     cap_logged_verticals = set()
     stagger_seconds = max(0, int(stagger_minutes) * 60)
@@ -750,7 +773,6 @@ def publish_across_repos(
         v_key = str(item.get("vertical", "")).strip().lower()
         v_cfg = VERTICAL_CONFIG[v_key]
 
-        # Enforce strict 1-post-per-vertical-per-UTC-day cap
         if vertical_daily_counts[v_key] >= max_per_vertical_daily:
             if is_draft:
                 if v_key not in cap_logged_verticals:
@@ -765,7 +787,6 @@ def publish_across_repos(
             print(f"[guard] Skipped excess {v_cfg['label']} queued item for {today_utc} UTC: '{item.get('title')}'")
             continue
 
-        # Dynamic 30-minute stagger enforcement (works both in one batch run and across separate manual commits)
         if not is_draft and stagger_seconds > 0 and last_live_post_dt is not None:
             current_dt = datetime.datetime.now(datetime.timezone.utc)
             elapsed = (current_dt - last_live_post_dt).total_seconds()
@@ -821,7 +842,6 @@ def publish_across_repos(
             if not is_draft:
                 send_telegram_alert(item["social_excerpt"])
 
-            # Push queue state immediately after each vertical publishes so parallel runs stay synced
             save_and_push_repo_queue(repo_dir, ctx["queue_path"], ctx["data"])
 
         except Exception as post_err:
@@ -850,7 +870,7 @@ if __name__ == "__main__":
     )
     parser.add_argument("--publish-all", action="store_true", help="Publish every pending item across all queues")
     parser.add_argument("--limit", type=int, default=3, help="Max total posts per run across all 3 verticals (default: 3)")
-    parser.add_argument("--month-folder", type=str, default=None, help="Optional month folder override (e.g. nov2026)")
+    parser.add_argument("--month-folder", type=str, default=None, help="Optional month folder override (e.g. dec2026)")
     parser.add_argument(
         "--vertical",
         type=str,
@@ -861,8 +881,13 @@ if __name__ == "__main__":
     parser.add_argument(
         "--stagger-minutes",
         type=int,
-        default=30,
-        help="Minimum minutes between consecutive live posts across verticals (default: 30)",
+        default=0,
+        help="Minimum minutes between consecutive live posts across verticals (default: 0)",
+    )
+    parser.add_argument(
+        "--respect-publish-after",
+        action="store_true",
+        help="Hold items until current UTC time >= publish_after_utc",
     )
     parser.add_argument("--draft", action="store_true", help="Create posts as Blogger drafts instead of live posts")
 
@@ -875,4 +900,5 @@ if __name__ == "__main__":
         vertical=args.vertical,
         is_draft=args.draft,
         stagger_minutes=args.stagger_minutes,
+        respect_publish_after=args.respect_publish_after,
     )
