@@ -37,7 +37,7 @@ VERTICAL_CONFIG = {
         "default_alt": "Diploman Times Governance Score Telemetry",
         "aria_label": "Diploman Times Governance Policy Intelligence",
         "social_cta": "Read the full 37-jurisdiction brief:",
-        "window_wat": "06:00-08:00 WAT" if False else "16:00-18:00 WAT",
+        "window_wat": "16:00-18:00 WAT",
         "window_utc": "15:00-17:00 UTC",
     },
     "policingintel": {
@@ -327,8 +327,8 @@ def build_social_excerpt(item, share_url=None):
     return "\n\n".join(parts)
 
 
-def send_telegram_alert(text):
-    """Posts the finalized social excerpt to the configured Telegram channel."""
+def send_telegram_alert(text, max_attempts=4):
+    """Posts the finalized social excerpt to the configured Telegram channel with retries."""
     token = str(_env("TELEGRAM_BOT_TOKEN") or "").strip()
     chat_id = str(_env("TELEGRAM_CHAT_ID") or "").strip()
     if not token or not chat_id:
@@ -347,28 +347,58 @@ def send_telegram_alert(text):
         }
     ).encode("utf-8")
 
-    req = urllib.request.Request(
-        api_url,
-        data=payload,
-        headers={"Content-Type": "application/json"},
-        method="POST",
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=10) as resp:
-            body = json.loads(resp.read().decode("utf-8"))
-            if body.get("ok"):
-                msg_id = body.get("result", {}).get("message_id")
-                print(f"[telegram] Posted excerpt to {chat_id} (message_id={msg_id})")
-                return True
-            print(f"[telegram] API returned non-ok response: {body}")
+    headers = {
+        "Content-Type": "application/json",
+        "User-Agent": "DiplomanTimes-Publisher/1.0",
+    }
+
+    for attempt in range(1, max_attempts + 1):
+        req = urllib.request.Request(
+            api_url,
+            data=payload,
+            headers=headers,
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                body = json.loads(resp.read().decode("utf-8"))
+                if body.get("ok"):
+                    msg_id = body.get("result", {}).get("message_id")
+                    print(f"[telegram] Posted excerpt to {chat_id} (message_id={msg_id})")
+                    return True
+                print(f"[telegram] API returned non-ok response: {body}")
+                return False
+        except urllib.error.HTTPError as e:
+            err_body = e.read().decode("utf-8", errors="replace")
+            if e.code == 429 and attempt < max_attempts:
+                retry_after = 5
+                try:
+                    err_json = json.loads(err_body)
+                    retry_after = max(1, int(err_json.get("parameters", {}).get("retry_after", 5)))
+                except Exception:
+                    pass
+                print(
+                    f"[telegram] HTTP 429 rate limit on attempt {attempt}/{max_attempts}; "
+                    f"retrying in {retry_after}s..."
+                )
+                time.sleep(retry_after)
+                continue
+            print(f"[telegram] HTTP {e.code} error: {err_body}")
             return False
-    except urllib.error.HTTPError as e:
-        err_body = e.read().decode("utf-8", errors="replace")
-        print(f"[telegram] HTTP {e.code} error: {err_body}")
-        return False
-    except Exception as e:
-        print(f"[telegram] Warning: Failed to send Telegram alert: {e}")
-        return False
+        except Exception as e:
+            is_transient = _is_transient_connection_error(e) or isinstance(e, urllib.error.URLError)
+            if is_transient and attempt < max_attempts:
+                backoff_sec = 2 ** (attempt - 1)
+                print(
+                    f"[telegram] Transient error sending alert (attempt {attempt}/{max_attempts}): {e}. "
+                    f"Retrying in {backoff_sec}s..."
+                )
+                time.sleep(backoff_sec)
+                continue
+            print(f"[telegram] Warning: Failed to send Telegram alert: {e}")
+            return False
+
+    return False
 
 
 def build_news_report_html(item, governors_registry=None, commissioners_registry=None):
