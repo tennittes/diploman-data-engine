@@ -6,14 +6,21 @@ on:
       - "nov2026/master-data.json"
       - "*/master-data.json"
       - "data/*-matches.json"
+    paths-ignore:
+      - "news-queue.json"
+      - "state/**"
   schedule:
-    - cron: "0 1 * * *" # 01:00 UTC daily
+    - cron: "0 15 * * *" # 15:00 UTC daily (16:00 WAT / 4:00 PM WAT window start)
   workflow_dispatch:
     inputs:
       run_date_utc:
         description: "Optional UTC date override (YYYY-MM-DD); defaults to payload or today UTC"
         required: false
         default: ""
+
+concurrency:
+  group: governance-angle-select
+  cancel-in-progress: false
 
 permissions:
   contents: write
