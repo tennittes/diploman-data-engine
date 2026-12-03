@@ -2,7 +2,7 @@ name: Publish Single Daily Brief — Governance Score (4pm-6pm WAT)
 
 on:
   schedule:
-    - cron: "0 16 * * *" # 16:00 UTC = 05:00 PM WAT (inside 16:00-18:00 WAT window)
+    - cron: "0 16 * * *" # 16:00 UTC = 17:00 WAT (inside 16:00-18:00 WAT window)
   workflow_dispatch:
     inputs:
       draft:
@@ -51,17 +51,17 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
-          EXTRA_ARGS=""
+          ARGS=(
+            --repo-dirs central
+            --vertical governancescore
+            --limit 1
+            --stagger-minutes 0
+          )
           if [ "${{ inputs.draft }}" = "true" ]; then
-            EXTRA_ARGS="$EXTRA_ARGS --draft"
+            ARGS+=(--draft)
           fi
           if [ "${{ inputs.respect_publish_after }}" = "true" ]; then
-            EXTRA_ARGS="$EXTRA_ARGS --respect-publish-after"
+            ARGS+=(--respect-publish-after)
           fi
 
-          python central/scripts/publish_diploman_times.py \
-            --repo-dirs central \
-            --vertical governancescore \
-            --limit 1 \
-            --stagger-minutes 0 \
-            $EXTRA_ARGS
+          python central/scripts/publish_diploman_times.py "${ARGS[@]}"
