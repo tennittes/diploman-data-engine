@@ -1,0 +1,73 @@
+name: Publish Single Daily Brief — Football Tally (6am-8am WAT)
+
+on:
+  schedule:
+    - cron: "0 6 * * *" # 06:00 UTC = 07:00 AM WAT (inside 06:00-08:00 WAT window)
+  workflow_dispatch:
+    inputs:
+      draft:
+        description: "Publish as Blogger draft instead of live post"
+        type: boolean
+        required: false
+        default: false
+      respect_publish_after:
+        description: "Enforce publish_after_utc timestamp gate"
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: diploman-pub-footballtally
+  cancel-in-progress: false
+
+jobs:
+  publish-footballtally:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout central publisher repository
+        uses: actions/checkout@v5
+        with:
+          path: central
+
+      - name: Checkout football tally queue repository
+        uses: actions/checkout@v5
+        with:
+          repository: tennittes/diploman-football-tally
+          path: repos/football
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install publisher dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install google-api-python-client google-auth
+
+      - name: Publish single Football Tally brief
+        env:
+          BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
+          BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
+          BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+          BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          EXTRA_ARGS=""
+          if [ "${{ inputs.draft }}" = "true" ]; then
+            EXTRA_ARGS="$EXTRA_ARGS --draft"
+          fi
+          if [ "${{ inputs.respect_publish_after }}" = "true" ]; then
+            EXTRA_ARGS="$EXTRA_ARGS --respect-publish-after"
+          fi
+
+          python central/scripts/publish_diploman_times.py \
+            --repo-dirs central repos/football \
+            --vertical footballtally \
+            --limit 1 \
+            --stagger-minutes 0 \
+            $EXTRA_ARGS
