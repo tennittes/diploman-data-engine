@@ -2,6 +2,50 @@
   "newsReports": [
     {
       "type": "scored_brief",
+      "id": "scored-gov-2026-12-04",
+      "run_date_utc": "2026-12-04",
+      "status": "queued",
+      "published": false,
+      "publish_after_utc": "2026-12-04T16:00:00.000Z",
+      "publish_window_utc": "15:00-17:00 UTC",
+      "publish_window_wat": "16:00-18:00 WAT",
+      "prepared_at_utc": "2026-12-04T10:21:40.619Z",
+      "queued_at_utc": "2026-12-04T10:21:40.619Z",
+      "target_url": "https://www.diplomantimes.com",
+      "vertical": "governancescore",
+      "state": "Enugu",
+      "source_domain": "https://governancescore.diplomantimes.com/",
+      "angle_id": "23",
+      "angle_name": "friday_weekly_rollover_anchor",
+      "angle_family": "temporal_rollover_trajectory",
+      "opening_class": "rollover_first",
+      "headline_skeleton": "Weekly Governance Rollover: [State] Closes Window at [Score] PSI as [State B] Leads Stability",
+      "lede_rule": "Sentence 1 summarizes the 7-day window close or Friday rollover headline result; Sentence 2 highlights the top performer and key metric divergence.",
+      "title": "Weekly Governance Rollover: Enugu Closes Window at 9.3 PSI as Enugu Leads Stability",
+      "summary": "Friday weekly rollover confirms Enugu at 9.3 PSI across the 37 jurisdictions.",
+      "social_excerpt": "Weekly Governance Rollover: Enugu Closes Window at 9.3 PSI as Enugu Leads Stability\n\nFriday weekly rollover confirms Enugu at 9.3 PSI across the 37 jurisdictions.\n\nRead the full 37-jurisdiction brief: https://www.diplomantimes.com",
+      "labels": [
+        "News Report",
+        "Diploman Times",
+        "Governance Score",
+        "Enugu",
+        "Angle 23"
+      ],
+      "featured_image": {
+        "src": "",
+        "alt": "Enugu Governance Score Telemetry",
+        "target_url": "https://www.diplomantimes.com"
+      },
+      "lead_narrative": "Closing the Friday weekly rollover window on 2026-12-04, Enugu finishes atop the 37-jurisdiction Policy Signal Index standings at 9.3 PSI, while Enugu anchors stability at 2.2 SIS.",
+      "story_body": [
+        "Leading Policy Signal Index positions across the 37 jurisdictions on 2026-12-04 stand at 1. Enugu (9.3 PSI, +0.1), 2. Kwara (9.0 PSI, 0), and 3. Sokoto (8.9 PSI, 0). Enugu holds a 0.3-point margin over Kwara in the primary ranking.",
+        "On the State Instability Score side, notable readings include Enugu (2.2 SIS, +2.2), Kwara (2.2 SIS, 0), and Sokoto (2.2 SIS, 0), highlighting jurisdictions where secondary risk or instability indicators behave differently from top PSI totals.",
+        "Lower-ranked jurisdictions on the PSI board include Yobe (6.0 PSI, 0), Taraba (6.0 PSI, 0), and Osun (6.0 PSI, 0), illustrating the spread between frontrunners and trailing states as of 2026-12-04.",
+        "Regional distribution across geopolitical zones spans SE (5), NC (7), NW (7), SW (6), SS (6), NE (6), capturing broad subnational comparisons without relying on single-location snapshots."
+      ]
+    },
+    {
+      "type": "scored_brief",
       "id": "scored-gov-2026-12-03",
       "run_date_utc": "2026-12-03",
       "status": "published",
