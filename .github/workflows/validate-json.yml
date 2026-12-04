@@ -7,10 +7,6 @@ on:
     paths:
       - "data/*.json"
       - "*202*/master-data.json"
-    paths-ignore:
-      - "news-queue.json"
-      - "state/**"
-      - "dist/**"
 
 permissions:
   contents: write
@@ -33,6 +29,7 @@ jobs:
           node-version: "22"
 
       - name: Run Sanitizer & Schema Validator
+        id: validate_meta
         run: |
           node -e '
           const fs = require("fs");
@@ -64,14 +61,18 @@ jobs:
           }
 
           fs.writeFileSync(filePath, JSON.stringify(data, null, 2));
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, `target_file=${filePath}\n`);
           console.log(`Successfully validated and stripped comments from ${filePath}`);
           '
 
       - name: Commit & Push Clean JSON (If Modified)
         run: |
+          TARGET_FILE="${{ steps.validate_meta.outputs.target_file }}"
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
+          if [ -n "$TARGET_FILE" ] && [ -f "$TARGET_FILE" ]; then
+            git add "$TARGET_FILE"
+          fi
           if git diff --staged --quiet; then
             echo "No changes in master-data.json to commit."
           else
