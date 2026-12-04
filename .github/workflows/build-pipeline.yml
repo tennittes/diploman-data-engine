@@ -5,8 +5,6 @@ on:
     paths:
       - '*202*/master-data.json'
       - 'build-pipeline.js'
-    paths-ignore:
-      - 'dist/**'
   workflow_dispatch:
 
 permissions:
