@@ -7,6 +7,7 @@ on:
     paths:
       - "data/*.json"
       - "*202*/master-data.json"
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -22,61 +23,157 @@ jobs:
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v5
+        with:
+          fetch-depth: 2
 
       - name: Setup Node.js
         uses: actions/setup-node@v5
         with:
           node-version: "22"
 
-      - name: Run Sanitizer & Schema Validator
+      - name: Run Dynamic Sanitizer & Schema Validator
         id: validate_meta
         run: |
           node -e '
           const fs = require("fs");
-          const candidates = ["./data/master-data.json", "./dec2026/master-data.json"];
-          const filePath = candidates.find((p) => fs.existsSync(p));
+          const path = require("path");
+          const { execSync } = require("child_process");
 
-          if (!filePath) {
-            console.error("Target master-data.json not found in expected paths!");
-            process.exit(1);
+          const MONTH_ORDER = {
+            jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6,
+            jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12
+          };
+
+          function sortMonthFolders(a, b) {
+            const ma = a.match(/^([a-z]{3})(\d{4})$/i);
+            const mb = b.match(/^([a-z]{3})(\d{4})$/i);
+            if (!ma || !mb) return a.localeCompare(b);
+            const ya = Number(ma[2]), yb = Number(mb[2]);
+            if (ya !== yb) return yb - ya;
+            return (MONTH_ORDER[mb[1].toLowerCase()] || 0) - (MONTH_ORDER[ma[1].toLowerCase()] || 0);
           }
 
-          let content = fs.readFileSync(filePath, "utf8");
-          content = content.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^\\:])\/\/.*/g, "$1");
+          function findFallbackFiles() {
+            const found = [];
+            if (fs.existsSync("./data/master-data.json")) {
+              found.push("./data/master-data.json");
+            }
+            const monthDirs = fs.readdirSync(".")
+              .filter((d) => /^[a-z]{3}\d{4}$/i.test(d) && fs.existsSync(path.join(d, "master-data.json")))
+              .sort(sortMonthFolders);
+            if (monthDirs.length > 0) {
+              found.push("./" + path.posix.join(monthDirs[0], "master-data.json"));
+            }
+            if (found.length === 0 && fs.existsSync("./data")) {
+              const dataFiles = fs.readdirSync("./data")
+                .filter((f) => f.endsWith(".json"))
+                .map((f) => "./data/" + f);
+              found.push(...dataFiles);
+            }
+            return found;
+          }
 
-          let data;
+          let targetFiles = [];
           try {
-            data = JSON.parse(content);
-          } catch (e) {
-            console.error("JSON Parsing Error:", e.message);
+            const diffOut = execSync("git diff --name-only HEAD~1 HEAD", { encoding: "utf8" });
+            targetFiles = diffOut
+              .split(/\r?\n/)
+              .map((s) => s.trim())
+              .filter((f) => f && (/^data\/[^/]+\.json$/.test(f) || /^[^/]*202[^/]*\/master-data\.json$/.test(f)))
+              .map((f) => "./" + f.replace(/^\.\//, ""))
+              .filter((f) => fs.existsSync(f));
+          } catch (_) {
+            targetFiles = [];
+          }
+
+          if (targetFiles.length === 0) {
+            targetFiles = findFallbackFiles();
+          }
+
+          if (targetFiles.length === 0) {
+            console.error("No target JSON data files found to validate!");
             process.exit(1);
           }
 
-          const required = ["lastUpdated", "activeMonth", "globalCodeData_B1", "globalCodeData_B2", "globalCodeData_B3"];
-          for (const key of required) {
-            if (!(key in data)) {
-              console.error(`Missing root key: ${key}`);
+          const modifiedFiles = [];
+
+          for (const filePath of targetFiles) {
+            const raw = fs.readFileSync(filePath, "utf8");
+            const stripped = raw
+              .replace(/\/\*[\s\S]*?\*\//g, "")
+              .replace(/(^|[^\\:])\/\/.*/g, "$1");
+
+            let data;
+            try {
+              data = JSON.parse(stripped);
+            } catch (e) {
+              console.error(`JSON Parsing Error in ${filePath}:`, e.message);
               process.exit(1);
+            }
+
+            if (Array.isArray(data)) {
+              // Football Tally match feeds (e.g., data/pl-matches.json)
+              console.log(`Validated array JSON (${data.length} records): ${filePath}`);
+            } else if (data && typeof data === "object") {
+              if ("globalCodeData_B4" in data) {
+                // Policing Intel schema
+                if (!("activeMonth" in data)) {
+                  console.error(`Missing root key "activeMonth" in Policing Intel file: ${filePath}`);
+                  process.exit(1);
+                }
+                if (!Array.isArray(data.globalCodeData_B4)) {
+                  console.error(`"globalCodeData_B4" must be an array in: ${filePath}`);
+                  process.exit(1);
+                }
+                console.log(`Validated Policing Intel B4 schema (${data.globalCodeData_B4.length} rows): ${filePath}`);
+              } else if ("globalCodeData_B1" in data || "globalCodeData_B2" in data || "globalCodeData_B3" in data) {
+                // Governance Score schema
+                const govRequired = ["activeMonth", "globalCodeData_B1", "globalCodeData_B2", "globalCodeData_B3"];
+                for (const key of govRequired) {
+                  if (!(key in data)) {
+                    console.error(`Missing root key "${key}" in Governance Score file: ${filePath}`);
+                    process.exit(1);
+                  }
+                }
+                console.log(`Validated Governance Score B1-B3 schema: ${filePath}`);
+              } else if ("leagues" in data || "standings" in data) {
+                // Football Tally aggregated object schema
+                console.log(`Validated Football Tally standings schema: ${filePath}`);
+              } else {
+                console.error(`Unrecognized master JSON schema in ${filePath}. Expected B1-B3, B4, or Football Tally structure.`);
+                process.exit(1);
+              }
+            } else {
+              console.error(`Invalid top-level JSON type in ${filePath}`);
+              process.exit(1);
+            }
+
+            const formatted = JSON.stringify(data, null, 2) + "\n";
+            if (formatted !== raw) {
+              fs.writeFileSync(filePath, formatted, "utf8");
+              modifiedFiles.push(filePath);
             }
           }
 
-          fs.writeFileSync(filePath, JSON.stringify(data, null, 2));
-          fs.appendFileSync(process.env.GITHUB_OUTPUT, `target_file=${filePath}\n`);
-          console.log(`Successfully validated and stripped comments from ${filePath}`);
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, `target_files=${modifiedFiles.join(" ")}\n`);
           '
 
       - name: Commit & Push Clean JSON (If Modified)
         run: |
-          TARGET_FILE="${{ steps.validate_meta.outputs.target_file }}"
+          TARGET_FILES="${{ steps.validate_meta.outputs.target_files }}"
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ -n "$TARGET_FILE" ] && [ -f "$TARGET_FILE" ]; then
-            git add "$TARGET_FILE"
+          if [ -n "$TARGET_FILES" ]; then
+            for f in $TARGET_FILES; do
+              if [ -f "$f" ]; then
+                git add "$f"
+              fi
+            done
           fi
           if git diff --staged --quiet; then
-            echo "No changes in master-data.json to commit."
+            echo "No changes in JSON files to commit."
           else
-            git commit -m "auto: strip comments and format master-data.json [skip ci]"
+            git commit -m "auto: strip comments and format master JSON [skip ci]"
             git pull --rebase --autostash
             git push
           fi
