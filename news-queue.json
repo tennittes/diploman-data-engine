@@ -9,8 +9,8 @@
       "weekend_carryover_from_friday": true,
       "has_new_match_outcomes": false,
       "is_quiet_weekday_rotation": false,
-      "status": "queued",
-      "published": false,
+      "status": "published",
+      "published": true,
       "publish_after_utc": "2026-12-06T16:00:00.000Z",
       "publish_window_utc": "15:00-17:00 UTC",
       "publish_window_wat": "16:00-18:00 WAT",
@@ -28,7 +28,7 @@
       "lede_rule": "Sentence 1 evaluates secondary risk, accountability, or lower-table pressure across the week's baseline; Sentence 2 names the contrasting outlier entities.",
       "title": "Weekly Synthesis: Delivery & Stability Gaps Around Enugu (2.2 SIS)",
       "summary": "Weekly synthesis reviews secondary indicator pressure in Enugu (2.2 SIS) and Enugu (2.2).",
-      "social_excerpt": "Weekly Synthesis: Delivery & Stability Gaps Around Enugu (2.2 SIS)\n\nWeekly synthesis reviews secondary indicator pressure in Enugu (2.2 SIS) and Enugu (2.2).\n\nRead the full 37-jurisdiction brief: https://www.diplomantimes.com",
+      "social_excerpt": "Weekly Synthesis: Delivery & Stability Gaps Around Enugu (2.2 SIS)\n\nWeekly synthesis reviews secondary indicator pressure in Enugu (2.2 SIS) and Enugu (2.2).\n\nRead the full 37-jurisdiction brief: https://www.diplomantimes.com/2026/12/weekly-synthesis-delivery-stability.html",
       "labels": [
         "News Report",
         "Diploman Times",
@@ -47,7 +47,13 @@
         "On the State Instability Score side, notable readings include Enugu (2.2 SIS, +2.2), Kwara (2.2 SIS, 0), and Sokoto (2.2 SIS, 0), highlighting jurisdictions where secondary risk or instability indicators behave differently from top PSI totals.",
         "Lower-ranked jurisdictions on the PSI board include Yobe (6.0 PSI, 0), Taraba (6.0 PSI, 0), and Osun (6.0 PSI, 0), illustrating the spread between frontrunners and trailing states as of 2026-12-04.",
         "Regional distribution across geopolitical zones spans SE (5), NC (7), NW (7), SW (6), SS (6), NE (6), capturing broad subnational comparisons without relying on single-location snapshots."
-      ]
+      ],
+      "published_utc_date": "2026-12-06",
+      "published_at_utc": "2026-12-06T16:58:02Z",
+      "blogger_draft": false,
+      "blogger_post_id": "3513943637805694358",
+      "url": "https://www.diplomantimes.com/2026/12/weekly-synthesis-delivery-stability.html",
+      "permalink": "https://www.diplomantimes.com/2026/12/weekly-synthesis-delivery-stability.html"
     },
     {
       "type": "scored_brief",
