@@ -274,7 +274,7 @@ const GLYPHS_5X7 = {
   "k": ["10000", "10000", "10010", "10100", "11100", "10010", "10001"],
   "l": ["01100", "00100", "00100", "00100", "00100", "00100", "01110"],
   "m": ["00000", "00000", "11010", "10101", "10101", "10001", "10001"],
-  "n": ["00000", "00000", "11110", "10001", "10001", "10001", "10001"],
+  "n": ["00000", "00000", "11110", "10001", "10001", "10001", "11110"],
   "o": ["00000", "00000", "01110", "10001", "10001", "10001", "01110"],
   "p": ["00000", "00000", "11110", "10001", "10001", "11110", "10000"],
   "q": ["00000", "00000", "01111", "10001", "10001", "01111", "00001"],
@@ -1164,6 +1164,457 @@ function buildFootballDraft(selection, metrics, dateStr, repoRoot, assetTagDate)
   };
 }
 
+function buildGovernanceDraft(selection, metrics, dateStr) {
+  const primaryKey = "PSI";
+  const secondaryKey = "SIS";
+  const metricLabel = "Policy Signal Index";
+  const secLabel = "State Instability Score";
+  const verticalTag = "Governance Score";
+
+  const angleId = String(selection.selected_angle_id || "01").padStart(2, "0");
+  const topEntity = metrics.top_primary_entity || "Lagos";
+  const topScore = metrics.top_primary_score ?? 0;
+  const maxPos = formatDelta(metrics.maxPositiveDelta);
+  const maxNeg = formatDelta(metrics.maxNegativeDelta);
+
+  const leaders = metrics.leaders || {};
+  const primaryTop3 = Array.isArray(leaders.primary_top3) ? leaders.primary_top3 : [];
+  const secondaryTop = Array.isArray(leaders.secondary_top3) ? leaders.secondary_top3 : [];
+
+  const jurisdictions = Array.isArray(metrics.jurisdictions) ? metrics.jurisdictions : [];
+  const trailing = jurisdictions.slice(-3).reverse();
+
+  const sortedByPosDelta = jurisdictions
+    .slice()
+    .sort((a, b) => Number(b[`${primaryKey}_delta`] ?? 0) - Number(a[`${primaryKey}_delta`] ?? 0));
+  const sortedByNegDelta = jurisdictions
+    .slice()
+    .sort((a, b) => Number(a[`${primaryKey}_delta`] ?? 0) - Number(b[`${primaryKey}_delta`] ?? 0));
+  const sortedBySecondary = jurisdictions
+    .slice()
+    .sort((a, b) => Number(b[secondaryKey] ?? 0) - Number(a[secondaryKey] ?? 0));
+  const sortedByLowestSecondary = jurisdictions
+    .slice()
+    .sort((a, b) => Number(a[secondaryKey] ?? 0) - Number(b[secondaryKey] ?? 0));
+
+  const getSecondaryVal = (item) =>
+    Number(item && (item[secondaryKey] ?? item.score) != null ? (item[secondaryKey] ?? item.score) : 0);
+
+  const pickDistinct = (candidates, excludedNames = [], opts = {}) => {
+    const blocked = new Set(
+      (Array.isArray(excludedNames) ? excludedNames : [excludedNames]).filter(Boolean)
+    );
+    const minDiff = Number(opts.minSecondaryDiff || 0);
+    const refVal = opts.referenceSecondaryVal;
+
+    if (minDiff > 0 && Number.isFinite(Number(refVal))) {
+      const diverging = candidates.find((c) => {
+        if (!c || !c.entity || blocked.has(c.entity)) return false;
+        return Math.abs(getSecondaryVal(c) - Number(refVal)) >= minDiff;
+      });
+      if (diverging) return diverging;
+    }
+
+    return candidates.find((c) => c && c.entity && !blocked.has(c.entity)) || null;
+  };
+
+  const runnerUp =
+    primaryTop3[1] ||
+    pickDistinct(sortedByPosDelta, [topEntity]) || {
+      entity: "Abuja",
+      score: topScore,
+      delta: 0
+    };
+  const thirdPlace =
+    primaryTop3[2] ||
+    pickDistinct(sortedByPosDelta, [topEntity, runnerUp.entity]) ||
+    runnerUp;
+  const leadMover = sortedByPosDelta[0] || {
+    entity: topEntity,
+    [primaryKey]: topScore,
+    [`${primaryKey}_delta`]: maxPos
+  };
+  const secondMover = pickDistinct(sortedByPosDelta, [leadMover.entity]) || runnerUp;
+  const dropper = sortedByNegDelta[0] || {
+    entity: trailing[0] ? trailing[0].entity : topEntity,
+    [primaryKey]: topScore,
+    [`${primaryKey}_delta`]: maxNeg
+  };
+  const flatStates = jurisdictions.filter((j) => Number(j[`${primaryKey}_delta`] ?? 0) === 0);
+
+  const secWatchLeader = secondaryTop[0] || sortedBySecondary[0] || {
+    entity: topEntity,
+    score: 0,
+    [secondaryKey]: 0,
+    delta: 0
+  };
+  const secWatchPeer =
+    secondaryTop.find((r) => r && r.entity && r.entity !== secWatchLeader.entity) ||
+    pickDistinct(sortedBySecondary, [secWatchLeader.entity]) ||
+    null;
+
+  const secLeaderVal = getSecondaryVal(secWatchLeader);
+  const lowSecEntity =
+    pickDistinct(sortedByLowestSecondary, [secWatchLeader.entity], {
+      referenceSecondaryVal: secLeaderVal,
+      minSecondaryDiff: 0.5
+    }) ||
+    pickDistinct(sortedByLowestSecondary, [secWatchLeader.entity]) || {
+      entity: topEntity,
+      [secondaryKey]: 0,
+      [primaryKey]: topScore
+    };
+
+  const tailOne = trailing[0] || { entity: "Yobe", [primaryKey]: 0, [`${primaryKey}_delta`]: 0 };
+  const tailTwo = trailing.find((r) => r && r.entity && r.entity !== tailOne.entity) || tailOne;
+  const tailThree =
+    trailing.find(
+      (r) => r && r.entity && r.entity !== tailOne.entity && r.entity !== tailTwo.entity
+    ) || tailTwo;
+
+  const zoneStats = {};
+  for (const r of jurisdictions) {
+    const z = r.zone || "NC";
+    if (!zoneStats[z]) zoneStats[z] = { zone: z, sum: 0, count: 0, leader: r };
+    zoneStats[z].sum += Number(r[primaryKey] ?? 0);
+    zoneStats[z].count += 1;
+    if (Number(r[primaryKey] ?? 0) > Number(zoneStats[z].leader[primaryKey] ?? -999)) {
+      zoneStats[z].leader = r;
+    }
+  }
+  const topZoneObj = Object.values(zoneStats).sort(
+    (a, b) => b.sum / Math.max(1, b.count) - a.sum / Math.max(1, a.count)
+  )[0] || { zone: "SW", sum: topScore, count: 1, leader: { entity: topEntity } };
+
+  const moverDelta = formatDelta(leadMover[`${primaryKey}_delta`]);
+  const moverScore = leadMover[primaryKey] ?? topScore;
+  const dropDelta = formatDelta(dropper[`${primaryKey}_delta`]);
+  const dropScore = dropper[primaryKey] ?? topScore;
+  const secScore = secWatchLeader.score ?? secWatchLeader[secondaryKey] ?? 0;
+  const lowSecScore = lowSecEntity[secondaryKey] ?? lowSecEntity.score ?? 0;
+
+  const topScoreFmt = formatNum(topScore, 1);
+  const runnerUpScoreFmt = formatNum(runnerUp.score ?? topScore, 1);
+  const thirdPlaceScoreFmt = formatNum(thirdPlace.score ?? topScore, 1);
+  const moverScoreFmt = formatNum(moverScore, 1);
+  const dropScoreFmt = formatNum(dropScore, 1);
+  const secScoreFmt = formatNum(secScore, 1);
+  const lowSecScoreFmt = formatNum(lowSecScore, 1);
+  const tailOneScoreFmt = formatNum(tailOne[primaryKey] ?? 0, 1);
+  const tailTwoScoreFmt = formatNum(tailTwo[primaryKey] ?? 0, 1);
+  const tailThreeScoreFmt = formatNum(tailThree[primaryKey] ?? 0, 1);
+
+  const top3Margin = formatNum(Math.max(0, Number(topScore) - Number(thirdPlace.score ?? topScore)), 1);
+  const runnerUpMargin = formatNum(Math.max(0, Number(topScore) - Number(runnerUp.score ?? topScore)), 1);
+
+  const featuredState = ["01", "12", "17", "19", "25"].includes(angleId)
+    ? leadMover.entity
+    : ["02"].includes(angleId)
+    ? dropper.entity
+    : ["03", "06", "08", "18", "20", "30"].includes(angleId)
+    ? secWatchLeader.entity
+    : ["07", "09"].includes(angleId)
+    ? lowSecEntity.entity
+    : ["04", "15"].includes(angleId)
+    ? runnerUp.entity
+    : ["05"].includes(angleId)
+    ? thirdPlace.entity
+    : ["14"].includes(angleId)
+    ? tailOne.entity
+    : topEntity;
+
+  let title;
+  let summary;
+  let leadNarrative;
+
+  switch (angleId) {
+    case "01": {
+      title = `${leadMover.entity} Posts ${moverDelta} Policy Surge to ${moverScoreFmt} PSI as ${topEntity} Holds Overall Lead`;
+      summary = `${leadMover.entity} posted the sharpest PSI gain (${moverDelta}) while ${topEntity} held first place at ${topScoreFmt} PSI.`;
+      leadNarrative = `${leadMover.entity} logged the sharpest single-day PSI surge at ${moverDelta} to reach ${moverScoreFmt} PSI on ${dateStr}, while ${topEntity} maintained the overall ${metricLabel} lead at ${topScoreFmt} PSI. Daily movements across the 37 jurisdictions spanned ${maxNeg} to ${maxPos}.`;
+      break;
+    }
+    case "02": {
+      title = `${dropper.entity} Slips ${dropDelta} to ${dropScoreFmt} PSI Below Policy Baseline`;
+      summary = `${dropper.entity} recorded a ${dropDelta} PSI pullback while ${topEntity} retained first place on ${topScoreFmt} PSI.`;
+      leadNarrative = `${dropper.entity} recorded the steepest PSI contraction at ${dropDelta} to sit at ${dropScoreFmt} PSI on ${dateStr}, contrasting with frontrunner ${topEntity} at ${topScoreFmt} PSI. Federation-wide daily shifts ranged between ${maxNeg} and ${maxPos}.`;
+      break;
+    }
+    case "03": {
+      const f1 = flatStates[0] ? flatStates[0].entity : tailOne.entity;
+      const f2 = flatStates.find((s) => s && s.entity && s.entity !== f1)?.entity || tailTwo.entity;
+      const f3 =
+        flatStates.find((s) => s && s.entity && s.entity !== f1 && s.entity !== f2)?.entity ||
+        tailThree.entity;
+      title = `Policy Output Holds Flat at +0.0 Across ${f1}, ${f2}, and ${f3}`;
+      summary = `Zero-delta persistence marked key states on ${dateStr} even as ${leadMover.entity} moved ${moverDelta} PSI.`;
+      leadNarrative = `Policy readings held unchanged at +0.0 PSI across ${f1}, ${f2}, and ${f3} on ${dateStr}, contrasting with active upward movement in ${leadMover.entity} (${moverDelta} PSI) behind leader ${topEntity} (${topScoreFmt} PSI).`;
+      break;
+    }
+    case "04": {
+      title = `${runnerUp.entity} Moderates to ${runnerUpScoreFmt} PSI Behind Pace-Setter ${topEntity} (${topScoreFmt} PSI)`;
+      summary = `${runnerUp.entity} holds second place at ${runnerUpScoreFmt} PSI behind ${topEntity} (${topScoreFmt} PSI).`;
+      leadNarrative = `${runnerUp.entity} settled at ${runnerUpScoreFmt} PSI in second place across the 37 jurisdictions on ${dateStr}, trailing leader ${topEntity} (${topScoreFmt} PSI) as federation-wide daily deltas ranged from ${maxNeg} to ${maxPos}.`;
+      break;
+    }
+    case "05": {
+      title = `Incremental Gains Lift ${thirdPlace.entity} to ${thirdPlaceScoreFmt} PSI in Subnational Top Three`;
+      summary = `${thirdPlace.entity} anchors the PSI podium at ${thirdPlaceScoreFmt} alongside ${topEntity} and ${runnerUp.entity}.`;
+      leadNarrative = `Sustained session-over-session consistency keeps ${thirdPlace.entity} inside the national ${metricLabel} top three at ${thirdPlaceScoreFmt} PSI on ${dateStr}, behind ${topEntity} (${topScoreFmt} PSI) and ${runnerUp.entity} (${runnerUpScoreFmt} PSI).`;
+      break;
+    }
+    case "06": {
+      const elevatedSec = Number(secScore) >= 4.0;
+      title = elevatedSec
+        ? `${topEntity} Pairs ${topScoreFmt} PSI Lead With Elevated ${secScoreFmt} SIS Friction in ${secWatchLeader.entity}`
+        : `${topEntity} Leads on ${topScoreFmt} PSI While ${secWatchLeader.entity} Tops SIS Board at ${secScoreFmt}`;
+      summary = `${topEntity} leads PSI (${topScoreFmt}) while ${secWatchLeader.entity} tops SIS readings (${secScoreFmt}).`;
+      leadNarrative = `Divergence between primary execution and secondary pressure defines the 37-jurisdiction board on ${dateStr}: ${topEntity} leads ${metricLabel} at ${topScoreFmt} PSI, while ${secWatchLeader.entity} registers the highest ${secLabel} reading at ${secScoreFmt} SIS.`;
+      break;
+    }
+    case "07": {
+      const peerNote =
+        topEntity && topEntity !== lowSecEntity.entity
+          ? ` behind PSI leader ${topEntity} (${topScoreFmt} PSI)`
+          : "";
+      title = `Low ${lowSecScoreFmt} SIS Reading Contrasts With PSI Profile in ${lowSecEntity.entity}`;
+      summary = `${lowSecEntity.entity} records a ${lowSecScoreFmt} SIS reading alongside ${lowSecEntity.PSI != null ? formatNum(lowSecEntity.PSI, 1) : topScoreFmt} PSI.`;
+      leadNarrative = `A ${lowSecScoreFmt} SIS reading in ${lowSecEntity.entity} contrasts with its primary PSI standing on ${dateStr}, illustrating how ${secLabel} values vary across jurisdictions${peerNote}.`;
+      break;
+    }
+    case "08": {
+      title = `Executive Policy Output Lifts ${leadMover.entity} (${moverDelta} PSI) Against ${secWatchLeader.entity} SIS Watch`;
+      summary = `${leadMover.entity} gained ${moverDelta} PSI while ${secWatchLeader.entity} led SIS watch readings (${secScoreFmt}).`;
+      leadNarrative = `Primary ${metricLabel} gains in ${leadMover.entity} (${moverDelta} to ${moverScoreFmt} PSI) run alongside ${secLabel} readings in ${secWatchLeader.entity} (${secScoreFmt} SIS) on ${dateStr}, highlighting uneven movement across primary and secondary indicators.`;
+      break;
+    }
+    case "09": {
+      title = `Stability Profile Places ${lowSecEntity.entity} at ${lowSecScoreFmt} SIS Across Federation`;
+      summary = `${lowSecEntity.entity} records ${lowSecScoreFmt} SIS while ${topEntity} leads PSI (${topScoreFmt}).`;
+      leadNarrative = `${lowSecEntity.entity} registers ${lowSecScoreFmt} SIS on ${dateStr}, while ${topEntity} paces the primary ${metricLabel} table at ${topScoreFmt} PSI.`;
+      break;
+    }
+    case "10": {
+      title = `${topEntity} Commands Top Tier on Policy Output (${topScoreFmt} PSI) Across 37 Jurisdictions`;
+      summary = `${topEntity} holds the federation-wide PSI lead at ${topScoreFmt} ahead of ${runnerUp.entity} (${runnerUpScoreFmt}).`;
+      leadNarrative = `${topEntity} commands the top tier across the 37 jurisdictions at ${topScoreFmt} PSI on ${dateStr}, outpacing runner-up ${runnerUp.entity} (${runnerUpScoreFmt} PSI) and third-placed ${thirdPlace.entity} (${thirdPlaceScoreFmt} PSI).`;
+      break;
+    }
+    case "11": {
+      title = `${topZoneObj.zone} States Drive Subnational Policy Gains Behind ${topZoneObj.leader.entity}`;
+      summary = `${topZoneObj.zone} leads geopolitical zone averages while ${topEntity} holds first place at ${topScoreFmt} PSI.`;
+      leadNarrative = `Geopolitical zone aggregation on ${dateStr} puts ${topZoneObj.zone} at the forefront of subnational ${metricLabel} telemetry, anchored by ${topZoneObj.leader.entity} alongside national frontrunner ${topEntity} (${topScoreFmt} PSI).`;
+      break;
+    }
+    case "12": {
+      title = `Subnational Momentum Lifts ${leadMover.entity} (${moverDelta}) and ${secondMover.entity} Policy Scores`;
+      summary = `${leadMover.entity} (${moverDelta}) and ${secondMover.entity} led upward PSI movement on ${dateStr}.`;
+      leadNarrative = `Coordinated upward movement across tracked jurisdictions lifted ${leadMover.entity} (${moverDelta} to ${moverScoreFmt} PSI) and ${secondMover.entity} on ${dateStr}, reinforcing the upper tier behind ${topEntity} (${topScoreFmt} PSI).`;
+      break;
+    }
+    case "13": {
+      title = `Top-Three Policy Margin Narrows to ${top3Margin} Points Behind ${topEntity} at ${topScoreFmt} PSI`;
+      summary = `Only ${top3Margin} PSI points separate ${topEntity}, ${runnerUp.entity}, and ${thirdPlace.entity} at the summit.`;
+      leadNarrative = `A ${top3Margin}-point spread separates the top three jurisdictions on the ${metricLabel} board as of ${dateStr}, with ${topEntity} (${topScoreFmt} PSI) narrowly ahead of ${runnerUp.entity} (${runnerUpScoreFmt} PSI) and ${thirdPlace.entity} (${thirdPlaceScoreFmt} PSI).`;
+      break;
+    }
+    case "14": {
+      title = `${tailOne.entity}, ${tailTwo.entity}, and ${tailThree.entity} Trail Subnational Policy Median on PSI Board`;
+      summary = `${tailOne.entity} (${tailOneScoreFmt} PSI) leads the trailing tier while ${topEntity} holds ${topScoreFmt} PSI.`;
+      leadNarrative = `Trailing jurisdictions ${tailOne.entity} (${tailOneScoreFmt} PSI), ${tailTwo.entity} (${tailTwoScoreFmt} PSI), and ${tailThree.entity} (${tailThreeScoreFmt} PSI) sit at the foot of the 37-jurisdiction board on ${dateStr}, contrasting with leader ${topEntity} at ${topScoreFmt} PSI.`;
+      break;
+    }
+    case "15": {
+      title = `${runnerUp.entity} Consolidates Subnational Top Tier at ${runnerUpScoreFmt} PSI Behind ${topEntity}`;
+      summary = `${runnerUp.entity} holds second place at ${runnerUpScoreFmt} PSI behind ${topEntity} (${topScoreFmt} PSI).`;
+      leadNarrative = `Sustained performance keeps ${runnerUp.entity} firmly inside the top tier at ${runnerUpScoreFmt} PSI on ${dateStr}, trailing frontrunner ${topEntity} (${topScoreFmt} PSI) by ${runnerUpMargin} points.`;
+      break;
+    }
+    case "16": {
+      title = `${topEntity} Anchors Subnational Capital & Policy Execution at ${topScoreFmt} PSI`;
+      summary = `${topEntity} maintains its PSI lead at ${topScoreFmt} while ${leadMover.entity} gains ${moverDelta}.`;
+      leadNarrative = `Resource and operational execution keep ${topEntity} at the summit of the ${metricLabel} standings on ${topScoreFmt} PSI as of ${dateStr}, while ${leadMover.entity} posts the day's strongest upward gain at ${moverDelta} PSI.`;
+      break;
+    }
+    case "17": {
+      title = `Executive Policy Shift Moves ${leadMover.entity} by ${moverDelta} to ${moverScoreFmt} PSI`;
+      summary = `${leadMover.entity} shifted ${moverDelta} PSI to ${moverScoreFmt} as ${topEntity} held ${topScoreFmt} PSI.`;
+      leadNarrative = `Tactical and administrative adjustments coincided with a ${moverDelta} PSI shift in ${leadMover.entity} (now ${moverScoreFmt} PSI) on ${dateStr}, while ${topEntity} retained first place nationwide at ${topScoreFmt} PSI.`;
+      break;
+    }
+    case "18": {
+      title = `Governance Compliance & Audit Benchmarks Keep ${topEntity} Ahead at ${topScoreFmt} PSI`;
+      summary = `${topEntity} (${topScoreFmt} PSI) and ${secWatchLeader.entity} (${secScoreFmt} SIS) anchor compliance telemetry on ${dateStr}.`;
+      leadNarrative = `Institutional accountability and throughput benchmarks across the 37 jurisdictions on ${dateStr} place ${topEntity} first on ${topScoreFmt} PSI, while ${secWatchLeader.entity} registers ${secScoreFmt} SIS on the secondary watch index.`;
+      break;
+    }
+    case "19": {
+      title = `Execution Milestones Lift ${leadMover.entity} by ${moverDelta} to ${moverScoreFmt} PSI`;
+      summary = `${leadMover.entity} gained ${moverDelta} PSI on concrete execution milestones behind leader ${topEntity} (${topScoreFmt}).`;
+      leadNarrative = `Concrete field and administrative execution lifted ${leadMover.entity} by ${moverDelta} to ${moverScoreFmt} PSI on ${dateStr}, while ${topEntity} remained atop the federation table at ${topScoreFmt} PSI.`;
+      break;
+    }
+    case "20": {
+      title = `Secondary Readings Place ${secWatchLeader.entity} at ${secScoreFmt} SIS as ${topEntity} Leads PSI`;
+      summary = `${secWatchLeader.entity} leads SIS readings (${secScoreFmt}) while ${topEntity} tops PSI (${topScoreFmt}).`;
+      leadNarrative = `Secondary watch readings place ${secWatchLeader.entity} at the top of the ${secLabel} list at ${secScoreFmt} SIS on ${dateStr}, while ${topEntity} maintains the overall ${metricLabel} lead at ${topScoreFmt} PSI.`;
+      break;
+    }
+    case "21": {
+      title = `${topEntity} Rolling Policy Trajectory Holds ${topScoreFmt} PSI Ahead of Weekly Rollover`;
+      summary = `${topEntity} sustains its rolling PSI lead at ${topScoreFmt} ahead of ${runnerUp.entity} (${runnerUpScoreFmt}).`;
+      leadNarrative = `Progressive rolling telemetry across the 37 jurisdictions on ${dateStr} keeps ${topEntity} ahead at ${topScoreFmt} PSI, maintaining momentum over ${runnerUp.entity} (${runnerUpScoreFmt} PSI).`;
+      break;
+    }
+    case "22": {
+      title = `Midweek Policy Filings Reshape Subnational Rankings Ahead of Friday Rollover`;
+      summary = `Midweek PSI shifts span ${maxNeg} to ${maxPos} behind leader ${topEntity} (${topScoreFmt} PSI).`;
+      leadNarrative = `Midweek telemetry across all 37 jurisdictions on ${dateStr} records PSI deltas ranging from ${maxNeg} to ${maxPos}, with ${leadMover.entity} (${moverDelta}) posting the sharpest gain behind ${topEntity} (${topScoreFmt} PSI).`;
+      break;
+    }
+    case "23": {
+      title = `Weekly Governance Rollover: ${topEntity} Closes Window at ${topScoreFmt} PSI Across 37 Jurisdictions`;
+      summary = `Friday weekly rollover confirms ${topEntity} at ${topScoreFmt} PSI across the 37 jurisdictions.`;
+      leadNarrative = `Closing the Friday weekly rollover window on ${dateStr}, ${topEntity} finishes atop the 37-jurisdiction ${metricLabel} standings at ${topScoreFmt} PSI, while ${lowSecEntity.entity} registers ${lowSecScoreFmt} SIS.`;
+      break;
+    }
+    case "24": {
+      title = `${topEntity} Extends Subnational Policy Lead at ${topScoreFmt} PSI Over ${runnerUp.entity}`;
+      summary = `${topEntity} defends first place on ${topScoreFmt} PSI ahead of ${runnerUp.entity} (${runnerUpScoreFmt} PSI).`;
+      leadNarrative = `${topEntity} extends its hold on first place across the 37 jurisdictions at ${topScoreFmt} PSI on ${dateStr}, keeping runner-up ${runnerUp.entity} (${runnerUpScoreFmt} PSI) and ${thirdPlace.entity} (${thirdPlaceScoreFmt} PSI) behind.`;
+      break;
+    }
+    case "25": {
+      title = `Cumulative Subnational Telemetry: ${leadMover.entity} Leads ${moverDelta} PSI Gains Behind ${topEntity}`;
+      summary = `${leadMover.entity} leads ${moverDelta} PSI gains while ${topEntity} holds ${topScoreFmt} PSI.`;
+      leadNarrative = `Cumulative subnational telemetry across the 37 jurisdictions as of ${dateStr} highlights ${leadMover.entity} (${moverDelta} PSI) for net upward movement while ${topEntity} anchors the overall ${metricLabel} table at ${topScoreFmt} PSI.`;
+      break;
+    }
+    case "26": {
+      title = `Weekend Deep-Dive: ${topEntity} (${topScoreFmt} PSI) vs. ${secWatchLeader.entity} (${secScoreFmt} SIS) Split`;
+      summary = `Weekend structural review contrasts ${topEntity} (${topScoreFmt} PSI) with ${secWatchLeader.entity} (${secScoreFmt} SIS) on ${dateStr} data.`;
+      leadNarrative = `Examining structural patterns from the ${dateStr} dataset over the weekend, ${topEntity} holds ${topScoreFmt} PSI while ${secWatchLeader.entity} registers ${secScoreFmt} SIS, highlighting where high-output jurisdictions diverge from secondary indicators.`;
+      break;
+    }
+    case "27": {
+      title = `Weekend Deep-Dive: Lower-Tier & High-Friction States Around ${dropper.entity} (${dropScoreFmt} PSI)`;
+      summary = `Weekend deep-dive reviews trailing and high-watch jurisdictions anchored by ${dropper.entity} (${dropScoreFmt} PSI).`;
+      leadNarrative = `A weekend structural look at the ${dateStr} dataset focuses on trailing and watch-list pressure around ${dropper.entity} (${dropScoreFmt} PSI) and ${tailOne.entity} (${tailOneScoreFmt} PSI), compared against ${topEntity} (${topScoreFmt} PSI).`;
+      break;
+    }
+    case "28": {
+      title = `Weekend Deep-Dive: Zonal & Tier Concentration Behind ${topEntity} (${topScoreFmt} PSI)`;
+      summary = `Weekend structural audit compares ${topZoneObj.zone} and upper-tier leaders behind ${topEntity} (${topScoreFmt} PSI).`;
+      leadNarrative = `Weekend structural analysis of the ${dateStr} snapshot compares upper-tier concentration behind ${topEntity} (${topScoreFmt} PSI) and ${runnerUp.entity} (${runnerUpScoreFmt} PSI) against ${topZoneObj.zone} zonal performance.`;
+      break;
+    }
+    case "29": {
+      title = `Weekly Synthesis: ${topEntity} (${topScoreFmt} PSI) Leads 37-Jurisdiction Governance Board`;
+      summary = `Weekly synthesis summarizes ${topEntity} (${topScoreFmt} PSI) and key movers from the ${dateStr} baseline.`;
+      leadNarrative = `Synthesizing the ${dateStr} baseline across all 37 jurisdictions, ${topEntity} leads on ${topScoreFmt} PSI while ${leadMover.entity} (${moverDelta}) and ${runnerUp.entity} (${runnerUpScoreFmt}) shape upper-tier movement.`;
+      break;
+    }
+    case "30": {
+      const peer =
+        secWatchPeer && secWatchPeer.entity && secWatchPeer.entity !== secWatchLeader.entity
+          ? secWatchPeer
+          : null;
+      const peerFmt = peer ? formatNum(peer.score ?? peer.SIS ?? 0, 1) : null;
+      const frontrunnerNote =
+        topEntity && topEntity !== secWatchLeader.entity && topEntity !== (peer && peer.entity)
+          ? `, alongside PSI leader ${topEntity} (${topScoreFmt} PSI)`
+          : "";
+
+      title = `Weekly Synthesis: Delivery & Stability Gaps Around ${secWatchLeader.entity} (${secScoreFmt} SIS)`;
+      summary = peer
+        ? `Weekly synthesis reviews secondary indicator pressure in ${secWatchLeader.entity} (${secScoreFmt} SIS) and ${peer.entity} (${peerFmt} SIS).`
+        : `Weekly synthesis reviews secondary indicator pressure in ${secWatchLeader.entity} (${secScoreFmt} SIS).`;
+      leadNarrative = peer
+        ? `Weekly accountability review of the ${dateStr} baseline contrasts ${secWatchLeader.entity} (${secScoreFmt} SIS) against ${peer.entity} (${peerFmt} SIS)${frontrunnerNote}.`
+        : `Weekly accountability review of the ${dateStr} baseline examines ${secWatchLeader.entity} (${secScoreFmt} SIS)${frontrunnerNote}.`;
+      break;
+    }
+    case "31":
+    default: {
+      title = `Pre-Monday Benchmark: ${topEntity} (${topScoreFmt} PSI) Sets Threshold Across 37 Jurisdictions`;
+      summary = `Pre-Monday benchmark sets ${topEntity} (${topScoreFmt} PSI) and ${thirdPlace.entity} (${thirdPlaceScoreFmt}) ahead of new week data.`;
+      leadNarrative = `Setting the benchmark ahead of fresh weekday data from the ${dateStr} baseline, ${topEntity} stands at ${topScoreFmt} PSI ahead of ${runnerUp.entity} (${runnerUpScoreFmt}) and ${thirdPlace.entity} (${thirdPlaceScoreFmt}).`;
+      break;
+    }
+  }
+
+  const top3Text = primaryTop3.length
+    ? formatList(
+        primaryTop3,
+        (r, idx) => `${idx + 1}. ${r.entity} (${formatNum(r.score, 1)} PSI, ${formatDelta(r.delta)})`
+      )
+    : `${topEntity} (${topScoreFmt} PSI)`;
+
+  const p1 =
+    `Leading ${metricLabel} positions across the 37 jurisdictions on ${dateStr} stand at ${top3Text}. ` +
+    (runnerUp && runnerUp.entity !== topEntity
+      ? `${topEntity} holds a ${runnerUpMargin}-point margin over ${runnerUp.entity} in the primary ranking.`
+      : `Daily PSI readings reflect comparative performance across state administrations.`);
+
+  const secText = secondaryTop.length
+    ? formatList(
+        secondaryTop,
+        (r) => `${r.entity} (${formatNum(r.score, 1)} SIS, ${formatDelta(r.delta)})`
+      )
+    : "";
+
+  const p2 = secText
+    ? `On the ${secLabel} side, notable readings include ${secText}, ` +
+      `highlighting jurisdictions where secondary risk or instability indicators behave differently from top PSI totals.`
+    : `Secondary SIS readings across the 37 jurisdictions continue to be tracked alongside PSI movement.`;
+
+  const trailingText = trailing.length
+    ? formatList(
+        trailing,
+        (r) => `${r.entity} (${formatNum(r.PSI, 1)} PSI, ${formatDelta(r.PSI_delta)})`
+      )
+    : "";
+
+  const p3 = trailingText
+    ? `Lower-ranked jurisdictions on the PSI board include ${trailingText}, ` +
+      `illustrating the spread between frontrunners and trailing states as of ${dateStr}.`
+    : `Rankings across all 37 jurisdictions remain updated for ${dateStr}.`;
+
+  const activeZones = jurisdictions.reduce((acc, r) => {
+    const z = r.zone || "NC";
+    acc[z] = (acc[z] || 0) + 1;
+    return acc;
+  }, {});
+
+  const zoneSummary = Object.entries(activeZones)
+    .map(([z, count]) => `${z} (${count})`)
+    .join(", ");
+
+  const p4 = zoneSummary
+    ? `Regional distribution across geopolitical zones spans ${zoneSummary}, capturing broad subnational comparisons without relying on single-location snapshots.`
+    : `Subnational comparisons span all 37 jurisdictions nationwide.`;
+
+  return {
+    state: featuredState,
+    title,
+    summary,
+    leadNarrative,
+    storyBody: [p1, p2, p3, p4],
+    labels: [
+      "News Report",
+      "Diploman Times",
+      verticalTag,
+      featuredState,
+      `Angle ${angleId}`
+    ],
+    featuredImage: {
+      src: "",
+      alt: `${featuredState} ${verticalTag} Telemetry`,
+      target_url: DIPLOMAN_TIMES_URL
+    }
+  };
+}
+
 function buildJurisdictionDraft(vertical, selection, metrics, dateStr) {
   const isPolicing = vertical === "policingintel";
   const primaryKey = isPolicing ? "SPS" : "PSI";
@@ -1735,6 +2186,9 @@ function buildStoryDraft(vertical, selection, metrics, repoRoot, assetTagDate) {
 
   if (vertical === "footballtally") {
     return buildFootballDraft(selection, metrics, effectiveDateStr, repoRoot, assetTagDate);
+  }
+  if (vertical === "governancescore") {
+    return buildGovernanceDraft(selection, metrics, effectiveDateStr);
   }
   return buildJurisdictionDraft(vertical, selection, metrics, effectiveDateStr);
 }
