@@ -43,8 +43,10 @@ const LEAGUE_FILE_MAP = [
   { code: "SA", name: "Serie A", file: "sa-matches.json" }
 ];
 
+const MONTH_NAMES = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+
 function loadJson(filePath, fallback) {
-  if (!fs.existsSync(filePath)) return fallback;
+  if (!filePath || !fs.existsSync(filePath)) return fallback;
   return JSON.parse(fs.readFileSync(filePath, "utf8"));
 }
 
@@ -60,6 +62,51 @@ function toNum(val, fallback = 0) {
 
 function round2(n) {
   return Math.round(n * 100) / 100;
+}
+
+function parseUtcDate(dateStr) {
+  const clean = String(dateStr || "").slice(0, 10);
+  const d = new Date(`${clean}T00:00:00Z`);
+  return Number.isNaN(d.getTime()) ? null : d;
+}
+
+function shiftUtcDays(dateStr, deltaDays) {
+  const d = parseUtcDate(dateStr);
+  if (!d) return String(dateStr || "").slice(0, 10);
+  d.setUTCDate(d.getUTCDate() + deltaDays);
+  return d.toISOString().slice(0, 10);
+}
+
+function getFridayCutoffDate(dateStr) {
+  const d = parseUtcDate(dateStr);
+  if (!d) return String(dateStr || "").slice(0, 10);
+  const dow = d.getUTCDay(); // 0=Sun, ..., 5=Fri, 6=Sat
+  if (dow === 6) return shiftUtcDays(dateStr, -1);
+  if (dow === 0) return shiftUtcDays(dateStr, -2);
+  return dateStr;
+}
+
+function isWeekdayDate(dateStr) {
+  const d = parseUtcDate(dateStr);
+  if (!d) return true;
+  const dow = d.getUTCDay();
+  return dow >= 1 && dow <= 5;
+}
+
+function resolveMasterPathForDate(explicitMasterPath, dateStr) {
+  if (explicitMasterPath && fs.existsSync(explicitMasterPath)) {
+    return explicitMasterPath;
+  }
+  const d = parseUtcDate(dateStr);
+  if (d) {
+    const folder = `${MONTH_NAMES[d.getUTCMonth()]}${d.getUTCFullYear()}`;
+    const candidate = path.join(folder, "master-data.json");
+    if (fs.existsSync(candidate)) return candidate;
+  }
+  if (fs.existsSync(path.join("dec2026", "master-data.json"))) {
+    return path.join("dec2026", "master-data.json");
+  }
+  return path.join("nov2026", "master-data.json");
 }
 
 function cleanEntityName(raw) {
@@ -124,7 +171,9 @@ function buildJurisdictionSummary(vertical, runDateUtc, master, contract) {
   const deficitThresh =
     (contract.metrics && contract.metrics.primary && contract.metrics.primary.deficit_delta_threshold) || -1.0;
 
-  // Determine latest dayNumber present in rawList so we build a clean 37-jurisdiction snapshot
+  const fridayCutoffDate = getFridayCutoffDate(runDateUtc);
+  const isWeekendCarryover = fridayCutoffDate !== runDateUtc;
+
   const maxDayNum = rawList.reduce((acc, item) => Math.max(acc, toNum(item.dayNumber, 0)), 0);
   const latestRows = maxDayNum > 0 ? rawList.filter((item) => toNum(item.dayNumber, 0) === maxDayNum) : rawList;
   const priorRows = maxDayNum > 1 ? rawList.filter((item) => toNum(item.dayNumber, 0) === maxDayNum - 1) : [];
@@ -142,7 +191,6 @@ function buildJurisdictionSummary(vertical, runDateUtc, master, contract) {
     priorByEntity.set(pName, { primary: pScore, secondary: pSec });
   }
 
-  // Deduplicate by canonical entity (keeping highest primary score if duplicate aliases appear)
   const dedupMap = new Map();
   for (const item of latestRows) {
     const rawCandidate = item.stateName || item.state || item.stateKey || item.command;
@@ -211,7 +259,6 @@ function buildJurisdictionSummary(vertical, runDateUtc, master, contract) {
     }
   }
 
-  // Ensure all 37 canonical jurisdictions from contract/master set are present
   const expectedEntities =
     (contract.coverage && Array.isArray(contract.coverage.entities) && contract.coverage.entities.length === 37)
       ? contract.coverage.entities
@@ -250,7 +297,6 @@ function buildJurisdictionSummary(vertical, runDateUtc, master, contract) {
     }
   }
 
-  // Strictly retain only the 37 canonical entities
   const canonicalSet = new Set(expectedEntities.map((e) => cleanEntityName(e) || e));
   const normalized = Array.from(dedupMap.values()).filter((r) => canonicalSet.has(r.entity));
 
@@ -285,11 +331,14 @@ function buildJurisdictionSummary(vertical, runDateUtc, master, contract) {
   const hasDualTopTier = !isPolicing && Array.from(top3PrimaryNames).some((e) => top3SecondaryNames.has(e));
 
   const latestDisplayDate = latestRows[0] && latestRows[0].displayDate;
-  const resolvedDate = master.run_date_utc || parseDisplayDateToIso(latestDisplayDate, runDateUtc);
+  const masterDate = master.run_date_utc || parseDisplayDateToIso(latestDisplayDate, fridayCutoffDate);
+  const effectiveDataDate = isWeekendCarryover ? fridayCutoffDate : masterDate;
 
   return {
-    schema_version: "1.0.0",
-    run_date_utc: resolvedDate,
+    schema_version: "2.0.0",
+    run_date_utc: runDateUtc,
+    effective_data_date: effectiveDataDate,
+    weekend_carryover_from_friday: isWeekendCarryover,
     vertical,
     jurisdiction_count: normalized.length,
     top_primary_entity: topPrimary.entity,
@@ -344,7 +393,13 @@ function computeLeagueStandingsFromMatches(matches) {
 
   const ensureClub = (club) => {
     if (!clubStats.has(club)) {
-      clubStats.set(club, { club, code: club.slice(0, 3).toUpperCase(), dft_pts: 0, std_pts: 0 });
+      clubStats.set(club, {
+        club,
+        code: club.slice(0, 3).toUpperCase(),
+        dft_pts: 0,
+        std_pts: 0,
+        weak_points: 0
+      });
     }
     return clubStats.get(club);
   };
@@ -383,29 +438,44 @@ function computeLeagueStandingsFromMatches(matches) {
     if (aWins === 2) aStat.dft_pts += 1;
   }
 
-  return Array.from(clubStats.values());
+  return Array.from(clubStats.values()).map((c) => ({
+    ...c,
+    weak_points: c.std_pts - c.dft_pts
+  }));
 }
 
 function buildFootballSummary(runDateUtc, dataDir) {
   const leagueSummaries = [];
-  let latestMatchIso = runDateUtc;
+  let latestMatchIso = null;
+  let newMatchesCountOnDate = 0;
 
   for (const lg of LEAGUE_FILE_MAP) {
     const matchFile = path.join(dataDir, lg.file);
     const matches = loadJson(matchFile, []);
-    if (Array.isArray(matches) && matches.length > 0) {
-      const lastMatch = matches[matches.length - 1];
-      if (lastMatch && lastMatch.utcDate && lastMatch.utcDate.slice(0, 10) > latestMatchIso) {
-        latestMatchIso = lastMatch.utcDate.slice(0, 10);
+    const validMatches = Array.isArray(matches) ? matches : [];
+
+    for (const m of validMatches) {
+      const mDate = m && m.utcDate ? String(m.utcDate).slice(0, 10) : "";
+      if (mDate) {
+        if (!latestMatchIso || mDate > latestMatchIso) {
+          latestMatchIso = mDate;
+        }
+        if (mDate === runDateUtc) {
+          newMatchesCountOnDate += 1;
+        }
       }
     }
 
-    const clubs = computeLeagueStandingsFromMatches(Array.isArray(matches) ? matches : []);
+    const clubs = computeLeagueStandingsFromMatches(validMatches);
     const byDft = clubs.slice().sort((a, b) => b.dft_pts - a.dft_pts || b.std_pts - a.std_pts);
     const byStd = clubs.slice().sort((a, b) => b.std_pts - a.std_pts || b.dft_pts - a.dft_pts);
+    const byWpDesc = clubs.slice().sort((a, b) => b.weak_points - a.weak_points || b.std_pts - a.std_pts);
+    const byWpAsc = clubs.slice().sort((a, b) => a.weak_points - b.weak_points || a.dft_pts - b.dft_pts);
 
     const topDft = byDft[0] || { club: "Leader", dft_pts: 0 };
     const topStd = byStd[0] || { club: "Leader", std_pts: 0 };
+    const topWp = byWpDesc[0] || { club: topStd.club, weak_points: 0 };
+    const lowWp = byWpAsc[0] || { club: topDft.club, weak_points: 0 };
 
     leagueSummaries.push({
       code: lg.code,
@@ -414,10 +484,16 @@ function buildFootballSummary(runDateUtc, dataDir) {
       dft_leader_pts: topDft.dft_pts,
       std_leader: topStd.club,
       std_leader_pts: topStd.std_pts,
+      top_weak_points_club: topWp.club,
+      top_weak_points: topWp.weak_points,
+      lowest_weak_points_club: lowWp.club,
+      lowest_weak_points: lowWp.weak_points,
       dft_top3: byDft.slice(0, 3),
       dft_bottom3: byDft.slice(-3).reverse(),
       std_top3: byStd.slice(0, 3),
-      std_bottom3: byStd.slice(-3).reverse()
+      std_bottom3: byStd.slice(-3).reverse(),
+      weak_points_top3: byWpDesc.slice(0, 3),
+      weak_points_bottom3: byWpAsc.slice(0, 3)
     });
   }
 
@@ -428,22 +504,45 @@ function buildFootballSummary(runDateUtc, dataDir) {
     dft_leader_pts: 0,
     std_leader: "Leader",
     std_leader_pts: 0,
+    top_weak_points_club: null,
+    top_weak_points: 0,
+    lowest_weak_points_club: null,
+    lowest_weak_points: 0,
     dft_top3: [],
     dft_bottom3: [],
     std_top3: [],
-    std_bottom3: []
+    std_bottom3: [],
+    weak_points_top3: [],
+    weak_points_bottom3: []
   };
 
+  const hasNewMatchOutcomes = newMatchesCountOnDate > 0;
+  const isQuietWeekdayRotation = isWeekdayDate(runDateUtc) && !hasNewMatchOutcomes;
+  const resolvedMatchdayDate = latestMatchIso || runDateUtc;
+  const effectiveDataDate = hasNewMatchOutcomes ? runDateUtc : resolvedMatchdayDate;
+
   return {
-    schema_version: "1.0.0",
+    schema_version: "2.0.0",
     run_date_utc: runDateUtc,
-    latest_match_date_utc: latestMatchIso,
+    effective_data_date: effectiveDataDate,
+    latest_match_date_utc: resolvedMatchdayDate,
+    latest_matchday_date: resolvedMatchdayDate,
+    hasNewMatchOutcomes,
+    has_new_matches: hasNewMatchOutcomes,
+    newMatchesCountOnDate,
+    isQuietWeekdayRotation,
+    is_quiet_weekday_rotation: isQuietWeekdayRotation,
     vertical: "footballtally",
     tracked_league_count: leagueSummaries.length,
     active_league_code: active.code,
     active_league_name: active.name,
     top_primary_entity: active.dft_leader,
     top_primary_score: active.dft_leader_pts,
+    top_weak_points_club: active.top_weak_points_club,
+    maxWeakPoints: active.top_weak_points,
+    lowest_weak_points_club: active.lowest_weak_points_club,
+    minWeakPoints: active.lowest_weak_points,
+    hasWeakPointsDivergence: active.top_weak_points !== active.lowest_weak_points,
     maxPositiveDelta: 3,
     maxNegativeDelta: 0,
     flatTopWatchCount: 0,
@@ -472,7 +571,9 @@ function buildFootballSummary(runDateUtc, dataDir) {
       dft_top3: active.dft_top3,
       dft_bottom3: active.dft_bottom3,
       std_top3: active.std_top3,
-      std_bottom3: active.std_bottom3
+      std_bottom3: active.std_bottom3,
+      weak_points_top3: active.weak_points_top3,
+      weak_points_bottom3: active.weak_points_bottom3
     },
     leagues: leagueSummaries.map((l) => ({
       code: l.code,
@@ -480,7 +581,9 @@ function buildFootballSummary(runDateUtc, dataDir) {
       dft_leader: l.dft_leader,
       dft_leader_pts: l.dft_leader_pts,
       std_leader: l.std_leader,
-      std_leader_pts: l.std_leader_pts
+      std_leader_pts: l.std_leader_pts,
+      top_weak_points_club: l.top_weak_points_club,
+      top_weak_points: l.top_weak_points
     }))
   };
 }
@@ -492,9 +595,10 @@ function extractSummaryFromMaster({ vertical, runDateUtc, masterPath, dataDir, c
   if (vertical === "footballtally") {
     summary = buildFootballSummary(runDateUtc, dataDir || "data");
   } else {
-    const master = loadJson(masterPath, null);
+    const resolvedMasterPath = resolveMasterPathForDate(masterPath, getFridayCutoffDate(runDateUtc));
+    const master = loadJson(resolvedMasterPath, null);
     if (!master) {
-      throw new Error(`Missing master data file at: ${masterPath}`);
+      throw new Error(`Missing master data file at: ${resolvedMasterPath}`);
     }
     summary = buildJurisdictionSummary(vertical, runDateUtc, master, contract);
   }
@@ -513,10 +617,7 @@ if (require.main === module) {
   try {
     const vertical = getArg("--vertical", "governancescore");
     const runDateUtc = getArg("--date", new Date().toISOString().slice(0, 10));
-    const defaultMaster =
-      vertical === "policingintel"
-        ? path.join("nov2026", "master-data.json")
-        : path.join("nov2026", "master-data.json");
+    const defaultMaster = resolveMasterPathForDate("", getFridayCutoffDate(runDateUtc));
     const masterPath = getArg("--master", defaultMaster);
     const dataDir = getArg("--data-dir", "data");
     const contractPath = resolveContractPath(vertical, getArg("--contract", ""));
@@ -537,6 +638,7 @@ if (require.main === module) {
           status: "EXTRACTED",
           vertical: summary.vertical,
           run_date_utc: summary.run_date_utc,
+          effective_data_date: summary.effective_data_date,
           top_primary_entity: summary.top_primary_entity,
           top_primary_score: summary.top_primary_score
         },
@@ -550,4 +652,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { extractSummaryFromMaster };
+module.exports = { extractSummaryFromMaster, getFridayCutoffDate, resolveMasterPathForDate };
