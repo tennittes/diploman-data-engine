@@ -1,15 +1,23 @@
 {
-  "schema_version": "1.0.0",
-  "run_date_utc": "2026-12-04",
+  "schema_version": "2.0.0",
+  "angle_bank_size": 31,
+  "run_date_utc": "2026-12-06",
+  "effective_data_date": "2026-12-04",
+  "cadence_mode": "weekend_friday_rollover_shift",
   "vertical": "governancescore",
   "domain": "https://governancescore.diplomantimes.com/",
-  "is_friday_rollover": true,
-  "selected_angle_id": "23",
-  "angle_name": "friday_weekly_rollover_anchor",
-  "family": "temporal_rollover_trajectory",
-  "opening_class": "rollover_first",
-  "headline_skeleton": "Weekly Governance Rollover: [State] Closes Window at [Score] PSI as [State B] Leads Stability",
-  "lede_rule": "Sentence 1 summarizes the 7-day window close or Friday rollover headline result; Sentence 2 highlights the top performer and key metric divergence.",
+  "is_friday_rollover": false,
+  "weekend_carryover_from_friday": true,
+  "is_weekend": true,
+  "has_new_match_outcomes": false,
+  "is_quiet_weekday_rotation": false,
+  "selected_angle_id": "30",
+  "angle_name": "delivery_and_pressure_audit",
+  "family": "weekend_and_quiet_cycle_synthesis",
+  "role": "sunday_synthesis",
+  "opening_class": "process_first",
+  "headline_skeleton": "Weekly Synthesis: Delivery & Stability Gaps Around [State] ([Score] SIS)",
+  "lede_rule": "Sentence 1 evaluates secondary risk, accountability, or lower-table pressure across the week's baseline; Sentence 2 names the contrasting outlier entities.",
   "weak_points_context": {
     "has_divergence": false,
     "top_club": null,
@@ -29,7 +37,7 @@
     "11"
   ],
   "excluded_recent_families": [
-    "zonal_tier_league_clusters",
-    "temporal_rollover_trajectory"
+    "temporal_rollover_trajectory",
+    "zonal_tier_league_clusters"
   ]
 }
