@@ -472,8 +472,8 @@ function createPixelCanvas(width, height) {
     const ihdr = Buffer.alloc(13);
     ihdr.writeUInt32BE(width, 0);
     ihdr.writeUInt32BE(height, 4);
-    ihdr[8] = 8; // bit depth
-    ihdr[9] = 6; // RGBA
+    ihdr[8] = 8;
+    ihdr[9] = 6;
     ihdr[10] = 0;
     ihdr[11] = 0;
     ihdr[12] = 0;
@@ -482,7 +482,7 @@ function createPixelCanvas(width, height) {
     const rawScanlines = Buffer.alloc((stride + 1) * height);
     for (let row = 0; row < height; row++) {
       const lineStart = row * (stride + 1);
-      rawScanlines[lineStart] = 0; // filter type 0
+      rawScanlines[lineStart] = 0;
       buf.copy(rawScanlines, lineStart + 1, row * stride, (row + 1) * stride);
     }
 
@@ -770,7 +770,7 @@ function generateFootballTelemetryCardPng({
   return c.encodePngBuffer();
 }
 
-function buildFootballDraft(selection, metrics, dateStr, repoRoot) {
+function buildFootballDraft(selection, metrics, dateStr, repoRoot, assetTagDate) {
   const angleId = String(selection.selected_angle_id || "01").padStart(2, "0");
   const topEntity = metrics.top_primary_entity || "Brighton Hove";
   const topScore = metrics.top_primary_score ?? 0;
@@ -999,12 +999,59 @@ function buildFootballDraft(selection, metrics, dateStr, repoRoot) {
       leadNarrative = `${topEntity} successfully defends top spot in the ${leagueName} (${leagueCode}) two-half standings on ${dateStr} with ${topScore} DFT points, keeping ${runnerUp.club} (${runnerUp.dft_pts} pts) and ${thirdClub.club} (${thirdClub.dft_pts} pts) in pursuit.`;
       break;
     }
-    case "25":
-    default: {
+    case "25": {
       focusTag = "Cumulative Two-Half Index";
       title = `Cumulative Two-Half Index: ${topEntity} Sets ${leagueName} Pace on ${topScore} DFT Points`;
       summary = `${topEntity} sets the cumulative ${leagueName} two-half pace on ${topScore} points ahead of ${runnerUp.club}.`;
       leadNarrative = `Cumulative two-half telemetry across the ${leagueName} (${leagueCode}) as of ${dateStr} shows ${topEntity} setting the pace on ${topScore} DFT points (${formatDelta(leaderObj.weak_points ?? 0)} WP), ahead of ${runnerUp.club} (${runnerUp.dft_pts} points).`;
+      break;
+    }
+    case "26": {
+      focusTag = "Quiet-Cycle Deep Dive: +WP Overperformance";
+      const wpVal = formatDelta(topWpClub.weak_points ?? 0);
+      title = `Deep Lens: How ${topWpClub.club} Builds ${wpVal} WP Margin in ${leagueName} Standings`;
+      summary = `Deep telemetry review shows ${topWpClub.club} at ${wpVal} WP while ${topEntity} leads ${leagueName} DFT on ${topScore} pts.`;
+      leadNarrative = `Stepping away from headline match recaps on ${dateStr}, structural telemetry in ${leagueName} (${leagueCode}) highlights ${topWpClub.club} at ${wpVal} WP (${topWpClub.std_pts} STD vs. ${topWpClub.dft_pts} DFT), contrasting with ${topEntity}'s ${topScore}-point DFT benchmark.`;
+      chartRows = wpTop3.length ? wpTop3.concat(dftTop3.slice(0, 2)) : dftTop3;
+      break;
+    }
+    case "27": {
+      focusTag = "Quiet-Cycle Deep Dive: -WP Efficiency Leak";
+      const lowWpVal = formatDelta(lowestWpClub.weak_points ?? 0);
+      title = `Deep Lens: Half-Control vs. Full-Time Conversion Around ${lowestWpClub.club} (${lowWpVal} WP) in ${leagueName}`;
+      summary = `${lowestWpClub.club} logs ${lowWpVal} WP in ${leagueName} as ${stdLeader.club} leads full-time points (${stdLeader.std_pts}).`;
+      leadNarrative = `Examining half-to-full-time conversion across ${leagueName} (${leagueCode}) on ${dateStr} puts ${lowestWpClub.club} in focus at ${lowWpVal} WP, alongside ${stdLeader.club} (${stdLeader.std_pts} STD) and ${topEntity} (${topScore} DFT).`;
+      break;
+    }
+    case "28": {
+      focusTag = "Quiet-Cycle Deep Dive: Cross-League Comparison";
+      const peerText = otherLeagues.slice(0, 3).map((l) => `${l.name} (${l.dft_leader}, ${l.dft_leader_pts} DFT)`).join(", ");
+      title = `Cross-League Lens: ${leagueName} (${topEntity}) Benchmarked Against Peer Divisions`;
+      summary = `${topEntity} (${topScore} DFT) anchors ${leagueName} alongside ${peerText || "peer divisions"}.`;
+      leadNarrative = `Comparing ${leagueName} (${leagueCode}) against peer divisions on ${dateStr} places ${topEntity} on ${topScore} DFT points and ${stdLeader.club} on ${stdLeader.std_pts} STD points` + (peerText ? `, alongside leaders in ${peerText}.` : ".");
+      break;
+    }
+    case "29": {
+      focusTag = "Weekly Synthesis: Two-Half & Full-Time Balance";
+      title = `Weekly Telemetry Synthesis: ${topEntity} (${topScore} DFT) and ${stdLeader.club} (${stdLeader.std_pts} STD) in ${leagueName}`;
+      summary = `Weekly synthesis pairs ${topEntity} (${topScore} DFT) and ${stdLeader.club} (${stdLeader.std_pts} STD) across ${leagueName}.`;
+      leadNarrative = `A weekly synthesis of ${leagueName} (${leagueCode}) through ${dateStr} shows ${topEntity} pacing two-half control on ${topScore} points while ${stdLeader.club} anchors the full-time standings on ${stdLeader.std_pts} points and ${runnerUp.club} holds ${runnerUp.dft_pts} DFT points.`;
+      break;
+    }
+    case "30": {
+      focusTag = "Weekly Synthesis: Lower-Table Pressure Index";
+      title = `Lower-Table Audit: ${tailClub.club} (${tailClub.dft_pts} DFT) and Trailing Pack in ${leagueName}`;
+      summary = `${tailClub.club} (${tailClub.dft_pts} DFT) and ${secondTailClub.club} (${secondTailClub.dft_pts} DFT) face sustained pressure in ${leagueName}.`;
+      leadNarrative = `Reviewing lower-table vulnerability in ${leagueName} (${leagueCode}) through ${dateStr} keeps ${tailClub.club} (${tailClub.dft_pts} DFT) and ${secondTailClub.club} (${secondTailClub.dft_pts} DFT) under watch, contrasting with ${topEntity} (${topScore} DFT).`;
+      chartRows = dftBottom3.concat(dftTop3.slice(0, 2));
+      break;
+    }
+    case "31":
+    default: {
+      focusTag = "Cycle Benchmark: Key Table Thresholds";
+      title = `Table Benchmark: ${topEntity} (${topScore} DFT) Ahead of ${runnerUp.club} & ${thirdClub.club} in ${leagueName}`;
+      summary = `${topEntity} (${topScore} DFT) leads ${runnerUp.club} (${runnerUp.dft_pts}) and ${thirdClub.club} (${thirdClub.dft_pts}) in ${leagueName}.`;
+      leadNarrative = `Key table benchmarks in ${leagueName} (${leagueCode}) through ${dateStr} show ${topEntity} on ${topScore} DFT points ahead of ${runnerUp.club} (${runnerUp.dft_pts}) and ${thirdClub.club} (${thirdClub.dft_pts}), with ${stdLeader.club} on ${stdLeader.std_pts} STD points.`;
       break;
     }
   }
@@ -1076,9 +1123,10 @@ function buildFootballDraft(selection, metrics, dateStr, repoRoot) {
     : `Match tallies across tracked domestic leagues continue to update alongside ${leagueName} as fixtures conclude.`;
 
   let imageSrc = FOOTBALL_FALLBACK_BANNER;
+  const cardStamp = assetTagDate || dateStr;
   try {
-    const relCardPath = path.posix.join("assets", "cards", `ftb-${dateStr}.png`);
-    const absCardPath = path.join(repoRoot || ".", "assets", "cards", `ftb-${dateStr}.png`);
+    const relCardPath = path.posix.join("assets", "cards", `ftb-${cardStamp}.png`);
+    const absCardPath = path.join(repoRoot || ".", "assets", "cards", `ftb-${cardStamp}.png`);
     const pngBuffer = generateFootballTelemetryCardPng({
       dateStr,
       angleId,
@@ -1445,13 +1493,61 @@ function buildJurisdictionDraft(vertical, selection, metrics, dateStr) {
       leadNarrative = `${topEntity} extends its hold on first place across the 37 jurisdictions at ${topScoreFmt} ${primaryKey} on ${dateStr}, keeping runner-up ${runnerUp.entity} (${runnerUpScoreFmt} ${primaryKey}) and ${thirdPlace.entity} (${thirdPlaceScoreFmt} ${primaryKey}) behind.`;
       break;
     }
-    case "25":
-    default: {
+    case "25": {
       title = isPolicing
         ? `Cumulative Command Telemetry: ${leadMover.entity} Leads ${moverDelta} SPS Gains Behind ${topEntity}`
         : `Cumulative Subnational Telemetry: ${leadMover.entity} Leads ${moverDelta} PSI Gains Behind ${topEntity}`;
       summary = `${leadMover.entity} leads ${moverDelta} ${primaryKey} gains while ${topEntity} holds ${topScoreFmt} ${primaryKey}.`;
       leadNarrative = `Cumulative subnational telemetry across the 37 jurisdictions as of ${dateStr} highlights ${leadMover.entity} (${moverDelta} ${primaryKey}) for net upward movement while ${topEntity} anchors the overall ${metricLabel} table at ${topScoreFmt} ${primaryKey}.`;
+      break;
+    }
+    case "26": {
+      title = isPolicing
+        ? `Weekend Deep-Dive: ${topEntity} (${topScoreFmt} SPS) vs. ${secWatchLeader.entity} (${secScoreFmt} JTI) Asymmetry`
+        : `Weekend Deep-Dive: ${topEntity} (${topScoreFmt} PSI) vs. ${secWatchLeader.entity} (${secScoreFmt} SIS) Split`;
+      summary = `Weekend structural review contrasts ${topEntity} (${topScoreFmt} ${primaryKey}) with ${secWatchLeader.entity} (${secScoreFmt} ${secondaryKey}) on ${dateStr} data.`;
+      leadNarrative = `Examining structural patterns from the ${dateStr} dataset over the weekend, ${topEntity} holds ${topScoreFmt} ${primaryKey} while ${secWatchLeader.entity} registers ${secScoreFmt} ${secondaryKey}, highlighting where high-output jurisdictions diverge from secondary indicators.`;
+      break;
+    }
+    case "27": {
+      title = isPolicing
+        ? `Weekend Deep-Dive: Lower-Tier & High-Watch Commands Around ${dropper.entity} (${dropScoreFmt} SPS)`
+        : `Weekend Deep-Dive: Lower-Tier & High-Friction States Around ${dropper.entity} (${dropScoreFmt} PSI)`;
+      summary = `Weekend deep-dive reviews trailing and high-watch jurisdictions anchored by ${dropper.entity} (${dropScoreFmt} ${primaryKey}).`;
+      leadNarrative = `A weekend structural look at the ${dateStr} dataset focuses on trailing and watch-list pressure around ${dropper.entity} (${dropScoreFmt} ${primaryKey}) and ${tailOne.entity} (${tailOneScoreFmt} ${primaryKey}), compared against ${topEntity} (${topScoreFmt} ${primaryKey}).`;
+      break;
+    }
+    case "28": {
+      title = isPolicing
+        ? `Weekend Deep-Dive: Regional & Tier Concentration Behind ${topEntity} (${topScoreFmt} SPS)`
+        : `Weekend Deep-Dive: Zonal & Tier Concentration Behind ${topEntity} (${topScoreFmt} PSI)`;
+      summary = `Weekend structural audit compares ${topZoneObj.zone} and upper-tier leaders behind ${topEntity} (${topScoreFmt} ${primaryKey}).`;
+      leadNarrative = `Weekend structural analysis of the ${dateStr} snapshot compares upper-tier concentration behind ${topEntity} (${topScoreFmt} ${primaryKey}) and ${runnerUp.entity} (${runnerUpScoreFmt} ${primaryKey}) against ${topZoneObj.zone} zonal performance.`;
+      break;
+    }
+    case "29": {
+      title = isPolicing
+        ? `Weekly Synthesis: ${topEntity} (${topScoreFmt} SPS) Leads 37-Jurisdiction Security Board`
+        : `Weekly Synthesis: ${topEntity} (${topScoreFmt} PSI) Leads 37-Jurisdiction Governance Board`;
+      summary = `Weekly synthesis summarizes ${topEntity} (${topScoreFmt} ${primaryKey}) and key movers from the ${dateStr} baseline.`;
+      leadNarrative = `Synthesizing the ${dateStr} baseline across all 37 jurisdictions, ${topEntity} leads on ${topScoreFmt} ${primaryKey} while ${leadMover.entity} (${moverDelta}) and ${runnerUp.entity} (${runnerUpScoreFmt}) shape upper-tier movement.`;
+      break;
+    }
+    case "30": {
+      title = isPolicing
+        ? `Weekly Synthesis: Secondary Risk & Accountability Gaps Around ${secWatchLeader.entity} (${secScoreFmt} JTI)`
+        : `Weekly Synthesis: Delivery & Stability Gaps Around ${secWatchLeader.entity} (${secScoreFmt} SIS)`;
+      summary = `Weekly synthesis reviews secondary indicator pressure in ${secWatchLeader.entity} (${secScoreFmt} ${secondaryKey}) and ${lowSecEntity.entity} (${lowSecScoreFmt}).`;
+      leadNarrative = `Weekly accountability review of the ${dateStr} baseline contrasts ${secWatchLeader.entity} (${secScoreFmt} ${secondaryKey}) against ${lowSecEntity.entity} (${lowSecScoreFmt} ${secondaryKey}), alongside frontrunner ${topEntity} (${topScoreFmt} ${primaryKey}).`;
+      break;
+    }
+    case "31":
+    default: {
+      title = isPolicing
+        ? `Pre-Monday Benchmark: ${topEntity} (${topScoreFmt} SPS) Sets Threshold Across 37 Commands`
+        : `Pre-Monday Benchmark: ${topEntity} (${topScoreFmt} PSI) Sets Threshold Across 37 Jurisdictions`;
+      summary = `Pre-Monday benchmark sets ${topEntity} (${topScoreFmt} ${primaryKey}) and ${thirdPlace.entity} (${thirdPlaceScoreFmt}) ahead of new week data.`;
+      leadNarrative = `Setting the benchmark ahead of fresh weekday data from the ${dateStr} baseline, ${topEntity} stands at ${topScoreFmt} ${primaryKey} ahead of ${runnerUp.entity} (${runnerUpScoreFmt}) and ${thirdPlace.entity} (${thirdPlaceScoreFmt}).`;
       break;
     }
   }
@@ -1528,12 +1624,18 @@ function buildJurisdictionDraft(vertical, selection, metrics, dateStr) {
   };
 }
 
-function buildStoryDraft(vertical, selection, metrics, repoRoot) {
-  const dateStr = selection.run_date_utc || metrics.run_date_utc || new Date().toISOString().slice(0, 10);
+function buildStoryDraft(vertical, selection, metrics, repoRoot, assetTagDate) {
+  const effectiveDateStr =
+    selection.effective_data_date ||
+    metrics.effective_data_date ||
+    selection.run_date_utc ||
+    metrics.run_date_utc ||
+    new Date().toISOString().slice(0, 10);
+
   if (vertical === "footballtally") {
-    return buildFootballDraft(selection, metrics, dateStr, repoRoot);
+    return buildFootballDraft(selection, metrics, effectiveDateStr, repoRoot, assetTagDate);
   }
-  return buildJurisdictionDraft(vertical, selection, metrics, dateStr);
+  return buildJurisdictionDraft(vertical, selection, metrics, effectiveDateStr);
 }
 
 function queueScoredBrief({ vertical, selectionPath, metricsPath, queuePath }) {
@@ -1554,6 +1656,10 @@ function queueScoredBrief({ vertical, selectionPath, metricsPath, queuePath }) {
   const sched = getVerticalSchedule(vertical);
   const prefix = sched.prefix;
   const runDate = normalizeUtcDate(selection.run_date_utc || metrics.run_date_utc, todayUtc);
+  const effectiveDataDate = normalizeUtcDate(
+    selection.effective_data_date || metrics.effective_data_date || runDate,
+    runDate
+  );
   const angleId = selection.selected_angle_id || "01";
   const dailySlotId = `${prefix}-${runDate}`;
 
@@ -1565,7 +1671,6 @@ function queueScoredBrief({ vertical, selectionPath, metricsPath, queuePath }) {
     ? existingQueue.items
     : [];
 
-  // Promote any earlier scheduled_future entries whose run_date_utc has now arrived
   const existingList = promoteDueScheduledItems(rawList, nowIso);
 
   const alreadyPublishedForDate = existingList.find(
@@ -1592,12 +1697,19 @@ function queueScoredBrief({ vertical, selectionPath, metricsPath, queuePath }) {
     return {
       status: "SKIPPED_ALREADY_PUBLISHED_FOR_DATE",
       run_date_utc: runDate,
+      effective_data_date: effectiveDataDate,
       vertical,
       existing_id: alreadyPublishedForDate.id
     };
   }
 
-  const draft = buildStoryDraft(vertical, { ...selection, run_date_utc: runDate }, metrics, repoRoot);
+  const draft = buildStoryDraft(
+    vertical,
+    { ...selection, run_date_utc: runDate, effective_data_date: effectiveDataDate },
+    metrics,
+    repoRoot,
+    runDate
+  );
   const socialExcerpt = buildSocialExcerpt({
     vertical,
     title: draft.title,
@@ -1611,6 +1723,11 @@ function queueScoredBrief({ vertical, selectionPath, metricsPath, queuePath }) {
     type: "scored_brief",
     id: dailySlotId,
     run_date_utc: scheduleMeta.run_date_utc,
+    effective_data_date: effectiveDataDate,
+    cadence_mode: selection.cadence_mode || "standard",
+    weekend_carryover_from_friday: Boolean(selection.weekend_carryover_from_friday),
+    has_new_match_outcomes: Boolean(selection.has_new_match_outcomes),
+    is_quiet_weekday_rotation: Boolean(selection.is_quiet_weekday_rotation),
     status: scheduleMeta.status,
     published: false,
     publish_after_utc: scheduleMeta.publish_after_utc,
