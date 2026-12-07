@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-04",
+  "lastUpdated": "2026-12-07",
   "activeMonth": "December 2026",
 
   "globalCodeData_B1": [
@@ -1042,6 +1042,374 @@
           "whyItMatters": "Boosts domestic cultural tourism and hospitality activity while keeping capital-city urban renewal in focus."
         },
         "intent": "Promoting cultural tourism hospitality and Uyo City Centre urban renewal."
+      },
+    {
+        "dayNumber": 7,
+        "stateKey": "LAGOS",
+        "stateName": "Lagos State",
+        "displayDate": "Monday, December 7, 2026",
+        "headline": "Gov. Sanwo-Olu Presents Record ₦4.685Tn 2027 'Budget of Enduring Legacy' (53% Capex), Inspects Ketu-Ereyun Food Logistics Hub, Trains STEM Students in AI & Enforces Yuletide Safety",
+        "psi": 9.4,
+        "intensity": "OPTIMUM",
+        "momentum": "Accelerating",
+        "impactMatrix": {
+          "headline": "Gov. Sanwo-Olu Presents Record ₦4.685Tn 2027 'Budget of Enduring Legacy' (53% Capex), Inspects Ketu-Ereyun Food Logistics Hub, Trains STEM Students in AI & Enforces Yuletide Safety",
+          "whatHappened": "Gov. Babajide Sanwo-Olu presented a record ₦4.685 trillion 2027 'Budget of Enduring Legacy' (₦2.463tn capital expenditure, ₦3.51tn projected IGR) and inspected the advanced-stage Lagos Central Food Security Systems and Logistics Hub at Ketu-Ereyun, Epe (960 40-ton truck bays, cold/dry storage, silos, independent power plant, hospital, fire station, and police command feeding six mid-level markets); meanwhile, Lagos trained top public STEM students and teachers in an AI BootCamp with digital kits, trained Audit Service Commission managers on AI in HR, equipped 12 Agege Women Development Centre graduates with Solevo sewing machines, and activated LASEPA's December noise and fireworks enforcement.",
+          "whyItMatters": "Establishes Nigeria's largest subnational transition budget alongside cold-chain agricultural logistics and public-school AI readiness."
+        },
+        "intent": "Consolidating multi-year infrastructure, food supply-chain modernization, AI literacy, and fiscal continuity ahead of the 2027 transition."
+      },
+      {
+        "dayNumber": 7,
+        "stateKey": "ENUGU",
+        "stateName": "Enugu State",
+        "displayDate": "Monday, December 7, 2026",
+        "headline": "Gov. Mbah Commissions 7 Smart Green Schools, 2 Type-2 PHCs & Atakwu–Akegbe Ugwu Road in Nkanu West; Launches 1M-Item 'December to Remember' Drive & Breaks Ground on Smart City Satellite Estate",
+        "psi": 9.2,
+        "intensity": "OPTIMUM",
+        "momentum": "Accelerating",
+        "impactMatrix": {
+          "headline": "Gov. Mbah Commissions 7 Smart Green Schools, 2 Type-2 PHCs & Atakwu–Akegbe Ugwu Road in Nkanu West; Launches 1M-Item 'December to Remember' Drive & Breaks Ground on Smart City Satellite Estate",
+          "whatHappened": "Gov. Peter Mbah commissioned seven Smart Green Schools, two Type-2 PHCs, and the Atakwu–Akegbe Ugwu Road in Nkanu West (noting over 100km of roads delivered in Nkanu West, over 1,500km statewide, and six immersive tourism sites targeting 3 million annual visitors from 2027); launched the 'December to Remember' distribution of over one million household items across 260 wards and 17 LGAs; broke ground on the Smart City Satellite Town Estate backed by 72-hour Certificate of Occupancy processing and 21,000+ homes at Gateway Estate; while SEDC clarified its Nomeh Unateze project is purely an agro-mechanisation pilot.",
+          "whyItMatters": "Delivers experiential STEM education, primary healthcare, 72-hour land titling, and statewide festive social inclusion across all 260 wards."
+        },
+        "intent": "Scaling experiential education, primary healthcare, rapid land titling, tourism infrastructure, and ward-level social cohesion."
+      },
+      {
+        "dayNumber": 7,
+        "stateKey": "OGUN",
+        "stateName": "Ogun State",
+        "displayDate": "Monday, December 7, 2026",
+        "headline": "Gov. Abiodun Presents Proposed ₦2.086Tn 2027 'Budget of Enduring Legacy and Continuity' (60% Capex) Featuring ₦626.51Bn Infrastructure & Ogun Deep Sea Port",
+        "psi": 9.0,
+        "intensity": "OPTIMUM",
+        "momentum": "Accelerating",
+        "impactMatrix": {
+          "headline": "Gov. Abiodun Presents Proposed ₦2.086Tn 2027 'Budget of Enduring Legacy and Continuity' (60% Capex) Featuring ₦626.51Bn Infrastructure & Ogun Deep Sea Port",
+          "whatHappened": "Gov. Dapo Abiodun presented Ogun State's ₦2.086 trillion 2027 Appropriation Bill—up 25% over 2026 and backed by ₦757.24 billion projected IGR—allocating ₦1.249 trillion (60%) to capital expenditure across Infrastructure (₦626.51bn), Education (₦344.82bn), Health (₦261.36bn), Housing (₦199.88bn), Social Protection (₦85.99bn), and Agriculture/Industry (₦48.29bn) to advance the Ogun Deep Sea Port, metro rail terminals, and 2,000 affordable homes.",
+          "whyItMatters": "Locks in a 60% capital-expenditure framework to complete deep-sea port, metro rail, power, and housing projects across Ogun's ISEYA agenda."
+        },
+        "intent": "Securing capital-led industrial, port, rail, and housing continuity in the administration's eighth and final budget."
+      },
+      {
+        "dayNumber": 7,
+        "stateKey": "CROSS RIVER",
+        "stateName": "Cross River State",
+        "displayDate": "Monday, December 7, 2026",
+        "headline": "FG & Cross River Secure $350M Turkish Investment for Adiabo Fish Terminal; SUBEB Commissions 3 School Blocks, Environment Inspects CICC Erosion & JRB–Police Dismantle Illegal Roadblocks",
+        "psi": 8.9,
+        "intensity": "OPTIMUM",
+        "momentum": "Accelerating",
+        "impactMatrix": {
+          "headline": "FG & Cross River Secure $350M Turkish Investment for Adiabo Fish Terminal; SUBEB Commissions 3 School Blocks, Environment Inspects CICC Erosion & JRB–Police Dismantle Illegal Roadblocks",
+          "whatHappened": "The Federal Government and Cross River State signed an MoU with Turkish firm CRD Impex at COP31 for a $350 million modern fish terminal in Adiabo with cold-chain and processing facilities; CR-SUBEB commissioned three classroom blocks in Calabar; Environment Commissioner Barr. Bassey Offiong Mensah inspected NEWMAP-EIB gully erosion works at CICC and the Waste Management Agency; TRAMRA unveiled 2027 MOT and parking permits; Carnival Commission mandated route trading permits; and the Joint Revenue Board and Nigeria Police launched a crackdown on illegal roadblocks and roadside levies.",
+          "whyItMatters": "Attracts $350m in blue-economy cold-chain FDI while addressing gully erosion, school classrooms, carnival order, and transit corridor extortion."
+        },
+        "intent": "Unlocking blue-economy foreign direct investment alongside gully erosion control, basic education upgrades, and transport corridor reform."
+      },
+      {
+        "dayNumber": 7,
+        "stateKey": "TARABA",
+        "stateName": "Taraba State",
+        "displayDate": "Monday, December 7, 2026",
+        "headline": "Taraba Secures 40 Electric Taxis, 4 Buses, 1,200 Electric Tricycles & 6MW Solar Mini-Grids via NEDC; Gov. Kefas Pledges Gashaka Grid Connection & Joins CAN Carol",
+        "psi": 8.7,
+        "intensity": "OPTIMUM",
+        "momentum": "Accelerating",
+        "impactMatrix": {
+          "headline": "Taraba Secures 40 Electric Taxis, 4 Buses, 1,200 Electric Tricycles & 6MW Solar Mini-Grids via NEDC; Gov. Kefas Pledges Gashaka Grid Connection & Joins CAN Carol",
+          "whatHappened": "Taraba State secured 40 electric taxis (20 BYD Dolphin, 20 BYD Qin Plus), four electric buses (three for tertiary institutions), 1,200 electric tricycles (400 per senatorial district), and 6MW of solar mini-grids (2MW per senatorial district) through NEDC; Gov. Agbu Kefas held a town hall in Serti pledging national grid connection and a health facility for Gashaka LGA, and joined CAN's Christmas Carol in Jalingo to donate food items to vulnerable families.",
+          "whyItMatters": "Accelerates clean-energy mobility and decentralized solar power across all three Taraba senatorial districts while extending rural electrification."
+        },
+        "intent": "Advancing electric mobility, decentralized 6MW solar power, and rural grid connectivity under the Moving Forward agenda."
+      },
+      {
+        "dayNumber": 7,
+        "stateKey": "JIGAWA",
+        "stateName": "Jigawa State",
+        "displayDate": "Monday, December 7, 2026",
+        "headline": "Gov. Namadi Grants Permanent Appointments to 660 J-TEACH Teachers, Reports 6x Reading Gains Under JIFLA & Distributes Commercial Vehicles, Boats & Grants Across 27 LGAs",
+        "psi": 8.6,
+        "intensity": "OPTIMUM",
+        "momentum": "Accelerating",
+        "impactMatrix": {
+          "headline": "Gov. Namadi Grants Permanent Appointments to 660 J-TEACH Teachers, Reports 6x Reading Gains Under JIFLA & Distributes Commercial Vehicles, Boats & Grants Across 27 LGAs",
+          "whatHappened": "Gov. Umar Namadi presented permanent and pensionable appointment letters to 660 J-TEACH teachers, highlighted a six-fold increase in sentence-level reading among lagging pupils under JIFLA alongside nearly 20,000 pupils reached by JILAL toward eliminating learning poverty by 2031, and distributed 21 commercial vehicles, 27 tricycles, 100 motorcycles, 20 speed boats for riverine communities, ₦15 million in ₦50,000 start-up grants to 300 women graduates, and soft loans to photographers at Dutse Sports Complex.",
+          "whyItMatters": "Pairs measurable foundational literacy gains and teacher tenure security with multi-modal transport and micro-enterprise empowerment."
+        },
+        "intent": "Eliminating foundational learning poverty while expanding transport cooperatives and women-led micro-enterprises."
+      },
+      {
+        "dayNumber": 7,
+        "stateKey": "KWARA",
+        "stateName": "Kwara State",
+        "displayDate": "Monday, December 7, 2026",
+        "headline": "Gov. AbdulRazaq Flags Off 5,790 Solar Home Systems, 100 Electric Motorcycles & 65km 33kV Feeder Line Infrastructure",
+        "psi": 8.5,
+        "intensity": "OPTIMUM",
+        "momentum": "Accelerating",
+        "impactMatrix": {
+          "headline": "Gov. AbdulRazaq Flags Off 5,790 Solar Home Systems, 100 Electric Motorcycles & 65km 33kV Feeder Line Infrastructure",
+          "whatHappened": "Gov. AbdulRahman AbdulRazaq flagged off the distribution and installation of 5,790 Solar Home Systems for underserved households, distributed 100 electric motorcycles with Spiro Mobility Solutions for informal-sector operators, installed transformers in Igbaja and Oro Ago, and initiated a 65km 33kV overhead line from Jebba Paper Mills to Bokungi alongside rehabilitating the Jebba/Bacita–Patigi 33kV feeder network.",
+          "whyItMatters": "Expands off-grid solar electrification, grid feeder reliability, and low-cost electric mobility across rural and urban Kwara."
+        },
+        "intent": "Deploying distributed solar power, 33kV grid upgrades, and clean e-mobility to lower household and commuter energy costs."
+      },
+      {
+        "dayNumber": 7,
+        "stateKey": "DELTA",
+        "stateName": "Delta State",
+        "displayDate": "Monday, December 7, 2026",
+        "headline": "Gov. Oborevwori Signs ₦1.272Tn 2027 'Budget of Sustained Prosperity and Enhanced Growth' Into Law",
+        "psi": 8.4,
+        "intensity": "HIGH",
+        "momentum": "Advancing",
+        "impactMatrix": {
+          "headline": "Gov. Oborevwori Signs ₦1.272Tn 2027 'Budget of Sustained Prosperity and Enhanced Growth' Into Law",
+          "whatHappened": "Delta State Governor Sheriff Oborevwori signed the ₦1.272 trillion 2027 Appropriation Bill ('Budget of Sustained Prosperity and Enhanced Growth') into law and directed all MDAs to complete ongoing projects, initiate high-impact works across all three senatorial districts, and enforce strict fiscal discipline.",
+          "whyItMatters": "Enacts Delta's 2027 fiscal framework ahead of the new financial year to guarantee uninterrupted capital execution across all three senatorial zones."
+        },
+        "intent": "Operationalizing early 2027 budget execution with strict fiscal discipline across all three senatorial districts."
+      },
+      {
+        "dayNumber": 7,
+        "stateKey": "GOMBE",
+        "stateName": "Gombe State",
+        "displayDate": "Monday, December 7, 2026",
+        "headline": "Gombe SEC Approves 2027 Budget & ₦436M Road Compensation, Targets $1M UNICEF PHC Prize, Launches Immunisation Week & Sends 209 Army Recruits to Zaria",
+        "psi": 8.3,
+        "intensity": "HIGH",
+        "momentum": "Advancing",
+        "impactMatrix": {
+          "headline": "Gombe SEC Approves 2027 Budget & ₦436M Road Compensation, Targets $1M UNICEF PHC Prize, Launches Immunisation Week & Sends 209 Army Recruits to Zaria",
+          "whatHappened": "Gombe State Executive Council approved the proposed 2027 budget for Monday presentation to the Assembly, ratified ₦436 million in compensation and utility relocation for Phase Six of the Gombe Township Road Expansion Project, mobilized for the $1 million UNICEF PHC Leadership Challenge Award backed by ₦500 million annual RUTF counterpart funding, flagged off State Immunisation Plus Days and MNCH Week (citing a nearly 60% reduction in maternal mortality), and transported 209 successful Nigerian Army recruits to Zaria.",
+          "whyItMatters": "Combines disciplined macro-budgeting and road corridor clearance with leading maternal-child health outcomes and youth military recruitment."
+        },
+        "intent": "Advancing 2027 fiscal estimates, urban road expansion, primary healthcare excellence, and youth national service."
+      },
+      {
+        "dayNumber": 7,
+        "stateKey": "ABIA",
+        "stateName": "Abia State",
+        "displayDate": "Monday, December 7, 2026",
+        "headline": "Abia Ranks 3rd Nationally & 1st in South-East on 2026 CIOTA Transport Index; Gov. Otti Commits to MOUAU Road Completion & Michael Okpara Farm Settlements",
+        "psi": 8.2,
+        "intensity": "HIGH",
+        "momentum": "Advancing",
+        "impactMatrix": {
+          "headline": "Abia Ranks 3rd Nationally & 1st in South-East on 2026 CIOTA Transport Index; Gov. Otti Commits to MOUAU Road Completion & Michael Okpara Farm Settlements",
+          "whatHappened": "Abia State placed 3rd nationwide (77.0 points) and 1st in the South-East on the 2026 CIOTA Nigeria Subnational Transportation Performance Index—backed by 414 completed roads (864.12km), 10,000+ solar streetlights, electric Abia Green Shuttle buses recording Nigeria's lowest intra-city fare (₦850.98), and the 340-bus Nnenna Oti Terminal—while Gov. Alex Otti addressed MOUAU's 13th convocation, pledging swift completion of Ikot Ekpene Road, sustained 20% annual education budgeting, and revival of Dr. Michael Okpara farm settlements.",
+          "whyItMatters": "Independently validates Abia's transport and infrastructure turnaround while linking university research with farm-settlement food security."
+        },
+        "intent": "Sustaining top-tier transport efficiency, 20% education budget allocation, and agro-industrial farm settlement revival."
+      },
+      {
+        "dayNumber": 7,
+        "stateKey": "EDO",
+        "stateName": "Edo State",
+        "displayDate": "Monday, December 7, 2026",
+        "headline": "Edo & SSDC Enrol 2,222 Vulnerable Residents into Health Insurance (Targeting 10,000), Swear In 7 Judges & Launch World Bank HOPE-SP Fiduciary Assessment",
+        "psi": 8.1,
+        "intensity": "HIGH",
+        "momentum": "Advancing",
+        "impactMatrix": {
+          "headline": "Edo & SSDC Enrol 2,222 Vulnerable Residents into Health Insurance (Targeting 10,000), Swear In 7 Judges & Launch World Bank HOPE-SP Fiduciary Assessment",
+          "whatHappened": "Edo Health Insurance Commission (EDOHIC) and the South-South Development Commission (SSDC) enrolled 2,222 vulnerable residents into EDOHIS (targeting 10,000 by 2027 across 497 functional PHCs); Gov. Monday Okpebholo swore in seven newly appointed judges in Benin City; and the Ministry of Budget and Economic Planning commenced a World Bank fiduciary assessment under the HOPE-SP social protection programme.",
+          "whyItMatters": "Expands universal health coverage for poor households while strengthening judicial capacity and World Bank social-protection readiness."
+        },
+        "intent": "Expanding vulnerable health insurance coverage, judicial independence, and World Bank social protection readiness."
+      },
+      {
+        "dayNumber": 7,
+        "stateKey": "ZAMFARA",
+        "stateName": "Zamfara State",
+        "displayDate": "Monday, December 7, 2026",
+        "headline": "Senate President Akpabio Commissions Rehabilitated & Digitalised Zamfara House of Assembly Complex; Govt Applauds Gusau Orphanage CSR Support",
+        "psi": 8.0,
+        "intensity": "HIGH",
+        "momentum": "Advancing",
+        "impactMatrix": {
+          "headline": "Senate President Akpabio Commissions Rehabilitated & Digitalised Zamfara House of Assembly Complex; Govt Applauds Gusau Orphanage CSR Support",
+          "whatHappened": "Senate President Godswill Akpabio joined Gov. Dauda Lawal in Gusau to commission the rehabilitated and digitalised Zamfara State House of Assembly Complex—upgraded in partnership with Galaxy Backbone Limited alongside a police station, security gates, committee halls, and civil works—while the Ministry of Women Affairs commended Rockseed International for food, educational, and recreational donations to Gusau Orphanage.",
+          "whyItMatters": "Modernizes legislative infrastructure and digital lawmaking capacity while reinforcing care for vulnerable orphans."
+        },
+        "intent": "Strengthening democratic legislative infrastructure and public-private social welfare for vulnerable children."
+      },
+      {
+        "dayNumber": 7,
+        "stateKey": "KATSINA",
+        "stateName": "Katsina State",
+        "displayDate": "Monday, December 7, 2026",
+        "headline": "Gov. Radda Empowers 1,500 Adolescent Girls Across 12 Centres with Vocational Skills & Start-Up Equipment Kits",
+        "psi": 7.9,
+        "intensity": "HIGH",
+        "momentum": "Advancing",
+        "impactMatrix": {
+          "headline": "Gov. Radda Empowers 1,500 Adolescent Girls Across 12 Centres with Vocational Skills & Start-Up Equipment Kits",
+          "whatHappened": "Represented by Deputy Gov. Faruk Lawal Jobe at People's Square, Katsina, Gov. Dikko Umaru Radda graduated 1,500 adolescent girls trained across 12 centres in ICT, tailoring, leatherwork, catering, and cosmetology—distributing 707 sewing machines, 311 production units, 22 laptops, 22 printers/scanners, 180 gas cookers, and 840 chemical and cosmetology starter kits.",
+          "whyItMatters": "Scales Katsina's girl-child enterprise programme nearly fourfold since 2023 with productive capital to launch self-sustaining businesses."
+        },
+        "intent": "Driving girl-child economic self-reliance and micro-enterprise creation across 12 training centres."
+      },
+      {
+        "dayNumber": 7,
+        "stateKey": "PLATEAU",
+        "stateName": "Plateau State",
+        "displayDate": "Monday, December 7, 2026",
+        "headline": "Gov. Mutfwang Visits Barkin-Ladi Attack Victims, Enforces 5PM Motorcycle Curfew & Jerrycan Fuel Ban, Deploys SEMA Relief & Launches NAFDAC Drug-Safety Training",
+        "psi": 7.8,
+        "intensity": "HIGH",
+        "momentum": "Advancing",
+        "impactMatrix": {
+          "headline": "Gov. Mutfwang Visits Barkin-Ladi Attack Victims, Enforces 5PM Motorcycle Curfew & Jerrycan Fuel Ban, Deploys SEMA Relief & Launches NAFDAC Drug-Safety Training",
+          "whatHappened": "Following bandit attacks in Gidin Akwati and Gashish District of Barkin-Ladi LGA, Gov. Caleb Mutfwang visited displaced persons, deployed security reinforcements, banned motorcycle movement statewide after 5:00 p.m., ordered immediate closure of filling stations selling fuel in jerrycans, mobilized SEMA relief and pilot community resettlement, and launched a PS-DMCMA–NAFDAC pharmacist training against counterfeit medicines.",
+          "whyItMatters": "Combines decisive mobility and fuel-supply countermeasures with humanitarian relief and pharmaceutical supply-chain protection."
+        },
+        "intent": "Containing rural bandit mobility and fuel logistics while delivering IDP relief and safeguarding medicine quality."
+      },
+      {
+        "dayNumber": 7,
+        "stateKey": "ADAMAWA",
+        "stateName": "Adamawa State",
+        "displayDate": "Monday, December 7, 2026",
+        "headline": "Gov. Fintiri Orders Security Crackdown & ADSEMA Relief After Hong Attack; Govt & NEDC Distribute Aid to PLHIV Across 21 LGAs & TSC Addresses School Safety",
+        "psi": 7.7,
+        "intensity": "HIGH",
+        "momentum": "Advancing",
+        "impactMatrix": {
+          "headline": "Gov. Fintiri Orders Security Crackdown & ADSEMA Relief After Hong Attack; Govt & NEDC Distribute Aid to PLHIV Across 21 LGAs & TSC Addresses School Safety",
+          "whatHappened": "Following a nocturnal Boko Haram attack on Gashala communities in Hong LGA that killed seven people and abducted six, Gov. Ahmadu Umaru Fintiri ordered intensified military/vigilante operations to rescue captives and directed ADSEMA to deliver immediate relief; meanwhile, ADSACA and NEDC distributed food and non-food items to People Living with HIV across all 21 LGAs, and the Teachers' Service Commission convened principals, NUT, and PTAs on school fencing, security, and anti-drug discipline.",
+          "whyItMatters": "Pairs rapid security and humanitarian response in Hoba Chiefdom with sustained HIV social protection and secondary school safety reforms."
+        },
+        "intent": "Restoring security and delivering relief in Hong LGA while strengthening HIV social protection and secondary school governance."
+      },
+      {
+        "dayNumber": 7,
+        "stateKey": "OYO",
+        "stateName": "Oyo State",
+        "displayDate": "Monday, December 7, 2026",
+        "headline": "Oyo TESCOM Inducts Thousands of Newly Recruited Teachers & Commissions 16 Sanitation Facilities at Bishop Phillips Academy",
+        "psi": 7.4,
+        "intensity": "HIGH",
+        "momentum": "Advancing",
+        "impactMatrix": {
+          "headline": "Oyo TESCOM Inducts Thousands of Newly Recruited Teachers & Commissions 16 Sanitation Facilities at Bishop Phillips Academy",
+          "whatHappened": "Oyo State Teaching Service Commission (TESCOM) Chairman Mrs. Olubukola Oladipo concluded a two-day ethics and public-service induction for thousands of newly recruited teachers in Ibadan, while Environment Commissioner Engr. Ademola Aderinto commissioned 16 toilet facilities at Bishop Phillips Academy to curb open defecation and improve school hygiene.",
+          "whyItMatters": "Strengthens classroom teaching capacity and public school WASH infrastructure across Oyo State."
+        },
+        "intent": "Upgrading public secondary teaching standards and school sanitation infrastructure."
+      },
+      {
+        "dayNumber": 7,
+        "stateKey": "KADUNA",
+        "stateName": "Kaduna State",
+        "displayDate": "Monday, December 7, 2026",
+        "headline": "Gov. Sani Meets New British High Commissioner Peter Vowles & FCDO Director to Deepen Security & Human Capital Cooperation",
+        "psi": 7.2,
+        "intensity": "HIGH",
+        "momentum": "Advancing",
+        "impactMatrix": {
+          "headline": "Gov. Sani Meets New British High Commissioner Peter Vowles & FCDO Director to Deepen Security & Human Capital Cooperation",
+          "whatHappened": "Gov. Uba Sani hosted newly appointed British High Commissioner Mr. Peter Vowles and FCDO Development Director Ms. Cynthia Rowe to expand UK–Kaduna collaboration on community security, human capital development, and inclusive public service delivery.",
+          "whyItMatters": "Aligns bilateral UK development support with Kaduna's security stabilization and human capital programmes."
+        },
+        "intent": "Deepening bilateral UK–FCDO partnerships for community security and human capital investment."
+      },
+      {
+        "dayNumber": 7,
+        "stateKey": "KEBBI",
+        "stateName": "Kebbi State",
+        "displayDate": "Monday, December 7, 2026",
+        "headline": "Gov. Idris Reaffirms Free Education & Domestic/Foreign Higher-Education Scholarships for Kebbi Indigenes",
+        "psi": 7.1,
+        "intensity": "HIGH",
+        "momentum": "Advancing",
+        "impactMatrix": {
+          "headline": "Gov. Idris Reaffirms Free Education & Domestic/Foreign Higher-Education Scholarships for Kebbi Indigenes",
+          "whatHappened": "Speaking in Birnin Kebbi during a Walimah celebrating his daughter Dr. Balkisu Muhammad Nasir's PhD attainment before age 30 alongside national Islamic scholars and federal leaders, Gov. Nasir Idris reaffirmed sustained free basic education and state payment of domestic and foreign tertiary tuition fees for Kebbi indigenes.",
+          "whyItMatters": "Reinforces girl-child academic aspiration and state-funded tertiary scholarship access across Kebbi."
+        },
+        "intent": "Sustaining free education and state-sponsored domestic and international tertiary scholarships."
+      },
+      {
+        "dayNumber": 7,
+        "stateKey": "BAYELSA",
+        "stateName": "Bayelsa State",
+        "displayDate": "Monday, December 7, 2026",
+        "headline": "Gov. Diri Relaxes Biseni Clan Curfew from 24 Hours to Dusk-to-Dawn (6PM–6AM) Following Security Stabilization",
+        "psi": 7.0,
+        "intensity": "HIGH",
+        "momentum": "Advancing",
+        "impactMatrix": {
+          "headline": "Gov. Diri Relaxes Biseni Clan Curfew from 24 Hours to Dusk-to-Dawn (6PM–6AM) Following Security Stabilization",
+          "whatHappened": "Following security commander briefings and restored calm in Biseni Clan, Yenagoa LGA, after October's road barricades and arson incidents, Gov. Douye Diri relaxed the 24-hour curfew to a 6:00 p.m.–6:00 a.m. dusk-to-dawn curfew effective December 4 while root-cause mediation continues.",
+          "whyItMatters": "Restores daytime economic and social mobility in Biseni Clan while maintaining overnight security containment."
+        },
+        "intent": "Phased normalization of civil movement in Biseni Clan following security stabilization."
+      },
+      {
+        "dayNumber": 7,
+        "stateKey": "EKITI",
+        "stateName": "Ekiti State",
+        "displayDate": "Monday, December 7, 2026",
+        "headline": "Ekiti Commences Screening of 1,000 Applicants for National Forest Guards to Curb Forest Banditry & Kidnapping",
+        "psi": 6.9,
+        "intensity": "MODERATE",
+        "momentum": "Steady",
+        "impactMatrix": {
+          "headline": "Ekiti Commences Screening of 1,000 Applicants for National Forest Guards to Curb Forest Banditry & Kidnapping",
+          "whatHappened": "The Ekiti State Government commenced screening 1,000 applicants for recruitment into the National Forest Guards to counter kidnapping, banditry, and criminal hideouts across forest corridors.",
+          "whyItMatters": "Builds dedicated local forest-surveillance manpower to deny criminal networks sanctuary in Ekiti's forest belts."
+        },
+        "intent": "Recruiting 1,000 National Forest Guards to secure forest corridors against kidnapping and banditry."
+      },
+      {
+        "dayNumber": 7,
+        "stateKey": "BENUE",
+        "stateName": "Benue State",
+        "displayDate": "Monday, December 7, 2026",
+        "headline": "Benue Government Demands Verification, Retraction & Apology from Arise TV Over Disputed Makurdi Rally Footage",
+        "psi": 6.5,
+        "intensity": "MODERATE",
+        "momentum": "Steady",
+        "impactMatrix": {
+          "headline": "Benue Government Demands Verification, Retraction & Apology from Arise TV Over Disputed Makurdi Footage",
+          "whatHappened": "Information Commissioner Hon. Solomon Terver Iorpev issued a formal demand calling on Arise TV to disclose its verification process, retract, and apologize for airing blurry footage from a November 29 JS Tarka Stadium gathering as if it occurred at the November 30 APC rally at IBB Square, Makurdi.",
+          "whyItMatters": "Counters broadcast misinformation and defends public-information integrity ahead of the 2027 election cycle."
+        },
+        "intent": "Enforcing media verification standards and countering political misinformation in Benue State."
+      },
+      {
+        "dayNumber": 7,
+        "stateKey": "NASARAWA",
+        "stateName": "Nasarawa State",
+        "displayDate": "Monday, December 7, 2026",
+        "headline": "Gov. Sule Attends Eggon Cultural Association Inauguration in Ogba & Commends Youths for Peaceful Campaign Conduct",
+        "psi": 6.3,
+        "intensity": "MODERATE",
+        "momentum": "Steady",
+        "impactMatrix": {
+          "headline": "Gov. Sule Attends Eggon Cultural Association Inauguration in Ogba & Commends Youths for Peaceful Campaign Conduct",
+          "whatHappened": "Gov. Abdullahi A. Sule attended the inauguration of the Eggon Cultural and Development Association (ECDA) Ogba Branch National in Nasarawa Eggon LGA, praising youths for peaceful coexistence and refraining from destroying rival campaign posters.",
+          "whyItMatters": "Reinforces communal harmony and non-violent democratic conduct across Nasarawa Eggon communities."
+        },
+        "intent": "Promoting communal cohesion and peaceful youth political conduct."
+      },
+      {
+        "dayNumber": 7,
+        "stateKey": "RIVERS",
+        "stateName": "Rivers State",
+        "displayDate": "Monday, December 7, 2026",
+        "headline": "Gov. Fubara Honours Late Etche Monarch Ochie E.N.B. Opurum at Valedictory Session & Renovates Royal Palace Ahead of Burial",
+        "psi": 6.2,
+        "intensity": "MODERATE",
+        "momentum": "Steady",
+        "impactMatrix": {
+          "headline": "Gov. Fubara Honours Late Etche Monarch Ochie E.N.B. Opurum at Valedictory Session & Renovates Royal Palace Ahead of Burial",
+          "whatHappened": "Represented by Deputy Gov. Prof. Ngozi Nma Odu at the Rivers State Council of Traditional Rulers valedictory session, Gov. Siminalayi Fubara paid tribute to the late Onye-Ishi Etche, Ochie E.N.B. Opurum, while SSG Dr. Dagogo Wokoma confirmed state-supported renovation of the royal palace ahead of the burial.",
+          "whyItMatters": "Preserves traditional institution unity and community harmony across Etche Kingdom and Rivers State."
+        },
+        "intent": "Sustaining traditional ruler solidarity and community peace across Rivers State."
       }
 ],
   "globalCodeData_B2": {
@@ -2570,6 +2938,526 @@
             "body": "Akwa Ibom Gov. Umo Eno joined Uyo and Ika communities at Christmas Unplugged 4.0 and reaffirmed Uyo City Centre renewal as a top priority."
           },
           "securityAnalysis": "Akwa Ibom State (6.1 PSI / SIS 1.7 / SECURE) sustains peaceful festive hospitality and urban capital-city modernization."
+        }
+        ]
+    },
+    "7": {
+      "date": "2026-12-07",
+      "formattedDate": "December 7, 2026",
+      "metadata": {
+        "compositePsi": 7.9,
+        "activeJurisdictionsCount": 24,
+        "unlistedJurisdictionsCount": 13,
+        "unlistedNote": "The 13 unlisted jurisdictions remained monitored under baseline administrative maintenance during this active reporting cycle.",
+        "methodologyNote": "Scores are calculated based on direct executive action, fiscal allocation, structural reform scope, and grassroots public impact."
+      },
+      "reportTitles": {
+        "headlines": {
+          "title": "Diploman Times • Today’s Governance Intelligence Headlines Editorial for 24 Active Jurisdictions Across Nigeria",
+          "subtitle": "Consolidated Policy Signal Index (PSI) & State Instability Score (SIS) Daily Briefing.",
+          "summary": "Subnational governance breadth expanded to 24 active jurisdictions on December 7, 2026, maintaining a 7.9 net PSI composite average, anchored by Lagos State's record ₦4.685 trillion 2027 'Budget of Enduring Legacy' and Ketu-Ereyun Food Logistics Hub inspection; Enugu State's commissioning of seven Smart Green Schools and two Type-2 PHCs in Nkanu West alongside its one-million-item 'December to Remember' rollout and Smart City Satellite Estate groundbreaking; Ogun State's ₦2.086 trillion 2027 budget with 60% capital expenditure; Cross River State's $350 million Turkish fish terminal investment in Adiabo and JRB–Police illegal roadblock crackdown; and Taraba State's NEDC allocation of 40 electric taxis, four electric buses, 1,200 electric tricycles, and 6MW solar mini-grids."
+        },
+        "security": {
+          "title": "Subnational Risk Profile Highlights Plateau 5PM Motorcycle Curfew & Jerrycan Fuel Ban After Barkin-Ladi Attacks, Adamawa Security Surge in Hong, Ekiti 1,000 Forest Guard Screening & JRB–Police Roadblock Crackdown",
+          "summary": "Comprehensive subnational risk assessment evaluating State Instability Scores (SIS), Investment Decision Profiles, and structural capital deployment across Nigeria's economic zones."
+        },
+        "policy": {
+          "title": "Subnational Executive Execution Sustains 7.9 Baseline Across 24 Active States Featuring ₦8.04Tn in Combined 2027 Budgets (Lagos, Ogun & Delta), $350M Cross River Fish Terminal & 6MW Taraba Solar Mini-Grids",
+          "summary": "Subnational executive action accelerates across 2027 capital budgets, food cold-chain hubs, electric mobility, foundational learning, and decisive rural security countermeasures."
+        }
+      },
+      "macroAnalysis": {
+        "policy": {
+          "introduction": "Subnational executive governance expanded to 24 active jurisdictions on December 7, 2026, sustaining a 7.9 active composite Policy Signal Index (PSI) baseline average. Governors and state agencies drove multi-trillion-naira 2027 budget presentations, agro-logistics and blue-economy FDI, distributed solar and e-mobility rollouts, foundational education reforms, and rapid humanitarian responses.",
+          "emergingPatterns": "Major fiscal and infrastructure milestones were led by Lagos Gov. Babajide Sanwo-Olu presenting a record ₦4.685 trillion 2027 'Budget of Enduring Legacy' (53% capital expenditure, ₦3.51tn projected IGR), inspecting the advanced Ketu-Ereyun Food Security Systems and Logistics Hub, training top STEM students and teachers in AI, and launching LASEPA's December noise and fireworks enforcement; Enugu Gov. Peter Mbah commissioning seven Smart Green Schools, two Type-2 PHCs, and the Atakwu–Akegbe Ugwu Road in Nkanu West, launching the one-million-item 'December to Remember' distribution across 260 wards, and breaking ground on the Smart City Satellite Estate backed by 72-hour C-of-O processing; Ogun Gov. Dapo Abiodun presenting a ₦2.086 trillion 2027 budget (60% capital expenditure including ₦626.51bn for infrastructure and the Ogun Deep Sea Port); Cross River securing a $350 million Turkish investment from CRD Impex for the Adiabo fish terminal alongside three SUBEB classroom blocks, CICC gully erosion inspections, 2027 MOT permits, and a JRB–Police crackdown on illegal roadblocks; and Taraba securing 40 electric taxis, four electric buses, 1,200 electric tricycles, and 6MW of solar mini-grids via NEDC while Gov. Agbu Kefas pledged national grid extension to Gashaka. Simultaneously, Jigawa Gov. Umar Namadi granted permanent appointments to 660 J-TEACH teachers, reported a six-fold reading gain under JIFLA, and distributed commercial vehicles, speed boats, and ₦15 million in women's start-up grants; Kwara Gov. AbdulRahman AbdulRazaq flagged off 5,790 Solar Home Systems, 100 electric motorcycles, and a 65km 33kV feeder line; Delta Gov. Sheriff Oborevwori signed the ₦1.272 trillion 2027 Appropriation Bill into law; Gombe SEC approved its 2027 budget and ₦436 million road compensation while launching Immunisation Plus Days and sending 209 Army recruits to Zaria; Abia ranked 3rd nationally and 1st in the South-East on the 2026 CIOTA Transport Index as Gov. Alex Otti pledged swift completion of MOUAU's access road and Michael Okpara farm settlement revival; Edo enrolled 2,222 vulnerable residents into EDOHIS with SSDC, swore in seven judges, and began a World Bank HOPE-SP fiduciary assessment; Zamfara commissioned its digitalised House of Assembly Complex with Senate President Godswill Akpabio; Katsina Gov. Dikko Radda empowered 1,500 adolescent girls with vocational start-up kits; Plateau Gov. Caleb Mutfwang visited Barkin-Ladi attack victims and launched a NAFDAC counterfeit-drug training; Adamawa distributed NEDC food/non-food aid to PLHIV across 21 LGAs and convened secondary education stakeholders; Oyo inducted thousands of new TESCOM teachers and commissioned 16 school toilets; Kaduna Gov. Uba Sani met new British High Commissioner Peter Vowles; Kebbi Gov. Nasir Idris reaffirmed free education and tertiary scholarships; Bayelsa Gov. Douye Diri relaxed the Biseni curfew to dusk-to-dawn; Ekiti began screening 1,000 National Forest Guard applicants; Benue demanded a retraction from Arise TV over disputed Makurdi rally footage; Nasarawa Gov. Abdullahi Sule commended peaceful youth political conduct in Ogba; and Rivers Gov. Siminalayi Fubara honoured the late Etche monarch Ochie E.N.B. Opurum.",
+          "strategicOutlook": "Key execution priorities to track include legislative passage of Lagos's ₦4.685tn and Ogun's ₦2.086tn 2027 transition budgets, early 2027 commissioning of the Ketu-Ereyun Food Logistics Hub, site mobilization for Cross River's $350m Adiabo fish terminal, and sustained enforcement of security curfews and anti-extortion directives across major transport corridors.",
+          "conclusion": "With 24 active jurisdictions combining record capital budgets, clean mobility, health insurance expansion, and targeted security responses, subnational governance demonstrates resilient developmental execution."
+        },
+        "security": {
+          "introduction": "Targeted kinetic countermeasures against rural banditry, interstate transport corridor anti-extortion enforcement, forest-guard recruitment, and curfew relaxations defined Nigeria's subnational security landscape on December 7, 2026.",
+          "emergingPatterns": "In Plateau State, following bandit attacks in Gidin Akwati and Gashish District of Barkin-Ladi LGA, Gov. Caleb Mutfwang deployed security reinforcements, imposed a statewide motorcycle ban after 5:00 p.m., ordered the immediate closure of filling stations selling petrol in jerrycans, and mobilized SEMA relief for displaced families. In Adamawa State, after suspected Boko Haram terrorists attacked Gashala communities in Hong LGA—killing seven people and abducting six—Gov. Ahmadu Umaru Fintiri directed security agencies and local vigilantes to hunt down the perpetrators, rescue the captives, and deliver ADSEMA emergency relief. Nationwide, the Joint Revenue Board and Nigeria Police Force launched a joint crackdown across all 36 states and the FCT to dismantle illegal roadblocks and roadside levies that inflate transit costs by 9–15%. Meanwhile, Ekiti State commenced screening 1,000 applicants for the National Forest Guards to curb forest kidnapping; Bayelsa Gov. Douye Diri relaxed the Biseni Clan curfew from 24 hours to dusk-to-dawn (6:00 p.m.–6:00 a.m.) following restored calm; Edo Gov. Monday Okpebholo swore in seven new judges to strengthen justice administration; Lagos integrated a dedicated police command and fire station into the Ketu-Ereyun Food Logistics Hub while LASEPA banned hazardous Yuletide fireworks; and Nasarawa Gov. Abdullahi Sule praised Ogba youths for peaceful political conduct.",
+          "strategicOutlook": "Cutting off illicit jerrycan fuel supply and nocturnal motorcycle mobility in Plateau, scaling forest-guard surveillance in Ekiti, and dismantling illegal highway checkpoints nationwide are critical to protecting rural communities and agricultural supply chains.",
+          "conclusion": "Rapid executive security directives, logistics-hub protection, and nationwide roadblock enforcement are actively mitigating kinetic and economic security threats."
+        }
+      },
+      "corridorGroups": [
+        {
+          "groupTitle": "Record 2027 Capital Budgets, Food Cold-Chain Hubs & Blue-Economy FDI",
+          "states": ["Lagos", "Ogun", "Cross River", "Delta", "Gombe"]
+        },
+        {
+          "groupTitle": "Smart Education, Foundational Literacy, AI Readiness & Health Insurance Expansion",
+          "states": ["Enugu", "Jigawa", "Abia", "Edo", "Oyo", "Kebbi"]
+        },
+        {
+          "groupTitle": "Electric Mobility, Distributed Solar Mini-Grids & Girl-Child Enterprise",
+          "states": ["Taraba", "Kwara", "Katsina", "Zamfara"]
+        },
+        {
+          "groupTitle": "Rural Security Countermeasures, Forest Guards, Curfew Relaxation & Civic Stability",
+          "states": ["Plateau", "Adamawa", "Ekiti", "Bayelsa", "Kaduna", "Benue", "Nasarawa", "Rivers"]
+        }
+      ],
+      "jurisdictions": [
+        {
+          "state": "Lagos",
+          "governor": "Babajide Sanwo-Olu",
+          "metrics": {
+            "psiScore": 9.4,
+            "psiSignalLevel": "OPTIMUM SIGNAL",
+            "psiMomentum": "Accelerating",
+            "sisScore": 1.2,
+            "sisStatus": "SECURE",
+            "alphaProfile": "High-Alpha",
+            "investmentDecision": "Prime Alpha Opportunity"
+          },
+          "headline": "Gov. Sanwo-Olu Presents Record ₦4.685Tn 2027 'Budget of Enduring Legacy' (53% Capex), Inspects Ketu-Ereyun Food Logistics Hub, Trains STEM Students in AI & Enforces Yuletide Safety",
+          "impactVector": "Gov. Babajide Sanwo-Olu presented a record ₦4.685 trillion 2027 'Budget of Enduring Legacy' (₦2.463tn capital expenditure, ₦3.51tn projected IGR) and inspected the advanced-stage Lagos Central Food Security Systems and Logistics Hub at Ketu-Ereyun, Epe (960 40-ton truck bays, cold/dry storage, silos, independent power plant, hospital, fire station, and police command feeding six mid-level markets); meanwhile, Lagos trained top public STEM students and teachers in an AI BootCamp with digital kits, trained Audit Service Commission managers on AI in HR, equipped 12 Agege Women Development Centre graduates with Solevo sewing machines, and activated LASEPA's December noise and fireworks enforcement.",
+          "policyBreakdown": {
+            "category": "Record ₦4.685Tn 2027 Transition Budget, Ketu-Ereyun Food Logistics Hub & Public STEM AI BootCamp",
+            "body": "Lagos Gov. Sanwo-Olu presented a record ₦4.685tn 2027 budget (53% capex), inspected the Ketu-Ereyun Food Logistics Hub, trained STEM students in AI, and enforced Yuletide safety."
+          },
+          "securityAnalysis": "Lagos State (9.4 PSI / SIS 1.2 / SECURE) embeds a full police command and fire station within the Ketu-Ereyun Food Logistics Hub while LASEPA enforces Yuletide fireworks and noise bans."
+        },
+        {
+          "state": "Enugu",
+          "governor": "Peter Mbah",
+          "metrics": {
+            "psiScore": 9.2,
+            "psiSignalLevel": "OPTIMUM SIGNAL",
+            "psiMomentum": "Accelerating",
+            "sisScore": 1.5,
+            "sisStatus": "SECURE",
+            "alphaProfile": "High-Alpha",
+            "investmentDecision": "Prime Alpha Opportunity"
+          },
+          "headline": "Gov. Mbah Commissions 7 Smart Green Schools, 2 Type-2 PHCs & Atakwu–Akegbe Ugwu Road in Nkanu West; Launches 1M-Item 'December to Remember' Drive & Breaks Ground on Smart City Satellite Estate",
+          "impactVector": "Gov. Peter Mbah commissioned seven Smart Green Schools, two Type-2 PHCs, and the Atakwu–Akegbe Ugwu Road in Nkanu West (noting over 100km of roads delivered in Nkanu West, over 1,500km statewide, and six immersive tourism sites targeting 3 million annual visitors from 2027); launched the 'December to Remember' distribution of over one million household items across 260 wards and 17 LGAs; broke ground on the Smart City Satellite Town Estate backed by 72-hour Certificate of Occupancy processing and 21,000+ homes at Gateway Estate; while SEDC clarified its Nomeh Unateze project is purely an agro-mechanisation pilot.",
+          "policyBreakdown": {
+            "category": "7 Smart Green Schools & 2 PHCs in Nkanu West, 1M-Item Ward Outreach & Smart City Satellite Estate",
+            "body": "Enugu Gov. Mbah commissioned nine projects in Nkanu West, launched a 1M-item Christmas outreach across 260 wards, and broke ground on the Smart City Satellite Estate."
+          },
+          "securityAnalysis": "Enugu State (9.2 PSI / SIS 1.5 / SECURE) reinforces communal peace across 260 wards while SEDC debunks RUGA misinformation surrounding its Nomeh Unateze agro-mechanisation site."
+        },
+        {
+          "state": "Ogun",
+          "governor": "Dapo Abiodun",
+          "metrics": {
+            "psiScore": 9.0,
+            "psiSignalLevel": "OPTIMUM SIGNAL",
+            "psiMomentum": "Accelerating",
+            "sisScore": 1.3,
+            "sisStatus": "SECURE",
+            "alphaProfile": "High-Alpha",
+            "investmentDecision": "Prime Alpha Opportunity"
+          },
+          "headline": "Gov. Abiodun Presents Proposed ₦2.086Tn 2027 'Budget of Enduring Legacy and Continuity' (60% Capex) Featuring ₦626.51Bn Infrastructure & Ogun Deep Sea Port",
+          "impactVector": "Gov. Dapo Abiodun presented Ogun State's ₦2.086 trillion 2027 Appropriation Bill—up 25% over 2026 and backed by ₦757.24 billion projected IGR—allocating ₦1.249 trillion (60%) to capital expenditure across Infrastructure (₦626.51bn), Education (₦344.82bn), Health (₦261.36bn), Housing (₦199.88bn), Social Protection (₦85.99bn), and Agriculture/Industry (₦48.29bn) to advance the Ogun Deep Sea Port, metro rail terminals, and 2,000 affordable homes.",
+          "policyBreakdown": {
+            "category": "Proposed ₦2.086Tn 2027 Budget (60% Capital Expenditure; ₦626.51Bn Infrastructure; Ogun Deep Sea Port)",
+            "body": "Ogun Gov. Abiodun presented a ₦2.086tn 2027 budget allocating 60% to capital projects including ₦626.51bn for infrastructure, metro rail terminals, and Ogun Deep Sea Port."
+          },
+          "securityAnalysis": "Ogun State (9.0 PSI / SIS 1.3 / SECURE) sustains fiscal discipline, ₦85.99bn social protection funding, and industrial corridor expansion."
+        },
+        {
+          "state": "Cross River",
+          "governor": "Bassey Otu",
+          "metrics": {
+            "psiScore": 8.9,
+            "psiSignalLevel": "OPTIMUM SIGNAL",
+            "psiMomentum": "Accelerating",
+            "sisScore": 1.8,
+            "sisStatus": "SECURE",
+            "alphaProfile": "High-Alpha",
+            "investmentDecision": "Prime Alpha Opportunity"
+          },
+          "headline": "FG & Cross River Secure $350M Turkish Investment for Adiabo Fish Terminal; SUBEB Commissions 3 School Blocks, Environment Inspects CICC Erosion & JRB–Police Dismantle Illegal Roadblocks",
+          "impactVector": "The Federal Government and Cross River State signed an MoU with Turkish firm CRD Impex at COP31 for a $350 million modern fish terminal in Adiabo with cold-chain and processing facilities; CR-SUBEB commissioned three classroom blocks in Calabar; Environment Commissioner Barr. Bassey Offiong Mensah inspected NEWMAP-EIB gully erosion works at CICC and the Waste Management Agency; TRAMRA unveiled 2027 MOT and parking permits; Carnival Commission mandated route trading permits; and the Joint Revenue Board and Nigeria Police launched a crackdown on illegal roadblocks and roadside levies.",
+          "policyBreakdown": {
+            "category": "$350M Adiabo Fish Terminal FDI, 3 SUBEB Classroom Blocks, CICC Erosion Control & Roadblock Crackdown",
+            "body": "FG and Cross River secured a $350m Turkish fish terminal deal, commissioned three school blocks, inspected CICC erosion works, and launched a JRB–Police roadblock crackdown."
+          },
+          "securityAnalysis": "Cross River State (8.9 PSI / SIS 1.8 / SECURE) removes illegal highway extortion checkpoints and enforces orderly Carnival Calabar route permitting."
+        },
+        {
+          "state": "Taraba",
+          "governor": "Agbu Kefas",
+          "metrics": {
+            "psiScore": 8.7,
+            "psiSignalLevel": "OPTIMUM SIGNAL",
+            "psiMomentum": "Accelerating",
+            "sisScore": 3.0,
+            "sisStatus": "MONITORED",
+            "alphaProfile": "Defensive-Growth",
+            "investmentDecision": "Value with Stabilization"
+          },
+          "headline": "Taraba Secures 40 Electric Taxis, 4 Buses, 1,200 Electric Tricycles & 6MW Solar Mini-Grids via NEDC; Gov. Kefas Pledges Gashaka Grid Connection & Joins CAN Carol",
+          "impactVector": "Taraba State secured 40 electric taxis (20 BYD Dolphin, 20 BYD Qin Plus), four electric buses (three for tertiary institutions), 1,200 electric tricycles (400 per senatorial district), and 6MW of solar mini-grids (2MW per senatorial district) through NEDC; Gov. Agbu Kefas held a town hall in Serti pledging national grid connection and a health facility for Gashaka LGA, and joined CAN's Christmas Carol in Jalingo to donate food items to vulnerable families.",
+          "policyBreakdown": {
+            "category": "NEDC 1,244 Electric Vehicles & 6MW Solar Mini-Grids, Gashaka Grid Pledge & CAN Welfare Outreach",
+            "body": "Taraba secured 40 electric taxis, 4 buses, 1,200 electric tricycles, and 6MW solar mini-grids via NEDC, while Gov. Kefas pledged national grid access for Gashaka."
+          },
+          "securityAnalysis": "Taraba State (8.7 PSI / SIS 3.0 / MONITORED) strengthens inter-faith cohesion and decentralized rural energy resilience across all three senatorial districts."
+        },
+        {
+          "state": "Jigawa",
+          "governor": "Umar Namadi",
+          "metrics": {
+            "psiScore": 8.6,
+            "psiSignalLevel": "OPTIMUM SIGNAL",
+            "psiMomentum": "Accelerating",
+            "sisScore": 1.8,
+            "sisStatus": "SECURE",
+            "alphaProfile": "Defensive-Growth",
+            "investmentDecision": "Emerging Gamma Opportunity"
+          },
+          "headline": "Gov. Namadi Grants Permanent Appointments to 660 J-TEACH Teachers, Reports 6x Reading Gains Under JIFLA & Distributes Commercial Vehicles, Boats & Grants Across 27 LGAs",
+          "impactVector": "Gov. Umar Namadi presented permanent and pensionable appointment letters to 660 J-TEACH teachers, highlighted a six-fold increase in sentence-level reading among lagging pupils under JIFLA alongside nearly 20,000 pupils reached by JILAL toward eliminating learning poverty by 2031, and distributed 21 commercial vehicles, 27 tricycles, 100 motorcycles, 20 speed boats for riverine communities, ₦15 million in ₦50,000 start-up grants to 300 women graduates, and soft loans to photographers at Dutse Sports Complex.",
+          "policyBreakdown": {
+            "category": "660 Permanent J-TEACH Appointments, 6x JIFLA Literacy Gains & Multi-Modal Transport/Women Grants",
+            "body": "Jigawa Gov. Namadi confirmed 660 J-TEACH teachers, reported 6x reading gains under JIFLA, and distributed vehicles, boats, and ₦15m in women's grants."
+          },
+          "securityAnalysis": "Jigawa State (8.6 PSI / SIS 1.8 / SECURE) promotes youth employment, riverine transport safety, and broad economic inclusion across all 27 LGAs."
+        },
+        {
+          "state": "Kwara",
+          "governor": "AbdulRahman AbdulRazaq",
+          "metrics": {
+            "psiScore": 8.5,
+            "psiSignalLevel": "OPTIMUM SIGNAL",
+            "psiMomentum": "Accelerating",
+            "sisScore": 2.4,
+            "sisStatus": "SECURE",
+            "alphaProfile": "Growth-Oriented",
+            "investmentDecision": "Growth Beta Opportunity"
+          },
+          "headline": "Gov. AbdulRazaq Flags Off 5,790 Solar Home Systems, 100 Electric Motorcycles & 65km 33kV Feeder Line Infrastructure",
+          "impactVector": "Gov. AbdulRahman AbdulRazaq flagged off the distribution and installation of 5,790 Solar Home Systems for underserved households, distributed 100 electric motorcycles with Spiro Mobility Solutions for informal-sector operators, installed transformers in Igbaja and Oro Ago, and initiated a 65km 33kV overhead line from Jebba Paper Mills to Bokungi alongside rehabilitating the Jebba/Bacita–Patigi 33kV feeder network.",
+          "policyBreakdown": {
+            "category": "5,790 Solar Home Systems, 100 Spiro Electric Motorcycles & 65km Jebba–Bokungi 33kV Feeder Line",
+            "body": "Kwara Gov. AbdulRazaq flagged off 5,790 Solar Home Systems, distributed 100 electric motorcycles, and initiated a 65km 33kV overhead power line."
+          },
+          "securityAnalysis": "Kwara State (8.5 PSI / SIS 2.4 / SECURE) enhances community night-time safety via standalone solar streetlights and reliable power distribution."
+        },
+        {
+          "state": "Delta",
+          "governor": "Sheriff Oborevwori",
+          "metrics": {
+            "psiScore": 8.4,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 2.9,
+            "sisStatus": "SECURE",
+            "alphaProfile": "High-Alpha",
+            "investmentDecision": "Prime Alpha Opportunity"
+          },
+          "headline": "Gov. Oborevwori Signs ₦1.272Tn 2027 'Budget of Sustained Prosperity and Enhanced Growth' Into Law",
+          "impactVector": "Delta State Governor Sheriff Oborevwori signed the ₦1.272 trillion 2027 Appropriation Bill ('Budget of Sustained Prosperity and Enhanced Growth') into law and directed all MDAs to complete ongoing projects, initiate high-impact works across all three senatorial districts, and enforce strict fiscal discipline.",
+          "policyBreakdown": {
+            "category": "Assent to ₦1.272Tn 2027 Appropriation Bill & MDA Capital Execution Directive",
+            "body": "Delta Gov. Oborevwori signed the ₦1.272tn 2027 budget into law and directed MDAs to complete ongoing projects and launch high-impact works across all three zones."
+          },
+          "securityAnalysis": "Delta State (8.4 PSI / SIS 2.9 / SECURE) ensures balanced capital project execution across all three senatorial districts."
+        },
+        {
+          "state": "Gombe",
+          "governor": "Muhammadu Inuwa Yahaya",
+          "metrics": {
+            "psiScore": 8.3,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 2.3,
+            "sisStatus": "SECURE",
+            "alphaProfile": "Defensive-Growth",
+            "investmentDecision": "Emerging Gamma Opportunity"
+          },
+          "headline": "Gombe SEC Approves 2027 Budget & ₦436M Road Compensation, Targets $1M UNICEF PHC Prize, Launches Immunisation Week & Sends 209 Army Recruits to Zaria",
+          "impactVector": "Gombe State Executive Council approved the proposed 2027 budget for Monday presentation to the Assembly, ratified ₦436 million in compensation and utility relocation for Phase Six of the Gombe Township Road Expansion Project, mobilized for the $1 million UNICEF PHC Leadership Challenge Award backed by ₦500 million annual RUTF counterpart funding, flagged off State Immunisation Plus Days and MNCH Week (citing a nearly 60% reduction in maternal mortality), and transported 209 successful Nigerian Army recruits to Zaria.",
+          "policyBreakdown": {
+            "category": "2027 Budget Approval, ₦436M Road Compensation, MNCH Week Flag-Off & 209 Army Recruits",
+            "body": "Gombe SEC approved its 2027 budget and ₦436m road compensation, flagged off Immunisation Plus Days, and transported 209 Army recruits to Zaria."
+          },
+          "securityAnalysis": "Gombe State (8.3 PSI / SIS 2.3 / SECURE) contributes 209 vetted recruits to national security while maintaining 100% prompt emergency health funding."
+        },
+        {
+          "state": "Abia",
+          "governor": "Alex Otti",
+          "metrics": {
+            "psiScore": 8.2,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 1.9,
+            "sisStatus": "SECURE",
+            "alphaProfile": "High-Alpha",
+            "investmentDecision": "Prime Alpha Opportunity"
+          },
+          "headline": "Abia Ranks 3rd Nationally & 1st in South-East on 2026 CIOTA Transport Index; Gov. Otti Commits to MOUAU Road Completion & Michael Okpara Farm Settlements",
+          "impactVector": "Abia State placed 3rd nationwide (77.0 points) and 1st in the South-East on the 2026 CIOTA Nigeria Subnational Transportation Performance Index—backed by 414 completed roads (864.12km), 10,000+ solar streetlights, electric Abia Green Shuttle buses recording Nigeria's lowest intra-city fare (₦850.98), and the 340-bus Nnenna Oti Terminal—while Gov. Alex Otti addressed MOUAU's 13th convocation, pledging swift completion of Ikot Ekpene Road, sustained 20% annual education budgeting, and revival of Dr. Michael Okpara farm settlements.",
+          "policyBreakdown": {
+            "category": "3rd National Rank on 2026 CIOTA Transport Index, MOUAU Road Completion & Farm Settlement Revival",
+            "body": "Abia ranked 3rd nationally and 1st in the South-East on the 2026 CIOTA Transport Index, while Gov. Otti pledged swift Ikot Ekpene Road completion at MOUAU."
+          },
+          "securityAnalysis": "Abia State (8.2 PSI / SIS 1.9 / SECURE) enhances urban night-time safety via 10,000+ solar streetlights and surveillance-equipped electric buses."
+        },
+        {
+          "state": "Edo",
+          "governor": "Monday Okpebholo",
+          "metrics": {
+            "psiScore": 8.1,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 2.2,
+            "sisStatus": "SECURE",
+            "alphaProfile": "Growth-Oriented",
+            "investmentDecision": "Growth Beta Opportunity"
+          },
+          "headline": "Edo & SSDC Enrol 2,222 Vulnerable Residents into Health Insurance (Targeting 10,000), Swear In 7 Judges & Launch World Bank HOPE-SP Fiduciary Assessment",
+          "impactVector": "Edo Health Insurance Commission (EDOHIC) and the South-South Development Commission (SSDC) enrolled 2,222 vulnerable residents into EDOHIS (targeting 10,000 by 2027 across 497 functional PHCs); Gov. Monday Okpebholo swore in seven newly appointed judges in Benin City; and the Ministry of Budget and Economic Planning commenced a World Bank fiduciary assessment under the HOPE-SP social protection programme.",
+          "policyBreakdown": {
+            "category": "SSDC–EDOHIC Health Insurance Enrolment (2,222 Beneficiaries), 7 New Judges & World Bank HOPE-SP",
+            "body": "Edo enrolled 2,222 vulnerable residents into health insurance with SSDC, swore in seven judges, and launched a World Bank HOPE-SP fiduciary assessment."
+          },
+          "securityAnalysis": "Edo State (8.1 PSI / SIS 2.2 / SECURE) strengthens rule-of-law institutions by swearing in seven new judges and reinforcing fiscal accountability."
+        },
+        {
+          "state": "Zamfara",
+          "governor": "Dauda Lawal",
+          "metrics": {
+            "psiScore": 8.0,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 4.2,
+            "sisStatus": "MONITORED",
+            "alphaProfile": "Defensive-Growth",
+            "investmentDecision": "Value with Stabilization"
+          },
+          "headline": "Senate President Akpabio Commissions Rehabilitated & Digitalised Zamfara House of Assembly Complex; Govt Applauds Gusau Orphanage CSR Support",
+          "impactVector": "Senate President Godswill Akpabio joined Gov. Dauda Lawal in Gusau to commission the rehabilitated and digitalised Zamfara State House of Assembly Complex—upgraded in partnership with Galaxy Backbone Limited alongside a police station, security gates, committee halls, and civil works—while the Ministry of Women Affairs commended Rockseed International for food, educational, and recreational donations to Gusau Orphanage.",
+          "policyBreakdown": {
+            "category": "Commissioning of Rehabilitated & Digitalised State House of Assembly Complex & Orphanage Welfare",
+            "body": "Senate President Akpabio commissioned Zamfara's rehabilitated and digitalised House of Assembly Complex, while the state applauded Rockseed's Gusau Orphanage support."
+          },
+          "securityAnalysis": "Zamfara State (8.0 PSI / SIS 4.2 / MONITORED) upgrades legislative complex perimeter security and a dedicated police station."
+        },
+        {
+          "state": "Katsina",
+          "governor": "Dikko Umaru Radda",
+          "metrics": {
+            "psiScore": 7.9,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 4.1,
+            "sisStatus": "MONITORED",
+            "alphaProfile": "Growth-Oriented",
+            "investmentDecision": "Expansion with Optimization"
+          },
+          "headline": "Gov. Radda Empowers 1,500 Adolescent Girls Across 12 Centres with Vocational Skills & Start-Up Equipment Kits",
+          "impactVector": "Represented by Deputy Gov. Faruk Lawal Jobe at People's Square, Katsina, Gov. Dikko Umaru Radda graduated 1,500 adolescent girls trained across 12 centres in ICT, tailoring, leatherwork, catering, and cosmetology—distributing 707 sewing machines, 311 production units, 22 laptops, 22 printers/scanners, 180 gas cookers, and 840 chemical and cosmetology starter kits.",
+          "policyBreakdown": {
+            "category": "Girl-Child Vocational Graduation & Start-Up Equipment Distribution for 1,500 Beneficiaries",
+            "body": "Katsina Gov. Radda graduated 1,500 adolescent girls across 12 centres and equipped them with sewing machines, laptops, cookers, and production kits."
+          },
+          "securityAnalysis": "Katsina State (7.9 PSI / SIS 4.1 / MONITORED) reduces youth socioeconomic vulnerability through structured enterprise training across 12 centres."
+        },
+        {
+          "state": "Plateau",
+          "governor": "Caleb Mutfwang",
+          "metrics": {
+            "psiScore": 7.8,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 3.8,
+            "sisStatus": "MONITORED",
+            "alphaProfile": "Defensive-Growth",
+            "investmentDecision": "Value with Stabilization"
+          },
+          "headline": "Gov. Mutfwang Visits Barkin-Ladi Attack Victims, Enforces 5PM Motorcycle Curfew & Jerrycan Fuel Ban, Deploys SEMA Relief & Launches NAFDAC Drug-Safety Training",
+          "impactVector": "Following bandit attacks in Gidin Akwati and Gashish District of Barkin-Ladi LGA, Gov. Caleb Mutfwang visited displaced persons, deployed security reinforcements, banned motorcycle movement statewide after 5:00 p.m., ordered immediate closure of filling stations selling fuel in jerrycans, mobilized SEMA relief and pilot community resettlement, and launched a PS-DMCMA–NAFDAC pharmacist training against counterfeit medicines.",
+          "policyBreakdown": {
+            "category": "Barkin-Ladi Security & IDP Relief, 5PM Motorcycle Curfew, Jerrycan Fuel Ban & Drug-Safety Training",
+            "body": "Plateau Gov. Mutfwang visited Barkin-Ladi attack victims, imposed a 5pm motorcycle curfew and jerrycan fuel ban, deployed SEMA aid, and launched NAFDAC drug training."
+          },
+          "securityAnalysis": "Plateau State (7.8 PSI / SIS 3.8 / MONITORED) disrupts bandit mobility and fuel supply lines following Barkin-Ladi attacks while deploying SEMA IDP relief."
+        },
+        {
+          "state": "Adamawa",
+          "governor": "Ahmadu Umaru Fintiri",
+          "metrics": {
+            "psiScore": 7.7,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 3.9,
+            "sisStatus": "MONITORED",
+            "alphaProfile": "Defensive-Growth",
+            "investmentDecision": "Value with Stabilization"
+          },
+          "headline": "Gov. Fintiri Orders Security Crackdown & ADSEMA Relief After Hong Attack; Govt & NEDC Distribute Aid to PLHIV Across 21 LGAs & TSC Addresses School Safety",
+          "impactVector": "Following a nocturnal Boko Haram attack on Gashala communities in Hong LGA that killed seven people and abducted six, Gov. Ahmadu Umaru Fintiri ordered intensified military/vigilante operations to rescue captives and directed ADSEMA to deliver immediate relief; meanwhile, ADSACA and NEDC distributed food and non-food items to People Living with HIV across all 21 LGAs, and the Teachers' Service Commission convened principals, NUT, and PTAs on school fencing, security, and anti-drug discipline.",
+          "policyBreakdown": {
+            "category": "Hong LGA Security & ADSEMA Response, Statewide PLHIV Support with NEDC & Secondary School Safety Forum",
+            "body": "Adamawa Gov. Fintiri ordered security operations and ADSEMA relief after the Hong attack, distributed NEDC aid to PLHIV across 21 LGAs, and tackled school safety."
+          },
+          "securityAnalysis": "Adamawa State (7.7 PSI / SIS 3.9 / MONITORED) mobilizes security forces and ADSEMA relief in Hoba Chiefdom after the Boko Haram raid in Hong LGA."
+        },
+        {
+          "state": "Oyo",
+          "governor": "Seyi Makinde",
+          "metrics": {
+            "psiScore": 7.4,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 1.6,
+            "sisStatus": "SECURE",
+            "alphaProfile": "Growth-Oriented",
+            "investmentDecision": "Growth Beta Opportunity"
+          },
+          "headline": "Oyo TESCOM Inducts Thousands of Newly Recruited Teachers & Commissions 16 Sanitation Facilities at Bishop Phillips Academy",
+          "impactVector": "Oyo State Teaching Service Commission (TESCOM) Chairman Mrs. Olubukola Oladipo concluded a two-day ethics and public-service induction for thousands of newly recruited teachers in Ibadan, while Environment Commissioner Engr. Ademola Aderinto commissioned 16 toilet facilities at Bishop Phillips Academy to curb open defecation and improve school hygiene.",
+          "policyBreakdown": {
+            "category": "TESCOM Induction for Newly Recruited Teachers & 16 School Sanitation Facilities in Ibadan",
+            "body": "Oyo TESCOM inducted thousands of newly recruited teachers in Ibadan and commissioned 16 toilet facilities at Bishop Phillips Academy."
+          },
+          "securityAnalysis": "Oyo State (7.4 PSI / SIS 1.6 / SECURE) strengthens public school governance, teacher ethics, and campus hygiene."
+        },
+        {
+          "state": "Kaduna",
+          "governor": "Uba Sani",
+          "metrics": {
+            "psiScore": 7.2,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 3.7,
+            "sisStatus": "MONITORED",
+            "alphaProfile": "Growth-Oriented",
+            "investmentDecision": "Expansion with Optimization"
+          },
+          "headline": "Gov. Sani Meets New British High Commissioner Peter Vowles & FCDO Director to Deepen Security & Human Capital Cooperation",
+          "impactVector": "Gov. Uba Sani hosted newly appointed British High Commissioner Mr. Peter Vowles and FCDO Development Director Ms. Cynthia Rowe to expand UK–Kaduna collaboration on community security, human capital development, and inclusive public service delivery.",
+          "policyBreakdown": {
+            "category": "Bilateral Engagement with British High Commissioner Peter Vowles & FCDO on Security & Human Capital",
+            "body": "Kaduna Gov. Uba Sani met British High Commissioner Peter Vowles and FCDO Director Cynthia Rowe to expand security and human capital cooperation."
+          },
+          "securityAnalysis": "Kaduna State (7.2 PSI / SIS 3.7 / MONITORED) leverages international development partnerships to reinforce community safety and social stability."
+        },
+        {
+          "state": "Kebbi",
+          "governor": "Nasir Idris",
+          "metrics": {
+            "psiScore": 7.1,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 2.7,
+            "sisStatus": "SECURE",
+            "alphaProfile": "Defensive-Growth",
+            "investmentDecision": "Emerging Gamma Opportunity"
+          },
+          "headline": "Gov. Idris Reaffirms Free Education & Domestic/Foreign Higher-Education Scholarships for Kebbi Indigenes",
+          "impactVector": "Speaking in Birnin Kebbi during a Walimah celebrating his daughter Dr. Balkisu Muhammad Nasir's PhD attainment before age 30 alongside national Islamic scholars and federal leaders, Gov. Nasir Idris reaffirmed sustained free basic education and state payment of domestic and foreign tertiary tuition fees for Kebbi indigenes.",
+          "policyBreakdown": {
+            "category": "Reaffirmation of Free Basic Education & Domestic/Foreign Tertiary Scholarships",
+            "body": "Kebbi Gov. Idris reaffirmed free education and state sponsorship of domestic and international higher-education fees for Kebbi indigenes."
+          },
+          "securityAnalysis": "Kebbi State (7.1 PSI / SIS 2.7 / SECURE) promotes youth educational attainment and social cohesion alongside traditional and religious leaders."
+        },
+        {
+          "state": "Bayelsa",
+          "governor": "Douye Diri",
+          "metrics": {
+            "psiScore": 7.0,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 2.8,
+            "sisStatus": "SECURE",
+            "alphaProfile": "Growth-Oriented",
+            "investmentDecision": "Growth Beta Opportunity"
+          },
+          "headline": "Gov. Diri Relaxes Biseni Clan Curfew from 24 Hours to Dusk-to-Dawn (6PM–6AM) Following Security Stabilization",
+          "impactVector": "Following security commander briefings and restored calm in Biseni Clan, Yenagoa LGA, after October's road barricades and arson incidents, Gov. Douye Diri relaxed the 24-hour curfew to a 6:00 p.m.–6:00 a.m. dusk-to-dawn curfew effective December 4 while root-cause mediation continues.",
+          "policyBreakdown": {
+            "category": "Phased Relaxation of Biseni Clan Curfew to Dusk-to-Dawn (6PM–6AM)",
+            "body": "Bayelsa Gov. Diri relaxed the 24-hour curfew in Biseni Clan, Yenagoa LGA, to a 6pm–6am dusk-to-dawn curfew following improved security."
+          },
+          "securityAnalysis": "Bayelsa State (7.0 PSI / SIS 2.8 / SECURE) transitions Biseni Clan from full lockdown to overnight curfew as community mediation progresses."
+        },
+        {
+          "state": "Ekiti",
+          "governor": "Biodun Oyebanji",
+          "metrics": {
+            "psiScore": 6.9,
+            "psiSignalLevel": "MODERATE SIGNAL",
+            "psiMomentum": "Steady",
+            "sisScore": 1.5,
+            "sisStatus": "SECURE",
+            "alphaProfile": "Defensive-Growth",
+            "investmentDecision": "Emerging Gamma Opportunity"
+          },
+          "headline": "Ekiti Commences Screening of 1,000 Applicants for National Forest Guards to Curb Forest Banditry & Kidnapping",
+          "impactVector": "The Ekiti State Government commenced screening 1,000 applicants for recruitment into the National Forest Guards to counter kidnapping, banditry, and criminal hideouts across forest corridors.",
+          "policyBreakdown": {
+            "category": "Screening of 1,000 National Forest Guard Recruits for Forest Corridor Security",
+            "body": "Ekiti commenced screening 1,000 applicants for the National Forest Guards to combat kidnapping and banditry across forest belts."
+          },
+          "securityAnalysis": "Ekiti State (6.9 PSI / SIS 1.5 / SECURE) expands dedicated forest-surveillance manpower to preempt banditry and kidnapping."
+        },
+        {
+          "state": "Benue",
+          "governor": "Hyacinth Alia",
+          "metrics": {
+            "psiScore": 6.5,
+            "psiSignalLevel": "MODERATE SIGNAL",
+            "psiMomentum": "Steady",
+            "sisScore": 3.5,
+            "sisStatus": "MONITORED",
+            "alphaProfile": "Defensive-Growth",
+            "investmentDecision": "Value with Stabilization"
+          },
+          "headline": "Benue Government Demands Verification, Retraction & Apology from Arise TV Over Disputed Makurdi Rally Footage",
+          "impactVector": "Information Commissioner Hon. Solomon Terver Iorpev issued a formal demand calling on Arise TV to disclose its verification process, retract, and apologize for airing blurry footage from a November 29 JS Tarka Stadium gathering as if it occurred at the November 30 APC rally at IBB Square, Makurdi.",
+          "policyBreakdown": {
+            "category": "Official Rebuttal & Retraction Demand Over Disputed Makurdi Rally Broadcast",
+            "body": "Benue Government demanded verification, retraction, and apology from Arise TV over conflated video footage from Makurdi political gatherings."
+          },
+          "securityAnalysis": "Benue State (6.5 PSI / SIS 3.5 / MONITORED) mitigates political tension and misinformation risks ahead of 2027 elections."
+        },
+        {
+          "state": "Nasarawa",
+          "governor": "Abdullahi Sule",
+          "metrics": {
+            "psiScore": 6.3,
+            "psiSignalLevel": "MODERATE SIGNAL",
+            "psiMomentum": "Steady",
+            "sisScore": 2.3,
+            "sisStatus": "SECURE",
+            "alphaProfile": "Defensive-Growth",
+            "investmentDecision": "Emerging Gamma Opportunity"
+          },
+          "headline": "Gov. Sule Attends Eggon Cultural Association Inauguration in Ogba & Commends Youths for Peaceful Campaign Conduct",
+          "impactVector": "Gov. Abdullahi A. Sule attended the inauguration of the Eggon Cultural and Development Association (ECDA) Ogba Branch National in Nasarawa Eggon LGA, praising youths for peaceful coexistence and refraining from destroying rival campaign posters.",
+          "policyBreakdown": {
+            "category": "Eggon Cultural Association Inauguration & Youth Peace Commendation in Nasarawa Eggon",
+            "body": "Nasarawa Gov. Sule attended the ECDA Ogba inauguration and commended youths for peaceful political conduct and tolerance."
+          },
+          "securityAnalysis": "Nasarawa State (6.3 PSI / SIS 2.3 / SECURE) reinforces grassroots political tolerance and communal stability."
+        },
+        {
+          "state": "Rivers",
+          "governor": "Siminalayi Fubara",
+          "metrics": {
+            "psiScore": 6.2,
+            "psiSignalLevel": "MODERATE SIGNAL",
+            "psiMomentum": "Steady",
+            "sisScore": 2.3,
+            "sisStatus": "SECURE",
+            "alphaProfile": "High-Alpha",
+            "investmentDecision": "Prime Alpha Opportunity"
+          },
+          "headline": "Gov. Fubara Honours Late Etche Monarch Ochie E.N.B. Opurum at Valedictory Session & Renovates Royal Palace Ahead of Burial",
+          "impactVector": "Represented by Deputy Gov. Prof. Ngozi Nma Odu at the Rivers State Council of Traditional Rulers valedictory session, Gov. Siminalayi Fubara paid tribute to the late Onye-Ishi Etche, Ochie E.N.B. Opurum, while SSG Dr. Dagogo Wokoma confirmed state-supported renovation of the royal palace ahead of the burial.",
+          "policyBreakdown": {
+            "category": "Valedictory Tribute & Royal Palace Renovation for Late Etche Monarch Ochie E.N.B. Opurum",
+            "body": "Rivers Gov. Fubara honoured the late Etche monarch Ochie E.N.B. Opurum and renovated the royal palace ahead of burial."
+          },
+          "securityAnalysis": "Rivers State (6.2 PSI / SIS 2.3 / SECURE) promotes unity and peaceful coexistence across traditional institutions."
         }
       ]
     }
@@ -4636,6 +5524,510 @@
       },
       {
         "dayNumber": 4,
+        "stateName": "Yobe",
+        "zone": "North-East",
+        "psi": 3.0,
+        "sis": 4.5,
+        "focus": "Baseline Civic & Public Service Administration",
+        "dailyBrief": "Sustained routine governance operations across state ministries.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "MONITORED",
+        "alphaProfile": "Defensive-Growth",
+        "investmentDecision": "Value with Stabilization"
+      },
+    {
+        "dayNumber": 7,
+        "stateName": "Lagos",
+        "zone": "South-West",
+        "psi": 9.4,
+        "sis": 1.2,
+        "focus": "Record ₦4.685Tn 2027 Transition Budget, Ketu-Ereyun Food Logistics Hub & Public STEM AI BootCamp",
+        "dailyBrief": "Gov. Babajide Sanwo-Olu presented a record ₦4.685 trillion 2027 'Budget of Enduring Legacy' (₦2.463tn capital expenditure, ₦3.51tn projected IGR) and inspected the advanced-stage Lagos Central Food Security Systems and Logistics Hub at Ketu-Ereyun, Epe (960 40-ton truck bays, cold/dry storage, silos, independent power plant, hospital, fire station, and police command feeding six mid-level markets); meanwhile, Lagos trained top public STEM students and teachers in an AI BootCamp with digital kits, trained Audit Service Commission managers on AI in HR, equipped 12 Agege Women Development Centre graduates with Solevo sewing machines, and activated LASEPA's December noise and fireworks enforcement.",
+        "psiSignalLevel": "OPTIMUM SIGNAL",
+        "psiMomentum": "Accelerating",
+        "sisStatus": "SECURE",
+        "alphaProfile": "High-Alpha",
+        "investmentDecision": "Prime Alpha Opportunity"
+      },
+      {
+        "dayNumber": 7,
+        "stateName": "Enugu",
+        "zone": "South-East",
+        "psi": 9.2,
+        "sis": 1.5,
+        "focus": "7 Smart Green Schools & 2 PHCs in Nkanu West, 1M-Item Ward Outreach & Smart City Satellite Estate",
+        "dailyBrief": "Gov. Peter Mbah commissioned seven Smart Green Schools, two Type-2 PHCs, and the Atakwu–Akegbe Ugwu Road in Nkanu West (noting over 100km of roads delivered in Nkanu West, over 1,500km statewide, and six immersive tourism sites targeting 3 million annual visitors from 2027); launched the 'December to Remember' distribution of over one million household items across 260 wards and 17 LGAs; broke ground on the Smart City Satellite Town Estate backed by 72-hour Certificate of Occupancy processing and 21,000+ homes at Gateway Estate; while SEDC clarified its Nomeh Unateze project is purely an agro-mechanisation pilot.",
+        "psiSignalLevel": "OPTIMUM SIGNAL",
+        "psiMomentum": "Accelerating",
+        "sisStatus": "SECURE",
+        "alphaProfile": "High-Alpha",
+        "investmentDecision": "Prime Alpha Opportunity"
+      },
+      {
+        "dayNumber": 7,
+        "stateName": "Ogun",
+        "zone": "South-West",
+        "psi": 9.0,
+        "sis": 1.3,
+        "focus": "Proposed ₦2.086Tn 2027 Budget (60% Capital Expenditure; ₦626.51Bn Infrastructure; Ogun Deep Sea Port)",
+        "dailyBrief": "Gov. Dapo Abiodun presented Ogun State's ₦2.086 trillion 2027 Appropriation Bill—up 25% over 2026 and backed by ₦757.24 billion projected IGR—allocating ₦1.249 trillion (60%) to capital expenditure across Infrastructure (₦626.51bn), Education (₦344.82bn), Health (₦261.36bn), Housing (₦199.88bn), Social Protection (₦85.99bn), and Agriculture/Industry (₦48.29bn) to advance the Ogun Deep Sea Port, metro rail terminals, and 2,000 affordable homes.",
+        "psiSignalLevel": "OPTIMUM SIGNAL",
+        "psiMomentum": "Accelerating",
+        "sisStatus": "SECURE",
+        "alphaProfile": "High-Alpha",
+        "investmentDecision": "Prime Alpha Opportunity"
+      },
+      {
+        "dayNumber": 7,
+        "stateName": "Cross River",
+        "zone": "South-South",
+        "psi": 8.9,
+        "sis": 1.8,
+        "focus": "$350M Adiabo Fish Terminal FDI, 3 SUBEB Classroom Blocks, CICC Erosion Control & Roadblock Crackdown",
+        "dailyBrief": "The Federal Government and Cross River State signed an MoU with Turkish firm CRD Impex at COP31 for a $350 million modern fish terminal in Adiabo with cold-chain and processing facilities; CR-SUBEB commissioned three classroom blocks in Calabar; Environment Commissioner Barr. Bassey Offiong Mensah inspected NEWMAP-EIB gully erosion works at CICC and the Waste Management Agency; TRAMRA unveiled 2027 MOT and parking permits; Carnival Commission mandated route trading permits; and the Joint Revenue Board and Nigeria Police launched a crackdown on illegal roadblocks and roadside levies.",
+        "psiSignalLevel": "OPTIMUM SIGNAL",
+        "psiMomentum": "Accelerating",
+        "sisStatus": "SECURE",
+        "alphaProfile": "High-Alpha",
+        "investmentDecision": "Prime Alpha Opportunity"
+      },
+      {
+        "dayNumber": 7,
+        "stateName": "Taraba",
+        "zone": "North-East",
+        "psi": 8.7,
+        "sis": 3.0,
+        "focus": "NEDC 1,244 Electric Vehicles & 6MW Solar Mini-Grids, Gashaka Grid Pledge & CAN Welfare Outreach",
+        "dailyBrief": "Taraba State secured 40 electric taxis (20 BYD Dolphin, 20 BYD Qin Plus), four electric buses (three for tertiary institutions), 1,200 electric tricycles (400 per senatorial district), and 6MW of solar mini-grids (2MW per senatorial district) through NEDC; Gov. Agbu Kefas held a town hall in Serti pledging national grid connection and a health facility for Gashaka LGA, and joined CAN's Christmas Carol in Jalingo to donate food items to vulnerable families.",
+        "psiSignalLevel": "OPTIMUM SIGNAL",
+        "psiMomentum": "Accelerating",
+        "sisStatus": "MONITORED",
+        "alphaProfile": "Defensive-Growth",
+        "investmentDecision": "Value with Stabilization"
+      },
+      {
+        "dayNumber": 7,
+        "stateName": "Jigawa",
+        "zone": "North-West",
+        "psi": 8.6,
+        "sis": 1.8,
+        "focus": "660 Permanent J-TEACH Appointments, 6x JIFLA Literacy Gains & Multi-Modal Transport/Women Grants",
+        "dailyBrief": "Gov. Umar Namadi presented permanent and pensionable appointment letters to 660 J-TEACH teachers, highlighted a six-fold increase in sentence-level reading among lagging pupils under JIFLA alongside nearly 20,000 pupils reached by JILAL toward eliminating learning poverty by 2031, and distributed 21 commercial vehicles, 27 tricycles, 100 motorcycles, 20 speed boats for riverine communities, ₦15 million in ₦50,000 start-up grants to 300 women graduates, and soft loans to photographers at Dutse Sports Complex.",
+        "psiSignalLevel": "OPTIMUM SIGNAL",
+        "psiMomentum": "Accelerating",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Defensive-Growth",
+        "investmentDecision": "Emerging Gamma Opportunity"
+      },
+      {
+        "dayNumber": 7,
+        "stateName": "Kwara",
+        "zone": "South-West",
+        "psi": 8.5,
+        "sis": 2.4,
+        "focus": "5,790 Solar Home Systems, 100 Spiro Electric Motorcycles & 65km Jebba–Bokungi 33kV Feeder Line",
+        "dailyBrief": "Gov. AbdulRahman AbdulRazaq flagged off the distribution and installation of 5,790 Solar Home Systems for underserved households, distributed 100 electric motorcycles with Spiro Mobility Solutions for informal-sector operators, installed transformers in Igbaja and Oro Ago, and initiated a 65km 33kV overhead line from Jebba Paper Mills to Bokungi alongside rehabilitating the Jebba/Bacita–Patigi 33kV feeder network.",
+        "psiSignalLevel": "OPTIMUM SIGNAL",
+        "psiMomentum": "Accelerating",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Growth-Oriented",
+        "investmentDecision": "Growth Beta Opportunity"
+      },
+      {
+        "dayNumber": 7,
+        "stateName": "Delta",
+        "zone": "South-South",
+        "psi": 8.4,
+        "sis": 2.9,
+        "focus": "Assent to ₦1.272Tn 2027 Appropriation Bill & MDA Capital Execution Directive",
+        "dailyBrief": "Delta State Governor Sheriff Oborevwori signed the ₦1.272 trillion 2027 Appropriation Bill ('Budget of Sustained Prosperity and Enhanced Growth') into law and directed all MDAs to complete ongoing projects, initiate high-impact works across all three senatorial districts, and enforce strict fiscal discipline.",
+        "psiSignalLevel": "HIGH SIGNAL",
+        "psiMomentum": "Advancing",
+        "sisStatus": "SECURE",
+        "alphaProfile": "High-Alpha",
+        "investmentDecision": "Prime Alpha Opportunity"
+      },
+      {
+        "dayNumber": 7,
+        "stateName": "Gombe",
+        "zone": "North-East",
+        "psi": 8.3,
+        "sis": 2.3,
+        "focus": "2027 Budget Approval, ₦436M Road Compensation, MNCH Week Flag-Off & 209 Army Recruits",
+        "dailyBrief": "Gombe State Executive Council approved the proposed 2027 budget for Monday presentation to the Assembly, ratified ₦436 million in compensation and utility relocation for Phase Six of the Gombe Township Road Expansion Project, mobilized for the $1 million UNICEF PHC Leadership Challenge Award backed by ₦500 million annual RUTF counterpart funding, flagged off State Immunisation Plus Days and MNCH Week (citing a nearly 60% reduction in maternal mortality), and transported 209 successful Nigerian Army recruits to Zaria.",
+        "psiSignalLevel": "HIGH SIGNAL",
+        "psiMomentum": "Advancing",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Defensive-Growth",
+        "investmentDecision": "Emerging Gamma Opportunity"
+      },
+      {
+        "dayNumber": 7,
+        "stateName": "Abia",
+        "zone": "South-East",
+        "psi": 8.2,
+        "sis": 1.9,
+        "focus": "3rd National Rank on 2026 CIOTA Transport Index, MOUAU Road Completion & Farm Settlement Revival",
+        "dailyBrief": "Abia State placed 3rd nationwide (77.0 points) and 1st in the South-East on the 2026 CIOTA Nigeria Subnational Transportation Performance Index—backed by 414 completed roads (864.12km), 10,000+ solar streetlights, electric Abia Green Shuttle buses recording Nigeria's lowest intra-city fare (₦850.98), and the 340-bus Nnenna Oti Terminal—while Gov. Alex Otti addressed MOUAU's 13th convocation, pledging swift completion of Ikot Ekpene Road, sustained 20% annual education budgeting, and revival of Dr. Michael Okpara farm settlements.",
+        "psiSignalLevel": "HIGH SIGNAL",
+        "psiMomentum": "Advancing",
+        "sisStatus": "SECURE",
+        "alphaProfile": "High-Alpha",
+        "investmentDecision": "Prime Alpha Opportunity"
+      },
+      {
+        "dayNumber": 7,
+        "stateName": "Edo",
+        "zone": "South-South",
+        "psi": 8.1,
+        "sis": 2.2,
+        "focus": "SSDC–EDOHIC Health Insurance Enrolment (2,222 Beneficiaries), 7 New Judges & World Bank HOPE-SP",
+        "dailyBrief": "Edo Health Insurance Commission (EDOHIC) and the South-South Development Commission (SSDC) enrolled 2,222 vulnerable residents into EDOHIS (targeting 10,000 by 2027 across 497 functional PHCs); Gov. Monday Okpebholo swore in seven newly appointed judges in Benin City; and the Ministry of Budget and Economic Planning commenced a World Bank fiduciary assessment under the HOPE-SP social protection programme.",
+        "psiSignalLevel": "HIGH SIGNAL",
+        "psiMomentum": "Advancing",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Growth-Oriented",
+        "investmentDecision": "Growth Beta Opportunity"
+      },
+      {
+        "dayNumber": 7,
+        "stateName": "Zamfara",
+        "zone": "North-West",
+        "psi": 8.0,
+        "sis": 4.2,
+        "focus": "Commissioning of Rehabilitated & Digitalised State House of Assembly Complex & Orphanage Welfare",
+        "dailyBrief": "Senate President Godswill Akpabio joined Gov. Dauda Lawal in Gusau to commission the rehabilitated and digitalised Zamfara State House of Assembly Complex—upgraded in partnership with Galaxy Backbone Limited alongside a police station, security gates, committee halls, and civil works—while the Ministry of Women Affairs commended Rockseed International for food, educational, and recreational donations to Gusau Orphanage.",
+        "psiSignalLevel": "HIGH SIGNAL",
+        "psiMomentum": "Advancing",
+        "sisStatus": "MONITORED",
+        "alphaProfile": "Defensive-Growth",
+        "investmentDecision": "Value with Stabilization"
+      },
+      {
+        "dayNumber": 7,
+        "stateName": "Katsina",
+        "zone": "North-West",
+        "psi": 7.9,
+        "sis": 4.1,
+        "focus": "Girl-Child Vocational Graduation & Start-Up Equipment Distribution for 1,500 Beneficiaries",
+        "dailyBrief": "Represented by Deputy Gov. Faruk Lawal Jobe at People's Square, Katsina, Gov. Dikko Umaru Radda graduated 1,500 adolescent girls trained across 12 centres in ICT, tailoring, leatherwork, catering, and cosmetology—distributing 707 sewing machines, 311 production units, 22 laptops, 22 printers/scanners, 180 gas cookers, and 840 chemical and cosmetology starter kits.",
+        "psiSignalLevel": "HIGH SIGNAL",
+        "psiMomentum": "Advancing",
+        "sisStatus": "MONITORED",
+        "alphaProfile": "Growth-Oriented",
+        "investmentDecision": "Expansion with Optimization"
+      },
+      {
+        "dayNumber": 7,
+        "stateName": "Plateau",
+        "zone": "North-Central",
+        "psi": 7.8,
+        "sis": 3.8,
+        "focus": "Barkin-Ladi Security & IDP Relief, 5PM Motorcycle Curfew, Jerrycan Fuel Ban & Drug-Safety Training",
+        "dailyBrief": "Following bandit attacks in Gidin Akwati and Gashish District of Barkin-Ladi LGA, Gov. Caleb Mutfwang visited displaced persons, deployed security reinforcements, banned motorcycle movement statewide after 5:00 p.m., ordered immediate closure of filling stations selling fuel in jerrycans, mobilized SEMA relief and pilot community resettlement, and launched a PS-DMCMA–NAFDAC pharmacist training against counterfeit medicines.",
+        "psiSignalLevel": "HIGH SIGNAL",
+        "psiMomentum": "Advancing",
+        "sisStatus": "MONITORED",
+        "alphaProfile": "Defensive-Growth",
+        "investmentDecision": "Value with Stabilization"
+      },
+      {
+        "dayNumber": 7,
+        "stateName": "Adamawa",
+        "zone": "North-East",
+        "psi": 7.7,
+        "sis": 3.9,
+        "focus": "Hong LGA Security & ADSEMA Response, Statewide PLHIV Support with NEDC & Secondary School Safety Forum",
+        "dailyBrief": "Following a nocturnal Boko Haram attack on Gashala communities in Hong LGA that killed seven people and abducted six, Gov. Ahmadu Umaru Fintiri ordered intensified military/vigilante operations to rescue captives and directed ADSEMA to deliver immediate relief; meanwhile, ADSACA and NEDC distributed food and non-food items to People Living with HIV across all 21 LGAs, and the Teachers' Service Commission convened principals, NUT, and PTAs on school fencing, security, and anti-drug discipline.",
+        "psiSignalLevel": "HIGH SIGNAL",
+        "psiMomentum": "Advancing",
+        "sisStatus": "MONITORED",
+        "alphaProfile": "Defensive-Growth",
+        "investmentDecision": "Value with Stabilization"
+      },
+      {
+        "dayNumber": 7,
+        "stateName": "Oyo",
+        "zone": "South-West",
+        "psi": 7.4,
+        "sis": 1.6,
+        "focus": "TESCOM Induction for Newly Recruited Teachers & 16 School Sanitation Facilities in Ibadan",
+        "dailyBrief": "Oyo State Teaching Service Commission (TESCOM) Chairman Mrs. Olubukola Oladipo concluded a two-day ethics and public-service induction for thousands of newly recruited teachers in Ibadan, while Environment Commissioner Engr. Ademola Aderinto commissioned 16 toilet facilities at Bishop Phillips Academy to curb open defecation and improve school hygiene.",
+        "psiSignalLevel": "HIGH SIGNAL",
+        "psiMomentum": "Advancing",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Growth-Oriented",
+        "investmentDecision": "Growth Beta Opportunity"
+      },
+      {
+        "dayNumber": 7,
+        "stateName": "Kaduna",
+        "zone": "North-West",
+        "psi": 7.2,
+        "sis": 3.7,
+        "focus": "Bilateral Engagement with British High Commissioner Peter Vowles & FCDO on Security & Human Capital",
+        "dailyBrief": "Gov. Uba Sani hosted newly appointed British High Commissioner Mr. Peter Vowles and FCDO Development Director Ms. Cynthia Rowe to expand UK–Kaduna collaboration on community security, human capital development, and inclusive public service delivery.",
+        "psiSignalLevel": "HIGH SIGNAL",
+        "psiMomentum": "Advancing",
+        "sisStatus": "MONITORED",
+        "alphaProfile": "Growth-Oriented",
+        "investmentDecision": "Expansion with Optimization"
+      },
+      {
+        "dayNumber": 7,
+        "stateName": "Kebbi",
+        "zone": "North-West",
+        "psi": 7.1,
+        "sis": 2.7,
+        "focus": "Reaffirmation of Free Basic Education & Domestic/Foreign Tertiary Scholarships",
+        "dailyBrief": "Speaking in Birnin Kebbi during a Walimah celebrating his daughter Dr. Balkisu Muhammad Nasir's PhD attainment before age 30 alongside national Islamic scholars and federal leaders, Gov. Nasir Idris reaffirmed sustained free basic education and state payment of domestic and foreign tertiary tuition fees for Kebbi indigenes.",
+        "psiSignalLevel": "HIGH SIGNAL",
+        "psiMomentum": "Advancing",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Defensive-Growth",
+        "investmentDecision": "Emerging Gamma Opportunity"
+      },
+      {
+        "dayNumber": 7,
+        "stateName": "Bayelsa",
+        "zone": "South-South",
+        "psi": 7.0,
+        "sis": 2.8,
+        "focus": "Phased Relaxation of Biseni Clan Curfew to Dusk-to-Dawn (6PM–6AM)",
+        "dailyBrief": "Following security commander briefings and restored calm in Biseni Clan, Yenagoa LGA, after October's road barricades and arson incidents, Gov. Douye Diri relaxed the 24-hour curfew to a 6:00 p.m.–6:00 a.m. dusk-to-dawn curfew effective December 4 while root-cause mediation continues.",
+        "psiSignalLevel": "HIGH SIGNAL",
+        "psiMomentum": "Advancing",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Growth-Oriented",
+        "investmentDecision": "Growth Beta Opportunity"
+      },
+      {
+        "dayNumber": 7,
+        "stateName": "Ekiti",
+        "zone": "South-West",
+        "psi": 6.9,
+        "sis": 1.5,
+        "focus": "Screening of 1,000 National Forest Guard Recruits for Forest Corridor Security",
+        "dailyBrief": "The Ekiti State Government commenced screening 1,000 applicants for recruitment into the National Forest Guards to counter kidnapping, banditry, and criminal hideouts across forest corridors.",
+        "psiSignalLevel": "MODERATE SIGNAL",
+        "psiMomentum": "Steady",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Defensive-Growth",
+        "investmentDecision": "Emerging Gamma Opportunity"
+      },
+      {
+        "dayNumber": 7,
+        "stateName": "Benue",
+        "zone": "North-Central",
+        "psi": 6.5,
+        "sis": 3.5,
+        "focus": "Official Rebuttal & Retraction Demand Over Disputed Makurdi Rally Broadcast",
+        "dailyBrief": "Information Commissioner Hon. Solomon Terver Iorpev issued a formal demand calling on Arise TV to disclose its verification process, retract, and apologize for airing blurry footage from a November 29 JS Tarka Stadium gathering as if it occurred at the November 30 APC rally at IBB Square, Makurdi.",
+        "psiSignalLevel": "MODERATE SIGNAL",
+        "psiMomentum": "Steady",
+        "sisStatus": "MONITORED",
+        "alphaProfile": "Defensive-Growth",
+        "investmentDecision": "Value with Stabilization"
+      },
+      {
+        "dayNumber": 7,
+        "stateName": "Nasarawa",
+        "zone": "North-Central",
+        "psi": 6.3,
+        "sis": 2.3,
+        "focus": "Eggon Cultural Association Inauguration & Youth Peace Commendation in Nasarawa Eggon",
+        "dailyBrief": "Gov. Abdullahi A. Sule attended the inauguration of the Eggon Cultural and Development Association (ECDA) Ogba Branch National in Nasarawa Eggon LGA, praising youths for peaceful coexistence and refraining from destroying rival campaign posters.",
+        "psiSignalLevel": "MODERATE SIGNAL",
+        "psiMomentum": "Steady",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Defensive-Growth",
+        "investmentDecision": "Emerging Gamma Opportunity"
+      },
+      {
+        "dayNumber": 7,
+        "stateName": "Rivers",
+        "zone": "South-South",
+        "psi": 6.2,
+        "sis": 2.3,
+        "focus": "Valedictory Tribute & Royal Palace Renovation for Late Etche Monarch Ochie E.N.B. Opurum",
+        "dailyBrief": "Represented by Deputy Gov. Prof. Ngozi Nma Odu at the Rivers State Council of Traditional Rulers valedictory session, Gov. Siminalayi Fubara paid tribute to the late Onye-Ishi Etche, Ochie E.N.B. Opurum, while SSG Dr. Dagogo Wokoma confirmed state-supported renovation of the royal palace ahead of the burial.",
+        "psiSignalLevel": "MODERATE SIGNAL",
+        "psiMomentum": "Steady",
+        "sisStatus": "SECURE",
+        "alphaProfile": "High-Alpha",
+        "investmentDecision": "Prime Alpha Opportunity"
+      },
+      {
+        "dayNumber": 7,
+        "stateName": "Akwa Ibom",
+        "zone": "South-South",
+        "psi": 3.0,
+        "sis": 1.7,
+        "focus": "Baseline Infrastructure & Aviation Administration",
+        "dailyBrief": "Sustained routine administrative operations across state ministries and public agencies.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Growth-Oriented",
+        "investmentDecision": "Growth Beta Opportunity"
+      },
+      {
+        "dayNumber": 7,
+        "stateName": "Anambra",
+        "zone": "South-East",
+        "psi": 3.0,
+        "sis": 1.9,
+        "focus": "Baseline Infrastructure & Digital Economy Oversight",
+        "dailyBrief": "Sustained routine administrative governance across state ministries and public service agencies.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "SECURE",
+        "alphaProfile": "High-Alpha",
+        "investmentDecision": "Prime Alpha Opportunity"
+      },
+      {
+        "dayNumber": 7,
+        "stateName": "Bauchi",
+        "zone": "North-East",
+        "psi": 3.0,
+        "sis": 2.3,
+        "focus": "Baseline Fiscal & Healthcare Administration",
+        "dailyBrief": "Sustained routine administrative governance across state ministries and healthcare agencies.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Defensive-Growth",
+        "investmentDecision": "Emerging Gamma Opportunity"
+      },
+      {
+        "dayNumber": 7,
+        "stateName": "Borno",
+        "zone": "North-East",
+        "psi": 3.0,
+        "sis": 5.2,
+        "focus": "Baseline Humanitarian & Reconstruction Oversight",
+        "dailyBrief": "Maintained routine administrative governance across state ministries and stabilization committees.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "MONITORED",
+        "alphaProfile": "Defensive-Growth",
+        "investmentDecision": "Value with Stabilization"
+      },
+      {
+        "dayNumber": 7,
+        "stateName": "Ebonyi",
+        "zone": "South-East",
+        "psi": 3.0,
+        "sis": 2.2,
+        "focus": "Baseline Works & Rural Development Administration",
+        "dailyBrief": "Sustained routine administrative operations across state works and public service agencies.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "SECURE",
+        "alphaProfile": "High-Alpha",
+        "investmentDecision": "Prime Alpha Opportunity"
+      },
+      {
+        "dayNumber": 7,
+        "stateName": "FCT Abuja",
+        "zone": "North-Central",
+        "psi": 3.0,
+        "sis": 1.4,
+        "focus": "Baseline Infrastructure & Municipal Administration",
+        "dailyBrief": "Sustained routine municipal administration and infrastructure oversight across the Federal Capital Territory.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "SECURE",
+        "alphaProfile": "High-Alpha",
+        "investmentDecision": "Prime Alpha Opportunity"
+      },
+      {
+        "dayNumber": 7,
+        "stateName": "Imo",
+        "zone": "South-East",
+        "psi": 3.0,
+        "sis": 3.4,
+        "focus": "Baseline Healthcare & Digital Economy Administration",
+        "dailyBrief": "Sustained routine administrative operations across state health, works, and digital economy ministries.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "MONITORED",
+        "alphaProfile": "Growth-Oriented",
+        "investmentDecision": "Expansion with Optimization"
+      },
+      {
+        "dayNumber": 7,
+        "stateName": "Kano",
+        "zone": "North-West",
+        "psi": 3.0,
+        "sis": 2.0,
+        "focus": "Baseline Infrastructure & Power Oversight",
+        "dailyBrief": "Sustained routine administrative operations across health, works, and commerce ministries.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Growth-Oriented",
+        "investmentDecision": "Growth Beta Opportunity"
+      },
+      {
+        "dayNumber": 7,
+        "stateName": "Kogi",
+        "zone": "North-Central",
+        "psi": 3.0,
+        "sis": 2.2,
+        "focus": "Baseline Health & Institutional Oversight",
+        "dailyBrief": "Sustained routine administrative operations across state health and civil service ministries.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Growth-Oriented",
+        "investmentDecision": "Growth Beta Opportunity"
+      },
+      {
+        "dayNumber": 7,
+        "stateName": "Niger",
+        "zone": "North-Central",
+        "psi": 3.0,
+        "sis": 3.0,
+        "focus": "Baseline Agro-Commercial & Infrastructure Oversight",
+        "dailyBrief": "Sustained routine administrative operations across state agriculture and works ministries.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "MONITORED",
+        "alphaProfile": "Defensive-Growth",
+        "investmentDecision": "Value with Stabilization"
+      },
+      {
+        "dayNumber": 7,
+        "stateName": "Osun",
+        "zone": "South-West",
+        "psi": 3.0,
+        "sis": 1.6,
+        "focus": "Baseline Civil Service & Healthcare Administration",
+        "dailyBrief": "Sustained routine administrative governance across state ministries and civil service agencies.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Growth-Oriented",
+        "investmentDecision": "Growth Beta Opportunity"
+      },
+      {
+        "dayNumber": 7,
+        "stateName": "Sokoto",
+        "zone": "North-West",
+        "psi": 3.0,
+        "sis": 4.2,
+        "focus": "Baseline Infrastructure & Human Capital Administration",
+        "dailyBrief": "Sustained routine administrative operations across state ministries and public agencies.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "MONITORED",
+        "alphaProfile": "Defensive-Growth",
+        "investmentDecision": "Value with Stabilization"
+      },
+      {
+        "dayNumber": 7,
         "stateName": "Yobe",
         "zone": "North-East",
         "psi": 3.0,
