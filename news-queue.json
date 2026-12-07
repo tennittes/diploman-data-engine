@@ -2,6 +2,55 @@
   "newsReports": [
     {
       "type": "scored_brief",
+      "id": "scored-gov-2026-12-07",
+      "run_date_utc": "2026-12-07",
+      "effective_data_date": "2026-12-07",
+      "cadence_mode": "weekday_active",
+      "weekend_carryover_from_friday": false,
+      "has_new_match_outcomes": false,
+      "is_quiet_weekday_rotation": false,
+      "status": "queued",
+      "published": false,
+      "publish_after_utc": "2026-12-07T16:00:00.000Z",
+      "publish_window_utc": "15:00-17:00 UTC",
+      "publish_window_wat": "16:00-18:00 WAT",
+      "prepared_at_utc": "2026-12-07T09:40:51.979Z",
+      "queued_at_utc": "2026-12-07T09:40:51.979Z",
+      "target_url": "https://www.diplomantimes.com",
+      "vertical": "governancescore",
+      "state": "Lagos",
+      "source_domain": "https://governancescore.diplomantimes.com/",
+      "angle_id": "06",
+      "angle_name": "primary_vs_secondary_split",
+      "angle_family": "paired_metric_tension",
+      "opening_class": "entity_first",
+      "headline_skeleton": "[State] Pairs Strong [Score] PSI Output With Elevated [Score] SIS Friction",
+      "lede_rule": "Sentence 1 states the primary metric achievement and score; Sentence 2 pairs it with the contrasting secondary metric reading to explain the tension.",
+      "title": "Lagos Leads on 9.4 PSI While Lagos Tops SIS Board at 2.2",
+      "summary": "Lagos leads PSI (9.4) while Lagos tops SIS readings (2.2).",
+      "social_excerpt": "Lagos Leads on 9.4 PSI While Lagos Tops SIS Board at 2.2\n\nLagos leads PSI (9.4) while Lagos tops SIS readings (2.2).\n\nRead the full 37-jurisdiction brief: https://www.diplomantimes.com",
+      "labels": [
+        "News Report",
+        "Diploman Times",
+        "Governance Score",
+        "Lagos",
+        "Angle 06"
+      ],
+      "featured_image": {
+        "src": "",
+        "alt": "Lagos Governance Score Telemetry",
+        "target_url": "https://www.diplomantimes.com"
+      },
+      "lead_narrative": "Divergence between primary execution and secondary pressure defines the 37-jurisdiction board on 2026-12-07: Lagos leads Policy Signal Index at 9.4 PSI, while Lagos registers the highest State Instability Score reading at 2.2 SIS.",
+      "story_body": [
+        "Leading Policy Signal Index positions across the 37 jurisdictions on 2026-12-07 stand at 1. Lagos (9.4 PSI, 0), 2. Enugu (9.2 PSI, 0), and 3. Ogun (9.0 PSI, 0). Lagos holds a 0.2-point margin over Enugu in the primary ranking.",
+        "On the State Instability Score side, notable readings include Lagos (2.2 SIS, 0), Enugu (2.2 SIS, 0), and Ogun (2.2 SIS, 0), highlighting jurisdictions where secondary risk or instability indicators behave differently from top PSI totals.",
+        "Lower-ranked jurisdictions on the PSI board include Yobe (6.0 PSI, 0), Sokoto (6.0 PSI, 0), and Osun (6.0 PSI, 0), illustrating the spread between frontrunners and trailing states as of 2026-12-07.",
+        "Regional distribution across geopolitical zones spans SW (6), SE (5), SS (6), NE (6), NW (7), NC (7), capturing broad subnational comparisons without relying on single-location snapshots."
+      ]
+    },
+    {
+      "type": "scored_brief",
       "id": "scored-gov-2026-12-06",
       "run_date_utc": "2026-12-06",
       "effective_data_date": "2026-12-04",

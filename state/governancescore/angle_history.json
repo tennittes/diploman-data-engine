@@ -94,6 +94,15 @@
       "angle_name": "delivery_and_pressure_audit",
       "family": "weekend_and_quiet_cycle_synthesis",
       "opening_class": "process_first"
+    },
+    {
+      "run_date_utc": "2026-12-07",
+      "effective_data_date": "2026-12-07",
+      "vertical": "governancescore",
+      "angle_id": "06",
+      "angle_name": "primary_vs_secondary_split",
+      "family": "paired_metric_tension",
+      "opening_class": "entity_first"
     }
   ]
 }
