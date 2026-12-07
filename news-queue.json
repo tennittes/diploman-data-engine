@@ -9,8 +9,8 @@
       "weekend_carryover_from_friday": false,
       "has_new_match_outcomes": false,
       "is_quiet_weekday_rotation": false,
-      "status": "queued",
-      "published": false,
+      "status": "published",
+      "published": true,
       "publish_after_utc": "2026-12-07T16:00:00.000Z",
       "publish_window_utc": "15:00-17:00 UTC",
       "publish_window_wat": "16:00-18:00 WAT",
@@ -28,7 +28,7 @@
       "lede_rule": "Sentence 1 states the primary metric achievement and score; Sentence 2 pairs it with the contrasting secondary metric reading to explain the tension.",
       "title": "Lagos Leads on 9.4 PSI While Lagos Tops SIS Board at 2.2",
       "summary": "Lagos leads PSI (9.4) while Lagos tops SIS readings (2.2).",
-      "social_excerpt": "Lagos Leads on 9.4 PSI While Lagos Tops SIS Board at 2.2\n\nLagos leads PSI (9.4) while Lagos tops SIS readings (2.2).\n\nRead the full 37-jurisdiction brief: https://www.diplomantimes.com",
+      "social_excerpt": "Lagos Leads on 9.4 PSI While Lagos Tops SIS Board at 2.2\n\nLagos leads PSI (9.4) while Lagos tops SIS readings (2.2).\n\nRead the full 37-jurisdiction brief: https://www.diplomantimes.com/2026/12/lagos-leads-on-94-psi-while-lagos-tops.html",
       "labels": [
         "News Report",
         "Diploman Times",
@@ -47,7 +47,13 @@
         "On the State Instability Score side, notable readings include Lagos (2.2 SIS, 0), Enugu (2.2 SIS, 0), and Ogun (2.2 SIS, 0), highlighting jurisdictions where secondary risk or instability indicators behave differently from top PSI totals.",
         "Lower-ranked jurisdictions on the PSI board include Yobe (6.0 PSI, 0), Sokoto (6.0 PSI, 0), and Osun (6.0 PSI, 0), illustrating the spread between frontrunners and trailing states as of 2026-12-07.",
         "Regional distribution across geopolitical zones spans SW (6), SE (5), SS (6), NE (6), NW (7), NC (7), capturing broad subnational comparisons without relying on single-location snapshots."
-      ]
+      ],
+      "published_utc_date": "2026-12-07",
+      "published_at_utc": "2026-12-07T20:44:59Z",
+      "blogger_draft": false,
+      "blogger_post_id": "3165232204944583869",
+      "url": "https://www.diplomantimes.com/2026/12/lagos-leads-on-94-psi-while-lagos-tops.html",
+      "permalink": "https://www.diplomantimes.com/2026/12/lagos-leads-on-94-psi-while-lagos-tops.html"
     },
     {
       "type": "scored_brief",
