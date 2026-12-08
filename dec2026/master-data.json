@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-07",
+  "lastUpdated": "2026-12-08",
   "activeMonth": "December 2026",
   "globalCodeData_B1": [
     {
@@ -1409,7 +1409,263 @@
         "whyItMatters": "Preserves traditional institution unity and community harmony across Etche Kingdom and Rivers State."
       },
       "intent": "Sustaining traditional ruler solidarity and community peace across Rivers State."
-    }
+    },
+    {
+        "dayNumber": 8,
+        "stateKey": "GOMBE",
+        "stateName": "Gombe State",
+        "displayDate": "Tuesday, December 8, 2026",
+        "headline": "Gov. Inuwa Yahaya Presents ₦640.2Bn 2027 'Budget of Fulfilment and Enduring Legacy' (74.26% Capex) & Highlights 1,217km Roads, ₦44.28Bn Gratuity Clearance & 420,000 Go-Health Enrollees",
+        "psi": 9.3,
+        "intensity": "OPTIMUM",
+        "momentum": "Accelerating",
+        "impactMatrix": {
+          "headline": "Gov. Inuwa Yahaya Presents ₦640.2Bn 2027 'Budget of Fulfilment and Enduring Legacy' (74.26% Capex) & Highlights 1,217km Roads, ₦44.28Bn Gratuity Clearance & 420,000 Go-Health Enrollees",
+          "whatHappened": "Gombe State Governor Muhammadu Inuwa Yahaya presented his eighth and final budget—a proposed ₦640.24 billion 2027 'Budget of Fulfilment and Enduring Legacy' dedicating ₦475.47 billion (74.26%) to capital expenditure—while detailing seven-and-a-half-year milestones including 1,217km of constructed roads, 1MW Talasse Solar Mini-Grid and 4MW interconnected grid rollouts, the Renewed Hope Agro-Industrial Hub, 2,000+ renovated classrooms, 350,000 enrolled out-of-school children, 228 functional PHCs, 420,000 Go-Health insurance beneficiaries, ₦70,000 minimum wage implementation, and ₦44.28 billion in cleared retirees' gratuities.",
+          "whyItMatters": "Establishes one of Nigeria's highest capital-expenditure ratios (74.26%) to complete flagship infrastructure and institutionalize an orderly May 2027 transition."
+        },
+        "intent": "Completing legacy infrastructure, power mini-grids, agro-industrial hubs, and institutional reforms for a seamless 2027 transition."
+      },
+      {
+        "dayNumber": 8,
+        "stateKey": "KADUNA",
+        "stateName": "Kaduna State",
+        "displayDate": "Tuesday, December 8, 2026",
+        "headline": "Gov. Uba Sani Holds Citizens' Town Hall on ₦990.53Bn 2027 'Budget of Consolidation, Inclusion and Sustainability' (69% Capex) & Announces Recruitment of 10,000 Teachers",
+        "psi": 9.0,
+        "intensity": "OPTIMUM",
+        "momentum": "Accelerating",
+        "impactMatrix": {
+          "headline": "Gov. Uba Sani Holds Citizens' Town Hall on ₦990.53Bn 2027 'Budget of Consolidation, Inclusion and Sustainability' (69% Capex) & Announces Recruitment of 10,000 Teachers",
+          "whatHappened": "Gov. Uba Sani convened a Special Town Hall Meeting with civil society, traditional rulers, faith leaders, youth, and PWDs on Kaduna's proposed ₦990.53 billion 2027 Executive Budget—allocating ₦680.05 billion (69%) to capital expenditure, including ₦247.50 billion (25%) for Education, ₦148.5 billion (15%) each for Public Works and Health, and ₦108.9 billion (11%) for Agriculture—while announcing the upcoming recruitment of 10,000 teachers.",
+          "whyItMatters": "Embeds participatory budgeting alongside a 25% education vote and 10,000-teacher recruitment drive to address classroom staffing deficits."
+        },
+        "intent": "Anchoring participatory 2027 capital budgeting with major education staffing, public works, healthcare, and agricultural allocations."
+      },
+      {
+        "dayNumber": 8,
+        "stateKey": "ZAMFARA",
+        "stateName": "Zamfara State",
+        "displayDate": "Tuesday, December 8, 2026",
+        "headline": "Gov. Dauda Lawal Presents Proposed ₦798.20Bn 2027 Budget with 76.1% Capital Allocation (₦607.76Bn) Witnessed by Senate President Akpabio",
+        "psi": 8.9,
+        "intensity": "OPTIMUM",
+        "momentum": "Accelerating",
+        "impactMatrix": {
+          "headline": "Gov. Dauda Lawal Presents Proposed ₦798.20Bn 2027 Budget with 76.1% Capital Allocation (₦607.76Bn) Witnessed by Senate President Akpabio",
+          "whatHappened": "Zamfara Governor Dauda Lawal presented a proposed ₦798.20 billion 2027 budget to the State House of Assembly in the presence of Senate President Godswill Akpabio, allocating ₦607.76 billion (76.1%) to capital expenditure and ₦190.44 billion (23.9%) to recurrent spending across the Economic (₦395.49bn), Social (₦244.36bn), Administrative (₦145.80bn), and Law & Justice (₦12.55bn) sectors.",
+          "whyItMatters": "Directs over three-quarters of total 2027 spending toward physical infrastructure, economic recovery, and public service facilities."
+        },
+        "intent": "Maximizing capital investment share (76.1%) to accelerate infrastructure and economic revitalization."
+      },
+      {
+        "dayNumber": 8,
+        "stateKey": "KATSINA",
+        "stateName": "Katsina State",
+        "displayDate": "Tuesday, December 8, 2026",
+        "headline": "Gov. Radda Commissions 28km Dutsin-Ma–Kuki–Karofi Road, Launches Dutsin-Ma Urban Renewal & Water Upgrade, and Highlights Over One Year of Peace in Danmusa & Safana",
+        "psi": 8.8,
+        "intensity": "OPTIMUM",
+        "momentum": "Accelerating",
+        "impactMatrix": {
+          "headline": "Gov. Radda Commissions 28km Dutsin-Ma–Kuki–Karofi Road, Launches Dutsin-Ma Urban Renewal & Water Upgrade, and Highlights Over One Year of Peace in Danmusa & Safana",
+          "whatHappened": "Gov. Dikko Umaru Radda commissioned a 28km road connecting Dutsin-Ma with Kuki and Karofi, included Dutsin-Ma in the state's solar streetlighting and urban renewal rollout, ordered immediate rehabilitation of the Dutsin-Ma water supply facility alongside Zobe Water Project pipeline progress to Kankia, and confirmed over a year of restored peace and market reopenings in previously banditry-hit Danmusa and Safana LGAs, while former Gov. Ibrahim Shema praised Radda's ₦75,000 minimum wage and ₦50bn pension payouts.",
+          "whyItMatters": "Demonstrates tangible security stabilization in Danmusa and Safana alongside rural road connectivity, water restoration, and pension clearance."
+        },
+        "intent": "Consolidating rural security recovery with local road connectivity, urban solar streetlighting, and water supply rehabilitation."
+      },
+      {
+        "dayNumber": 8,
+        "stateKey": "EDO",
+        "stateName": "Edo State",
+        "displayDate": "Tuesday, December 8, 2026",
+        "headline": "Edo Flags Off MNCHW & National Community Food Bank Across 12 LGAs, Begins SSDC–EDOHIC Health Insurance Enrolment in Edo North & Receives SSDC Flood/Fire Relief",
+        "psi": 8.6,
+        "intensity": "OPTIMUM",
+        "momentum": "Accelerating",
+        "impactMatrix": {
+          "headline": "Edo Flags Off MNCHW & National Community Food Bank Across 12 LGAs, Begins SSDC–EDOHIC Health Insurance Enrolment in Edo North & Receives SSDC Flood/Fire Relief",
+          "whatHappened": "Edo State flagged off the second round of Maternal, Newborn and Child Health Week (Dec 2–8) paired with the National Community Food Bank Programme providing free locally sourced nutritional support to pregnant women, nursing mothers, and under-six children across 12 LGAs; commenced regional SSDC–EDOHIC health insurance enrolment across eight communities in Edo North (part of 2,222 initial enrollees); and received disaster relief food and non-food materials from SSDC through EDOSEMA.",
+          "whyItMatters": "Integrates maternal-child immunisation, community nutrition banks, zero-cost health insurance, and disaster relief for vulnerable households."
+        },
+        "intent": "Scaling maternal-child healthcare, community nutrition banks, health insurance coverage, and disaster relief."
+      },
+      {
+        "dayNumber": 8,
+        "stateKey": "ABIA",
+        "stateName": "Abia State",
+        "displayDate": "Tuesday, December 8, 2026",
+        "headline": "Gov. Otti Welcomes VP Shettima to Umuahia, Secures Gas Resolution for Geometric Power & ₦2Bn Akwete Heritage Support, and Hosts Belgian Medical Mission (701 Consultations, 90 Surgeries)",
+        "psi": 8.5,
+        "intensity": "OPTIMUM",
+        "momentum": "Accelerating",
+        "impactMatrix": {
+          "headline": "Gov. Otti Welcomes VP Shettima to Umuahia, Secures Gas Resolution for Geometric Power & ₦2Bn Akwete Heritage Support, and Hosts Belgian Medical Mission (701 Consultations, 90 Surgeries)",
+          "whatHappened": "Gov. Alex Otti hosted Vice President Kashim Shettima and the Abia State Traditional Rulers Council in Umuahia—thanking the VP for resolving Geometric Power's longstanding gas supply challenge in Aba and acknowledging First Lady Sen. Oluremi Tinubu's ₦2 billion support ahead of laying the Akwete Heritage Centre foundation—while also receiving Belgium's Revive International Medical Team, which delivered 701 free consultations and 90 surgeries and explored a breast cancer treatment partnership.",
+          "whyItMatters": "Unlocks reliable gas supply for Aba's independent power plant while advancing cultural heritage infrastructure and specialized surgical healthcare."
+        },
+        "intent": "Securing industrial power reliability in Aba, cultural heritage investment, and international medical partnerships."
+      },
+      {
+        "dayNumber": 8,
+        "stateKey": "CROSS RIVER",
+        "stateName": "Cross River State",
+        "displayDate": "Tuesday, December 8, 2026",
+        "headline": "Asphalt Laying Begins on Obanliku Network of Roads; Science Commissioner Represents Nigeria at South Korea AI Bootcamp & Gov. Otu Flags Off 3rd Carnival Calabar Dry Run",
+        "psi": 8.3,
+        "intensity": "HIGH",
+        "momentum": "Advancing",
+        "impactMatrix": {
+          "headline": "Asphalt Laying Begins on Obanliku Network of Roads; Science Commissioner Represents Nigeria at South Korea AI Bootcamp & Gov. Otu Flags Off 3rd Carnival Calabar Dry Run",
+          "whatHappened": "Cross River commenced asphalt laying on Phase One (circular ring road) of the Obanliku Network of Roads while advancing Phase Two earthworks and culverts; Science, Technology and Innovation Commissioner Prof. Justin Beshel represented Nigeria at the Government Tech AI Bootcamp in South Korea to forge public-sector AI partnerships; and Gov. Bassey Otu flagged off the third Carnival Calabar Dry Run while welcoming Australian ancestral returnee Etienne under the 2026 theme 'Rethinking Our Collective Destiny.'",
+          "whyItMatters": "Delivers rural agricultural road access in Obanliku while positioning Cross River for AI governance partnerships and diaspora cultural tourism."
+        },
+        "intent": "Advancing rural road paving, international AI governance partnerships, and Carnival Calabar diaspora heritage tourism."
+      },
+      {
+        "dayNumber": 8,
+        "stateKey": "KANO",
+        "stateName": "Kano State",
+        "displayDate": "Tuesday, December 8, 2026",
+        "headline": "Kano Upgrades Over 336 Rural Primary Healthcare Facilities for Pastoralist & Hard-to-Reach Communities; Gov. Yusuf Appoints Special Adviser on Automobile",
+        "psi": 8.1,
+        "intensity": "HIGH",
+        "momentum": "Advancing",
+        "impactMatrix": {
+          "headline": "Kano Upgrades Over 336 Rural Primary Healthcare Facilities for Pastoralist & Hard-to-Reach Communities; Gov. Yusuf Appoints Special Adviser on Automobile",
+          "whatHappened": "The Kano State Government rehabilitated and upgraded more than 336 rural primary healthcare facilities alongside major LGA hospitals to reduce maternal and infant mortality among Fulani pastoralist and remote communities, while Gov. Abba Kabir Yusuf appointed Hon. Idris Hassan as Special Adviser on Automobile to strengthen sector coordination.",
+          "whyItMatters": "Brings emergency maternal and infant care directly to underserved pastoralist settlements previously reliant on ox-carts and motorcycles."
+        },
+        "intent": "Expanding rural primary healthcare access for pastoralist communities and strengthening automobile sector coordination."
+      },
+      {
+        "dayNumber": 8,
+        "stateKey": "OYO",
+        "stateName": "Oyo State",
+        "displayDate": "Tuesday, December 8, 2026",
+        "headline": "Gov. Makinde Leads Nigerian Guild of Editors on Inspection of Rashidi Ladoja Circular Road & Alakia Airport Upgrade; HoS Honours Retired MDA Heads",
+        "psi": 7.9,
+        "intensity": "HIGH",
+        "momentum": "Advancing",
+        "impactMatrix": {
+          "headline": "Gov. Makinde Leads Nigerian Guild of Editors on Inspection of Rashidi Ladoja Circular Road & Alakia Airport Upgrade; HoS Honours Retired MDA Heads",
+          "whatHappened": "Gov. Seyi Makinde led members of the Nigerian Guild of Editors (NGE) on an inspection tour of Phases 1 and 2 of the Senator Rashidi Ladoja Circular Road and the international-standard upgrade of Ibadan Airport, Alakia, while Oyo Head of Service Dr. Adenike Fasina honoured retired MDA Heads and commended consistent salary, pension, and promotion delivery.",
+          "whyItMatters": "Showcases flagship aviation and ring-road economic corridors while reinforcing civil service morale and open-governance transparency."
+        },
+        "intent": "Showcasing flagship transport and aviation infrastructure alongside civil service welfare and media accountability."
+      },
+      {
+        "dayNumber": 8,
+        "stateKey": "IMO",
+        "stateName": "Imo State",
+        "displayDate": "Tuesday, December 8, 2026",
+        "headline": "Imo Advances Dual-Carriageway Reconstruction of Owerri–Umuahia Road with Reinforced Drainage & Solar Streetlights",
+        "psi": 7.7,
+        "intensity": "HIGH",
+        "momentum": "Advancing",
+        "impactMatrix": {
+          "headline": "Imo Advances Dual-Carriageway Reconstruction of Owerri–Umuahia Road with Reinforced Drainage & Solar Streetlights",
+          "whatHappened": "Under Gov. Hope Uzodimma's 3R Mantra, Imo State expanded and reconstructed the strategic Owerri–Umuahia interstate corridor into a modern dual carriageway featuring wider lanes, reinforced drainage, medians, and solar-powered streetlights linking Imo and Abia states.",
+          "whyItMatters": "Eliminates chronic bottlenecks on a vital South-East commercial highway connecting Owerri and Umuahia."
+        },
+        "intent": "Upgrading interstate South-East highway connectivity, road safety, and commercial transit speed."
+      },
+      {
+        "dayNumber": 8,
+        "stateKey": "KWARA",
+        "stateName": "Kwara State",
+        "displayDate": "Tuesday, December 8, 2026",
+        "headline": "Gov. AbdulRazaq Inspects Fire-Ravaged Shops at Mandate Market Ilorin, Deploys SEMA Relief & Highlights Smart City Market Decongestion Project",
+        "psi": 7.5,
+        "intensity": "HIGH",
+        "momentum": "Advancing",
+        "impactMatrix": {
+          "headline": "Gov. AbdulRazaq Inspects Fire-Ravaged Shops at Mandate Market Ilorin, Deploys SEMA Relief & Highlights Smart City Market Decongestion Project",
+          "whatHappened": "Gov. AbdulRahman AbdulRazaq inspected fire-damaged shops at Mandate Market in Ilorin West LGA, deployed SEMA for immediate assessment and upcoming trader relief, and highlighted construction of a larger modern market at the Smart City to decongest crowded commercial hubs alongside fire-safety sensitization.",
+          "whyItMatters": "Provides rapid livelihood recovery for affected traders while addressing structural market overcrowding through Smart City expansion."
+        },
+        "intent": "Delivering emergency relief to fire-affected market traders while expanding modern commercial market capacity."
+      },
+      {
+        "dayNumber": 8,
+        "stateKey": "LAGOS",
+        "stateName": "Lagos State",
+        "displayDate": "Tuesday, December 8, 2026",
+        "headline": "UBEC & LASUBEB Hand Over 18-Seater Bus & Solar/Smart TV Pledge to Alternative High School for Girls, Agboju; LAWMA Vows Sustained Enforcement After Alakija Attack",
+        "psi": 7.4,
+        "intensity": "HIGH",
+        "momentum": "Advancing",
+        "impactMatrix": {
+          "headline": "UBEC & LASUBEB Hand Over 18-Seater Bus & Solar/Smart TV Pledge to Alternative High School for Girls, Agboju; LAWMA Vows Sustained Enforcement After Alakija Attack",
+          "whatHappened": "LASUBEB and UBEC handed over an 18-seater coaster bus to the Alternative High School for Girls, Agboju, with LASUBEB Chairman Dr. Hakeem Shittu pledging three Smart TVs and solar panels, while LAWMA condemned an attack on its enforcement team and KAI vehicle at Alakija Under Bridge and vowed uninterrupted sanitation enforcement.",
+          "whyItMatters": "Supports second-chance vocational and academic education for girls while defending municipal sanitation enforcement along the Lagos–Badagry corridor."
+        },
+        "intent": "Supporting girls' alternative education infrastructure and maintaining strict urban environmental enforcement."
+      },
+      {
+        "dayNumber": 8,
+        "stateKey": "NASARAWA",
+        "stateName": "Nasarawa State",
+        "displayDate": "Tuesday, December 8, 2026",
+        "headline": "Gov. Sule Flags Off Reconstruction of 27.65km Obi–Assakio Double-Coat Surface-Dressed Road",
+        "psi": 7.3,
+        "intensity": "HIGH",
+        "momentum": "Advancing",
+        "impactMatrix": {
+          "headline": "Gov. Sule Flags Off Reconstruction of 27.65km Obi–Assakio Double-Coat Surface-Dressed Road",
+          "whatHappened": "Gov. Abdullahi A. Sule flagged off the reconstruction of the 27.65-kilometre Obi to Assakio double-coat surface-dressed road to strengthen agricultural haulage, commerce, and rural community access.",
+          "whyItMatters": "Connects key agrarian settlements between Obi and Assakio to improve farm-to-market transport."
+        },
+        "intent": "Expanding rural agricultural and commercial road connectivity between Obi and Assakio."
+      },
+      {
+        "dayNumber": 8,
+        "stateKey": "ADAMAWA",
+        "stateName": "Adamawa State",
+        "displayDate": "Tuesday, December 8, 2026",
+        "headline": "Deputy Gov. Farauta Opens 2026 Yola NBA Law Week, Reaffirms Judicial Independence & Credible Election Rule-of-Law Standards",
+        "psi": 6.8,
+        "intensity": "MODERATE",
+        "momentum": "Steady",
+        "impactMatrix": {
+          "headline": "Deputy Gov. Farauta Opens 2026 Yola NBA Law Week, Reaffirms Judicial Independence & Credible Election Rule-of-Law Standards",
+          "whatHappened": "Deputy Governor Prof. Kaletapwa Farauta declared open the 2026 NBA Yola Branch Law Week themed 'Justice Delivery as Foundation for Credible Elections and Good Governance,' joining Chief Judge Justice Hafsat Abdulrahman's representative and NBA leaders in reaffirming ethical justice dispensation, judicial independence, and citizen rights protection.",
+          "whyItMatters": "Reinforces executive-judiciary partnership and constitutional rule-of-law safeguards ahead of the 2027 elections."
+        },
+        "intent": "Strengthening rule-of-law institutions, ethical justice delivery, and democratic election preparedness."
+      },
+      {
+        "dayNumber": 8,
+        "stateKey": "NIGER",
+        "stateName": "Niger State",
+        "displayDate": "Tuesday, December 8, 2026",
+        "headline": "Gov. Bago Receives House Committee on Traditional Institutions & Pledges Support for Constitutional Traditional Rulers Council Bill",
+        "psi": 6.5,
+        "intensity": "MODERATE",
+        "momentum": "Steady",
+        "impactMatrix": {
+          "headline": "Gov. Bago Receives House Committee on Traditional Institutions & Pledges Support for Constitutional Traditional Rulers Council Bill",
+          "whatHappened": "Gov. Mohammed Umaru Bago received the House of Representatives Committee on Traditional Institutions led by Alhaji Abdulmumin Ari Mohammed in Minna, reviewing the bill for a National Council for Traditional Rulers (which passed second reading) and pledging state input and support for constitutional recognition of traditional rulers.",
+          "whyItMatters": "Aligns subnational executive support with federal legislative efforts to formalize traditional rulers' constitutional advisory role."
+        },
+        "intent": "Supporting federal legislative reforms to formalize the constitutional role of traditional institutions."
+      },
+      {
+        "dayNumber": 8,
+        "stateKey": "ENUGU",
+        "stateName": "Enugu State",
+        "displayDate": "Tuesday, December 8, 2026",
+        "headline": "SEDC Debunks RUGA Rumours on Nomeh Unateze Site, Reaffirms 15-Zone South-East Agro-Mechanisation Pilot Programme",
+        "psi": 6.4,
+        "intensity": "MODERATE",
+        "momentum": "Steady",
+        "impactMatrix": {
+          "headline": "SEDC Debunks RUGA Rumours on Nomeh Unateze Site, Reaffirms 15-Zone South-East Agro-Mechanisation Pilot Programme",
+          "whatHappened": "South East Development Commission (SEDC) Executive Director Dr. Cliff Ogbede debunked false social media claims linking its swampy Nomeh Unateze site in Nkanu East LGA to RUGA, confirming it is strictly a crop, poultry, fish farming, greenhouse, and agro-processing pilot under SEDC's 15-zone South-East Agro Mechanisation Programme.",
+          "whyItMatters": "Protects community peace and agricultural investment in Nkanu East by countering divisive misinformation."
+        },
+        "intent": "Safeguarding regional agro-industrial pilot investments and countering false land-use rumours."
+      }
   ],
   "globalCodeData_B2": {
     "1": {
@@ -3562,6 +3818,386 @@
             "body": "Rivers Gov. Fubara honoured the late Etche monarch Ochie E.N.B. Opurum and renovated the royal palace ahead of burial."
           },
           "securityAnalysis": "Rivers State (6.2 PSI / SIS 2.3 / SECURE) promotes unity and peaceful coexistence across traditional institutions."
+        }
+        ]
+    },
+    "8": {
+      "date": "2026-12-08",
+      "formattedDate": "December 8, 2026",
+      "metadata": {
+        "compositePsi": 8.0,
+        "activeJurisdictionsCount": 16,
+        "unlistedJurisdictionsCount": 21,
+        "unlistedNote": "The 21 unlisted jurisdictions remained monitored under baseline administrative maintenance during this active reporting cycle.",
+        "methodologyNote": "Scores are calculated based on direct executive action, fiscal allocation, structural reform scope, and grassroots public impact."
+      },
+      "reportTitles": {
+        "headlines": {
+          "title": "Diploman Times • Today’s Governance Intelligence Headlines Editorial for 16 Active Jurisdictions Across Nigeria",
+          "subtitle": "Consolidated Policy Signal Index (PSI) & State Instability Score (SIS) Daily Briefing.",
+          "summary": "Subnational fiscal and developmental momentum surged to an 8.0 active composite PSI across 16 active jurisdictions on December 8, 2026, spearheaded by Gombe State's ₦640.24 billion 2027 'Budget of Fulfilment and Enduring Legacy' (74.26% capital expenditure) and seven-year infrastructure/health review; Kaduna State's citizens' town hall on its ₦990.53 billion 2027 budget (69% capital expenditure) and 10,000-teacher recruitment plan; Zamfara State's proposed ₦798.20 billion 2027 budget (76.1% capital expenditure) witnessed by Senate President Godswill Akpabio; Katsina State's 28km Dutsin-Ma road commissioning and confirmed year-long peace in Danmusa and Safana; and Edo State's statewide MNCHW and National Community Food Bank rollout alongside regional SSDC–EDOHIC health insurance enrolment."
+        },
+        "security": {
+          "title": "Subnational Risk Profile Highlights Year-Long Security Stabilization in Katsina's Danmusa & Safana, Abia Power-Gas Resolution & Belgian Medical Mission, Edo Disaster Relief & Lagos Enforcement Resilience",
+          "summary": "Comprehensive subnational risk assessment evaluating State Instability Scores (SIS), Investment Decision Profiles, and structural capital deployment across Nigeria's economic zones."
+        },
+        "policy": {
+          "title": "Subnational Executive Execution Reaches 8.0 Baseline Across 16 Active States Featuring ₦2.43Tn in Combined 2027 Capital Budgets (Gombe, Kaduna & Zamfara), 336 Upgraded Kano Rural PHCs & South-East Highway Upgrades",
+          "summary": "High-capital 2027 budgeting, rural healthcare upgrades, interstate highway construction, and community nutrition programmes drive subnational governance performance."
+        }
+      },
+      "macroAnalysis": {
+        "policy": {
+          "introduction": "Subnational executive governance recorded a strong 8.0 active composite Policy Signal Index (PSI) across 16 active jurisdictions on December 8, 2026. Northern and southern administrations alike prioritized high-capital 2027 budgets, rural healthcare and nutrition interventions, interstate highway reconstruction, and participatory citizen governance.",
+          "emergingPatterns": "Major fiscal presentations anchored the cycle, led by Gombe Gov. Muhammadu Inuwa Yahaya submitting a ₦640.24 billion 2027 'Budget of Fulfilment and Enduring Legacy' with 74.26% capital expenditure while highlighting 1,217km of constructed roads, 420,000 Go-Health enrollees, and ₦44.28 billion in cleared gratuities; Kaduna Gov. Uba Sani convening a citizens' town hall on his proposed ₦990.53 billion 2027 budget (69% capital expenditure, 25% for Education) alongside plans to recruit 10,000 teachers; and Zamfara Gov. Dauda Lawal presenting a ₦798.20 billion 2027 budget allocating 76.1% (₦607.76bn) to capital expenditure in the presence of Senate President Godswill Akpabio. In infrastructure and social protection, Katsina Gov. Dikko Radda commissioned the 28km Dutsin-Ma–Kuki–Karofi road, launched urban renewal and water upgrades in Dutsin-Ma, and confirmed over a year of restored peace in Danmusa and Safana; Edo flagged off Round 2 of MNCHW and the National Community Food Bank across 12 LGAs, commenced SSDC–EDOHIC health insurance enrolment in Edo North, and received SSDC flood/fire relief; Abia Gov. Alex Otti hosted VP Kashim Shettima in Umuahia, secured federal resolution of Geometric Power's Aba gas supply challenge and ₦2bn First Lady support for Akwete Heritage Centre, and welcomed Belgium's Revive International Medical Team (701 consultations, 90 surgeries); Cross River commenced asphalt laying on the Obanliku Network of Roads, represented Nigeria at South Korea's Government Tech AI Bootcamp, and flagged off the third Carnival Calabar Dry Run; Kano upgraded over 336 rural PHCs for pastoralist communities and appointed a Special Adviser on Automobile; Oyo Gov. Seyi Makinde toured the Rashidi Ladoja Circular Road and Alakia Airport upgrade with the Nigerian Guild of Editors while Oyo's HoS honoured retired MDA heads; Imo advanced dual-carriageway reconstruction of the Owerri–Umuahia Road; Kwara Gov. AbdulRahman AbdulRazaq inspected fire-damaged shops at Mandate Market Ilorin and deployed SEMA relief; Lagos handed over a UBEC/LASUBEB 18-seater bus to Alternative High School for Girls in Agboju while LAWMA vowed uninterrupted enforcement; Nasarawa Gov. Abdullahi Sule flagged off the 27.65km Obi–Assakio road; Adamawa Deputy Gov. Kaletapwa Farauta opened the 2026 Yola NBA Law Week; Niger Gov. Mohammed Umaru Bago pledged support for the National Council for Traditional Rulers Bill; and SEDC debunked RUGA misinformation around its Nomeh Unateze agro-mechanisation pilot in Enugu.",
+          "strategicOutlook": "Key milestones to monitor include legislative passage of Gombe, Kaduna, and Zamfara's high-capital 2027 budgets, rapid operationalization of Geometric Power's resolved gas supply in Aba, completion of Phase One asphalt paving in Obanliku, and Smart City market relocation planning in Ilorin.",
+          "conclusion": "With 2027 capital expenditure ratios averaging over 73% across Gombe, Kaduna, and Zamfara alongside targeted healthcare, road, and power interventions nationwide, subnational administrations are locking in durable developmental execution."
+        },
+        "security": {
+          "introduction": "Sustained peace consolidation in previously banditry-affected northern LGAs, rapid disaster and fire-relief mobilization, judicial rule-of-law advocacy, and public-order enforcement defined Nigeria's subnational security profile on December 8, 2026.",
+          "emergingPatterns": "In Katsina State, Gov. Dikko Umaru Radda confirmed that Danmusa and Safana LGAs—once epicentres of banditry—have enjoyed over a year of relative peace, evidenced by reopened markets, mosque inaugurations in hard-to-reach Mara, and participation of repentant bandits in community gatherings. In Kwara State, Gov. AbdulRahman AbdulRazaq deployed SEMA to Mandate Market in Ilorin West after an evening inferno, pairing immediate trader relief with structural decongestion via the Smart City market project. In Edo State, EDOSEMA received humanitarian relief stockpiles from the South-South Development Commission to cushion flood and fire victims across riverine and farming settlements. In Lagos State, LAWMA condemned an attack on its enforcement operatives and a KAI vehicle at Alakija Under Bridge and vowed sustained sanitation enforcement. Meanwhile, Adamawa Deputy Gov. Kaletapwa Farauta reinforced judicial independence and ethical justice delivery at the 2026 Yola NBA Law Week ahead of elections; Niger Gov. Mohammed Umaru Bago backed constitutional recognition for traditional rulers as community peace custodians; and SEDC countered divisive RUGA misinformation in Enugu's Nkanu East LGA.",
+          "strategicOutlook": "Maintaining community-vigilante and security gains in Katsina, enforcing fire-safety and decongestion standards in crowded urban markets like Ilorin, and protecting municipal enforcement personnel in Lagos remain central to subnational stability.",
+          "conclusion": "Combining verifiable rural security recovery with disaster preparedness, judicial integrity, and proactive anti-misinformation responses continues to strengthen community resilience."
+        }
+      },
+      "corridorGroups": [
+        {
+          "groupTitle": "High-Capital 2027 Budgets (69%–76% Capex) & Participatory Fiscal Governance",
+          "states": ["Gombe", "Kaduna", "Zamfara"]
+        },
+        {
+          "groupTitle": "Rural Security Consolidation, Interstate Highways & Industrial Power Reliability",
+          "states": ["Katsina", "Abia", "Imo", "Nasarawa"]
+        },
+        {
+          "groupTitle": "Maternal-Child Healthcare, Community Food Banks, Rural PHCs & Disaster Relief",
+          "states": ["Edo", "Kano", "Kwara", "Lagos"]
+        },
+        {
+          "groupTitle": "Rural Road Paving, AI Governance Diplomacy, Judicial Rule of Law & Civic Stability",
+          "states": ["Cross River", "Oyo", "Adamawa", "Niger", "Enugu"]
+        }
+      ],
+      "jurisdictions": [
+        {
+          "state": "Gombe",
+          "governor": "Muhammadu Inuwa Yahaya",
+          "metrics": {
+            "psiScore": 9.3,
+            "psiSignalLevel": "OPTIMUM SIGNAL",
+            "psiMomentum": "Accelerating",
+            "sisScore": 2.3,
+            "sisStatus": "SECURE",
+            "alphaProfile": "Defensive-Growth",
+            "investmentDecision": "Emerging Gamma Opportunity"
+          },
+          "headline": "Gov. Inuwa Yahaya Presents ₦640.2Bn 2027 'Budget of Fulfilment and Enduring Legacy' (74.26% Capex) & Highlights 1,217km Roads, ₦44.28Bn Gratuity Clearance & 420,000 Go-Health Enrollees",
+          "impactVector": "Gombe State Governor Muhammadu Inuwa Yahaya presented his eighth and final budget—a proposed ₦640.24 billion 2027 'Budget of Fulfilment and Enduring Legacy' dedicating ₦475.47 billion (74.26%) to capital expenditure—while detailing seven-and-a-half-year milestones including 1,217km of constructed roads, 1MW Talasse Solar Mini-Grid and 4MW interconnected grid rollouts, the Renewed Hope Agro-Industrial Hub, 2,000+ renovated classrooms, 350,000 enrolled out-of-school children, 228 functional PHCs, 420,000 Go-Health insurance beneficiaries, ₦70,000 minimum wage implementation, and ₦44.28 billion in cleared retirees' gratuities.",
+          "policyBreakdown": {
+            "category": "Proposed ₦640.24Bn 2027 Budget (74.26% Capital Expenditure) & 7.5-Year Sectoral Scorecard",
+            "body": "Gombe Gov. Inuwa Yahaya presented a ₦640.24bn 2027 budget (74.26% capex) and highlighted 1,217km of roads, 420,000 Go-Health enrollees, and ₦44.28bn in paid gratuities."
+          },
+          "securityAnalysis": "Gombe State (9.3 PSI / SIS 2.3 / SECURE) reinforces social stability through ₦44.28bn retiree gratuity clearance, ₦70,000 minimum wage, and peaceful election appeal."
+        },
+        {
+          "state": "Kaduna",
+          "governor": "Uba Sani",
+          "metrics": {
+            "psiScore": 9.0,
+            "psiSignalLevel": "OPTIMUM SIGNAL",
+            "psiMomentum": "Accelerating",
+            "sisScore": 3.7,
+            "sisStatus": "MONITORED",
+            "alphaProfile": "Growth-Oriented",
+            "investmentDecision": "Expansion with Optimization"
+          },
+          "headline": "Gov. Uba Sani Holds Citizens' Town Hall on ₦990.53Bn 2027 'Budget of Consolidation, Inclusion and Sustainability' (69% Capex) & Announces Recruitment of 10,000 Teachers",
+          "impactVector": "Gov. Uba Sani convened a Special Town Hall Meeting with civil society, traditional rulers, faith leaders, youth, and PWDs on Kaduna's proposed ₦990.53 billion 2027 Executive Budget—allocating ₦680.05 billion (69%) to capital expenditure, including ₦247.50 billion (25%) for Education, ₦148.5 billion (15%) each for Public Works and Health, and ₦108.9 billion (11%) for Agriculture—while announcing the upcoming recruitment of 10,000 teachers.",
+          "policyBreakdown": {
+            "category": "Citizens' Town Hall on ₦990.53Bn 2027 Budget (69% Capex; 25% Education) & 10,000-Teacher Recruitment",
+            "body": "Kaduna Gov. Uba Sani held a citizens' town hall on the ₦990.53bn 2027 budget (69% capex) and announced plans to recruit 10,000 teachers."
+          },
+          "securityAnalysis": "Kaduna State (9.0 PSI / SIS 3.7 / MONITORED) promotes social cohesion and youth opportunity through participatory budgeting and 10,000 teaching jobs."
+        },
+        {
+          "state": "Zamfara",
+          "governor": "Dauda Lawal",
+          "metrics": {
+            "psiScore": 8.9,
+            "psiSignalLevel": "OPTIMUM SIGNAL",
+            "psiMomentum": "Accelerating",
+            "sisScore": 4.2,
+            "sisStatus": "MONITORED",
+            "alphaProfile": "Defensive-Growth",
+            "investmentDecision": "Value with Stabilization"
+          },
+          "headline": "Gov. Dauda Lawal Presents Proposed ₦798.20Bn 2027 Budget with 76.1% Capital Allocation (₦607.76Bn) Witnessed by Senate President Akpabio",
+          "impactVector": "Zamfara Governor Dauda Lawal presented a proposed ₦798.20 billion 2027 budget to the State House of Assembly in the presence of Senate President Godswill Akpabio, allocating ₦607.76 billion (76.1%) to capital expenditure and ₦190.44 billion (23.9%) to recurrent spending across the Economic (₦395.49bn), Social (₦244.36bn), Administrative (₦145.80bn), and Law & Justice (₦12.55bn) sectors.",
+          "policyBreakdown": {
+            "category": "Proposed ₦798.20Bn 2027 Budget (76.1% Capital Expenditure; ₦395.49Bn Economic Sector)",
+            "body": "Zamfara Gov. Dauda Lawal presented a ₦798.20bn 2027 budget allocating 76.1% (₦607.76bn) to capital expenditure before lawmakers and Senate President Akpabio."
+          },
+          "securityAnalysis": "Zamfara State (8.9 PSI / SIS 4.2 / MONITORED) earmarks ₦12.55bn for Law & Justice alongside major economic and social stabilization investments."
+        },
+        {
+          "state": "Katsina",
+          "governor": "Dikko Umaru Radda",
+          "metrics": {
+            "psiScore": 8.8,
+            "psiSignalLevel": "OPTIMUM SIGNAL",
+            "psiMomentum": "Accelerating",
+            "sisScore": 4.1,
+            "sisStatus": "MONITORED",
+            "alphaProfile": "Growth-Oriented",
+            "investmentDecision": "Expansion with Optimization"
+          },
+          "headline": "Gov. Radda Commissions 28km Dutsin-Ma–Kuki–Karofi Road, Launches Dutsin-Ma Urban Renewal & Water Upgrade, and Highlights Over One Year of Peace in Danmusa & Safana",
+          "impactVector": "Gov. Dikko Umaru Radda commissioned a 28km road connecting Dutsin-Ma with Kuki and Karofi, included Dutsin-Ma in the state's solar streetlighting and urban renewal rollout, ordered immediate rehabilitation of the Dutsin-Ma water supply facility alongside Zobe Water Project pipeline progress to Kankia, and confirmed over a year of restored peace and market reopenings in previously banditry-hit Danmusa and Safana LGAs, while former Gov. Ibrahim Shema praised Radda's ₦75,000 minimum wage and ₦50bn pension payouts.",
+          "policyBreakdown": {
+            "category": "28km Dutsin-Ma Road Commissioning, Urban Renewal/Water Upgrade & Danmusa–Safana Peace Consolidation",
+            "body": "Katsina Gov. Radda commissioned a 28km road in Dutsin-Ma, ordered water and solar streetlight upgrades, and confirmed over a year of peace in Danmusa and Safana."
+          },
+          "securityAnalysis": "Katsina State (8.8 PSI / SIS 4.1 / MONITORED) records over a year of restored peace, reopened markets, and displaced-resident returns in Danmusa and Safana LGAs."
+        },
+        {
+          "state": "Edo",
+          "governor": "Monday Okpebholo",
+          "metrics": {
+            "psiScore": 8.6,
+            "psiSignalLevel": "OPTIMUM SIGNAL",
+            "psiMomentum": "Accelerating",
+            "sisScore": 2.2,
+            "sisStatus": "SECURE",
+            "alphaProfile": "Growth-Oriented",
+            "investmentDecision": "Growth Beta Opportunity"
+          },
+          "headline": "Edo Flags Off MNCHW & National Community Food Bank Across 12 LGAs, Begins SSDC–EDOHIC Health Insurance Enrolment in Edo North & Receives SSDC Flood/Fire Relief",
+          "impactVector": "Edo State flagged off the second round of Maternal, Newborn and Child Health Week (Dec 2–8) paired with the National Community Food Bank Programme providing free locally sourced nutritional support to pregnant women, nursing mothers, and under-six children across 12 LGAs; commenced regional SSDC–EDOHIC health insurance enrolment across eight communities in Edo North (part of 2,222 initial enrollees); and received disaster relief food and non-food materials from SSDC through EDOSEMA.",
+          "policyBreakdown": {
+            "category": "MNCHW & National Community Food Bank (12 LGAs), Edo North Health Insurance & SSDC Relief",
+            "body": "Edo flagged off MNCHW and the National Community Food Bank across 12 LGAs, started Edo North health insurance enrolment, and received SSDC relief items."
+          },
+          "securityAnalysis": "Edo State (8.6 PSI / SIS 2.2 / SECURE) strengthens disaster resilience and household food security for flood- and fire-affected communities via EDOSEMA and SSDC."
+        },
+        {
+          "state": "Abia",
+          "governor": "Alex Otti",
+          "metrics": {
+            "psiScore": 8.5,
+            "psiSignalLevel": "OPTIMUM SIGNAL",
+            "psiMomentum": "Accelerating",
+            "sisScore": 1.9,
+            "sisStatus": "SECURE",
+            "alphaProfile": "High-Alpha",
+            "investmentDecision": "Prime Alpha Opportunity"
+          },
+          "headline": "Gov. Otti Welcomes VP Shettima to Umuahia, Secures Gas Resolution for Geometric Power & ₦2Bn Akwete Heritage Support, and Hosts Belgian Medical Mission (701 Consultations, 90 Surgeries)",
+          "impactVector": "Gov. Alex Otti hosted Vice President Kashim Shettima and the Abia State Traditional Rulers Council in Umuahia—thanking the VP for resolving Geometric Power's longstanding gas supply challenge in Aba and acknowledging First Lady Sen. Oluremi Tinubu's ₦2 billion support ahead of laying the Akwete Heritage Centre foundation—while also receiving Belgium's Revive International Medical Team, which delivered 701 free consultations and 90 surgeries and explored a breast cancer treatment partnership.",
+          "policyBreakdown": {
+            "category": "Geometric Power Gas Supply Resolution, ₦2Bn Akwete Heritage Centre & Belgian Free Surgical Mission",
+            "body": "Abia Gov. Otti hosted VP Shettima, hailed resolution of Geometric Power's gas challenge and ₦2bn Akwete Heritage support, and welcomed a Belgian surgical outreach."
+          },
+          "securityAnalysis": "Abia State (8.5 PSI / SIS 1.9 / SECURE) reinforces non-partisan democratic tolerance, traditional ruler cohesion, and industrial power stability."
+        },
+        {
+          "state": "Cross River",
+          "governor": "Bassey Otu",
+          "metrics": {
+            "psiScore": 8.3,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 1.8,
+            "sisStatus": "SECURE",
+            "alphaProfile": "High-Alpha",
+            "investmentDecision": "Prime Alpha Opportunity"
+          },
+          "headline": "Asphalt Laying Begins on Obanliku Network of Roads; Science Commissioner Represents Nigeria at South Korea AI Bootcamp & Gov. Otu Flags Off 3rd Carnival Calabar Dry Run",
+          "impactVector": "Cross River commenced asphalt laying on Phase One (circular ring road) of the Obanliku Network of Roads while advancing Phase Two earthworks and culverts; Science, Technology and Innovation Commissioner Prof. Justin Beshel represented Nigeria at the Government Tech AI Bootcamp in South Korea to forge public-sector AI partnerships; and Gov. Bassey Otu flagged off the third Carnival Calabar Dry Run while welcoming Australian ancestral returnee Etienne under the 2026 theme 'Rethinking Our Collective Destiny.'",
+          "policyBreakdown": {
+            "category": "Obanliku Road Asphalt Paving, South Korea Government AI Bootcamp & 3rd Carnival Calabar Dry Run",
+            "body": "Cross River began asphalt laying on the Obanliku Network of Roads, represented Nigeria at South Korea's AI Bootcamp, and held the 3rd Carnival Calabar Dry Run."
+          },
+          "securityAnalysis": "Cross River State (8.3 PSI / SIS 1.8 / SECURE) promotes cultural unity and peaceful diaspora tourism ahead of Carnival Calabar 2026."
+        },
+        {
+          "state": "Kano",
+          "governor": "Abba Kabir Yusuf",
+          "metrics": {
+            "psiScore": 8.1,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 2.0,
+            "sisStatus": "SECURE",
+            "alphaProfile": "Growth-Oriented",
+            "investmentDecision": "Growth Beta Opportunity"
+          },
+          "headline": "Kano Upgrades Over 336 Rural Primary Healthcare Facilities for Pastoralist & Hard-to-Reach Communities; Gov. Yusuf Appoints Special Adviser on Automobile",
+          "impactVector": "The Kano State Government rehabilitated and upgraded more than 336 rural primary healthcare facilities alongside major LGA hospitals to reduce maternal and infant mortality among Fulani pastoralist and remote communities, while Gov. Abba Kabir Yusuf appointed Hon. Idris Hassan as Special Adviser on Automobile to strengthen sector coordination.",
+          "policyBreakdown": {
+            "category": "Upgrade of 336+ Rural Primary Healthcare Facilities for Pastoralist Settlements & Automobile Adviser",
+            "body": "Kano upgraded over 336 rural primary healthcare facilities for pastoralist and remote communities and appointed Hon. Idris Hassan as Special Adviser on Automobile."
+          },
+          "securityAnalysis": "Kano State (8.1 PSI / SIS 2.0 / SECURE) strengthens social inclusion and stability among Fulani pastoralist communities through grassroots healthcare access."
+        },
+        {
+          "state": "Oyo",
+          "governor": "Seyi Makinde",
+          "metrics": {
+            "psiScore": 7.9,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 1.6,
+            "sisStatus": "SECURE",
+            "alphaProfile": "Growth-Oriented",
+            "investmentDecision": "Growth Beta Opportunity"
+          },
+          "headline": "Gov. Makinde Leads Nigerian Guild of Editors on Inspection of Rashidi Ladoja Circular Road & Alakia Airport Upgrade; HoS Honours Retired MDA Heads",
+          "impactVector": "Gov. Seyi Makinde led members of the Nigerian Guild of Editors (NGE) on an inspection tour of Phases 1 and 2 of the Senator Rashidi Ladoja Circular Road and the international-standard upgrade of Ibadan Airport, Alakia, while Oyo Head of Service Dr. Adenike Fasina honoured retired MDA Heads and commended consistent salary, pension, and promotion delivery.",
+          "policyBreakdown": {
+            "category": "NGE Inspection of Rashidi Ladoja Circular Road & Alakia Airport Upgrade; Civil Service Honours",
+            "body": "Oyo Gov. Makinde led editors on a tour of Rashidi Ladoja Circular Road and Alakia Airport upgrade, while HoS Dr. Fasina honoured retired MDA heads."
+          },
+          "securityAnalysis": "Oyo State (7.9 PSI / SIS 1.6 / SECURE) reinforces open-governance accountability with media leaders and sustains civil service pension stability."
+        },
+        {
+          "state": "Imo",
+          "governor": "Hope Uzodimma",
+          "metrics": {
+            "psiScore": 7.7,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 3.4,
+            "sisStatus": "MONITORED",
+            "alphaProfile": "Growth-Oriented",
+            "investmentDecision": "Expansion with Optimization"
+          },
+          "headline": "Imo Advances Dual-Carriageway Reconstruction of Owerri–Umuahia Road with Reinforced Drainage & Solar Streetlights",
+          "impactVector": "Under Gov. Hope Uzodimma's 3R Mantra, Imo State expanded and reconstructed the strategic Owerri–Umuahia interstate corridor into a modern dual carriageway featuring wider lanes, reinforced drainage, medians, and solar-powered streetlights linking Imo and Abia states.",
+          "policyBreakdown": {
+            "category": "Dual-Carriageway Reconstruction & Solar Lighting of Owerri–Umuahia Interstate Corridor",
+            "body": "Imo expanded and reconstructed the Owerri–Umuahia Road into a modern dual carriageway with reinforced drainage, medians, and solar streetlights."
+          },
+          "securityAnalysis": "Imo State (7.7 PSI / SIS 3.4 / MONITORED) improves commuter road safety and night-time corridor visibility via solar-powered streetlights."
+        },
+        {
+          "state": "Kwara",
+          "governor": "AbdulRahman AbdulRazaq",
+          "metrics": {
+            "psiScore": 7.5,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 2.4,
+            "sisStatus": "SECURE",
+            "alphaProfile": "Growth-Oriented",
+            "investmentDecision": "Growth Beta Opportunity"
+          },
+          "headline": "Gov. AbdulRazaq Inspects Fire-Ravaged Shops at Mandate Market Ilorin, Deploys SEMA Relief & Highlights Smart City Market Decongestion Project",
+          "impactVector": "Gov. AbdulRahman AbdulRazaq inspected fire-damaged shops at Mandate Market in Ilorin West LGA, deployed SEMA for immediate assessment and upcoming trader relief, and highlighted construction of a larger modern market at the Smart City to decongest crowded commercial hubs alongside fire-safety sensitization.",
+          "policyBreakdown": {
+            "category": "Mandate Market Fire Assessment, SEMA Trader Relief & Smart City Market Decongestion",
+            "body": "Kwara Gov. AbdulRazaq inspected fire-damaged shops at Mandate Market Ilorin, deployed SEMA relief, and highlighted the Smart City market decongestion project."
+          },
+          "securityAnalysis": "Kwara State (7.5 PSI / SIS 2.4 / SECURE) mitigates commercial fire risks through Smart City market decongestion and fire-prevention outreach."
+        },
+        {
+          "state": "Lagos",
+          "governor": "Babajide Sanwo-Olu",
+          "metrics": {
+            "psiScore": 7.4,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 1.2,
+            "sisStatus": "SECURE",
+            "alphaProfile": "High-Alpha",
+            "investmentDecision": "Prime Alpha Opportunity"
+          },
+          "headline": "UBEC & LASUBEB Hand Over 18-Seater Bus & Solar/Smart TV Pledge to Alternative High School for Girls, Agboju; LAWMA Vows Sustained Enforcement After Alakija Attack",
+          "impactVector": "LASUBEB and UBEC handed over an 18-seater coaster bus to the Alternative High School for Girls, Agboju, with LASUBEB Chairman Dr. Hakeem Shittu pledging three Smart TVs and solar panels, while LAWMA condemned an attack on its enforcement team and KAI vehicle at Alakija Under Bridge and vowed uninterrupted sanitation enforcement.",
+          "policyBreakdown": {
+            "category": "UBEC/LASUBEB 18-Seater Bus for Alternative High School for Girls & LAWMA Enforcement Stand",
+            "body": "UBEC and LASUBEB handed over an 18-seater bus to Alternative High School for Girls, Agboju, while LAWMA vowed uninterrupted sanitation enforcement after Alakija attack."
+          },
+          "securityAnalysis": "Lagos State (7.4 PSI / SIS 1.2 / SECURE) reinforces municipal law-and-order enforcement along the Lagos–Badagry Expressway following attacks on sanitation personnel."
+        },
+        {
+          "state": "Nasarawa",
+          "governor": "Abdullahi Sule",
+          "metrics": {
+            "psiScore": 7.3,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 2.3,
+            "sisStatus": "SECURE",
+            "alphaProfile": "Defensive-Growth",
+            "investmentDecision": "Emerging Gamma Opportunity"
+          },
+          "headline": "Gov. Sule Flags Off Reconstruction of 27.65km Obi–Assakio Double-Coat Surface-Dressed Road",
+          "impactVector": "Gov. Abdullahi A. Sule flagged off the reconstruction of the 27.65-kilometre Obi to Assakio double-coat surface-dressed road to strengthen agricultural haulage, commerce, and rural community access.",
+          "policyBreakdown": {
+            "category": "Flag-Off of 27.65km Obi–Assakio Double-Coat Surface-Dressed Road Reconstruction",
+            "body": "Nasarawa Gov. Sule flagged off the reconstruction of the 27.65km Obi–Assakio road to boost agriculture, commerce, and rural access."
+          },
+          "securityAnalysis": "Nasarawa State (7.3 PSI / SIS 2.3 / SECURE) strengthens rural transport access and economic activity across Obi and Assakio."
+        },
+        {
+          "state": "Adamawa",
+          "governor": "Ahmadu Umaru Fintiri",
+          "metrics": {
+            "psiScore": 6.8,
+            "psiSignalLevel": "MODERATE SIGNAL",
+            "psiMomentum": "Steady",
+            "sisScore": 3.9,
+            "sisStatus": "MONITORED",
+            "alphaProfile": "Defensive-Growth",
+            "investmentDecision": "Value with Stabilization"
+          },
+          "headline": "Deputy Gov. Farauta Opens 2026 Yola NBA Law Week, Reaffirms Judicial Independence & Credible Election Rule-of-Law Standards",
+          "impactVector": "Deputy Governor Prof. Kaletapwa Farauta declared open the 2026 NBA Yola Branch Law Week themed 'Justice Delivery as Foundation for Credible Elections and Good Governance,' joining Chief Judge Justice Hafsat Abdulrahman's representative and NBA leaders in reaffirming ethical justice dispensation, judicial independence, and citizen rights protection.",
+          "policyBreakdown": {
+            "category": "Opening of 2026 NBA Yola Law Week & Rule-of-Law Commitment for Credible Elections",
+            "body": "Adamawa Deputy Gov. Farauta opened the 2026 Yola NBA Law Week, reaffirming support for judicial independence, equity, and credible elections."
+          },
+          "securityAnalysis": "Adamawa State (6.8 PSI / SIS 3.9 / MONITORED) promotes constitutional rule of law and peaceful democratic conduct ahead of upcoming elections."
+        },
+        {
+          "state": "Niger",
+          "governor": "Mohammed Umaru Bago",
+          "metrics": {
+            "psiScore": 6.5,
+            "psiSignalLevel": "MODERATE SIGNAL",
+            "psiMomentum": "Steady",
+            "sisScore": 3.0,
+            "sisStatus": "MONITORED",
+            "alphaProfile": "Defensive-Growth",
+            "investmentDecision": "Value with Stabilization"
+          },
+          "headline": "Gov. Bago Receives House Committee on Traditional Institutions & Pledges Support for Constitutional Traditional Rulers Council Bill",
+          "impactVector": "Gov. Mohammed Umaru Bago received the House of Representatives Committee on Traditional Institutions led by Alhaji Abdulmumin Ari Mohammed in Minna, reviewing the bill for a National Council for Traditional Rulers (which passed second reading) and pledging state input and support for constitutional recognition of traditional rulers.",
+          "policyBreakdown": {
+            "category": "Consultation with House Committee on National Council for Traditional Rulers Bill",
+            "body": "Niger Gov. Bago hosted the House Committee on Traditional Institutions and pledged support for the National Council for Traditional Rulers Bill."
+          },
+          "securityAnalysis": "Niger State (6.5 PSI / SIS 3.0 / MONITORED) strengthens institutional collaboration with traditional rulers to support grassroots stability."
+        },
+        {
+          "state": "Enugu",
+          "governor": "Peter Mbah",
+          "metrics": {
+            "psiScore": 6.4,
+            "psiSignalLevel": "MODERATE SIGNAL",
+            "psiMomentum": "Steady",
+            "sisScore": 1.5,
+            "sisStatus": "SECURE",
+            "alphaProfile": "High-Alpha",
+            "investmentDecision": "Prime Alpha Opportunity"
+          },
+          "headline": "SEDC Debunks RUGA Rumours on Nomeh Unateze Site, Reaffirms 15-Zone South-East Agro-Mechanisation Pilot Programme",
+          "impactVector": "South East Development Commission (SEDC) Executive Director Dr. Cliff Ogbede debunked false social media claims linking its swampy Nomeh Unateze site in Nkanu East LGA to RUGA, confirming it is strictly a crop, poultry, fish farming, greenhouse, and agro-processing pilot under SEDC's 15-zone South-East Agro Mechanisation Programme.",
+          "policyBreakdown": {
+            "category": "SEDC Clarification on Nomeh Unateze Agro-Mechanisation Pilot & Rebuttal of RUGA Claims",
+            "body": "SEDC debunked false RUGA claims surrounding its Nomeh Unateze site in Enugu, confirming it is a crop, poultry, fish, and agro-processing pilot."
+          },
+          "securityAnalysis": "Enugu State (6.4 PSI / SIS 1.5 / SECURE) preserves communal harmony in Nkanu East by refuting false social media rumours."
         }
       ]
     }
@@ -6142,6 +6778,524 @@
       "sisStatus": "MONITORED",
       "alphaProfile": "Defensive-Growth",
       "investmentDecision": "Value with Stabilization"
-    }
+    },
+    {
+        "dayNumber": 8,
+        "stateName": "Gombe",
+        "zone": "North-East",
+        "psi": 9.3,
+        "sis": 2.3,
+        "focus": "Proposed ₦640.24Bn 2027 Budget (74.26% Capital Expenditure) & 7.5-Year Sectoral Scorecard",
+        "dailyBrief": "Gombe State Governor Muhammadu Inuwa Yahaya presented his eighth and final budget—a proposed ₦640.24 billion 2027 'Budget of Fulfilment and Enduring Legacy' dedicating ₦475.47 billion (74.26%) to capital expenditure—while detailing seven-and-a-half-year milestones including 1,217km of constructed roads, 1MW Talasse Solar Mini-Grid and 4MW interconnected grid rollouts, the Renewed Hope Agro-Industrial Hub, 2,000+ renovated classrooms, 350,000 enrolled out-of-school children, 228 functional PHCs, 420,000 Go-Health insurance beneficiaries, ₦70,000 minimum wage implementation, and ₦44.28 billion in cleared retirees' gratuities.",
+        "psiSignalLevel": "OPTIMUM SIGNAL",
+        "psiMomentum": "Accelerating",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Defensive-Growth",
+        "investmentDecision": "Emerging Gamma Opportunity"
+      },
+      {
+        "dayNumber": 8,
+        "stateName": "Kaduna",
+        "zone": "North-West",
+        "psi": 9.0,
+        "sis": 3.7,
+        "focus": "Citizens' Town Hall on ₦990.53Bn 2027 Budget (69% Capex; 25% Education) & 10,000-Teacher Recruitment",
+        "dailyBrief": "Gov. Uba Sani convened a Special Town Hall Meeting with civil society, traditional rulers, faith leaders, youth, and PWDs on Kaduna's proposed ₦990.53 billion 2027 Executive Budget—allocating ₦680.05 billion (69%) to capital expenditure, including ₦247.50 billion (25%) for Education, ₦148.5 billion (15%) each for Public Works and Health, and ₦108.9 billion (11%) for Agriculture—while announcing the upcoming recruitment of 10,000 teachers.",
+        "psiSignalLevel": "OPTIMUM SIGNAL",
+        "psiMomentum": "Accelerating",
+        "sisStatus": "MONITORED",
+        "alphaProfile": "Growth-Oriented",
+        "investmentDecision": "Expansion with Optimization"
+      },
+      {
+        "dayNumber": 8,
+        "stateName": "Zamfara",
+        "zone": "North-West",
+        "psi": 8.9,
+        "sis": 4.2,
+        "focus": "Proposed ₦798.20Bn 2027 Budget (76.1% Capital Expenditure; ₦395.49Bn Economic Sector)",
+        "dailyBrief": "Zamfara Governor Dauda Lawal presented a proposed ₦798.20 billion 2027 budget to the State House of Assembly in the presence of Senate President Godswill Akpabio, allocating ₦607.76 billion (76.1%) to capital expenditure and ₦190.44 billion (23.9%) to recurrent spending across the Economic (₦395.49bn), Social (₦244.36bn), Administrative (₦145.80bn), and Law & Justice (₦12.55bn) sectors.",
+        "psiSignalLevel": "OPTIMUM SIGNAL",
+        "psiMomentum": "Accelerating",
+        "sisStatus": "MONITORED",
+        "alphaProfile": "Defensive-Growth",
+        "investmentDecision": "Value with Stabilization"
+      },
+      {
+        "dayNumber": 8,
+        "stateName": "Katsina",
+        "zone": "North-West",
+        "psi": 8.8,
+        "sis": 4.1,
+        "focus": "28km Dutsin-Ma Road Commissioning, Urban Renewal/Water Upgrade & Danmusa–Safana Peace Consolidation",
+        "dailyBrief": "Gov. Dikko Umaru Radda commissioned a 28km road connecting Dutsin-Ma with Kuki and Karofi, included Dutsin-Ma in the state's solar streetlighting and urban renewal rollout, ordered immediate rehabilitation of the Dutsin-Ma water supply facility alongside Zobe Water Project pipeline progress to Kankia, and confirmed over a year of restored peace and market reopenings in previously banditry-hit Danmusa and Safana LGAs, while former Gov. Ibrahim Shema praised Radda's ₦75,000 minimum wage and ₦50bn pension payouts.",
+        "psiSignalLevel": "OPTIMUM SIGNAL",
+        "psiMomentum": "Accelerating",
+        "sisStatus": "MONITORED",
+        "alphaProfile": "Growth-Oriented",
+        "investmentDecision": "Expansion with Optimization"
+      },
+      {
+        "dayNumber": 8,
+        "stateName": "Edo",
+        "zone": "South-South",
+        "psi": 8.6,
+        "sis": 2.2,
+        "focus": "MNCHW & National Community Food Bank (12 LGAs), Edo North Health Insurance & SSDC Relief",
+        "dailyBrief": "Edo State flagged off the second round of Maternal, Newborn and Child Health Week (Dec 2–8) paired with the National Community Food Bank Programme providing free locally sourced nutritional support to pregnant women, nursing mothers, and under-six children across 12 LGAs; commenced regional SSDC–EDOHIC health insurance enrolment across eight communities in Edo North (part of 2,222 initial enrollees); and received disaster relief food and non-food materials from SSDC through EDOSEMA.",
+        "psiSignalLevel": "OPTIMUM SIGNAL",
+        "psiMomentum": "Accelerating",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Growth-Oriented",
+        "investmentDecision": "Growth Beta Opportunity"
+      },
+      {
+        "dayNumber": 8,
+        "stateName": "Abia",
+        "zone": "South-East",
+        "psi": 8.5,
+        "sis": 1.9,
+        "focus": "Geometric Power Gas Supply Resolution, ₦2Bn Akwete Heritage Centre & Belgian Free Surgical Mission",
+        "dailyBrief": "Gov. Alex Otti hosted Vice President Kashim Shettima and the Abia State Traditional Rulers Council in Umuahia—thanking the VP for resolving Geometric Power's longstanding gas supply challenge in Aba and acknowledging First Lady Sen. Oluremi Tinubu's ₦2 billion support ahead of laying the Akwete Heritage Centre foundation—while also receiving Belgium's Revive International Medical Team, which delivered 701 free consultations and 90 surgeries and explored a breast cancer treatment partnership.",
+        "psiSignalLevel": "OPTIMUM SIGNAL",
+        "psiMomentum": "Accelerating",
+        "sisStatus": "SECURE",
+        "alphaProfile": "High-Alpha",
+        "investmentDecision": "Prime Alpha Opportunity"
+      },
+      {
+        "dayNumber": 8,
+        "stateName": "Cross River",
+        "zone": "South-South",
+        "psi": 8.3,
+        "sis": 1.8,
+        "focus": "Obanliku Road Asphalt Paving, South Korea Government AI Bootcamp & 3rd Carnival Calabar Dry Run",
+        "dailyBrief": "Cross River commenced asphalt laying on Phase One (circular ring road) of the Obanliku Network of Roads while advancing Phase Two earthworks and culverts; Science, Technology and Innovation Commissioner Prof. Justin Beshel represented Nigeria at the Government Tech AI Bootcamp in South Korea to forge public-sector AI partnerships; and Gov. Bassey Otu flagged off the third Carnival Calabar Dry Run while welcoming Australian ancestral returnee Etienne under the 2026 theme 'Rethinking Our Collective Destiny.'",
+        "psiSignalLevel": "HIGH SIGNAL",
+        "psiMomentum": "Advancing",
+        "sisStatus": "SECURE",
+        "alphaProfile": "High-Alpha",
+        "investmentDecision": "Prime Alpha Opportunity"
+      },
+      {
+        "dayNumber": 8,
+        "stateName": "Kano",
+        "zone": "North-West",
+        "psi": 8.1,
+        "sis": 2.0,
+        "focus": "Upgrade of 336+ Rural Primary Healthcare Facilities for Pastoralist Settlements & Automobile Adviser",
+        "dailyBrief": "The Kano State Government rehabilitated and upgraded more than 336 rural primary healthcare facilities alongside major LGA hospitals to reduce maternal and infant mortality among Fulani pastoralist and remote communities, while Gov. Abba Kabir Yusuf appointed Hon. Idris Hassan as Special Adviser on Automobile to strengthen sector coordination.",
+        "psiSignalLevel": "HIGH SIGNAL",
+        "psiMomentum": "Advancing",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Growth-Oriented",
+        "investmentDecision": "Growth Beta Opportunity"
+      },
+      {
+        "dayNumber": 8,
+        "stateName": "Oyo",
+        "zone": "South-West",
+        "psi": 7.9,
+        "sis": 1.6,
+        "focus": "NGE Inspection of Rashidi Ladoja Circular Road & Alakia Airport Upgrade; Civil Service Honours",
+        "dailyBrief": "Gov. Seyi Makinde led members of the Nigerian Guild of Editors (NGE) on an inspection tour of Phases 1 and 2 of the Senator Rashidi Ladoja Circular Road and the international-standard upgrade of Ibadan Airport, Alakia, while Oyo Head of Service Dr. Adenike Fasina honoured retired MDA Heads and commended consistent salary, pension, and promotion delivery.",
+        "psiSignalLevel": "HIGH SIGNAL",
+        "psiMomentum": "Advancing",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Growth-Oriented",
+        "investmentDecision": "Growth Beta Opportunity"
+      },
+      {
+        "dayNumber": 8,
+        "stateName": "Imo",
+        "zone": "South-East",
+        "psi": 7.7,
+        "sis": 3.4,
+        "focus": "Dual-Carriageway Reconstruction & Solar Lighting of Owerri–Umuahia Interstate Corridor",
+        "dailyBrief": "Under Gov. Hope Uzodimma's 3R Mantra, Imo State expanded and reconstructed the strategic Owerri–Umuahia interstate corridor into a modern dual carriageway featuring wider lanes, reinforced drainage, medians, and solar-powered streetlights linking Imo and Abia states.",
+        "psiSignalLevel": "HIGH SIGNAL",
+        "psiMomentum": "Advancing",
+        "sisStatus": "MONITORED",
+        "alphaProfile": "Growth-Oriented",
+        "investmentDecision": "Expansion with Optimization"
+      },
+      {
+        "dayNumber": 8,
+        "stateName": "Kwara",
+        "zone": "South-West",
+        "psi": 7.5,
+        "sis": 2.4,
+        "focus": "Mandate Market Fire Assessment, SEMA Trader Relief & Smart City Market Decongestion",
+        "dailyBrief": "Gov. AbdulRahman AbdulRazaq inspected fire-damaged shops at Mandate Market in Ilorin West LGA, deployed SEMA for immediate assessment and upcoming trader relief, and highlighted construction of a larger modern market at the Smart City to decongest crowded commercial hubs alongside fire-safety sensitization.",
+        "psiSignalLevel": "HIGH SIGNAL",
+        "psiMomentum": "Advancing",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Growth-Oriented",
+        "investmentDecision": "Growth Beta Opportunity"
+      },
+      {
+        "dayNumber": 8,
+        "stateName": "Lagos",
+        "zone": "South-West",
+        "psi": 7.4,
+        "sis": 1.2,
+        "focus": "UBEC/LASUBEB 18-Seater Bus for Alternative High School for Girls & LAWMA Enforcement Stand",
+        "dailyBrief": "LASUBEB and UBEC handed over an 18-seater coaster bus to the Alternative High School for Girls, Agboju, with LASUBEB Chairman Dr. Hakeem Shittu pledging three Smart TVs and solar panels, while LAWMA condemned an attack on its enforcement team and KAI vehicle at Alakija Under Bridge and vowed uninterrupted sanitation enforcement.",
+        "psiSignalLevel": "HIGH SIGNAL",
+        "psiMomentum": "Advancing",
+        "sisStatus": "SECURE",
+        "alphaProfile": "High-Alpha",
+        "investmentDecision": "Prime Alpha Opportunity"
+      },
+      {
+        "dayNumber": 8,
+        "stateName": "Nasarawa",
+        "zone": "North-Central",
+        "psi": 7.3,
+        "sis": 2.3,
+        "focus": "Flag-Off of 27.65km Obi–Assakio Double-Coat Surface-Dressed Road Reconstruction",
+        "dailyBrief": "Gov. Abdullahi A. Sule flagged off the reconstruction of the 27.65-kilometre Obi to Assakio double-coat surface-dressed road to strengthen agricultural haulage, commerce, and rural community access.",
+        "psiSignalLevel": "HIGH SIGNAL",
+        "psiMomentum": "Advancing",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Defensive-Growth",
+        "investmentDecision": "Emerging Gamma Opportunity"
+      },
+      {
+        "dayNumber": 8,
+        "stateName": "Adamawa",
+        "zone": "North-East",
+        "psi": 6.8,
+        "sis": 3.9,
+        "focus": "Opening of 2026 NBA Yola Law Week & Rule-of-Law Commitment for Credible Elections",
+        "dailyBrief": "Deputy Governor Prof. Kaletapwa Farauta declared open the 2026 NBA Yola Branch Law Week themed 'Justice Delivery as Foundation for Credible Elections and Good Governance,' joining Chief Judge Justice Hafsat Abdulrahman's representative and NBA leaders in reaffirming ethical justice dispensation, judicial independence, and citizen rights protection.",
+        "psiSignalLevel": "MODERATE SIGNAL",
+        "psiMomentum": "Steady",
+        "sisStatus": "MONITORED",
+        "alphaProfile": "Defensive-Growth",
+        "investmentDecision": "Value with Stabilization"
+      },
+      {
+        "dayNumber": 8,
+        "stateName": "Niger",
+        "zone": "North-Central",
+        "psi": 6.5,
+        "sis": 3.0,
+        "focus": "Consultation with House Committee on National Council for Traditional Rulers Bill",
+        "dailyBrief": "Gov. Mohammed Umaru Bago received the House of Representatives Committee on Traditional Institutions led by Alhaji Abdulmumin Ari Mohammed in Minna, reviewing the bill for a National Council for Traditional Rulers (which passed second reading) and pledging state input and support for constitutional recognition of traditional rulers.",
+        "psiSignalLevel": "MODERATE SIGNAL",
+        "psiMomentum": "Steady",
+        "sisStatus": "MONITORED",
+        "alphaProfile": "Defensive-Growth",
+        "investmentDecision": "Value with Stabilization"
+      },
+      {
+        "dayNumber": 8,
+        "stateName": "Enugu",
+        "zone": "South-East",
+        "psi": 6.4,
+        "sis": 1.5,
+        "focus": "SEDC Clarification on Nomeh Unateze Agro-Mechanisation Pilot & Rebuttal of RUGA Claims",
+        "dailyBrief": "South East Development Commission (SEDC) Executive Director Dr. Cliff Ogbede debunked false social media claims linking its swampy Nomeh Unateze site in Nkanu East LGA to RUGA, confirming it is strictly a crop, poultry, fish farming, greenhouse, and agro-processing pilot under SEDC's 15-zone South-East Agro Mechanisation Programme.",
+        "psiSignalLevel": "MODERATE SIGNAL",
+        "psiMomentum": "Steady",
+        "sisStatus": "SECURE",
+        "alphaProfile": "High-Alpha",
+        "investmentDecision": "Prime Alpha Opportunity"
+      },
+      {
+        "dayNumber": 8,
+        "stateName": "Akwa Ibom",
+        "zone": "South-South",
+        "psi": 3.0,
+        "sis": 1.7,
+        "focus": "Baseline Infrastructure & Aviation Administration",
+        "dailyBrief": "Sustained routine administrative operations across state ministries and public agencies.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Growth-Oriented",
+        "investmentDecision": "Growth Beta Opportunity"
+      },
+      {
+        "dayNumber": 8,
+        "stateName": "Anambra",
+        "zone": "South-East",
+        "psi": 3.0,
+        "sis": 1.9,
+        "focus": "Baseline Infrastructure & Digital Economy Oversight",
+        "dailyBrief": "Sustained routine administrative governance across state ministries and public service agencies.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "SECURE",
+        "alphaProfile": "High-Alpha",
+        "investmentDecision": "Prime Alpha Opportunity"
+      },
+      {
+        "dayNumber": 8,
+        "stateName": "Bauchi",
+        "zone": "North-East",
+        "psi": 3.0,
+        "sis": 2.3,
+        "focus": "Baseline Fiscal & Healthcare Administration",
+        "dailyBrief": "Sustained routine administrative governance across state ministries and healthcare agencies.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Defensive-Growth",
+        "investmentDecision": "Emerging Gamma Opportunity"
+      },
+      {
+        "dayNumber": 8,
+        "stateName": "Bayelsa",
+        "zone": "South-South",
+        "psi": 3.0,
+        "sis": 2.8,
+        "focus": "Baseline Security & Infrastructure Oversight",
+        "dailyBrief": "Sustained routine administrative operations across state ministries and security committees.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Growth-Oriented",
+        "investmentDecision": "Growth Beta Opportunity"
+      },
+      {
+        "dayNumber": 8,
+        "stateName": "Benue",
+        "zone": "North-Central",
+        "psi": 3.0,
+        "sis": 3.5,
+        "focus": "Baseline Governance & Public Information Oversight",
+        "dailyBrief": "Sustained routine administrative governance across state ministries and public agencies.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "MONITORED",
+        "alphaProfile": "Defensive-Growth",
+        "investmentDecision": "Value with Stabilization"
+      },
+      {
+        "dayNumber": 8,
+        "stateName": "Borno",
+        "zone": "North-East",
+        "psi": 3.0,
+        "sis": 5.2,
+        "focus": "Baseline Humanitarian & Reconstruction Oversight",
+        "dailyBrief": "Maintained routine administrative governance across state ministries and stabilization committees.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "MONITORED",
+        "alphaProfile": "Defensive-Growth",
+        "investmentDecision": "Value with Stabilization"
+      },
+      {
+        "dayNumber": 8,
+        "stateName": "Delta",
+        "zone": "South-South",
+        "psi": 3.0,
+        "sis": 2.9,
+        "focus": "Baseline Fiscal & Infrastructure Administration",
+        "dailyBrief": "Sustained routine administrative operations across state ministries and public agencies.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "SECURE",
+        "alphaProfile": "High-Alpha",
+        "investmentDecision": "Prime Alpha Opportunity"
+      },
+      {
+        "dayNumber": 8,
+        "stateName": "Ebonyi",
+        "zone": "South-East",
+        "psi": 3.0,
+        "sis": 2.2,
+        "focus": "Baseline Works & Rural Development Administration",
+        "dailyBrief": "Sustained routine administrative operations across state works and public service agencies.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "SECURE",
+        "alphaProfile": "High-Alpha",
+        "investmentDecision": "Prime Alpha Opportunity"
+      },
+      {
+        "dayNumber": 8,
+        "stateName": "Ekiti",
+        "zone": "South-West",
+        "psi": 3.0,
+        "sis": 1.5,
+        "focus": "Baseline Forest Security & Civil Service Administration",
+        "dailyBrief": "Sustained routine governance operations across security, agriculture, and civil service ministries.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Defensive-Growth",
+        "investmentDecision": "Emerging Gamma Opportunity"
+      },
+      {
+        "dayNumber": 8,
+        "stateName": "FCT Abuja",
+        "zone": "North-Central",
+        "psi": 3.0,
+        "sis": 1.4,
+        "focus": "Baseline Infrastructure & Municipal Administration",
+        "dailyBrief": "Sustained routine municipal administration and infrastructure oversight across the Federal Capital Territory.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "SECURE",
+        "alphaProfile": "High-Alpha",
+        "investmentDecision": "Prime Alpha Opportunity"
+      },
+      {
+        "dayNumber": 8,
+        "stateName": "Jigawa",
+        "zone": "North-West",
+        "psi": 3.0,
+        "sis": 1.8,
+        "focus": "Baseline Education & Rural Welfare Administration",
+        "dailyBrief": "Sustained routine administrative governance across education and social welfare ministries.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Defensive-Growth",
+        "investmentDecision": "Emerging Gamma Opportunity"
+      },
+      {
+        "dayNumber": 8,
+        "stateName": "Kebbi",
+        "zone": "North-West",
+        "psi": 3.0,
+        "sis": 2.7,
+        "focus": "Baseline Education & Scholarship Administration",
+        "dailyBrief": "Sustained routine administrative governance across education and public service ministries.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Defensive-Growth",
+        "investmentDecision": "Emerging Gamma Opportunity"
+      },
+      {
+        "dayNumber": 8,
+        "stateName": "Kogi",
+        "zone": "North-Central",
+        "psi": 3.0,
+        "sis": 2.2,
+        "focus": "Baseline Health & Institutional Oversight",
+        "dailyBrief": "Sustained routine administrative operations across state health and civil service ministries.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Growth-Oriented",
+        "investmentDecision": "Growth Beta Opportunity"
+      },
+      {
+        "dayNumber": 8,
+        "stateName": "Ogun",
+        "zone": "South-West",
+        "psi": 3.0,
+        "sis": 1.3,
+        "focus": "Baseline Industrial & Fiscal Administration",
+        "dailyBrief": "Sustained routine administrative governance across state ministries and public agencies.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "SECURE",
+        "alphaProfile": "High-Alpha",
+        "investmentDecision": "Prime Alpha Opportunity"
+      },
+      {
+        "dayNumber": 8,
+        "stateName": "Ondo",
+        "zone": "South-West",
+        "psi": 3.0,
+        "sis": 1.3,
+        "focus": "Baseline Civil Service & Welfare Administration",
+        "dailyBrief": "Sustained routine administrative governance across state ministries and public agencies.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Growth-Oriented",
+        "investmentDecision": "Growth Beta Opportunity"
+      },
+      {
+        "dayNumber": 8,
+        "stateName": "Osun",
+        "zone": "South-West",
+        "psi": 3.0,
+        "sis": 1.6,
+        "focus": "Baseline Civil Service & Healthcare Administration",
+        "dailyBrief": "Sustained routine administrative governance across state ministries and civil service agencies.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "SECURE",
+        "alphaProfile": "Growth-Oriented",
+        "investmentDecision": "Growth Beta Opportunity"
+      },
+      {
+        "dayNumber": 8,
+        "stateName": "Plateau",
+        "zone": "North-Central",
+        "psi": 3.0,
+        "sis": 3.8,
+        "focus": "Baseline Security & Humanitarian Oversight",
+        "dailyBrief": "Sustained routine administrative governance across security, relief, and health agencies.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "MONITORED",
+        "alphaProfile": "Defensive-Growth",
+        "investmentDecision": "Value with Stabilization"
+      },
+      {
+        "dayNumber": 8,
+        "stateName": "Rivers",
+        "zone": "South-South",
+        "psi": 3.0,
+        "sis": 2.3,
+        "focus": "Baseline Traditional & Civic Administration",
+        "dailyBrief": "Sustained routine administrative governance across state ministries and traditional councils.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "SECURE",
+        "alphaProfile": "High-Alpha",
+        "investmentDecision": "Prime Alpha Opportunity"
+      },
+      {
+        "dayNumber": 8,
+        "stateName": "Sokoto",
+        "zone": "North-West",
+        "psi": 3.0,
+        "sis": 4.2,
+        "focus": "Baseline Infrastructure & Human Capital Administration",
+        "dailyBrief": "Sustained routine administrative operations across state ministries and public agencies.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "MONITORED",
+        "alphaProfile": "Defensive-Growth",
+        "investmentDecision": "Value with Stabilization"
+      },
+      {
+        "dayNumber": 8,
+        "stateName": "Taraba",
+        "zone": "North-East",
+        "psi": 3.0,
+        "sis": 3.0,
+        "focus": "Baseline Clean Energy & Infrastructure Administration",
+        "dailyBrief": "Sustained routine administrative operations across state ministries and public agencies.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "MONITORED",
+        "alphaProfile": "Defensive-Growth",
+        "investmentDecision": "Value with Stabilization"
+      },
+      {
+        "dayNumber": 8,
+        "stateName": "Yobe",
+        "zone": "North-East",
+        "psi": 3.0,
+        "sis": 4.5,
+        "focus": "Baseline Civic & Public Service Administration",
+        "dailyBrief": "Sustained routine governance operations across state ministries.",
+        "psiSignalLevel": "BASELINE SIGNAL",
+        "psiMomentum": "Stable",
+        "sisStatus": "MONITORED",
+        "alphaProfile": "Defensive-Growth",
+        "investmentDecision": "Value with Stabilization"
+      }
   ]
 }
