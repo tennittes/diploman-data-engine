@@ -9,8 +9,8 @@
       "weekend_carryover_from_friday": false,
       "has_new_match_outcomes": false,
       "is_quiet_weekday_rotation": false,
-      "status": "queued",
-      "published": false,
+      "status": "published",
+      "published": true,
       "publish_after_utc": "2026-12-08T16:00:00.000Z",
       "publish_window_utc": "15:00-17:00 UTC",
       "publish_window_wat": "16:00-18:00 WAT",
@@ -28,7 +28,7 @@
       "lede_rule": "Sentence 1 states how tightly the top-ranked entities are clustered; Sentence 2 lists the exact scores or point gaps separating the top tier.",
       "title": "Top-Three Policy Margin Narrows to 0.4 Points Behind Gombe at 9.3 PSI",
       "summary": "Only 0.4 PSI points separate Gombe, Kaduna, and Zamfara at the summit.",
-      "social_excerpt": "Top-Three Policy Margin Narrows to 0.4 Points Behind Gombe at 9.3 PSI\n\nOnly 0.4 PSI points separate Gombe, Kaduna, and Zamfara at the summit.\n\nRead the full 37-jurisdiction brief: https://www.diplomantimes.com",
+      "social_excerpt": "Top-Three Policy Margin Narrows to 0.4 Points Behind Gombe at 9.3 PSI\n\nOnly 0.4 PSI points separate Gombe, Kaduna, and Zamfara at the summit.\n\nRead the full 37-jurisdiction brief: https://www.diplomantimes.com/2026/12/top-three-policy-margin-narrows-to-04_0679755244.html",
       "labels": [
         "News Report",
         "Diploman Times",
@@ -47,7 +47,13 @@
         "On the State Instability Score side, notable readings include Gombe (2.2 SIS, +2.2), Kaduna (2.2 SIS, +2.2), and Zamfara (2.2 SIS, +2.2), highlighting jurisdictions where secondary risk or instability indicators behave differently from top PSI totals.",
         "Lower-ranked jurisdictions on the PSI board include Yobe (6.0 PSI, 0), Taraba (6.0 PSI, 0), and Sokoto (6.0 PSI, 0), illustrating the spread between frontrunners and trailing states as of 2026-12-08.",
         "Regional distribution across geopolitical zones spans NE (6), NW (7), SS (6), SE (5), SW (6), NC (7), capturing broad subnational comparisons without relying on single-location snapshots."
-      ]
+      ],
+      "published_utc_date": "2026-12-08",
+      "published_at_utc": "2026-12-08T19:05:35Z",
+      "blogger_draft": false,
+      "blogger_post_id": "5971497312425759994",
+      "url": "https://www.diplomantimes.com/2026/12/top-three-policy-margin-narrows-to-04_0679755244.html",
+      "permalink": "https://www.diplomantimes.com/2026/12/top-three-policy-margin-narrows-to-04_0679755244.html"
     },
     {
       "type": "scored_brief",
