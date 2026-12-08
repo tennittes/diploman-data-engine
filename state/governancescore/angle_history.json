@@ -103,15 +103,6 @@
       "angle_name": "primary_vs_secondary_split",
       "family": "paired_metric_tension",
       "opening_class": "entity_first"
-    },
-    {
-      "run_date_utc": "2026-12-08",
-      "effective_data_date": "2026-12-08",
-      "vertical": "governancescore",
-      "angle_id": "13",
-      "angle_name": "top_tier_margin_compression",
-      "family": "zonal_tier_league_clusters",
-      "opening_class": "metric_first"
     }
   ]
 }
