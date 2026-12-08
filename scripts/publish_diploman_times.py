@@ -564,7 +564,7 @@ def _is_item_due(item, today_utc, now_utc=None, respect_publish_after=False):
     return True
 
 
-def find_queue_file_in_repo(repo_dir, override_folder=None, today_utc=None, now_utc=None, respect_publish_after=False):
+def find_queue_file_in_repo(repo_dir, override_folder=None, today_utc=None, now_utc=None, respect_publish_after=True):
     """Locates the active news-queue.json inside a given repository directory."""
     now = now_utc or datetime.datetime.now(datetime.timezone.utc)
     today_str = today_utc or now.strftime("%Y-%m-%d")
@@ -669,7 +669,7 @@ def publish_across_repos(
     is_draft=False,
     max_per_vertical_daily=1,
     stagger_minutes=0,
-    respect_publish_after=False,
+    respect_publish_after=True,
 ):
     requested_vertical = str(vertical or "all").strip().lower()
     if requested_vertical != "all" and requested_vertical not in ALLOWED_VERTICALS:
@@ -917,7 +917,13 @@ if __name__ == "__main__":
     parser.add_argument(
         "--respect-publish-after",
         action="store_true",
-        help="Hold items until current UTC time >= publish_after_utc",
+        default=True,
+        help="Hold items until current UTC time >= publish_after_utc (enabled by default)",
+    )
+    parser.add_argument(
+        "--ignore-publish-after",
+        action="store_true",
+        help="Override publish_after_utc gate and publish immediately",
     )
     parser.add_argument("--draft", action="store_true", help="Create posts as Blogger drafts instead of live posts")
 
@@ -930,5 +936,5 @@ if __name__ == "__main__":
         vertical=args.vertical,
         is_draft=args.draft,
         stagger_minutes=args.stagger_minutes,
-        respect_publish_after=args.respect_publish_after,
+        respect_publish_after=not args.ignore_publish_after,
     )
