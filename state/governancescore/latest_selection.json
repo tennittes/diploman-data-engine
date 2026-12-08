@@ -1,8 +1,8 @@
 {
   "schema_version": "2.0.0",
   "angle_bank_size": 31,
-  "run_date_utc": "2026-12-07",
-  "effective_data_date": "2026-12-07",
+  "run_date_utc": "2026-12-08",
+  "effective_data_date": "2026-12-08",
   "cadence_mode": "weekday_active",
   "vertical": "governancescore",
   "domain": "https://governancescore.diplomantimes.com/",
@@ -11,13 +11,13 @@
   "is_weekend": false,
   "has_new_match_outcomes": false,
   "is_quiet_weekday_rotation": false,
-  "selected_angle_id": "06",
-  "angle_name": "primary_vs_secondary_split",
-  "family": "paired_metric_tension",
+  "selected_angle_id": "13",
+  "angle_name": "top_tier_margin_compression",
+  "family": "zonal_tier_league_clusters",
   "role": "standard",
-  "opening_class": "entity_first",
-  "headline_skeleton": "[State] Pairs Strong [Score] PSI Output With Elevated [Score] SIS Friction",
-  "lede_rule": "Sentence 1 states the primary metric achievement and score; Sentence 2 pairs it with the contrasting secondary metric reading to explain the tension.",
+  "opening_class": "metric_first",
+  "headline_skeleton": "Top-Three Policy Margin Narrows to [Gap] Points Behind [State] at [Score] PSI",
+  "lede_rule": "Sentence 1 states how tightly the top-ranked entities are clustered; Sentence 2 lists the exact scores or point gaps separating the top tier.",
   "weak_points_context": {
     "has_divergence": false,
     "top_club": null,
@@ -35,10 +35,11 @@
     "20",
     "10",
     "11",
-    "30"
+    "30",
+    "06"
   ],
   "excluded_recent_families": [
-    "temporal_rollover_trajectory",
-    "weekend_and_quiet_cycle_synthesis"
+    "weekend_and_quiet_cycle_synthesis",
+    "paired_metric_tension"
   ]
 }
