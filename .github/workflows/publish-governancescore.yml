@@ -10,8 +10,8 @@ on:
         type: boolean
         required: false
         default: false
-      respect_publish_after:
-        description: "Enforce publish_after_utc timestamp gate"
+      ignore_publish_after:
+        description: "Bypass publish_after_utc timestamp gate"
         type: boolean
         required: false
         default: false
@@ -60,7 +60,9 @@ jobs:
           if [ "${{ inputs.draft }}" = "true" ]; then
             ARGS+=(--draft)
           fi
-          if [ "${{ inputs.respect_publish_after }}" = "true" ]; then
+          if [ "${{ inputs.ignore_publish_after }}" = "true" ]; then
+            ARGS+=(--ignore-publish-after)
+          else
             ARGS+=(--respect-publish-after)
           fi
 
