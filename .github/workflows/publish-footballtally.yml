@@ -10,8 +10,8 @@ on:
         type: boolean
         required: false
         default: false
-      respect_publish_after:
-        description: "Enforce publish_after_utc timestamp gate"
+      ignore_publish_after:
+        description: "Bypass publish_after_utc timestamp gate"
         type: boolean
         required: false
         default: false
@@ -57,12 +57,15 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
-          EXTRA_ARGS=""
+          EXTRA_ARGS="--respect-publish-after"
           if [ "${{ inputs.draft }}" = "true" ]; then
             EXTRA_ARGS="$EXTRA_ARGS --draft"
           fi
-          if [ "${{ inputs.respect_publish_after }}" = "true" ]; then
-            EXTRA_ARGS="$EXTRA_ARGS --respect-publish-after"
+          if [ "${{ inputs.ignore_publish_after }}" = "true" ]; then
+            EXTRA_ARGS="--ignore-publish-after"
+            if [ "${{ inputs.draft }}" = "true" ]; then
+              EXTRA_ARGS="$EXTRA_ARGS --draft"
+            fi
           fi
 
           python central/scripts/publish_diploman_times.py \
