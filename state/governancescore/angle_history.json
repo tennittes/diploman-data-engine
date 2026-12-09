@@ -112,6 +112,15 @@
       "angle_name": "top_tier_margin_compression",
       "family": "zonal_tier_league_clusters",
       "opening_class": "metric_first"
+    },
+    {
+      "run_date_utc": "2026-12-09",
+      "effective_data_date": "2026-12-09",
+      "vertical": "governancescore",
+      "angle_id": "24",
+      "angle_name": "consecutive_session_streak_defense",
+      "family": "temporal_rollover_trajectory",
+      "opening_class": "entity_first"
     }
   ]
 }
