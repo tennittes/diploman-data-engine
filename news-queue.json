@@ -9,8 +9,8 @@
       "weekend_carryover_from_friday": false,
       "has_new_match_outcomes": false,
       "is_quiet_weekday_rotation": false,
-      "status": "queued",
-      "published": false,
+      "status": "published",
+      "published": true,
       "publish_after_utc": "2026-12-10T16:00:00.000Z",
       "publish_window_utc": "15:00-17:00 UTC",
       "publish_window_wat": "16:00-18:00 WAT",
@@ -28,7 +28,7 @@
       "lede_rule": "Sentence 1 states the command redeployment, cabinet/leadership move, or tactical adjustment; Sentence 2 reports the resulting metric reading or delta.",
       "title": "Executive Policy Shift Moves Oyo by +1 to 8.6 PSI",
       "summary": "Oyo shifted +1 PSI to 8.6 as Lagos held 9.3 PSI.",
-      "social_excerpt": "Executive Policy Shift Moves Oyo by +1 to 8.6 PSI\n\nOyo shifted +1 PSI to 8.6 as Lagos held 9.3 PSI.\n\nRead the full 37-jurisdiction brief: https://www.diplomantimes.com",
+      "social_excerpt": "Executive Policy Shift Moves Oyo by +1 to 8.6 PSI\n\nOyo shifted +1 PSI to 8.6 as Lagos held 9.3 PSI.\n\nRead the full 37-jurisdiction brief: https://www.diplomantimes.com/2026/12/executive-policy-shift-moves-oyo-by-1.html",
       "labels": [
         "News Report",
         "Diploman Times",
@@ -47,7 +47,13 @@
         "On the State Instability Score side, notable readings include Lagos (2.2 SIS, +2.2), Ogun (2.2 SIS, 0), and Oyo (2.2 SIS, +2.2), highlighting jurisdictions where secondary risk or instability indicators behave differently from top PSI totals.",
         "Lower-ranked jurisdictions on the PSI board include Gombe (4.6 PSI, 0), Ekiti (5.4 PSI, -1.4), and Nasarawa (5.5 PSI, 0), illustrating the spread between frontrunners and trailing states as of 2026-12-10.",
         "Regional distribution across geopolitical zones spans SW (6), NC (7), NE (6), NW (7), SE (5), SS (6), capturing broad subnational comparisons without relying on single-location snapshots."
-      ]
+      ],
+      "published_utc_date": "2026-12-10",
+      "published_at_utc": "2026-12-10T17:20:31Z",
+      "blogger_draft": false,
+      "blogger_post_id": "3733035462290382093",
+      "url": "https://www.diplomantimes.com/2026/12/executive-policy-shift-moves-oyo-by-1.html",
+      "permalink": "https://www.diplomantimes.com/2026/12/executive-policy-shift-moves-oyo-by-1.html"
     },
     {
       "type": "scored_brief",
