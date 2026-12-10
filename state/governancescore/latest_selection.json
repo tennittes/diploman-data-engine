@@ -1,8 +1,8 @@
 {
   "schema_version": "2.0.0",
   "angle_bank_size": 31,
-  "run_date_utc": "2026-12-09",
-  "effective_data_date": "2026-12-09",
+  "run_date_utc": "2026-12-10",
+  "effective_data_date": "2026-12-10",
   "cadence_mode": "weekday_active",
   "vertical": "governancescore",
   "domain": "https://governancescore.diplomantimes.com/",
@@ -11,13 +11,13 @@
   "is_weekend": false,
   "has_new_match_outcomes": false,
   "is_quiet_weekday_rotation": false,
-  "selected_angle_id": "24",
-  "angle_name": "consecutive_session_streak_defense",
-  "family": "temporal_rollover_trajectory",
+  "selected_angle_id": "17",
+  "angle_name": "leadership_redeployment_or_tactical_shift",
+  "family": "operational_event_triggers",
   "role": "standard",
-  "opening_class": "entity_first",
-  "headline_skeleton": "[State] Extends Subnational Policy Lead to [N] Straight Sessions at [Score] PSI",
-  "lede_rule": "Sentence 1 states how many consecutive scored sessions or matchdays the leader has held top spot; Sentence 2 cites the current score and closest challenger.",
+  "opening_class": "process_first",
+  "headline_skeleton": "Executive Reshuffle Shifts [State] Stability Baseline to [Score] SIS",
+  "lede_rule": "Sentence 1 states the command redeployment, cabinet/leadership move, or tactical adjustment; Sentence 2 reports the resulting metric reading or delta.",
   "weak_points_context": {
     "has_divergence": false,
     "top_club": null,
@@ -37,10 +37,11 @@
     "11",
     "30",
     "06",
-    "13"
+    "13",
+    "24"
   ],
   "excluded_recent_families": [
-    "paired_metric_tension",
-    "zonal_tier_league_clusters"
+    "zonal_tier_league_clusters",
+    "temporal_rollover_trajectory"
   ]
 }
