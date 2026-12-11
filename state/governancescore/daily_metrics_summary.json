@@ -1,14 +1,14 @@
 {
   "schema_version": "2.0.0",
   "run_date_utc": "2026-12-11",
-  "effective_data_date": "2026-12-10",
+  "effective_data_date": "2026-12-11",
   "weekend_carryover_from_friday": false,
   "vertical": "governancescore",
   "jurisdiction_count": 37,
-  "top_primary_entity": "Lagos",
-  "top_primary_score": 9.3,
-  "maxPositiveDelta": 1,
-  "maxNegativeDelta": -2.3,
+  "top_primary_entity": "Ondo",
+  "top_primary_score": 9.2,
+  "maxPositiveDelta": 2.7,
+  "maxNegativeDelta": -1.1,
   "flatTopWatchCount": 1,
   "hasPostSpikeReversion": false,
   "creepStreakDays": 5,
@@ -17,15 +17,15 @@
   "hasThroughputGap": false,
   "hasStabilityLead": false,
   "hasDualTopTier": true,
-  "maxZoneClusterCount": 1,
+  "maxZoneClusterCount": 2,
   "hasCorridorOrDerbyDriver": false,
   "isTopMarginTight": false,
-  "hasBottomTierDrag": true,
-  "hasTierCrossover": false,
+  "hasBottomTierDrag": false,
+  "hasTierCrossover": true,
   "hasFiscalOrFundingTrigger": true,
   "hasLeadershipOrTacticalShift": false,
   "hasAccountabilityOrDisciplineEvent": false,
-  "hasExecutionOrSweepMilestone": false,
+  "hasExecutionOrSweepMilestone": true,
   "hasFrictionOrLateShock": true,
   "hasFiveDayCrossover": true,
   "hasMidweekShift": false,
@@ -33,59 +33,68 @@
   "leaders": {
     "primary_top3": [
       {
+        "entity": "Ondo",
+        "zone": "SW",
+        "score": 9.2,
+        "delta": 2.7
+      },
+      {
         "entity": "Lagos",
         "zone": "SW",
-        "score": 9.3,
-        "delta": 0.2
+        "score": 9,
+        "delta": -0.3
       },
       {
-        "entity": "Ogun",
-        "zone": "SW",
+        "entity": "Akwa Ibom",
+        "zone": "SS",
         "score": 8.8,
         "delta": 0
-      },
-      {
-        "entity": "Oyo",
-        "zone": "SW",
-        "score": 8.6,
-        "delta": 1
       }
     ],
     "secondary_top3": [
       {
+        "entity": "Ondo",
+        "zone": "SW",
+        "score": 2.2,
+        "delta": 2.2
+      },
+      {
         "entity": "Lagos",
         "zone": "SW",
         "score": 2.2,
         "delta": 2.2
       },
       {
-        "entity": "Ogun",
-        "zone": "SW",
+        "entity": "Akwa Ibom",
+        "zone": "SS",
         "score": 2.2,
         "delta": 0
-      },
-      {
-        "entity": "Oyo",
-        "zone": "SW",
-        "score": 2.2,
-        "delta": 2.2
       }
     ]
   },
   "jurisdictions": [
     {
-      "entity": "Lagos",
+      "entity": "Ondo",
       "zone": "SW",
-      "headline": "Sanwo-Olu Deploys LSSTF Surveillance Drones, Opens Opebi-Ojota Bridge and Backs $70B Plan",
-      "PSI": 9.3,
-      "PSI_delta": 0.2,
+      "headline": "Governor Aiyedatiwa Presents ₦937.24 Billion 2027 Budget With 67.31 Percent Capital Allocation",
+      "PSI": 9.2,
+      "PSI_delta": 2.7,
       "SIS": 2.2,
       "SIS_delta": 2.2
     },
     {
-      "entity": "Ogun",
+      "entity": "Lagos",
       "zone": "SW",
-      "headline": "Governor Abiodun and Minister Tijani Launch South-West 90,000km Project BRIDGE Fibre Rollout",
+      "headline": "Governor Sanwo-Olu Commissions 24 Red Line Coaches, Hosts EIFO Denmark and Trains Lab Staff",
+      "PSI": 9,
+      "PSI_delta": -0.3,
+      "SIS": 2.2,
+      "SIS_delta": 2.2
+    },
+    {
+      "entity": "Akwa Ibom",
+      "zone": "SS",
+      "headline": "Governor Eno Presents ₦1.2 Trillion 2027 Budget and Disburses ₦855 Million Youth Grants",
       "PSI": 8.8,
       "PSI_delta": 0,
       "SIS": 2.2,
@@ -94,159 +103,123 @@
     {
       "entity": "Oyo",
       "zone": "SW",
-      "headline": "Governor Makinde Commissions 200 Upgraded BESDA Schools, Launches 33-LGA Textbook Rollout",
+      "headline": "Governor Makinde Commissions 32.2km Rashidi Ladoja Circular Road and Launches SURWASH Audit",
       "PSI": 8.6,
-      "PSI_delta": 1,
+      "PSI_delta": 0,
       "SIS": 2.2,
       "SIS_delta": 2.2
     },
     {
-      "entity": "Niger",
-      "zone": "NC",
-      "headline": "Governor Bago Presents ₦873.66 Billion 2027 Budget With 66.82 Percent Capital Allocation",
-      "PSI": 8.4,
-      "PSI_delta": 0,
-      "SIS": 2.2,
-      "SIS_delta": 0
-    },
-    {
-      "entity": "Yobe",
-      "zone": "NE",
-      "headline": "Governor Buni Launches Gashua Kidney Center, Inspects 185km Highway and NOA Drives Peace",
-      "PSI": 8.3,
-      "PSI_delta": 0,
-      "SIS": 2.2,
-      "SIS_delta": 0
-    },
-    {
-      "entity": "Kebbi",
-      "zone": "NW",
-      "headline": "Governor Idris Approves ₦2.47 Billion Retiree Gratuities, Flags Off Bagudo Bypass Road",
-      "PSI": 8,
-      "PSI_delta": 0,
-      "SIS": 2.2,
-      "SIS_delta": 0
-    },
-    {
-      "entity": "Ebonyi",
-      "zone": "SE",
-      "headline": "Governor Nwifuru Presents ₦871.78 Billion 2027 Budget Estimate to State House of Assembly",
-      "PSI": 7.9,
-      "PSI_delta": 0,
-      "SIS": 2.2,
-      "SIS_delta": 0
-    },
-    {
-      "entity": "Osun",
+      "entity": "Ogun",
       "zone": "SW",
-      "headline": "Governor Adeleke Restructures Park Management, Bans Paper Tickets and Proclaims Riot Act",
-      "PSI": 7.8,
-      "PSI_delta": 0,
+      "headline": "Governor Abiodun Advances 9.2km Akute-Ijoko Road to 8.5km Asphalt and Rebuilds Saje Road",
+      "PSI": 8,
+      "PSI_delta": -0.8,
       "SIS": 2.2,
-      "SIS_delta": 0
+      "SIS_delta": 2.2
+    },
+    {
+      "entity": "Taraba",
+      "zone": "NE",
+      "headline": "Governor Kefas Expands Abuja–Jalingo Daily Air Connectivity With Umza Air Launch",
+      "PSI": 7.9,
+      "PSI_delta": 0.9,
+      "SIS": 2.2,
+      "SIS_delta": 2.2
     },
     {
       "entity": "Katsina",
       "zone": "NW",
-      "headline": "Governor Radda Commissions 12-Classroom Wagini School, Cites Batsari Security Gains",
-      "PSI": 7.7,
-      "PSI_delta": -0.6,
-      "SIS": 2.2,
-      "SIS_delta": 2.2
-    },
-    {
-      "entity": "Abia",
-      "zone": "SE",
-      "headline": "Governor Otti Directs School Perimeter Fencing at Safe Schools Retreat, Reviews Transplant Care",
-      "PSI": 7.6,
-      "PSI_delta": -0.4,
-      "SIS": 2.2,
-      "SIS_delta": 2.2
-    },
-    {
-      "entity": "Edo",
-      "zone": "SS",
-      "headline": "Edo Launches 40-MDA Anti-Corruption Body, Revalidates EDOHIC Data and Halts Akoko-Edo Clash",
-      "PSI": 7.5,
-      "PSI_delta": -0.6,
-      "SIS": 2.2,
-      "SIS_delta": 2.2
-    },
-    {
-      "entity": "Plateau",
-      "zone": "NC",
-      "headline": "Governor Mutfwang Visits Attacked Gashish Communities, Deploys Materials, Troops and Land Rules",
-      "PSI": 7.4,
-      "PSI_delta": -1.1,
+      "headline": "Governor Radda Flags Off ₦1.7 Billion Batsari General Hospital Rehabilitation With 40% Mobilisation",
+      "PSI": 7.8,
+      "PSI_delta": 0.1,
       "SIS": 2.2,
       "SIS_delta": 2.2
     },
     {
       "entity": "Delta",
       "zone": "SS",
-      "headline": "Governor Oborevwori Orders Probe Into Asaba and Ughelli Violence, Approves ₦10B School Works",
-      "PSI": 7.2,
-      "PSI_delta": 0,
-      "SIS": 2.2,
-      "SIS_delta": 0
-    },
-    {
-      "entity": "Kogi",
-      "zone": "NC",
-      "headline": "Governor Ododo Delivers Motorable Road Access to Major Cashew Hub in Oganenigu",
-      "PSI": 7.1,
-      "PSI_delta": 0,
-      "SIS": 2.2,
-      "SIS_delta": 0
-    },
-    {
-      "entity": "Taraba",
-      "zone": "NE",
-      "headline": "Governor Kefas Inspects TAARDS Agro-Equipment, Hospital Remodelling and Funds Taraba Queens",
-      "PSI": 7,
-      "PSI_delta": -1.9,
+      "headline": "Governor Oborevwori Approves Bursaries for 34,100 Students and 16,000 School Furniture Sets",
+      "PSI": 7.7,
+      "PSI_delta": 0.5,
       "SIS": 2.2,
       "SIS_delta": 2.2
     },
     {
-      "entity": "Cross River",
-      "zone": "SS",
-      "headline": "Cross River Receives Disaster Relief in Calabar, Lauds Biase Boundary Peace and Projects",
-      "PSI": 6.7,
-      "PSI_delta": 0,
+      "entity": "Plateau",
+      "zone": "NC",
+      "headline": "Governor Mutfwang Hosts NIREC Peace Delegation, Equips Veterinarians and Trains Commerce Staff",
+      "PSI": 7.5,
+      "PSI_delta": 0.1,
       "SIS": 2.2,
-      "SIS_delta": 0
+      "SIS_delta": 2.2
     },
     {
       "entity": "Benue",
       "zone": "NC",
-      "headline": "Benue State Commissions Tiv Television Studio in Gboko, Inspects 15,000-Seat Amaafu Hall",
-      "PSI": 6.6,
-      "PSI_delta": 0,
-      "SIS": 2.2,
-      "SIS_delta": 0
-    },
-    {
-      "entity": "Ondo",
-      "zone": "SW",
-      "headline": "Governor Aiyedatiwa Promotes Interfaith Harmony, Highlights 6,000 Hires and Ward Health Works",
-      "PSI": 6.5,
-      "PSI_delta": 0,
-      "SIS": 2.2,
-      "SIS_delta": 0
-    },
-    {
-      "entity": "Adamawa",
-      "zone": "NE",
-      "headline": "Adamawa Sets 2027 HOPE-PHC Targets, Inspects Yola Stadium Works and Swears In Special Adviser",
-      "PSI": 6.4,
-      "PSI_delta": -0.6,
+      "headline": "Governor Alia Inaugurates National Forest Guards, Swears In 3 Commissioners and Confirms HOS",
+      "PSI": 7.4,
+      "PSI_delta": 0.8,
       "SIS": 2.2,
       "SIS_delta": 2.2
     },
     {
-      "entity": "Akwa Ibom",
+      "entity": "Kogi",
+      "zone": "NC",
+      "headline": "Governor Ododo Advances Lokoja Ultra-Modern Market With Banking and Tech Hub Facilities",
+      "PSI": 7.2,
+      "PSI_delta": 0.1,
+      "SIS": 2.2,
+      "SIS_delta": 2.2
+    },
+    {
+      "entity": "Nasarawa",
+      "zone": "NC",
+      "headline": "Governor Sule Flags Off 6km Tutun Kauri–Agyaraku Tofa Road and Trains 200 Fire Recruits",
+      "PSI": 7.1,
+      "PSI_delta": 1.6,
+      "SIS": 2.2,
+      "SIS_delta": 2.2
+    },
+    {
+      "entity": "Zamfara",
+      "zone": "NW",
+      "headline": "Zamfara Environment Ministry Defends ₦24 Billion Lithium-Focused Budget, Inspects Airport Road",
+      "PSI": 6.8,
+      "PSI_delta": 0,
+      "SIS": 2.2,
+      "SIS_delta": 0
+    },
+    {
+      "entity": "Gombe",
+      "zone": "NE",
+      "headline": "Federal Fire Service Saves ₦40M Property in Gombe While SARC Reviews 267 GBV Cases",
+      "PSI": 6.5,
+      "PSI_delta": 1.9,
+      "SIS": 2.2,
+      "SIS_delta": 2.2
+    },
+    {
+      "entity": "Edo",
       "zone": "SS",
+      "headline": "Edo Advances Disability-Inclusive GBV Response and Formalizes Hearse Ambulance Regulation",
+      "PSI": 6.4,
+      "PSI_delta": -1.1,
+      "SIS": 2.2,
+      "SIS_delta": 2.2
+    },
+    {
+      "entity": "Adamawa",
+      "zone": "NE",
+      "headline": "Adamawa Trains 9-LGA Agro-Officers on Pesticide Safety and Reviews Rural Infrastructure",
+      "PSI": 6.2,
+      "PSI_delta": -0.2,
+      "SIS": 2.2,
+      "SIS_delta": 2.2
+    },
+    {
+      "entity": "Abia",
+      "zone": "SE",
       "headline": "",
       "PSI": 6,
       "PSI_delta": 0,
@@ -272,7 +245,16 @@
       "SIS_delta": 0
     },
     {
-      "entity": "Bayelsa",
+      "entity": "Borno",
+      "zone": "NE",
+      "headline": "",
+      "PSI": 6,
+      "PSI_delta": 0,
+      "SIS": 2.2,
+      "SIS_delta": 0
+    },
+    {
+      "entity": "Cross River",
       "zone": "SS",
       "headline": "",
       "PSI": 6,
@@ -281,8 +263,17 @@
       "SIS_delta": 0
     },
     {
-      "entity": "Borno",
-      "zone": "NE",
+      "entity": "Ebonyi",
+      "zone": "SE",
+      "headline": "",
+      "PSI": 6,
+      "PSI_delta": 0,
+      "SIS": 2.2,
+      "SIS_delta": 0
+    },
+    {
+      "entity": "Ekiti",
+      "zone": "SW",
       "headline": "",
       "PSI": 6,
       "PSI_delta": 0,
@@ -301,6 +292,15 @@
     {
       "entity": "FCT",
       "zone": "NC",
+      "headline": "",
+      "PSI": 6,
+      "PSI_delta": 0,
+      "SIS": 2.2,
+      "SIS_delta": 0
+    },
+    {
+      "entity": "Imo",
+      "zone": "SE",
       "headline": "",
       "PSI": 6,
       "PSI_delta": 0,
@@ -335,8 +335,44 @@
       "SIS_delta": 0
     },
     {
+      "entity": "Kebbi",
+      "zone": "NW",
+      "headline": "",
+      "PSI": 6,
+      "PSI_delta": 0,
+      "SIS": 2.2,
+      "SIS_delta": 0
+    },
+    {
       "entity": "Kwara",
       "zone": "NC",
+      "headline": "",
+      "PSI": 6,
+      "PSI_delta": 0,
+      "SIS": 2.2,
+      "SIS_delta": 0
+    },
+    {
+      "entity": "Niger",
+      "zone": "NC",
+      "headline": "",
+      "PSI": 6,
+      "PSI_delta": 0,
+      "SIS": 2.2,
+      "SIS_delta": 0
+    },
+    {
+      "entity": "Osun",
+      "zone": "SW",
+      "headline": "",
+      "PSI": 6,
+      "PSI_delta": 0,
+      "SIS": 2.2,
+      "SIS_delta": 0
+    },
+    {
+      "entity": "Rivers",
+      "zone": "SS",
       "headline": "",
       "PSI": 6,
       "PSI_delta": 0,
@@ -353,8 +389,8 @@
       "SIS_delta": 0
     },
     {
-      "entity": "Zamfara",
-      "zone": "NW",
+      "entity": "Yobe",
+      "zone": "NE",
       "headline": "",
       "PSI": 6,
       "PSI_delta": 0,
@@ -362,46 +398,10 @@
       "SIS_delta": 0
     },
     {
-      "entity": "Imo",
-      "zone": "SE",
-      "headline": "Governor Uzodimma Hosts British High Commissioner Pete Vowles to Deepen State Partnerships",
-      "PSI": 5.8,
-      "PSI_delta": 0,
-      "SIS": 2.2,
-      "SIS_delta": 0
-    },
-    {
-      "entity": "Rivers",
+      "entity": "Bayelsa",
       "zone": "SS",
-      "headline": "Rivers SSG Wokoma Engages Federal Mortgage Bank to Expand Civil Servant Housing Finance",
-      "PSI": 5.6,
-      "PSI_delta": -2.3,
-      "SIS": 2.2,
-      "SIS_delta": 2.2
-    },
-    {
-      "entity": "Nasarawa",
-      "zone": "NC",
-      "headline": "Governor Sule Inaugurates Reconstituted Nasarawa State Civil Service Commission Board",
-      "PSI": 5.5,
-      "PSI_delta": 0,
-      "SIS": 2.2,
-      "SIS_delta": 0
-    },
-    {
-      "entity": "Ekiti",
-      "zone": "SW",
-      "headline": "Ekiti Civil Service Commission Schedules Extended Vetting Interviews for ASCON Candidates",
-      "PSI": 5.4,
-      "PSI_delta": -1.4,
-      "SIS": 2.2,
-      "SIS_delta": 2.2
-    },
-    {
-      "entity": "Gombe",
-      "zone": "NE",
-      "headline": "Gombe Government Refutes Misleading Newspaper Report on Governor Yahaya Remarks in Nafada",
-      "PSI": 4.6,
+      "headline": "Governor Diri Advocates Resource Control Federalism at INC Visit, Holds Ewhrudjakpo Memorial",
+      "PSI": 5.8,
       "PSI_delta": 0,
       "SIS": 2.2,
       "SIS_delta": 0
