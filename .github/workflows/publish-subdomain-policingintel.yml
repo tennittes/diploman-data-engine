@@ -8,74 +8,86 @@ on:
     - cron: "25 15 * * *"
   workflow_dispatch:
     inputs:
-      force_publish:
-        description: "Set to 'true' to bypass publish_after_utc timing check"
+      draft:
+        description: "Publish as Blogger draft instead of live post"
+        type: boolean
         required: false
-        default: "false"
+        default: false
+      ignore_publish_after:
+        description: "Bypass publish_after_utc timestamp gate"
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: write
 
 concurrency:
-  group: publish-subdomain-policingintel
+  group: diploman-pub-subdomain-policingintel
   cancel-in-progress: false
 
 jobs:
   publish-policingintel-subdomain:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout diploman-data-engine
+      - name: Checkout central publisher repository
         uses: actions/checkout@v5
         with:
-          path: engine
+          path: central
 
-      - name: Checkout diploman-policing-intel
+      - name: Checkout policing intel queue repository
         uses: actions/checkout@v5
         with:
           repository: tennittes/diploman-policing-intel
-          token: ${{ secrets.UPSTREAM_DISPATCH_TOKEN }}
-          path: policing
+          path: repos/policing
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v5
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
-          node-version: "22"
+          python-version: "3.12"
 
-      - name: Publish Policing Intel Subdomain Dispatch
-        working-directory: engine
+      - name: Install publisher dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install google-api-python-client google-auth
+
+      - name: Stage subdomain-queue.json for central publisher
+        run: |
+          if [ ! -f "repos/policing/subdomain-queue.json" ]; then
+            echo "ERROR: repos/policing/subdomain-queue.json not found."
+            exit 1
+          fi
+          mkdir -p staging/policing
+          cp repos/policing/subdomain-queue.json staging/policing/news-queue.json
+
+      - name: Publish single Policing Intel Subdomain dispatch
         env:
           BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
           BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
           BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
-          BLOGGER_POLICING_BLOG_ID: ${{ secrets.BLOGGER_POLICING_BLOG_ID }}
+          BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_POLICING_BLOG_ID }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          FORCE_PUBLISH: ${{ github.event.inputs.force_publish || 'false' }}
         run: |
-          if [ -z "$BLOGGER_POLICING_BLOG_ID" ]; then
+          if [ -z "$BLOGGER_BLOG_ID" ]; then
             echo "ERROR: Secret BLOGGER_POLICING_BLOG_ID is missing in diploman-data-engine."
             exit 1
           fi
-          node scripts/publish-subdomain-blogger.js \
-            --vertical "policingintel" \
-            --queue "../policing/subdomain-queue.json" \
-            --blog-id "$BLOGGER_POLICING_BLOG_ID" \
-            --domain "https://policingintel.diplomantimes.com" \
-            --cta-label "Inspect full 37-command telemetry & trackers:" \
-            --force "$FORCE_PUBLISH"
 
-      - name: Commit updated subdomain-queue.json to diploman-policing-intel
-        working-directory: policing
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
-          if [ -f "subdomain-queue.json" ]; then
-            git add "subdomain-queue.json"
+          EXTRA_ARGS="--respect-publish-after"
+          if [ "${{ inputs.draft }}" = "true" ]; then
+            EXTRA_ARGS="$EXTRA_ARGS --draft"
+          fi
+          if [ "${{ inputs.ignore_publish_after }}" = "true" ]; then
+            EXTRA_ARGS="--ignore-publish-after"
+            if [ "${{ inputs.draft }}" = "true" ]; then
+              EXTRA_ARGS="$EXTRA_ARGS --draft"
+            fi
           fi
 
-          if ! git diff --staged --quiet; then
-            git commit -m "chore(policingintel): mark subdomain dispatch published $(date -u +%F)"
-            git pull --rebase --autostash
-            git push
-          fi
+          python central/scripts/publish_diploman_times.py \
+            --repo-dirs staging/policing \
+            --vertical policingintel \
+            --limit 1 \
+            --stagger-minutes 0 \
+            $EXTRA_ARGS
