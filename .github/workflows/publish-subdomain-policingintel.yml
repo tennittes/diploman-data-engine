@@ -1,0 +1,81 @@
+name: Publish Subdomain — Policing Intel (policingintel.diplomantimes.com)
+
+on:
+  schedule:
+    # Target window: 14:00–16:00 UTC (15:00–17:00 WAT)
+    # Primary run at 14:35 UTC + backup retry at 15:25 UTC
+    - cron: "35 14 * * *"
+    - cron: "25 15 * * *"
+  workflow_dispatch:
+    inputs:
+      force_publish:
+        description: "Set to 'true' to bypass publish_after_utc timing check"
+        required: false
+        default: "false"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-subdomain-policingintel
+  cancel-in-progress: false
+
+jobs:
+  publish-policingintel-subdomain:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout diploman-data-engine
+        uses: actions/checkout@v5
+        with:
+          path: engine
+
+      - name: Checkout diploman-policing-intel
+        uses: actions/checkout@v5
+        with:
+          repository: tennittes/diploman-policing-intel
+          token: ${{ secrets.UPSTREAM_DISPATCH_TOKEN }}
+          path: policing
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+
+      - name: Publish Policing Intel Subdomain Dispatch
+        working-directory: engine
+        env:
+          BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
+          BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
+          BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+          BLOGGER_POLICING_BLOG_ID: ${{ secrets.BLOGGER_POLICING_BLOG_ID }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          FORCE_PUBLISH: ${{ github.event.inputs.force_publish || 'false' }}
+        run: |
+          if [ -z "$BLOGGER_POLICING_BLOG_ID" ]; then
+            echo "ERROR: Secret BLOGGER_POLICING_BLOG_ID is missing in diploman-data-engine."
+            exit 1
+          fi
+          node scripts/publish-subdomain-blogger.js \
+            --vertical "policingintel" \
+            --queue "../policing/subdomain-queue.json" \
+            --blog-id "$BLOGGER_POLICING_BLOG_ID" \
+            --domain "https://policingintel.diplomantimes.com" \
+            --cta-label "Inspect full 37-command telemetry & trackers:" \
+            --force "$FORCE_PUBLISH"
+
+      - name: Commit updated subdomain-queue.json to diploman-policing-intel
+        working-directory: policing
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if [ -f "subdomain-queue.json" ]; then
+            git add "subdomain-queue.json"
+          fi
+
+          if ! git diff --staged --quiet; then
+            git commit -m "chore(policingintel): mark subdomain dispatch published $(date -u +%F)"
+            git pull --rebase --autostash
+            git push
+          fi
