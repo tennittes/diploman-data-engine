@@ -2,6 +2,55 @@
   "newsReports": [
     {
       "type": "scored_brief",
+      "id": "scored-gov-2026-12-11",
+      "run_date_utc": "2026-12-11",
+      "effective_data_date": "2026-12-11",
+      "cadence_mode": "friday_rollover_anchor",
+      "weekend_carryover_from_friday": false,
+      "has_new_match_outcomes": false,
+      "is_quiet_weekday_rotation": false,
+      "status": "queued",
+      "published": false,
+      "publish_after_utc": "2026-12-11T16:00:00.000Z",
+      "publish_window_utc": "15:00-17:00 UTC",
+      "publish_window_wat": "16:00-18:00 WAT",
+      "prepared_at_utc": "2026-12-11T07:25:23.116Z",
+      "queued_at_utc": "2026-12-11T07:25:23.116Z",
+      "target_url": "https://www.diplomantimes.com",
+      "vertical": "governancescore",
+      "state": "Lagos",
+      "source_domain": "https://governancescore.diplomantimes.com/",
+      "angle_id": "23",
+      "angle_name": "friday_weekly_rollover_anchor",
+      "angle_family": "temporal_rollover_trajectory",
+      "opening_class": "rollover_first",
+      "headline_skeleton": "Weekly Governance Rollover: [State] Closes Window at [Score] PSI as [State B] Leads Stability",
+      "lede_rule": "Sentence 1 summarizes the 7-day window close or Friday rollover headline result; Sentence 2 highlights the top performer and key metric divergence.",
+      "title": "Weekly Governance Rollover: Lagos Closes Window at 9.3 PSI Across 37 Jurisdictions",
+      "summary": "Friday weekly rollover confirms Lagos at 9.3 PSI across the 37 jurisdictions.",
+      "social_excerpt": "Weekly Governance Rollover: Lagos Closes Window at 9.3 PSI Across 37 Jurisdictions\n\nFriday weekly rollover confirms Lagos at 9.3 PSI across the 37 jurisdictions.\n\nRead the full 37-jurisdiction brief: https://www.diplomantimes.com",
+      "labels": [
+        "News Report",
+        "Diploman Times",
+        "Governance Score",
+        "Lagos",
+        "Angle 23"
+      ],
+      "featured_image": {
+        "src": "",
+        "alt": "Lagos Governance Score Telemetry",
+        "target_url": "https://www.diplomantimes.com"
+      },
+      "lead_narrative": "Closing the Friday weekly rollover window on 2026-12-11, Lagos finishes atop the 37-jurisdiction Policy Signal Index standings at 9.3 PSI, while Ogun registers 2.2 SIS.",
+      "story_body": [
+        "Leading Policy Signal Index positions across the 37 jurisdictions on 2026-12-11 stand at 1. Lagos (9.3 PSI, +0.2), 2. Ogun (8.8 PSI, 0), and 3. Oyo (8.6 PSI, +1). Lagos holds a 0.5-point margin over Ogun in the primary ranking.",
+        "On the State Instability Score side, notable readings include Lagos (2.2 SIS, +2.2), Ogun (2.2 SIS, 0), and Oyo (2.2 SIS, +2.2), highlighting jurisdictions where secondary risk or instability indicators behave differently from top PSI totals.",
+        "Lower-ranked jurisdictions on the PSI board include Gombe (4.6 PSI, 0), Ekiti (5.4 PSI, -1.4), and Nasarawa (5.5 PSI, 0), illustrating the spread between frontrunners and trailing states as of 2026-12-11.",
+        "Regional distribution across geopolitical zones spans SW (6), NC (7), NE (6), NW (7), SE (5), SS (6), capturing broad subnational comparisons without relying on single-location snapshots."
+      ]
+    },
+    {
+      "type": "scored_brief",
       "id": "scored-gov-2026-12-10",
       "run_date_utc": "2026-12-10",
       "effective_data_date": "2026-12-10",

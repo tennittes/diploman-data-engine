@@ -1,23 +1,23 @@
 {
   "schema_version": "2.0.0",
   "angle_bank_size": 31,
-  "run_date_utc": "2026-12-10",
-  "effective_data_date": "2026-12-10",
-  "cadence_mode": "weekday_active",
+  "run_date_utc": "2026-12-11",
+  "effective_data_date": "2026-12-11",
+  "cadence_mode": "friday_rollover_anchor",
   "vertical": "governancescore",
   "domain": "https://governancescore.diplomantimes.com/",
-  "is_friday_rollover": false,
+  "is_friday_rollover": true,
   "weekend_carryover_from_friday": false,
   "is_weekend": false,
   "has_new_match_outcomes": false,
   "is_quiet_weekday_rotation": false,
-  "selected_angle_id": "17",
-  "angle_name": "leadership_redeployment_or_tactical_shift",
-  "family": "operational_event_triggers",
-  "role": "standard",
-  "opening_class": "process_first",
-  "headline_skeleton": "Executive Reshuffle Shifts [State] Stability Baseline to [Score] SIS",
-  "lede_rule": "Sentence 1 states the command redeployment, cabinet/leadership move, or tactical adjustment; Sentence 2 reports the resulting metric reading or delta.",
+  "selected_angle_id": "23",
+  "angle_name": "friday_weekly_rollover_anchor",
+  "family": "temporal_rollover_trajectory",
+  "role": "friday_anchor",
+  "opening_class": "rollover_first",
+  "headline_skeleton": "Weekly Governance Rollover: [State] Closes Window at [Score] PSI as [State B] Leads Stability",
+  "lede_rule": "Sentence 1 summarizes the 7-day window close or Friday rollover headline result; Sentence 2 highlights the top performer and key metric divergence.",
   "weak_points_context": {
     "has_divergence": false,
     "top_club": null,
@@ -38,10 +38,11 @@
     "30",
     "06",
     "13",
-    "24"
+    "24",
+    "17"
   ],
   "excluded_recent_families": [
-    "zonal_tier_league_clusters",
-    "temporal_rollover_trajectory"
+    "temporal_rollover_trajectory",
+    "operational_event_triggers"
   ]
 }
