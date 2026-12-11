@@ -16,11 +16,10 @@ from googleapiclient.discovery import build
 DIPLOMAN_TIMES_URL = "https://www.diplomantimes.com"
 
 VERTICAL_HOMEPAGE_URLS = {
-    "governancescore": f"{DIPLOMAN_TIMES_URL}/",
-    "policingintel": f"{DIPLOMAN_TIMES_URL}/",
-    "footballtally": f"{DIPLOMAN_TIMES_URL}/",
+    "governancescore": "https://governancescore.diplomantimes.com/",
+    "policingintel": "https://policingintel.diplomantimes.com/",
+    "footballtally": "https://footballtally.diplomantimes.com/",
 }
-
 SUBDOMAIN_HOMEPAGE_URLS = {
     "governancescore": "https://governancescore.diplomantimes.com/",
     "policingintel": "https://policingintel.diplomantimes.com/",
