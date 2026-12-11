@@ -7,7 +7,6 @@ const DIPLOMAN_TIMES_URL = "https://www.diplomantimes.com";
 const GOVERNANCE_SUBDOMAIN_URL = "https://governancescore.diplomantimes.com";
 const GOVERNANCE_POLICY_TRACKER_URL = "https://governancescore.diplomantimes.com/p/daily-policy-tracker.html";
 const GOVERNANCE_MACRO_TERMINAL_URL = "https://governancescore.diplomantimes.com/p/daily-macro-intelligence-terminal.html";
-const GOVERNANCE_REPO_RAW_BASE = "https://raw.githubusercontent.com/tennittes/diploman-data-engine/main";
 
 const FOOTBALL_REPO_RAW_BASE = "https://raw.githubusercontent.com/tennittes/diploman-football-tally/main";
 const FOOTBALL_FALLBACK_BANNER =
@@ -69,6 +68,28 @@ const SUBDOMAIN_SCHEDULE_CONFIG = {
     windowWat: "19:35-20:35 WAT",
     domain: GOVERNANCE_SUBDOMAIN_URL
   }
+};
+
+const ZONE_BY_STATE = {
+  "abia": "SE", "adamawa": "NE", "akwa ibom": "SS", "anambra": "SE",
+  "bauchi": "NE", "bayelsa": "SS", "benue": "NC", "borno": "NE",
+  "cross river": "SS", "delta": "SS", "ebonyi": "SE", "edo": "SS",
+  "ekiti": "SW", "enugu": "SE", "fct": "NC", "fct abuja": "NC", "abuja": "NC",
+  "gombe": "NE", "imo": "SE", "jigawa": "NW", "kaduna": "NW", "kano": "NW",
+  "katsina": "NW", "kebbi": "NW", "kogi": "NC", "kwara": "NC",
+  "lagos": "SW", "nasarawa": "NC", "niger": "NC", "ogun": "SW",
+  "ondo": "SW", "osun": "SW", "oyo": "SW", "plateau": "NC",
+  "rivers": "SS", "sokoto": "NW", "taraba": "NE", "yobe": "NE",
+  "zamfara": "NW"
+};
+
+const ZONE_LABELS = {
+  SW: "South-West",
+  SS: "South-South",
+  SE: "South-East",
+  NC: "North-Central",
+  NE: "North-East",
+  NW: "North-West"
 };
 
 const SOCIAL_EXCERPT_CTA = {
@@ -174,6 +195,7 @@ function escapeXml(str) {
     .replaceAll('"', `${amp}quot;`)
     .replaceAll("'", `${amp}apos;`);
 }
+
 function formatList(items, formatter, conjunction = "and") {
   const list = Array.isArray(items) ? items.filter(Boolean) : [];
   if (list.length === 0) return "";
@@ -312,157 +334,316 @@ function lookupGovernor(registry, jurisdictionName) {
   return matchedKey ? registry[matchedKey] : null;
 }
 
-/* ===========================
-   GOVERNANCE SUBDOMAIN PNG CHART (RESVG-JS) + MOBILE-FRIENDLY 37-JURISDICTION LEDGER
-   =========================== */
-function renderGovernanceTelemetryChartPng({ dateStr, angleId, topEntity, topScoreFmt, jurisdictions }) {
-  let Resvg;
-  try {
-    ({ Resvg } = require("@resvg/resvg-js"));
-  } catch (err) {
-    console.warn(`Warning: @resvg/resvg-js unavailable for Governance chart (${err.message})`);
-    return null;
-  }
-
-  const top8 = (Array.isArray(jurisdictions) ? jurisdictions : [])
-    .slice()
-    .sort((a, b) => Number(b.PSI ?? 0) - Number(a.PSI ?? 0))
-    .slice(0, 8);
-
-  if (top8.length === 0) return null;
-
-  const rowHeight = 46;
-  const barMaxW = 540;
-  const rowsSvg = top8
-    .map((r, i) => {
-      const y = 168 + i * rowHeight;
-      const psi = Math.max(0, Math.min(10, Number(r.PSI ?? 0)));
-      const sis = Math.max(0, Math.min(10, Number(r.SIS ?? 0)));
-      const psiW = Math.max(10, Math.round((psi / 10) * barMaxW));
-      const sisW = Math.max(10, Math.round((sis / 10) * barMaxW));
-      const psiDelta = formatDelta(r.PSI_delta);
-      const sisDelta = formatDelta(r.SIS_delta);
-      const rankLabel = String(i + 1).padStart(2, "0");
-
-      return `
-        <rect x="52" y="${y}" width="1096" height="38" rx="6" fill="#1E293B" stroke="#334155" stroke-width="1"/>
-        <text x="68" y="${y + 24}" fill="#38BDF8" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700">${rankLabel}</text>
-        <text x="102" y="${y + 24}" fill="#F8FAFC" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700">${escapeXml(r.entity)} (${escapeXml(r.zone || "NC")})</text>
-        <rect x="330" y="${y + 7}" width="${psiW}" height="10" rx="3" fill="#0EA5E9"/>
-        <text x="${338 + psiW}" y="${y + 16}" fill="#7DD3FC" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="700">${psi.toFixed(1)} PSI (${psiDelta})</text>
-        <rect x="330" y="${y + 21}" width="${sisW}" height="10" rx="3" fill="#F59E0B"/>
-        <text x="${338 + sisW}" y="${y + 30}" fill="#FCD34D" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="700">${sis.toFixed(1)} SIS (${sisDelta})</text>
-      `;
-    })
-    .join("\n");
-
-  const svg = `<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="${CARD_WIDTH}" height="${CARD_HEIGHT}" viewBox="0 0 ${CARD_WIDTH} ${CARD_HEIGHT}">
-  <defs>
-    <linearGradient id="bgGov" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#0F172A"/>
-      <stop offset="100%" stop-color="#1E293B"/>
-    </linearGradient>
-  </defs>
-  <rect width="${CARD_WIDTH}" height="${CARD_HEIGHT}" fill="url(#bgGov)"/>
-  <rect width="${CARD_WIDTH}" height="6" fill="#0EA5E9"/>
-
-  <rect x="52" y="24" width="278" height="28" rx="4" fill="#0284C7"/>
-  <text x="191" y="43" text-anchor="middle" fill="#FFFFFF" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1">DIPLOMAN GOVERNANCE SCORE</text>
-
-  <rect x="344" y="24" width="250" height="28" rx="4" fill="#1E293B" stroke="#38BDF8" stroke-width="1"/>
-  <text x="469" y="43" text-anchor="middle" fill="#BAE6FD" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700">37 JURISDICTIONS  |  ANGLE ${escapeXml(angleId)}</text>
-
-  <text x="1148" y="43" text-anchor="end" fill="#94A3B8" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="600">${escapeXml(dateStr)} UTC</text>
-
-  <text x="52" y="86" fill="#FFFFFF" font-family="DejaVu Sans, Arial, sans-serif" font-size="25" font-weight="700">Subnational PSI vs. SIS Telemetry: ${escapeXml(topEntity)} (${escapeXml(topScoreFmt)} PSI)</text>
-  <text x="52" y="112" fill="#94A3B8" font-family="DejaVu Sans, Arial, sans-serif" font-size="14">Top 8 Jurisdictions by Policy Signal Index (PSI) Alongside State Instability Score (SIS) on 0.0-10.0 Scale</text>
-
-  <rect x="52" y="132" width="14" height="14" rx="2" fill="#0EA5E9"/>
-  <text x="74" y="144" fill="#E2E8F0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="600">PSI (Policy Signal Index)</text>
-
-  <rect x="270" y="132" width="14" height="14" rx="2" fill="#F59E0B"/>
-  <text x="292" y="144" fill="#E2E8F0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="600">SIS (State Instability Score)</text>
-
-  ${rowsSvg}
-
-  <line x1="52" y1="552" x2="1148" y2="552" stroke="#334155" stroke-width="1.5"/>
-  <text x="52" y="576" fill="#64748B" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="600">GOVERNANCESCORE.DIPLOMANTIMES.COM  |  SUBNATIONAL POLICY & STABILITY TELEMETRY</text>
-</svg>`;
-
-  try {
-    const resvg = new Resvg(svg, {
-      fitTo: { mode: "width", value: CARD_WIDTH }
-    });
-    return resvg.render().asPng();
-  } catch (err) {
-    console.warn(`Warning: Failed rendering Governance PNG chart: ${err.message}`);
-    return null;
-  }
+function resolveZone(row) {
+  const rawZone = String(row.zone || row.geopolitical_zone || row.region || "").trim().toUpperCase();
+  if (["SW", "SS", "SE", "NC", "NE", "NW"].includes(rawZone)) return rawZone;
+  const st = String(row.entity || row.state || row.jurisdiction || "")
+    .toLowerCase()
+    .replace(/\b(state|of|the)\b/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  return ZONE_BY_STATE[st] || "NC";
 }
 
-function buildGovernanceSubdomainTableHtml({ dateStr, jurisdictions, registry, chartUrl, chartAlt }) {
+function computeZoneStats(records, opts) {
+  const buckets = {
+    SW: { primary: [], secondary: [], leader: null, leaderScore: -999 },
+    SS: { primary: [], secondary: [], leader: null, leaderScore: -999 },
+    SE: { primary: [], secondary: [], leader: null, leaderScore: -999 },
+    NC: { primary: [], secondary: [], leader: null, leaderScore: -999 },
+    NE: { primary: [], secondary: [], leader: null, leaderScore: -999 },
+    NW: { primary: [], secondary: [], leader: null, leaderScore: -999 }
+  };
+
+  for (const row of records || []) {
+    const z = resolveZone(row);
+    if (!buckets[z]) continue;
+
+    const pVal = opts.primaryKeys
+      .map((k) => Number(row[k]))
+      .find((v) => Number.isFinite(v));
+    const sVal = opts.secondaryKeys
+      .map((k) => Number(row[k]))
+      .find((v) => Number.isFinite(v));
+
+    if (Number.isFinite(pVal)) {
+      buckets[z].primary.push(pVal);
+      if (pVal > buckets[z].leaderScore) {
+        buckets[z].leaderScore = pVal;
+        buckets[z].leader = row;
+      }
+    }
+    if (Number.isFinite(sVal)) buckets[z].secondary.push(sVal);
+  }
+
+  return Object.entries(buckets)
+    .map(([zone, vals]) => {
+      const pMean = vals.primary.length
+        ? vals.primary.reduce((a, b) => a + b, 0) / vals.primary.length
+        : 0;
+      const sMean = vals.secondary.length
+        ? vals.secondary.reduce((a, b) => a + b, 0) / vals.secondary.length
+        : 0;
+      return {
+        zone,
+        zoneLabel: ZONE_LABELS[zone] || zone,
+        count: vals.primary.length || vals.secondary.length,
+        pMean: Number(pMean.toFixed(2)),
+        sMean: Number(sMean.toFixed(2)),
+        leader: vals.leader,
+        leaderScore: vals.leaderScore > -999 ? vals.leaderScore : 0
+      };
+    })
+    .filter((z) => z.count > 0);
+}
+
+function buildRegionalMeanSentence(records, opts) {
+  const zoneStats = computeZoneStats(records, opts);
+  if (!zoneStats.length) {
+    return `Subnational comparisons span all 37 ${opts.entityLabel} nationwide.`;
+  }
+
+  const byPrimary = [...zoneStats].sort((a, b) => b.pMean - a.pMean);
+  const bySecondary = [...zoneStats].sort((a, b) => b.sMean - a.sMean);
+
+  const rankedPrimaryStr = byPrimary
+    .map((z) => `${z.zone} (${z.pMean.toFixed(2)} ${opts.primaryUnit})`)
+    .join(", ");
+
+  const topSecondary = bySecondary[0];
+  const lowSecondary = bySecondary[bySecondary.length - 1];
+
+  return `Regional mean ${opts.primaryUnit} averages rank ${rankedPrimaryStr}, while mean ${opts.secondaryUnit} ranges from ${topSecondary.zone} (${topSecondary.sMean.toFixed(2)} ${opts.secondaryUnit}) to ${lowSecondary.zone} (${lowSecondary.sMean.toFixed(2)} ${opts.secondaryUnit}) across all 37 ${opts.entityLabel}.`;
+}
+
+/* ===========================
+   GOVERNANCE SUBDOMAIN 37-JURISDICTION EXECUTIVE LEDGER TABLE (NO INLINE CHART CLUTTER)
+   =========================== */
+function buildGovernanceSubdomainTableHtml({ dateStr, jurisdictions, registry }) {
   const sorted = (Array.isArray(jurisdictions) ? jurisdictions : [])
     .slice()
-    .sort((a, b) => Number(b.PSI ?? 0) - Number(a.PSI ?? 0));
+    .sort((a, b) => Number(b.PSI ?? b.psi ?? 0) - Number(a.PSI ?? a.psi ?? 0));
 
-  const chartFigureHtml = chartUrl
-    ? `<figure style="margin: 22px 0; background: #0f172a; border: 1px solid #334155; border-radius: 8px; overflow: hidden;">
-        <img src="${escapeHtml(chartUrl)}" alt="${escapeHtml(chartAlt)}" style="width: 100%; height: auto; display: block;" loading="lazy" />
-        <figcaption style="padding: 10px 14px; font-size: 13px; color: #cbd5e1; background: #0f172a; border-top: 1px solid #1e293b;">
-          <strong>Subnational Governance Telemetry (${escapeHtml(dateStr)} UTC):</strong> Top 8 jurisdictions ranked by Policy Signal Index (PSI) alongside State Instability Score (SIS).
-        </figcaption>
-      </figure>`
-    : "";
+  if (!sorted.length) return "";
 
   const rowsHtml = sorted
     .map((r, idx) => {
-      const gov = lookupGovernor(registry, r.entity);
+      const entity = String(r.entity || r.state || "—").trim();
+      const zone = resolveZone(r);
+      const gov = lookupGovernor(registry, entity);
       const execLabel = gov
         ? `${gov.title === "Minister" ? "Min." : "Gov."} ${gov.executive}`
         : "State Executive";
-      const psiStr = `${formatNum(r.PSI, 1)} (${formatDelta(r.PSI_delta)})`;
-      const sisStr = `${formatNum(r.SIS, 1)} (${formatDelta(r.SIS_delta)})`;
+      const psiVal = formatNum(r.PSI ?? r.psi ?? 0, 1);
+      const psiDelta = formatDelta(r.PSI_delta ?? r.psi_delta ?? 0);
+      const sisVal = formatNum(r.SIS ?? r.sis ?? 0, 1);
+      const sisDelta = formatDelta(r.SIS_delta ?? r.sis_delta ?? 0);
+      const deltaColor = Number(r.PSI_delta ?? r.psi_delta ?? 0) >= 0 ? "#047857" : "#b45309";
       const bg = idx % 2 === 0 ? "#ffffff" : "#f8fafc";
 
       return `<tr style="background: ${bg}; border-bottom: 1px solid #e2e8f0;">
-        <td style="padding: 9px 10px; font-weight: 700; color: #0f172a; white-space: nowrap;">${idx + 1}</td>
-        <td style="padding: 9px 10px; font-weight: 700; color: #0f172a; white-space: nowrap;">${escapeHtml(r.entity)}</td>
-        <td style="padding: 9px 10px; color: #475569; white-space: nowrap;">${escapeHtml(r.zone || "NC")}</td>
-        <td style="padding: 9px 10px; color: #1e293b; white-space: nowrap;">${escapeHtml(execLabel)}</td>
-        <td style="padding: 9px 10px; font-weight: 600; color: #0369a1; white-space: nowrap;">${escapeHtml(psiStr)}</td>
-        <td style="padding: 9px 10px; font-weight: 600; color: #b45309; white-space: nowrap;">${escapeHtml(sisStr)}</td>
+        <td style="padding: 9px 11px; font-size: 12.5px; color: #64748b; font-weight: 700; white-space: nowrap;">#${idx + 1}</td>
+        <td style="padding: 9px 11px; font-size: 13px; color: #0f172a; font-weight: 700; white-space: nowrap;">${escapeHtml(entity)}</td>
+        <td style="padding: 9px 11px; font-size: 12px; color: #0369a1; font-weight: 700; white-space: nowrap;">${escapeHtml(zone)}</td>
+        <td style="padding: 9px 11px; font-size: 12.5px; color: #334155; white-space: nowrap;">${escapeHtml(execLabel)}</td>
+        <td style="padding: 9px 11px; font-size: 13px; color: #0f172a; font-weight: 700; white-space: nowrap;">${escapeHtml(psiVal)} <span style="color: ${deltaColor}; font-size: 11.5px;">(${escapeHtml(psiDelta)})</span></td>
+        <td style="padding: 9px 11px; font-size: 13px; color: #334155; white-space: nowrap;">${escapeHtml(sisVal)} <span style="color: #64748b; font-size: 11.5px;">(${escapeHtml(sisDelta)})</span></td>
       </tr>`;
     })
     .join("\n");
 
-  return `${chartFigureHtml}
-<div style="margin: 20px 0 24px; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid #cbd5e1; border-radius: 8px; background: #ffffff;">
-  <div style="padding: 12px 14px; background: #0f172a; color: #f8fafc; font-size: 14px; font-weight: 700;">
-    37-Jurisdiction Governance & Executive Ledger (${escapeHtml(dateStr)} UTC)
+  return `<div style="margin: 20px 0 24px; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid #cbd5e1; border-radius: 8px; background: #ffffff;">
+  <div style="padding: 12px 14px; background: #0f172a; color: #ffffff; font-size: 13px; font-weight: 700; letter-spacing: 0.4px;">
+    DIPLOMAN GOVERNANCE SCORE: 37-JURISDICTION EXECUTIVE & POLICY LEDGER (${escapeHtml(dateStr)} UTC)
   </div>
-  <table style="width: 100%; border-collapse: collapse; font-size: 13px; text-align: left;">
+  <table style="width: 100%; border-collapse: collapse; text-align: left; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
     <thead>
-      <tr style="background: #f1f5f9; border-bottom: 2px solid #cbd5e1; color: #0f172a;">
-        <th style="padding: 9px 10px; white-space: nowrap;">#</th>
-        <th style="padding: 9px 10px; white-space: nowrap;">Jurisdiction</th>
-        <th style="padding: 9px 10px; white-space: nowrap;">Zone</th>
-        <th style="padding: 9px 10px; white-space: nowrap;">Governor / Minister</th>
-        <th style="padding: 9px 10px; white-space: nowrap;">PSI (Delta)</th>
-        <th style="padding: 9px 10px; white-space: nowrap;">SIS (Delta)</th>
+      <tr style="background: #f1f5f9; border-bottom: 2px solid #cbd5e1; color: #1e293b; font-size: 11.5px; text-transform: uppercase;">
+        <th style="padding: 10px 11px; white-space: nowrap;">Rank</th>
+        <th style="padding: 10px 11px; white-space: nowrap;">Jurisdiction</th>
+        <th style="padding: 10px 11px; white-space: nowrap;">Zone</th>
+        <th style="padding: 10px 11px; white-space: nowrap;">Governor / Minister</th>
+        <th style="padding: 10px 11px; white-space: nowrap;">PSI (Delta)</th>
+        <th style="padding: 10px 11px; white-space: nowrap;">SIS (Delta)</th>
       </tr>
     </thead>
     <tbody>
       ${rowsHtml}
     </tbody>
   </table>
-  <div style="padding: 10px 14px; background: #f8fafc; border-top: 1px solid #e2e8f0; font-size: 13px; color: #334155;">
-    Explore live dashboards:
-    <a href="${GOVERNANCE_POLICY_TRACKER_URL}" style="color: #0284c7; font-weight: 600; text-decoration: none;">Daily Policy Tracker</a>
-     | 
-    <a href="${GOVERNANCE_MACRO_TERMINAL_URL}" style="color: #0284c7; font-weight: 600; text-decoration: none;">Daily Macro Intelligence Terminal</a>
+  <div style="padding: 10px 14px; background: #f8fafc; border-top: 1px solid #e2e8f0; font-size: 12px; color: #475569;">
+    Track live executive policy telemetry on the <a href="${GOVERNANCE_POLICY_TRACKER_URL}" style="color: #0284c7; font-weight: 600;">Daily Policy Tracker</a> or inspect regional macro spreads on the <a href="${GOVERNANCE_MACRO_TERMINAL_URL}" style="color: #0284c7; font-weight: 600;">Daily Macro Intelligence Terminal</a>.
   </div>
 </div>`;
+}
+
+/* ===========================
+   GOVERNANCE SUBDOMAIN EXCLUSIVE DISPATCH (MODELED ON POLICING INTEL 3-MODE ARCHITECTURE)
+   =========================== */
+function buildGovernanceSubdomainDispatch(selection, metrics, dateStr, registry) {
+  const angleId = String(selection.selected_angle_id || "01").padStart(2, "0");
+  const effectiveDataDate = normalizeUtcDate(
+    selection.effective_data_date || metrics.effective_data_date || dateStr,
+    dateStr
+  );
+  const isCarryover = effectiveDataDate !== dateStr;
+  const dataRefPhrase = isCarryover
+    ? `${dateStr} (Friday data baseline ${effectiveDataDate})`
+    : dateStr;
+
+  const jurisdictions = Array.isArray(metrics.jurisdictions) ? metrics.jurisdictions : [];
+  const rankedPsi = jurisdictions
+    .slice()
+    .sort((a, b) => Number(b.PSI ?? b.psi ?? 0) - Number(a.PSI ?? a.psi ?? 0));
+  const rankedSis = jurisdictions
+    .slice()
+    .sort((a, b) => Number(b.SIS ?? b.sis ?? 0) - Number(a.SIS ?? a.sis ?? 0));
+  const lowestSis = jurisdictions
+    .slice()
+    .sort((a, b) => Number(a.SIS ?? a.sis ?? 0) - Number(b.SIS ?? b.sis ?? 0));
+
+  const topState = rankedPsi[0] || {
+    entity: metrics.top_primary_entity || "Lagos",
+    PSI: metrics.top_primary_score ?? 8.5,
+    PSI_delta: 0,
+    SIS: 2.2,
+    SIS_delta: 0
+  };
+  const secondState = rankedPsi[1] || topState;
+  const topInstabilityState = rankedSis[0] || topState;
+  const lowestInstabilityState =
+    lowestSis.find((r) => r && r.entity && r.entity !== topInstabilityState.entity) ||
+    lowestSis[0] ||
+    topState;
+
+  const zoneStats = computeZoneStats(jurisdictions, {
+    primaryKeys: ["PSI", "psi", "psi_score", "score", "primary_score"],
+    secondaryKeys: ["SIS", "sis", "sis_score", "secondary_score"]
+  });
+  const zonesByPsi = [...zoneStats].sort((a, b) => b.pMean - a.pMean);
+  const leadZone = zonesByPsi[0] || {
+    zone: "SW",
+    zoneLabel: "South-West",
+    pMean: Number(topState.PSI ?? 8.0),
+    sMean: Number(topState.SIS ?? 2.2),
+    leader: topState,
+    leaderScore: Number(topState.PSI ?? 8.0)
+  };
+  const secondZone = zonesByPsi[1] || leadZone;
+
+  const formatExecTitle = (stateName) => {
+    const gov = lookupGovernor(registry, stateName);
+    if (!gov) return `${stateName} Administration`;
+    return `${gov.title === "Minister" ? "Minister" : "Governor"} ${gov.executive}`;
+  };
+
+  const formatExecShort = (stateName) => {
+    const gov = lookupGovernor(registry, stateName);
+    if (!gov) return `${stateName} Executive`;
+    return `${gov.title === "Minister" ? "Min." : "Gov."} ${gov.executive}`;
+  };
+
+  const daySeed = String(dateStr || "")
+    .split("")
+    .reduce((acc, ch) => (acc * 31 + ch.charCodeAt(0)) >>> 0, Number(angleId) || 17);
+
+  const modeSelector = daySeed % 3;
+  const topStateName = topState.entity || "Lagos";
+  const topStateExec = formatExecTitle(topStateName);
+  const topPsiFmt = formatNum(topState.PSI ?? topState.psi ?? 0, 1);
+  const topSisFmt = formatNum(topState.SIS ?? topState.sis ?? 0, 1);
+
+  const riskStateName = topInstabilityState.entity || "Borno";
+  const riskStateExec = formatExecShort(riskStateName);
+  const riskSisFmt = formatNum(topInstabilityState.SIS ?? topInstabilityState.sis ?? 0, 1);
+
+  const stableStateName = lowestInstabilityState.entity || "Osun";
+  const stableSisFmt = formatNum(lowestInstabilityState.SIS ?? lowestInstabilityState.sis ?? 0, 1);
+
+  let title;
+  let summary;
+  let leadNarrative;
+  let featuredStateName;
+
+  if (modeSelector === 0) {
+    featuredStateName = topStateName;
+    title = `Governance Score Ledger: ${topStateName} (${topPsiFmt} PSI) & 37-Jurisdiction Executive Telemetry`;
+    summary = `Full 37-jurisdiction Governance Score ledger led by ${topStateName} under ${topStateExec} (${topPsiFmt} PSI) on ${dataRefPhrase}.`;
+    leadNarrative = `Updated on ${dataRefPhrase}, the <a href="${GOVERNANCE_SUBDOMAIN_URL}/">Diploman Governance Score</a> 37-jurisdiction ledger places ${topStateName}—led by ${topStateExec}—at the top of the Policy Signal Index table with ${topPsiFmt} PSI (${formatDelta(topState.PSI_delta ?? 0)}) and ${topSisFmt} SIS, tracked live on the <a href="${GOVERNANCE_POLICY_TRACKER_URL}">Daily Policy Tracker</a>.`;
+  } else if (modeSelector === 1) {
+    featuredStateName = (leadZone.leader && leadZone.leader.entity) || topStateName;
+    title = `Governance Macro Intel: ${leadZone.zoneLabel} (${leadZone.pMean.toFixed(2)} PSI) Leads 6-Zone Policy Telemetry`;
+    summary = `Six-zone Governance Macro matrix ranks ${leadZone.zoneLabel} (${leadZone.pMean.toFixed(2)} PSI) ahead of ${secondZone.zoneLabel} (${secondZone.pMean.toFixed(2)} PSI) on ${dataRefPhrase}.`;
+    leadNarrative = `Aggregating executive policy output and stability exposure across all six geopolitical zones on ${dataRefPhrase}, the <a href="${GOVERNANCE_MACRO_TERMINAL_URL}">Daily Macro Intelligence Terminal</a> ranks ${leadZone.zoneLabel} (${leadZone.zone}) first at a ${leadZone.pMean.toFixed(2)} PSI mean (anchored by ${featuredStateName} under ${formatExecShort(featuredStateName)} at ${formatNum(leadZone.leaderScore, 1)} PSI), ahead of ${secondZone.zoneLabel} (${secondZone.zone}) on ${secondZone.pMean.toFixed(2)} PSI.`;
+  } else {
+    featuredStateName = riskStateName;
+    title = `Policy Tracker Watch: ${riskStateName} (${riskSisFmt} SIS) vs. ${stableStateName} (${stableSisFmt} SIS) Stability Spread`;
+    summary = `Subnational stability watch tracks ${riskStateName} (${riskSisFmt} SIS) against benchmark ${stableStateName} (${stableSisFmt} SIS) on ${dataRefPhrase}.`;
+    leadNarrative = `Auditing subnational stability pressure alongside executive delivery on ${dataRefPhrase}, the <a href="${GOVERNANCE_POLICY_TRACKER_URL}">Daily Policy Tracker</a> logs ${riskStateName} (${riskStateExec}) at ${riskSisFmt} on the State Instability Score, contrasting with federation-low instability pressure in ${stableStateName} (${stableSisFmt} SIS) while ${topStateName} leads policy execution at ${topPsiFmt} PSI.`;
+  }
+
+  const featuredGovEntry =
+    lookupGovernor(registry, featuredStateName) || lookupGovernor(registry, topStateName);
+  const featuredImgSrc = (featuredGovEntry && featuredGovEntry.src) || GOVERNANCE_FALLBACK_BANNER;
+  const featuredImgAlt =
+    (featuredGovEntry && featuredGovEntry.alt) || `${featuredStateName} Governance Score Telemetry`;
+  const featuredImgAria =
+    (featuredGovEntry && featuredGovEntry.aria_label) ||
+    `${featuredStateName} Governance Policy Intelligence`;
+  const featuredExecFull = formatExecTitle(featuredStateName);
+
+  const regionalSentence = buildRegionalMeanSentence(jurisdictions, {
+    primaryKeys: ["PSI", "psi", "psi_score", "score", "primary_score"],
+    secondaryKeys: ["SIS", "sis", "sis_score", "secondary_score"],
+    primaryUnit: "PSI",
+    secondaryUnit: "SIS",
+    entityLabel: "states and FCT"
+  });
+
+  const subP1 =
+    `Across the <a href="${GOVERNANCE_MACRO_TERMINAL_URL}">Daily Macro Intelligence Terminal</a> grid on ${dataRefPhrase}, ` +
+    `${regionalSentence} Second-placed ${secondState.entity} (${formatExecShort(secondState.entity)}) holds ${formatNum(secondState.PSI ?? secondState.psi ?? 0, 1)} PSI, keeping pace behind national frontrunner ${topStateName} (${topPsiFmt} PSI).`;
+
+  const top3SisWatchText = rankedSis.slice(0, 3).length
+    ? formatList(
+        rankedSis.slice(0, 3),
+        (r) => `${r.entity} (${formatExecShort(r.entity)}, ${formatNum(r.SIS ?? r.sis ?? 0, 1)} SIS)`
+      )
+    : `${riskStateName} (${riskSisFmt} SIS)`;
+
+  const subP2 =
+    `On the <a href="${GOVERNANCE_POLICY_TRACKER_URL}">Daily Policy Tracker</a>, upper State Instability Score readings are recorded in ${top3SisWatchText}. ` +
+    `Every state and FCT administration is recalibrated daily against executive policy actions and institutional delivery telemetry before updating the 37-jurisdiction ledger below.`;
+
+  const tableHtml = buildGovernanceSubdomainTableHtml({
+    dateStr: effectiveDataDate,
+    jurisdictions,
+    registry
+  });
+
+  return {
+    state: featuredStateName,
+    executive: featuredExecFull,
+    effectiveDataDate,
+    title,
+    summary,
+    leadNarrative,
+    storyBody: [subP1, subP2],
+    tableHtml,
+    labels: [...new Set([
+      "Governance Score",
+      "Diploman Governance Score",
+      leadZone.zoneLabel,
+      featuredStateName,
+      "37-Jurisdiction Telemetry"
+    ])],
+    featuredImage: {
+      src: featuredImgSrc,
+      alt: featuredImgAlt,
+      aria_label: featuredImgAria,
+      target_url: GOVERNANCE_SUBDOMAIN_URL
+    }
+  };
 }
 
 /* ===========================
@@ -1356,11 +1537,33 @@ function buildFootballDraft(selection, metrics, dateStr, repoRoot, assetTagDate)
       break;
     }
     case "30": {
-      focusTag = "Weekly Synthesis: Lower-Table Pressure Index";
-      title = `Lower-Table Audit: ${tailClub.club} (${tailClub.dft_pts} DFT) and Trailing Pack in ${leagueName}`;
-      summary = `${tailClub.club} (${tailClub.dft_pts} DFT) and ${secondTailClub.club} (${secondTailClub.dft_pts} DFT) face sustained pressure in ${leagueName}.`;
-      leadNarrative = `Reviewing lower-table vulnerability in ${leagueName} (${leagueCode}) through ${dateStr} keeps ${tailClub.club} (${tailClub.dft_pts} DFT) and ${secondTailClub.club} (${secondTailClub.dft_pts} DFT) under watch, contrasting with ${topEntity} (${topScore} DFT).`;
-      chartRows = dftBottom3.concat(dftTop3.slice(0, 2));
+      const highPressure = Number(secScore) >= 4.0;
+      const contrastPeer =
+        pickDistinct(sortedByLowestSecondary, [secWatchLeader.entity], {
+          referenceSecondaryVal: secLeaderVal,
+          minSecondaryDiff: 0.5
+        }) ||
+        (secWatchPeer && secWatchPeer.entity !== secWatchLeader.entity ? secWatchPeer : null);
+
+      const contrastName = contrastPeer ? contrastPeer.entity : null;
+      const contrastScoreFmt = contrastPeer
+        ? formatNum(getSecondaryVal(contrastPeer), 1)
+        : null;
+
+      const frontrunnerNote =
+        topEntity && topEntity !== secWatchLeader.entity && topEntity !== contrastName
+          ? `, alongside PSI leader ${topEntity} (${topScoreFmt} PSI)`
+          : "";
+
+      title = highPressure
+        ? `Weekly Synthesis: Delivery & Stability Pressure Around ${secWatchLeader.entity} (${secScoreFmt} SIS)`
+        : `Weekly Synthesis: Stability & Delivery Audit Around ${secWatchLeader.entity} (${secScoreFmt} SIS)`;
+      summary = contrastName
+        ? `Weekly synthesis compares SIS readings in ${secWatchLeader.entity} (${secScoreFmt}) and ${contrastName} (${contrastScoreFmt}) on the ${dateStr} baseline.`
+        : `Weekly synthesis reviews SIS readings around ${secWatchLeader.entity} (${secScoreFmt}) on the ${dateStr} baseline.`;
+      leadNarrative = contrastName
+        ? `Weekly accountability review of the ${dateStr} baseline contrasts ${secWatchLeader.entity} (${secScoreFmt} SIS) against ${contrastName} (${contrastScoreFmt} SIS)${frontrunnerNote}.`
+        : `Weekly accountability review of the ${dateStr} baseline examines ${secWatchLeader.entity} (${secScoreFmt} SIS)${frontrunnerNote}.`;
       break;
     }
     case "31":
@@ -1481,7 +1684,7 @@ function buildFootballDraft(selection, metrics, dateStr, repoRoot, assetTagDate)
   };
 }
 
-function buildGovernanceDraft(selection, metrics, dateStr, repoRoot, assetTagDate) {
+function buildGovernanceDraft(selection, metrics, dateStr, repoRoot) {
   const primaryKey = "PSI";
   const secondaryKey = "SIS";
   const metricLabel = "Policy Signal Index";
@@ -1591,7 +1794,7 @@ function buildGovernanceDraft(selection, metrics, dateStr, repoRoot, assetTagDat
 
   const zoneStats = {};
   for (const r of jurisdictions) {
-    const z = r.zone || "NC";
+    const z = resolveZone(r);
     if (!zoneStats[z]) zoneStats[z] = { zone: z, sum: 0, count: 0, leader: r };
     zoneStats[z].sum += Number(r[primaryKey] ?? 0);
     zoneStats[z].count += 1;
@@ -1922,50 +2125,15 @@ function buildGovernanceDraft(selection, metrics, dateStr, repoRoot, assetTagDat
       `illustrating the spread between frontrunners and trailing states as of ${dateStr}.`
     : `Rankings across all 37 jurisdictions remain updated for ${dateStr}.`;
 
-  const activeZones = jurisdictions.reduce((acc, r) => {
-    const z = r.zone || "NC";
-    acc[z] = (acc[z] || 0) + 1;
-    return acc;
-  }, {});
-
-  const zoneSummary = Object.entries(activeZones)
-    .map(([z, count]) => `${z} (${count})`)
-    .join(", ");
-
-  const p4 = zoneSummary
-    ? `Regional distribution across geopolitical zones spans ${zoneSummary}, capturing broad subnational comparisons without relying on single-location snapshots.`
-    : `Subnational comparisons span all 37 jurisdictions nationwide.`;
-
-  // Render PNG chart for subdomain edition
-  const chartStamp = assetTagDate || dateStr;
-  const relChartPath = path.posix.join("assets", "cards", `sub-gov-${chartStamp}.png`);
-  const absChartPath = path.join(repoRoot || ".", "assets", "cards", `sub-gov-${chartStamp}.png`);
-  let chartUrl = "";
-  const chartAlt = `Diploman Governance Score PSI vs SIS Telemetry (${dateStr} UTC)`;
-  try {
-    const chartPng = renderGovernanceTelemetryChartPng({
-      dateStr,
-      angleId,
-      topEntity,
-      topScoreFmt,
-      jurisdictions
-    });
-    if (chartPng) {
-      fs.mkdirSync(path.dirname(absChartPath), { recursive: true });
-      fs.writeFileSync(absChartPath, chartPng);
-      chartUrl = `${GOVERNANCE_REPO_RAW_BASE}/${relChartPath}`;
-    }
-  } catch (err) {
-    console.warn(`Warning: Could not write Governance chart PNG: ${err.message}`);
-  }
-
-  const subdomainTableHtml = buildGovernanceSubdomainTableHtml({
-    dateStr,
-    jurisdictions,
-    registry,
-    chartUrl,
-    chartAlt
-  });
+  const p4 =
+    buildRegionalMeanSentence(jurisdictions, {
+      primaryKeys: [primaryKey, "psi", "psi_score", "score", "primary_score"],
+      secondaryKeys: [secondaryKey, "sis", "sis_score", "secondary_score"],
+      primaryUnit: primaryKey,
+      secondaryUnit: secondaryKey,
+      entityLabel: "jurisdictions"
+    }) +
+    ` Full 37-jurisdiction executive scores and daily policy trackers are maintained on <a href="${GOVERNANCE_SUBDOMAIN_URL}/">Diploman Governance Score</a>.`;
 
   return {
     state: featuredState,
@@ -1986,14 +2154,7 @@ function buildGovernanceDraft(selection, metrics, dateStr, repoRoot, assetTagDat
       alt: govAlt,
       aria_label: govAriaLabel,
       target_url: DIPLOMAN_TIMES_URL
-    },
-    subdomainFeaturedImage: {
-      src: govImageSrc,
-      alt: govAlt,
-      aria_label: govAriaLabel,
-      target_url: GOVERNANCE_SUBDOMAIN_URL
-    },
-    subdomainTableHtml
+    }
   };
 }
 
@@ -2102,7 +2263,7 @@ function buildPolicingDraft(selection, metrics, dateStr) {
 
   const zoneStats = {};
   for (const r of jurisdictions) {
-    const z = r.zone || "NC";
+    const z = resolveZone(r);
     if (!zoneStats[z]) zoneStats[z] = { zone: z, sum: 0, count: 0, leader: r };
     zoneStats[z].sum += Number(r[primaryKey] ?? 0);
     zoneStats[z].count += 1;
@@ -2316,7 +2477,7 @@ function buildPolicingDraft(selection, metrics, dateStr) {
     case "25": {
       title = `Cumulative Command Telemetry: ${leadMover.entity} Leads ${moverDelta} SPS Gains Behind ${topEntity}`;
       summary = `${leadMover.entity} leads ${moverDelta} SPS gains while ${topEntity} holds ${topScoreFmt} SPS.`;
-      leadNarrative = `Cumulative subnational telemetry across the 37 jurisdictions as of ${dateStr} highlights ${leadMover.entity} (${moverDelta} SPS) for net upward movement while ${topEntity} anchors the overall ${metricLabel} table at ${topScoreFmt} SPS.`;
+      leadNarrative = `Cumulative subnational telemetry across the 37 jurisdictions as of ${dateStr} highlights ${leadMover.entity} (${moverDelta} SPS) for net upward movement while ${topEntity} anchors the overall ${metricLabel} table at ${topScoreFmt} PSI.`;
       break;
     }
     case "26": {
@@ -2420,19 +2581,13 @@ function buildPolicingDraft(selection, metrics, dateStr) {
       `illustrating the spread between frontrunners and trailing states as of ${dateStr}.`
     : `Rankings across all 37 jurisdictions remain updated for ${dateStr}.`;
 
-  const activeZones = jurisdictions.reduce((acc, r) => {
-    const z = r.zone || "NC";
-    acc[z] = (acc[z] || 0) + 1;
-    return acc;
-  }, {});
-
-  const zoneSummary = Object.entries(activeZones)
-    .map(([z, count]) => `${z} (${count})`)
-    .join(", ");
-
-  const p4 = zoneSummary
-    ? `Regional distribution across geopolitical zones spans ${zoneSummary}, capturing broad subnational comparisons without relying on single-location snapshots.`
-    : `Subnational comparisons span all 37 jurisdictions nationwide.`;
+  const p4 = buildRegionalMeanSentence(jurisdictions, {
+    primaryKeys: [primaryKey, "sps", "sps_score", "score", "primary_score"],
+    secondaryKeys: [secondaryKey, "jti", "jti_score", "secondary_score"],
+    primaryUnit: primaryKey,
+    secondaryUnit: secondaryKey,
+    entityLabel: "jurisdictions"
+  });
 
   return {
     state: featuredState,
@@ -2467,7 +2622,7 @@ function buildStoryDraft(vertical, selection, metrics, repoRoot, assetTagDate) {
     return buildFootballDraft(selection, metrics, effectiveDateStr, repoRoot, assetTagDate);
   }
   if (vertical === "governancescore") {
-    return buildGovernanceDraft(selection, metrics, effectiveDateStr, repoRoot, assetTagDate);
+    return buildGovernanceDraft(selection, metrics, effectiveDateStr, repoRoot);
   }
   return buildPolicingDraft(selection, metrics, effectiveDateStr);
 }
@@ -2643,15 +2798,53 @@ function queueScoredBrief({ vertical, selectionPath, metricsPath, queuePath, sub
 
     if (!alreadyPublishedSub) {
       const subDomainUrl = subSched.domain;
+      let subPayload = null;
+
+      if (normalizedVertical === "governancescore") {
+        const registry = loadGovernorsRegistry(repoRoot);
+        const govSub = buildGovernanceSubdomainDispatch(
+          { ...selection, run_date_utc: runDate, effective_data_date: effectiveDataDate },
+          metrics,
+          runDate,
+          registry
+        );
+        subPayload = {
+          state: govSub.state,
+          executive: govSub.executive,
+          title: govSub.title,
+          summary: govSub.summary,
+          labels: govSub.labels,
+          featuredImage: govSub.featuredImage,
+          leadNarrative: govSub.leadNarrative,
+          storyBody: govSub.storyBody,
+          tableHtml: govSub.tableHtml
+        };
+      } else {
+        subPayload = {
+          state: draft.state,
+          executive: draft.executive,
+          title: draft.title,
+          summary: draft.summary,
+          labels: [...new Set(["Subdomain Dispatch", ...draft.labels])],
+          featuredImage: {
+            ...draft.featuredImage,
+            target_url: subDomainUrl
+          },
+          leadNarrative: draft.leadNarrative,
+          storyBody: draft.storyBody,
+          tableHtml: ""
+        };
+      }
+
       const subSocialExcerpt = buildSocialExcerpt({
         vertical: normalizedVertical,
-        title: draft.title,
-        summary: draft.summary,
+        title: subPayload.title,
+        summary: subPayload.summary,
         url: subDomainUrl
       });
 
       subdomainEntry = {
-        type: "subdomain_brief",
+        type: "subdomain_dispatch",
         id: subSlotId,
         run_date_utc: subSched.run_date_utc,
         effective_data_date: effectiveDataDate,
@@ -2667,22 +2860,19 @@ function queueScoredBrief({ vertical, selectionPath, metricsPath, queuePath, sub
         target_url: subDomainUrl,
         source_domain: subDomainUrl,
         vertical: normalizedVertical,
-        ...(draft.state ? { state: draft.state } : {}),
-        ...(draft.executive ? { executive: draft.executive } : {}),
+        ...(subPayload.state ? { state: subPayload.state } : {}),
+        ...(subPayload.executive ? { executive: subPayload.executive } : {}),
         angle_id: angleId,
         angle_name: selection.angle_name || "",
         angle_family: selection.family || "general",
-        title: draft.title,
-        summary: draft.summary,
+        title: subPayload.title,
+        summary: subPayload.summary,
         social_excerpt: subSocialExcerpt,
-        labels: [...new Set(["Subdomain Dispatch", ...draft.labels])],
-        featured_image: draft.subdomainFeaturedImage || {
-          ...draft.featuredImage,
-          target_url: subDomainUrl
-        },
-        lead_narrative: draft.leadNarrative,
-        story_body: draft.storyBody,
-        ...(draft.subdomainTableHtml ? { table_html: draft.subdomainTableHtml } : {})
+        labels: subPayload.labels,
+        featured_image: subPayload.featuredImage,
+        lead_narrative: subPayload.leadNarrative,
+        story_body: subPayload.storyBody,
+        ...(subPayload.tableHtml ? { table_html: subPayload.tableHtml } : {})
       };
 
       const filteredSubList = existingSubList.filter((item) => {
@@ -2737,4 +2927,10 @@ if (require.main === module) {
   }
 }
 
-module.exports = { queueScoredBrief, buildSocialExcerpt, resolveScheduleFields, promoteDueScheduledItems };
+module.exports = {
+  queueScoredBrief,
+  buildSocialExcerpt,
+  resolveScheduleFields,
+  promoteDueScheduledItems,
+  buildRegionalMeanSentence
+};
