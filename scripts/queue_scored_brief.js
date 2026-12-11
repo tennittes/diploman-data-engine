@@ -2376,7 +2376,7 @@ function buildPolicingDraft(selection, metrics, dateStr) {
     case "31":
     default: {
       title = `Pre-Monday Benchmark: ${topEntity} (${topScoreFmt} SPS) Sets Threshold Across 37 Commands`;
-      summary = `Pre-Monday benchmark sets ${topEntity} (${topScoreFmt} PSI) and ${thirdPlace.entity} (${thirdPlaceScoreFmt}) ahead of new week data.`;
+      summary = `Pre-Monday benchmark sets ${topEntity} (${topScoreFmt} SPS) and ${thirdPlace.entity} (${thirdPlaceScoreFmt}) ahead of new week data.`;
       leadNarrative = `Setting the benchmark ahead of fresh weekday data from the ${dateStr} baseline, ${topEntity} stands at ${topScoreFmt} SPS ahead of ${runnerUp.entity} (${runnerUpScoreFmt}) and ${thirdPlace.entity} (${thirdPlaceScoreFmt}).`;
       break;
     }
