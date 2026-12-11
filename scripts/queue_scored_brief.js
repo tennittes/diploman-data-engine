@@ -156,23 +156,24 @@ function formatNum(val, decimals = 1) {
 }
 
 function escapeHtml(str) {
+  const amp = String.fromCharCode(38);
   return String(str ?? "")
-    .replace(/&/g, "&")
-    .replace(/</g, "<")
-    .replace(/>/g, ">")
-    .replace(/"/g, """)
-    .replace(/'/g, "'");
+    .replaceAll("&", `${amp}amp;`)
+    .replaceAll("<", `${amp}lt;`)
+    .replaceAll(">", `${amp}gt;`)
+    .replaceAll('"', `${amp}quot;`)
+    .replaceAll("'", `${amp}#39;`);
 }
 
 function escapeXml(str) {
+  const amp = String.fromCharCode(38);
   return String(str ?? "")
-    .replace(/&/g, "&")
-    .replace(/</g, "<")
-    .replace(/>/g, ">")
-    .replace(/"/g, """)
-    .replace(/'/g, "'");
+    .replaceAll("&", `${amp}amp;`)
+    .replaceAll("<", `${amp}lt;`)
+    .replaceAll(">", `${amp}gt;`)
+    .replaceAll('"', `${amp}quot;`)
+    .replaceAll("'", `${amp}apos;`);
 }
-
 function formatList(items, formatter, conjunction = "and") {
   const list = Array.isArray(items) ? items.filter(Boolean) : [];
   if (list.length === 0) return "";
