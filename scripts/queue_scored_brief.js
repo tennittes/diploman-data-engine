@@ -1,13 +1,19 @@
-// scripts/queue_scored_brief.js — Generates Dynamic, Boilerplate-Free Scored Briefs Into news-queue.json
+// scripts/queue_scored_brief.js — Generates Dynamic, Boilerplate-Free Scored Briefs Into news-queue.json & subdomain-queue.json
 const fs = require("fs");
 const path = require("path");
 const zlib = require("zlib");
 
 const DIPLOMAN_TIMES_URL = "https://www.diplomantimes.com";
+const GOVERNANCE_SUBDOMAIN_URL = "https://governancescore.diplomantimes.com";
+const GOVERNANCE_POLICY_TRACKER_URL = "https://governancescore.diplomantimes.com/p/daily-policy-tracker.html";
+const GOVERNANCE_MACRO_TERMINAL_URL = "https://governancescore.diplomantimes.com/p/daily-macro-intelligence-terminal.html";
+const GOVERNANCE_REPO_RAW_BASE = "https://raw.githubusercontent.com/tennittes/diploman-data-engine/main";
+
 const FOOTBALL_REPO_RAW_BASE = "https://raw.githubusercontent.com/tennittes/diploman-football-tally/main";
 const FOOTBALL_FALLBACK_BANNER =
   "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiEjynaVCtt3sYwWSMmZt6p3IJG5W9t1DwrfmFCawdojeihYVuNN75wZymwVLZ_fx6Ampvi6r7j1xQ1IhAkOcdfl4BrGf6Bs6xi_hkvmR6nHQXbr7KQyHbooyUOXqNW_TrZZiAkz5iSFglPx0irzR23AoBeG0Ren9o1ZV9GlRTNSYJqRcvaBHom2hXhvTM/s1080/Diploman%20Football%20Stats%20Logo.png";
-const GOVERNANCE_FALLBACK_BANNER = ""; // Optional: set your Governance Score Blogger banner URL here
+const GOVERNANCE_FALLBACK_BANNER =
+  "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjgzwOe8R8Ri1Ytj0gjjcId86U5mspgOT5Tm0049oXbgXscatcaWmvIMgd0KAk8TiysoiF616VHnrZqr_tJhOTbhjCZLIXZkmOOvUTLXJwTWQuIN8DbK1COLgyQMgIbOhkHgBcXvhlefK_oXen8TEyexTXhig9UDAZ1NZBk8th2KE2emAKl4v4VbZUt7LM/s600-rw/Lagos%20Governor%20Babajide%20Sanwo%20Olu.png";
 
 const CARD_WIDTH = 1200;
 const CARD_HEIGHT = 600;
@@ -37,10 +43,78 @@ const VERTICAL_SCHEDULE_CONFIG = {
   }
 };
 
+// Subdomain dispatch schedules (WAT = UTC+1)
+// footballtally:   09:35 UTC = 10:35 AM WAT
+// policingintel:   14:35 UTC = 03:35 PM WAT
+// governancescore: 18:35 UTC = 07:35 PM WAT
+const SUBDOMAIN_SCHEDULE_CONFIG = {
+  footballtally: {
+    prefix: "sub-ftb",
+    publishAfterTimeUtc: "09:35:00.000Z",
+    windowUtc: "09:35-10:35 UTC",
+    windowWat: "10:35-11:35 WAT",
+    domain: "https://footballtally.diplomantimes.com"
+  },
+  policingintel: {
+    prefix: "sub-pol",
+    publishAfterTimeUtc: "14:35:00.000Z",
+    windowUtc: "14:35-15:35 UTC",
+    windowWat: "15:35-16:35 WAT",
+    domain: "https://policingintel.diplomantimes.com"
+  },
+  governancescore: {
+    prefix: "sub-gov",
+    publishAfterTimeUtc: "18:35:00.000Z",
+    windowUtc: "18:35-19:35 UTC",
+    windowWat: "19:35-20:35 WAT",
+    domain: GOVERNANCE_SUBDOMAIN_URL
+  }
+};
+
 const SOCIAL_EXCERPT_CTA = {
   governancescore: "Read the full 37-jurisdiction brief:",
   policingintel: "Read the full 37-jurisdiction brief:",
   footballtally: "Read the full multi-league telemetry brief:"
+};
+
+const GOVERNORS_FALLBACK_REGISTRY = {
+  "Abia": { executive: "Alex Otti", title: "Governor", src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEijKmaCDTiHHUgCMT4i9UHHLS_lrcUkbAbRB0uQzGKyyLGckoqIyLjnkxVFhbvSxmLehFVcb_Cy5Nnt1VElwogmCrY72F09D5vqbgM0Whps4Pu9cs7_9u2utpL0g4BmTFRKh3XmTZs9bxEsxLXgfwq6gqLDyD9yaHit2AyUcYey1k-ap-cHDcoPXwUaeYU/s720-rw/Abia%20Governor%20Alex%20Otti.png", alt: "Abia State Governor Alex Otti", aria_label: "Abia State Governor Alex Otti Governance Policy Intelligence" },
+  "Adamawa": { executive: "Ahmadu Fintiri", title: "Governor", src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhOKjXmvms33bDc8uGMWrU7M3PEPx2Ycwu0pUBTFji6lNMB7jA3YA_-8l4JElP5uB-HXQaaUH0Vcrtzvym0eqodwW8Mz6nAT2BlrKWj90LWsRw4hRhLN-cBBjapKfcwOu1RKijFZ2JP3vFnWXIBVdk5Vpk9keirDLgy23bAAa9ZfEBtUsc-rM-SZWIR8XA/s720-rw/Adamawa%20State%20Governor%20Ahmadu%20Fintiri.png", alt: "Adamawa State Governor Ahmadu Fintiri", aria_label: "Adamawa State Governor Ahmadu Fintiri Governance Policy Intelligence" },
+  "Akwa Ibom": { executive: "Umo Eno", title: "Governor", src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgl_-Yt0uNjH04EWAb2Sz8XBRMTpYCH7AKlcsJ1HT1oW-YNDJOqoy192NoIjclMIXO0d5dg4Lmj4dxsNBQpCI0_HlpG6xb9yHdEPuxvivMTmZiFnd7wE3n8bxmIkQfGsF20c_b7koMzJdaOduuKWfVY3awZmQ4qIF1EO-ZIJtPMyrh38ZI2tBoy9X9s2Gg/s720-rw/Akwa%20Ibom%20State%20Governor%20Umo%20Eno.png", alt: "Akwa Ibom State Governor Umo Eno", aria_label: "Akwa Ibom State Governor Umo Eno Governance Policy Intelligence" },
+  "Anambra": { executive: "Charles Soludo", title: "Governor", src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhklrOSARaF_A4Y9DUq7G68CdL6qSber8WcmuueulT2Ot6ndWTxeFTQjnuWkb30lMeriSlUaQDSzjmTzyrxpWJv-YZDyUoV-QTmTjacXndg5p9C-rNZ1D2O1JTL_wvv8B6bwU5DeCHDln0JmyhYLOnDTBetYhZ0bcwN1t5hPbJLKj4EVK1TOAnuD9a9k-k/s720-rw/Anambra%20Governor%20Charles%20Soludo.png", alt: "Anambra State Governor Charles Soludo", aria_label: "Anambra State Governor Charles Soludo Governance Policy Intelligence" },
+  "Bauchi": { executive: "Bala Mohammed", title: "Governor", src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEicYq33qWi8NQ8pa6ARwad1-oY5-kOTAUrSXNHr-5hz4_WF9afYEs-gxX-a1fTSXZBoXxO7vA7m2lSkAqvxtcRFByxFexEblb2bqrpliI97zLgbHWQ1aP_DMle0ciLUOijT2Ht8cdZ-NuCbaaNJNu9qABe6PlWfiRp4eo0Gnc3iyJ884tBGIoh5vV6WtEM/s720-rw/Bauchi%20State%20Governor%20Bala%20Mohammed.png", alt: "Bauchi State Governor Bala Mohammed", aria_label: "Bauchi State Governor Bala Mohammed Governance Policy Intelligence" },
+  "Bayelsa": { executive: "Douye Diri", title: "Governor", src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhCnivVWYU9mzgfbcLJutIDGds9YNwICuqMgbEUbxTm-WyblBrS-TmnY9DjRm3DHOv8QF2lIvAarHGNf4YDFSrM9uoQwagE-_s2H4wMfP8kSC4Nk29QyjMLmSkzFmUKOaEdAGrvtb7udUR3K_4-5emFT6oiBRYXADBinTqwxFvKuX0_YQFZtdgXhrNxBEU/s720-rw/Bayelsa%20Governor%20Douye%20Diri.png", alt: "Bayelsa State Governor Douye Diri", aria_label: "Bayelsa State Governor Douye Diri Governance Policy Intelligence" },
+  "Benue": { executive: "Hyacinth Alia", title: "Governor", src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiSNiZA5MQbYNGJ_PhFDkW6W4IWibRRngkeWe_IhE_idObXcQyHLqMju4tBpwmFueC0_sBOfvJqRInndyiv30t9-fGXyhwB-y68BRZ1EgT_F7Uo2WF1QouZy3UZIHqy1a_HTDsdImnRac9SeYhKryFdcVilClksdyLj7KOtJodlYlQ-L3ER0da0zSdtCkw/s720-rw/Benue%20Governor%20Hyacinth%20Alia.png", alt: "Benue State Governor Hyacinth Alia", aria_label: "Benue State Governor Hyacinth Alia Governance Policy Intelligence" },
+  "Borno": { executive: "Baba Gana Zulum", title: "Governor", src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEieD6TWewOrrYUvQgFe2hdjPQR6Z90v-eTIXZkDJQX1IXMWhRIIn7MGhSnExaEOD8B90vnvvD6rUpLXh5KUl4bTWnINoIitd2KaEOZNbuRLQm4iWKCSrluwAjBaXfPPdWy-c_uqSmtVZDccf5C7et_JsCsP9yqbyG943hdTIX2Ah8ZCFSATk-DAsYhqedg/s720-rw/Borno%20State%20Governor%20Baba%20Gana%20Zulum.png", alt: "Borno State Governor Baba Gana Zulum", aria_label: "Borno State Governor Baba Gana Zulum Governance Policy Intelligence" },
+  "Cross River": { executive: "Bassey Otu", title: "Governor", src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEir7FLPcG_9wgXy8L16EBeqefYFZfRHVwtGcZ2GXflPLHrxd7rPk0ZzRjjhR_lhUknzjHLwFgwd8WCfcEGQr_tnwlAZDUaGzp2Vbea1xllCw0O9RI-ojlqFTNZg5gvlIWiCVR419wwsivUXHNq-tC7dclpappSKo2sPPz0CKBuLPVoDon-hDZIkFDOd9-E/s720-rw/Cross%20River%20Governor%20Bassey%20Otu.png", alt: "Cross River State Governor Bassey Otu", aria_label: "Cross River State Governor Bassey Otu Governance Policy Intelligence" },
+  "Delta": { executive: "Sheriff Oborevwori", title: "Governor", src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhw4j3y3DLHRCc0HH6u72Qt4muWoo3n1aAgPCs-0Ci-PbKQPpwCseTT4unxZRm8pDqZtsS1j98vNj5Fp75Z8kedCJNudqKUf6GCzAj7DhmqFOiWNz_oIg8zPNoj_rkB2m9HR3jzxfAIpW-kw5K8cmm12iZlulaPN2laBaMQrMPZ4ZPaVZkBb63FiacK7Wo/s720-rw/Delta%20Governor%20Sherrif%20Oborevwori.png", alt: "Delta State Governor Sheriff Oborevwori", aria_label: "Delta State Governor Sheriff Oborevwori Governance Policy Intelligence" },
+  "Ebonyi": { executive: "Francis Nwifuru", title: "Governor", src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjjWrP13HY8FiOYgs6C5ktYxw_XXLoCyoPy-39eYFSxOwlN4O1uJMSp5y3QrAd1FqNn287YtAJKQaGnzg7vIo8LTCQMdJKhbGxiGvI0-XQ0Xt1mQPa4FsUJbG19egl5t12WqkF709-JVdszgX5QvwzUx9U_-ZvTEzPPh_UtBIMcCu8KjSmMG4jMPRm_5OY/s720-rw/Ebonyi%20Governor%20Francis%20Nwifuru.png", alt: "Ebonyi State Governor Francis Nwifuru", aria_label: "Ebonyi State Governor Francis Nwifuru Governance Policy Intelligence" },
+  "Edo": { executive: "Monday Okpebholo", title: "Governor", src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiMsrlznhhYXvck8rLEAURZpDORLZnV-q_zcMm0FzkS2LdN8IZs-kn9rNrMgkzcMPT9ndZWM9VQZY80Wi2zlkmkgrHWYHwkJs26k93uV3o8WxOEqe4NUfMRCQMSiEVyHXvTUHiNFxJ56cC5ealP4QwMJ3GuZ96I1vQIcSoUH62stZzB92lrBqHta74vCeE/s720-rw/Edo%20Governor%20Monday%20Okpebholo.png", alt: "Edo State Governor Monday Okpebholo", aria_label: "Edo State Governor Monday Okpebholo Governance Policy Intelligence" },
+  "Ekiti": { executive: "Abiodun Oyebanji", title: "Governor", src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiPO14yrwsZesldpjP__gZNhedpZKTtukuQgGr3jj1X3et_u1Tn3qDTyQk9s59b0N4d8qStFW8JjoI6agzqmG0mXHdDbimnZmyiexr34idp4-spzppVzM0BK6AAJIGSanRHaeHU_D0Lc0zkJZji1ahhyFBknvzvvuv7dTvD3Zg50MW4EnjbI9B2Nz9zDHo/s720-rw/Ekiti%20State%20Governor%20Biodun%20Abayomi%20Oyebanji.png", alt: "Ekiti State Governor Biodun Abayomi Oyebanji", aria_label: "Ekiti State Governor Biodun Abayomi Oyebanji Governance Policy Intelligence" },
+  "Enugu": { executive: "Peter Mbah", title: "Governor", src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhwLUbuBD3-hkJCn6_INmwCMTvxfw_zDtqGD2TgLP68m6-diDFGUjliNe8S-xhVzs9laD6u6MEsjTpNM7YxjVUIoUYWoze8LIOD4GFD6VyJorokq8puxyP-ujGsIFlB17kH6qWRlB130nCoZyYMboCe42mvDRY3dw6qyP-PkGc7pi7W0Z22uh9jRmN7bD0/s720-rw/Enugu%20Governor%20Peter%20Mbah.png", alt: "Enugu State Governor Peter Mbah", aria_label: "Enugu State Governor Peter Mbah Governance Policy Intelligence" },
+  "FCT Abuja": { executive: "Nyesom Wike", title: "Minister", src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhzKLg29dOThchGH17ZyPHNeF80jUvHP_uILXBstkHaCuy1huw0i_1mDUU-mXNzk9gjRppE9oV85aGSqm2JBWO8O1JV-EknAQfx4YL7ToDJ2iwV0v-AZlA2w6PpoutHgnsnBOBSGjBgityBkg-L7rDrredNba2APoMc7bQrqCcb9LhQm-MOfe76bVQ7V2I/s720-rw/FCT%20Abuja%20Minister%20Nyesom%20Wike.png", alt: "FCT Abuja Minister Nyesom Wike", aria_label: "FCT Abuja Minister Nyesom Wike Governance Policy Intelligence" },
+  "Gombe": { executive: "Inuwa Yahaya", title: "Governor", src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhtwz54Ar4KrGnWUEVih1PInEJ7J9bhfHNuPO-xEqWeNXMs6sElZkcYmzMuC7USlx4JaYqe68lVyk5yLaM0J8fGu_YOlrUdoy6tRor6X5-3Pj9txu4kP4UYd32TJdFv4cC7DUBlU7IprDzZFCSFmXXtU0_BCs5XdQuGe4svuiGRvC2Zg7wQO1ypbwKGTPM/s720-rw/Gombe%20Governor%20Inuwa%20Yahaya.png", alt: "Gombe State Governor Muhammad Inuwa Yahaya", aria_label: "Gombe State Governor Muhammad Inuwa Yahaya Governance Policy Intelligence" },
+  "Imo": { executive: "Hope Uzodinma", title: "Governor", src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhHDpFsD7IlkKTJZENx1UvKt8ePmzns0Rvbwv7pc70Gv82lib_C5JK8C6eDs1UznG02TWUJdU64IW1wOfBVLKpu4Xqf44YW3Dcyj1oeYSdxfmhJLXC5rsJBe7Uyc9uN_MfUQ9L_mGN4OCUXcaWm5HuWsqkg7H3E0TrbiRosCVZaj33D8N5f0R2P8kHqw0c/s720-rw/Imo%20Governor%20Hope%20Uzodinma.png", alt: "Imo State Governor Hope Uzodinma", aria_label: "Imo State Governor Hope Uzodinma Governance Policy Intelligence" },
+  "Jigawa": { executive: "Umar Namadi", title: "Governor", src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhi4vyH_pjdRYzsTbZgLwz93SPvmhy-ErQDLrEbWzS0FiTK_7f1axS-tc4-bsF6VXIeeRctKEqRnU-queC2CO__5TldGKKPkUNIFbRuW1lMKmxP1cr9X8mNivTsUIyTUvx7fm3nk8V04_uklwN2gqNv_QDRMIRmz9QoiSdwNKxr50y82oIosd5hXxZ_MDY/s720-rw/Jigawa%20Umar%20Namadi.png", alt: "Jigawa State Governor Umar Namadi", aria_label: "Jigawa State Governor Umar Namadi Governance Policy Intelligence" },
+  "Kaduna": { executive: "Uba Sani", title: "Governor", src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgJN5KUFBjpRZbYP4hdIdD7ZAui1Roi-hELC_xBitASusSsFaP1_e1C1DQ_i5n6S2HAkdRRcg0sHNXUxf6Cwr9G-vDk_WEti3Qf8lD5DvdncV2P0RYg5t3IRTZTH-I-PSR17twsGnRy7ycpmBtSkbg4vZqk2YcK66KNgMuuoUkGFzY8paz_fMIPXi6ppYY/s720-rw/Kaduna%20Governor%20Uba%20Sani.png", alt: "Kaduna State Governor Uba Sani", aria_label: "Kaduna State Governor Uba Sani Governance Policy Intelligence" },
+  "Kano": { executive: "Abba Yusuf", title: "Governor", src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh1iNxaqXx532aosxAIZ5LSGsFXW2MRe4T7DAWolfMZIW5OOxvHN-cm7Q6tNxJjKaNndXKkZgeFLEi3uLdsffHkOolgSUOqewqyhJg2C61BSXGIxThmmmreCdsn9f8_6Xf_jq6LkcA1n8-VE4Xy138S2mJ_4D9OWfLtsgl1WNzRBU9cp1pBEmvhFm5ixDE/s720-rw/Kano%20State%20Governor%20Abba%20Kabir%20Yusuf.png", alt: "Kano State Governor Abba Kabir Yusuf", aria_label: "Kano State Governor Abba Kabir Yusuf Governance Policy Intelligence" },
+  "Katsina": { executive: "Dikko Radda", title: "Governor", src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjefCGdm-9Tnb3pMytIBJKXfF6P8o7Euq91ArKSA9JWrU7AL-PpXr6aPpao7gaRyLO8_zpNxcT9IfBzYuLeb9pVJvI3gKxvoyrSkbkLcdY4gnKyo5Hovd1cMCxJ9l90Cfc-8kcwn4isgZICSl0I4YzFGdXzcPjNheZvYbJSChJItWvNwfGM_QkHJLTPp-I/s720-rw/Katsina%20Governor%20Dikko%20Radda.png", alt: "Katsina State Governor Dikko Radda", aria_label: "Katsina State Governor Dikko Radda Governance Policy Intelligence" },
+  "Kebbi": { executive: "Nasir Idris", title: "Governor", src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhFFc53wj-ON1Q6z7z0zwxYTC7B68aUDRxyrpbcumDWxbyblAjEXDMOLF8aVjdbkYc43_44hOfydC2TwZVwTTCwIutnXI3nlI6Epm8dOMmdKXWTHZOvKlbaeg4kqTw-aC0_bytjtiHUrKV-3V1aj1Uew3l85nY6UJPlyCHQnTgsvmjWh9m4tdPDUHgw1nw/s720-rw/Kebbi%20Governor%20Nasir%20Idris.png", alt: "Kebbi State Governor Nasir Idris", aria_label: "Kebbi State Governor Nasir Idris Governance Policy Intelligence" },
+  "Kogi": { executive: "Usman Ododo", title: "Governor", src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgO6r_42ejZEvO8WnOxlLE4JVc-i1fa0jmlYtPPl8q8xx5HPHWwJWXEma7czr6RXEN8Hng_tJnqdkCUF_N4R02IQqVLH2k_X_QKUvLAgT0KJsHwgfy9YKhrHigPW_7T275TwPIg5FiRX71d9cZ6K3c-IZ69zC6emhG7O24ggUkKE_OBUks_uAjowvY6pbU/s720-rw/Kogi%20Governor%20Usman%20Ododo.png", alt: "Kogi State Governor Usman Ododo", aria_label: "Kogi State Governor Usman Ododo Governance Policy Intelligence" },
+  "Kwara": { executive: "Abdulrahman Abdulrazaq", title: "Governor", src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjRxT5jgdkD7MwSl8fuDPu17-zixqirr3ezHBSynXrCzggAxDhIcCLAwRlc1Byq8T1lB3Vxn-k6Pzyy0vuZYW36ELq5Lv5maQKckydOtgHzd2hQUs6Zvkd68hLEeGUsvK_u-StWY8z0pEV6i3OVDnyyXC1pN9GT-7uccYnenQAGtsJFG9wiKFMub2c-gdE/s720-rw/Kwara%20Governor%20Abdulrahman%20Abdulrazaq.png", alt: "Kwara State Governor Abdulrahman Abdulrazaq", aria_label: "Kwara State Governor Abdulrahman Abdulrazaq Governance Policy Intelligence" },
+  "Lagos": { executive: "Babajide Sanwo Olu", title: "Governor", src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjgzwOe8R8Ri1Ytj0gjjcId86U5mspgOT5Tm0049oXbgXscatcaWmvIMgd0KAk8TiysoiF616VHnrZqr_tJhOTbhjCZLIXZkmOOvUTLXJwTWQuIN8DbK1COLgyQMgIbOhkHgBcXvhlefK_oXen8TEyexTXhig9UDAZ1NZBk8th2KE2emAKl4v4VbZUt7LM/s600-rw/Lagos%20Governor%20Babajide%20Sanwo%20Olu.png", alt: "Lagos State Governor Babajide Sanwo Olu", aria_label: "Lagos State Governor Babajide Sanwo Olu Governance Policy Intelligence" },
+  "Nasarawa": { executive: "Abdullahi Sule", title: "Governor", src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj31KLPyPzh_lBAsZyUpevZrEGQjlXwKpiHb44w1f0-_X4j_vNMNK6yNbFlATNs7BP34WR7khCrwkoh2UZqe76s3FyTkRp4LErs8G-VJcT5JSXIYtz1sjhsy0OgvWyiHr8XKfNfuFD6IOvXo-KPTN96b_qYGdTExJnqGNLYkmjkpxUSVB7j7Bd16P-tH6g/s720-rw/Nasarawa%20State%20Governor%20Abdulahi%20Sule.png", alt: "Nasarawa State Governor Abdullahi Sule", aria_label: "Nasarawa State Governor Abdullahi Sule Governance Policy Intelligence" },
+  "Niger": { executive: "Muhammed Bago", title: "Governor", src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj0LjubwLZRRT_p-4ysuyMU97oBaWoquZpM8blrHrC1lJzmRl_bbukOnO96OhVcUyS0Ng-KVL2InkdgpbnZ02_BDdSal_jLhyphenhyphenuwwRYyeZGiZkV1o6T1eQAXFWLP2bBQ94aestWo5mCDBLRMJCNZGz_qGEsjUkAOFGQhjRPF2-bB_0LRDASCRgUzvwdXtw0/s720-rw/Niger%20Governor%20Muhammed%20Bago.png", alt: "Niger State Governor Muhammed Bago", aria_label: "Niger State Governor Muhammed Bago Governance Policy Intelligence" },
+  "Ogun": { executive: "Dapo Abiodun", title: "Governor", src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj_VK3P3e9LBFj37Bj7hQtDYDDvyxhwSx6qBoV3_33Qh5npkQD8Jn5vMbbByot7yyy3Qfwn1c7X9aAS0hpcYuDTsp8DwYAlDbOEZ0R0VTGb056An9P1nbOn29O5-b8mhmJD9NvwvDGi33EEVH_uKANbXxEGRtWrq9vF6mdHLMt_ojIpIPP-WgKO0IjpYhQ/s720-rw/Ogun%20Governor%20Dapo%20Abiodun.png", alt: "Ogun State Governor Dapo Abiodun", aria_label: "Ogun State Governor Dapo Abiodun Governance Policy Intelligence" },
+  "Ondo": { executive: "Lucky Aiyedatiwa", title: "Governor", src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiX_b9fvfq3GLJtq0IbCfR3k2fMmF7w-jpNN9zWWuaD4AR_ie_ItyvNxtUw3_n_RgaMPnTH0f5EFpIGWRHr7DjNFtEafS54rxkRa3ePkr8CW4UmHb-9ee-6zZ4lcxJD0b_0UImEbdO3KeZp2WBjFQFbWdnaKUxWS1YKyyZhyYm6JCcWHZNCeFQpK9LYWPs/s720-rw/Ondo%20Governor%20Lucky%20Aiyedatiwa.png", alt: "Ondo State Governor Lucky Aiyedatiwa", aria_label: "Ondo State Governor Lucky Aiyedatiwa Governance Policy Intelligence" },
+  "Osun": { executive: "Ademola Adeleke", title: "Governor", src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh_QmCyQnk678reIZwUZ6PQ3tfbtPfBwm00BoSrh3Z21Sy-EmeTj6_2EyhUkH8lsAaB8yS5902ljRiMW0kW44eiAtVgh-VsyWvnVTduWcH3e1tm62Fp6HQSZ44Mw1NS925VhOLH2jcEpccch9xk_6pPNW0zht-u1fyCUEbxNOsqVJjd5frfGQHIi3OM2tw/s720-rw/Osun%20Governor%20Ademola%20Adeleke.png", alt: "Osun State Governor Ademola Adeleke", aria_label: "Osun State Governor Ademola Adeleke Governance Policy Intelligence" },
+  "Oyo": { executive: "Seyi Makinde", title: "Governor", src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj4pXNl86ijCpDqAzpu0itggG5S9Sou3C8HXi9ByUnC1TIfKbT1h5up6RBWI-eZ_4qLJR_LMguEfWmVYmA9j9XCfvSgB7Uls9nTSAXzOkhAxMRQhFB7AxI4xY7gThBYKTQnxogW5R1toWQn-vptPFQVcl_0R1skFq73iaHXjYsmnuiKQ4-CAaKjXHUjLhs/s720-rw/Oyo%20Governor%20Seyi%20Makinde.png", alt: "Oyo State Governor Seyi Makinde", aria_label: "Oyo State Governor Seyi Makinde Governance Policy Intelligence" },
+  "Plateau": { executive: "Caleb Mutfwang", title: "Governor", src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgwV5ZIAkctqWcd7_WB2I9PXQMjgS5g-ZGRSN8YqA5jrEfc3fyTNrGr4zvuKL1fcHYW7Xo3IFzn_56K46KUKwBqgIRt7IACESbvtO3j7QQMeGIcyHO6-rkpt8djS0AfBLg81oQwqRwFYThhCBIarOae7nPgkmi1QMRLUbU3VGvWlwk-8ImHOUmTxxmymb8/s720-rw/Plateau%20Governor%20Caleb%20Muftwang.png", alt: "Plateau State Governor Caleb Mutfwang", aria_label: "Plateau State Governor Caleb Mutfwang Governance Policy Intelligence" },
+  "Rivers": { executive: "Siminalayi Fubara", title: "Governor", src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhozVMX5MzpbTU68M3moWVd13xaKRozEEn5QWpYvEtyNsQb5Hmp-BwzGA71cqfiomac22zHgVxL8GdcaWFOi_MoyxSNvcPG4jYdQc6H3LDxm5cFhIKNgQOXngbPlMvUsgL2cHqMGgKOUbxgbBlsgmLflXysKJh8aZV8hzaO2kUcWCXV1pDKyfbUA0xqK8Y/s720-rw/Rivers%20Governor%20Sim%20Fubara.png", alt: "Rivers State Governor Siminalayi Fubara", aria_label: "Rivers State Governor Siminalayi Fubara Governance Policy Intelligence" },
+  "Sokoto": { executive: "Ahmad Aliyu", title: "Governor", src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh2ZlIhljTRYxq5dJ0RFTixyWxs0g0D9G5iAX3e-_lqwUVTB4HPZaJWB4k7Aq-jW8bBe8pYtvnKfsTKYS7Xc19ndaHJBe2b61TCnPoxFu4DObd5yZKnoPINQ6PRXV01hRkteXrpUZl8jbDRQGrbftrCedx2M3nfJs3W2-1H6rEp-9jASqziJmuBDLRdVyw/s720-rw/Sokoto%20State%20Governor%20Ahmad%20Aliyu%20Sokoto.png", alt: "Sokoto State Governor Ahmad Aliyu Sokoto", aria_label: "Sokoto State Governor Ahmad Aliyu Sokoto Governance Policy Intelligence" },
+  "Taraba": { executive: "Agbu Kefas", title: "Governor", src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiq1y-GRqgK5mklIjamSVZhyyt6xrRJc0ipXEYz4NVIpA8s-zzSB2MTJRAUZ_szdTqkaHHfSPeKpBB9raeQSriWjdg51iI8wKWH1JQx7pV9ax0gcS4jx_8f6Q3GY59tu005OzkoKJeIIcUOYb53QfNJvQf4TB222x_org1QUusxJ2PmJPZwKybLbKPxh2Y/s720-rw/Taraba%20Governor%20Agbu%20Kefas.png", alt: "Taraba State Governor Agbu Kefas", aria_label: "Taraba State Governor Agbu Kefas Governance Policy Intelligence" },
+  "Yobe": { executive: "Mai Mala Buni", title: "Governor", src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjH-lX5m52DZ911ry3KoLhOv5K5pfdrbXB7maVBnBIv9FGhzuyGTLxzTzdZwgE0o6dimxLJn7eIpwIx6bJ3uv0G7C-I2nfQnN4SjWfa14NCofXctUuuqRrkndrgyBuC02tTBVe-vtNanp3orYwXsf9toLO0ybPdhYRA8ww04UR98y6O6mNQ6brvvnTkG5o/s720-rw/Yobe%20Governor%20Mai%20Mala%20Buni.png", alt: "Yobe State Governor Mai Mala Buni", aria_label: "Yobe State Governor Mai Mala Buni Governance Policy Intelligence" },
+  "Zamfara": { executive: "Dauda Lawal", title: "Governor", src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgtqegNXldJWs-J_jK5bvGRCYTWEbAsHXHJJ3TMuJvHB_MjY8Je-LWpCzY_gG_Q7rqxyMva1D7BoQhu_6aWP1kfDLz5QW3ylD5XBVmqxK-6yQJbNBpLmH6BbpfeoT80UP1_XOXC3ZkPS3IO4ao6sPb6qZhacAtz0095isv-YvxdBMeBbDSwa82sum0Aot0/s720-rw/Zamfara%20State%20Governor%20Dauda%20Lawal.png", alt: "Zamfara State Governor Dauda Lawal", aria_label: "Zamfara State Governor Dauda Lawal Governance Policy Intelligence" }
 };
 
 function buildSocialExcerpt({ vertical, title, summary, url }) {
@@ -79,6 +153,24 @@ function formatNum(val, decimals = 1) {
   const n = Number(val ?? 0);
   if (!Number.isFinite(n)) return (0).toFixed(decimals);
   return n.toFixed(decimals);
+}
+
+function escapeHtml(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&")
+    .replace(/</g, "<")
+    .replace(/>/g, ">")
+    .replace(/"/g, """)
+    .replace(/'/g, "'");
+}
+
+function escapeXml(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&")
+    .replace(/</g, "<")
+    .replace(/>/g, ">")
+    .replace(/"/g, """)
+    .replace(/'/g, "'");
 }
 
 function formatList(items, formatter, conjunction = "and") {
@@ -134,29 +226,246 @@ function resolveScheduleFields(runDateUtc, vertical, nowIso = new Date().toISOSt
   };
 }
 
-function promoteDueScheduledItems(items, nowIso = new Date().toISOString()) {
+function resolveSubdomainScheduleFields(runDateUtc, vertical, nowIso = new Date().toISOString()) {
+  const todayUtc = nowIso.slice(0, 10);
+  const targetDate = normalizeUtcDate(runDateUtc, todayUtc);
+  const isDue = targetDate <= todayUtc;
+  const key = String(vertical || "").toLowerCase();
+  const sched =
+    SUBDOMAIN_SCHEDULE_CONFIG[key] || {
+      prefix: `sub-${key || "item"}`,
+      publishAfterTimeUtc: "09:35:00.000Z",
+      windowUtc: "09:35-10:35 UTC",
+      windowWat: "10:35-11:35 WAT",
+      domain: DIPLOMAN_TIMES_URL
+    };
+
+  return {
+    prefix: sched.prefix,
+    domain: sched.domain,
+    run_date_utc: targetDate,
+    status: isDue ? "queued" : "scheduled_future",
+    queued_at_utc: isDue ? nowIso : null,
+    publish_after_utc: `${targetDate}T${sched.publishAfterTimeUtc}`,
+    publish_window_utc: sched.windowUtc,
+    publish_window_wat: sched.windowWat,
+    prepared_at_utc: nowIso
+  };
+}
+
+function promoteDueScheduledItems(items, nowIso = new Date().toISOString(), isSubdomain = false) {
   const todayUtc = nowIso.slice(0, 10);
   return items.map((item) => {
     if (!item || item.published === true) return item;
     const itemRunDate = normalizeUtcDate(item.run_date_utc, todayUtc);
     const isDue = itemRunDate <= todayUtc;
-    const sched = getVerticalSchedule(item.vertical);
+    const sched = isSubdomain
+      ? resolveSubdomainScheduleFields(itemRunDate, item.vertical, nowIso)
+      : getVerticalSchedule(item.vertical);
     if (isDue && (item.status === "scheduled_future" || !item.queued_at_utc)) {
       return {
         ...item,
         status: "queued",
         queued_at_utc: nowIso,
-        publish_after_utc: item.publish_after_utc || `${itemRunDate}T${sched.publishAfterTimeUtc}`,
-        publish_window_utc: item.publish_window_utc || sched.windowUtc,
-        publish_window_wat: item.publish_window_wat || sched.windowWat
+        publish_after_utc:
+          item.publish_after_utc ||
+          (isSubdomain ? sched.publish_after_utc : `${itemRunDate}T${sched.publishAfterTimeUtc}`),
+        publish_window_utc: item.publish_window_utc || (isSubdomain ? sched.publish_window_utc : sched.windowUtc),
+        publish_window_wat: item.publish_window_wat || (isSubdomain ? sched.publish_window_wat : sched.windowWat)
       };
     }
     return item;
   });
 }
 
+function loadGovernorsRegistry(repoRoot) {
+  const candidates = [
+    path.join(repoRoot || ".", "governors-registry.json"),
+    path.resolve("governors-registry.json"),
+    path.join(__dirname, "..", "governors-registry.json")
+  ];
+  for (const p of candidates) {
+    if (fs.existsSync(p)) {
+      try {
+        const parsed = JSON.parse(fs.readFileSync(p, "utf8"));
+        if (parsed && typeof parsed === "object" && Object.keys(parsed).length > 0) {
+          return parsed;
+        }
+      } catch (err) {
+        console.warn(`Warning: Failed to parse ${p}: ${err.message}`);
+      }
+    }
+  }
+  return GOVERNORS_FALLBACK_REGISTRY;
+}
+
+function lookupGovernor(registry, jurisdictionName) {
+  const raw = String(jurisdictionName || "").trim();
+  if (!raw) return null;
+  if (registry[raw]) return registry[raw];
+  const lower = raw.toLowerCase();
+  if (lower === "abuja" || lower === "fct" || lower === "fct abuja" || lower === "federal capital territory") {
+    return registry["FCT Abuja"] || null;
+  }
+  const matchedKey = Object.keys(registry).find((k) => k.toLowerCase() === lower);
+  return matchedKey ? registry[matchedKey] : null;
+}
+
 /* ===========================
-   PURE NODE.JS 1200x600 PNG RENDERER (ZERO EXTERNAL DEPENDENCIES)
+   GOVERNANCE SUBDOMAIN PNG CHART (RESVG-JS) + MOBILE-FRIENDLY 37-JURISDICTION LEDGER
+   =========================== */
+function renderGovernanceTelemetryChartPng({ dateStr, angleId, topEntity, topScoreFmt, jurisdictions }) {
+  let Resvg;
+  try {
+    ({ Resvg } = require("@resvg/resvg-js"));
+  } catch (err) {
+    console.warn(`Warning: @resvg/resvg-js unavailable for Governance chart (${err.message})`);
+    return null;
+  }
+
+  const top8 = (Array.isArray(jurisdictions) ? jurisdictions : [])
+    .slice()
+    .sort((a, b) => Number(b.PSI ?? 0) - Number(a.PSI ?? 0))
+    .slice(0, 8);
+
+  if (top8.length === 0) return null;
+
+  const rowHeight = 46;
+  const barMaxW = 540;
+  const rowsSvg = top8
+    .map((r, i) => {
+      const y = 168 + i * rowHeight;
+      const psi = Math.max(0, Math.min(10, Number(r.PSI ?? 0)));
+      const sis = Math.max(0, Math.min(10, Number(r.SIS ?? 0)));
+      const psiW = Math.max(10, Math.round((psi / 10) * barMaxW));
+      const sisW = Math.max(10, Math.round((sis / 10) * barMaxW));
+      const psiDelta = formatDelta(r.PSI_delta);
+      const sisDelta = formatDelta(r.SIS_delta);
+      const rankLabel = String(i + 1).padStart(2, "0");
+
+      return `
+        <rect x="52" y="${y}" width="1096" height="38" rx="6" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+        <text x="68" y="${y + 24}" fill="#38BDF8" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700">${rankLabel}</text>
+        <text x="102" y="${y + 24}" fill="#F8FAFC" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700">${escapeXml(r.entity)} (${escapeXml(r.zone || "NC")})</text>
+        <rect x="330" y="${y + 7}" width="${psiW}" height="10" rx="3" fill="#0EA5E9"/>
+        <text x="${338 + psiW}" y="${y + 16}" fill="#7DD3FC" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="700">${psi.toFixed(1)} PSI (${psiDelta})</text>
+        <rect x="330" y="${y + 21}" width="${sisW}" height="10" rx="3" fill="#F59E0B"/>
+        <text x="${338 + sisW}" y="${y + 30}" fill="#FCD34D" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="700">${sis.toFixed(1)} SIS (${sisDelta})</text>
+      `;
+    })
+    .join("\n");
+
+  const svg = `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="${CARD_WIDTH}" height="${CARD_HEIGHT}" viewBox="0 0 ${CARD_WIDTH} ${CARD_HEIGHT}">
+  <defs>
+    <linearGradient id="bgGov" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+  </defs>
+  <rect width="${CARD_WIDTH}" height="${CARD_HEIGHT}" fill="url(#bgGov)"/>
+  <rect width="${CARD_WIDTH}" height="6" fill="#0EA5E9"/>
+
+  <rect x="52" y="24" width="278" height="28" rx="4" fill="#0284C7"/>
+  <text x="191" y="43" text-anchor="middle" fill="#FFFFFF" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1">DIPLOMAN GOVERNANCE SCORE</text>
+
+  <rect x="344" y="24" width="250" height="28" rx="4" fill="#1E293B" stroke="#38BDF8" stroke-width="1"/>
+  <text x="469" y="43" text-anchor="middle" fill="#BAE6FD" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700">37 JURISDICTIONS  |  ANGLE ${escapeXml(angleId)}</text>
+
+  <text x="1148" y="43" text-anchor="end" fill="#94A3B8" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="600">${escapeXml(dateStr)} UTC</text>
+
+  <text x="52" y="86" fill="#FFFFFF" font-family="DejaVu Sans, Arial, sans-serif" font-size="25" font-weight="700">Subnational PSI vs. SIS Telemetry: ${escapeXml(topEntity)} (${escapeXml(topScoreFmt)} PSI)</text>
+  <text x="52" y="112" fill="#94A3B8" font-family="DejaVu Sans, Arial, sans-serif" font-size="14">Top 8 Jurisdictions by Policy Signal Index (PSI) Alongside State Instability Score (SIS) on 0.0-10.0 Scale</text>
+
+  <rect x="52" y="132" width="14" height="14" rx="2" fill="#0EA5E9"/>
+  <text x="74" y="144" fill="#E2E8F0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="600">PSI (Policy Signal Index)</text>
+
+  <rect x="270" y="132" width="14" height="14" rx="2" fill="#F59E0B"/>
+  <text x="292" y="144" fill="#E2E8F0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="600">SIS (State Instability Score)</text>
+
+  ${rowsSvg}
+
+  <line x1="52" y1="552" x2="1148" y2="552" stroke="#334155" stroke-width="1.5"/>
+  <text x="52" y="576" fill="#64748B" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="600">GOVERNANCESCORE.DIPLOMANTIMES.COM  |  SUBNATIONAL POLICY & STABILITY TELEMETRY</text>
+</svg>`;
+
+  try {
+    const resvg = new Resvg(svg, {
+      fitTo: { mode: "width", value: CARD_WIDTH }
+    });
+    return resvg.render().asPng();
+  } catch (err) {
+    console.warn(`Warning: Failed rendering Governance PNG chart: ${err.message}`);
+    return null;
+  }
+}
+
+function buildGovernanceSubdomainTableHtml({ dateStr, jurisdictions, registry, chartUrl, chartAlt }) {
+  const sorted = (Array.isArray(jurisdictions) ? jurisdictions : [])
+    .slice()
+    .sort((a, b) => Number(b.PSI ?? 0) - Number(a.PSI ?? 0));
+
+  const chartFigureHtml = chartUrl
+    ? `<figure style="margin: 22px 0; background: #0f172a; border: 1px solid #334155; border-radius: 8px; overflow: hidden;">
+        <img src="${escapeHtml(chartUrl)}" alt="${escapeHtml(chartAlt)}" style="width: 100%; height: auto; display: block;" loading="lazy" />
+        <figcaption style="padding: 10px 14px; font-size: 13px; color: #cbd5e1; background: #0f172a; border-top: 1px solid #1e293b;">
+          <strong>Subnational Governance Telemetry (${escapeHtml(dateStr)} UTC):</strong> Top 8 jurisdictions ranked by Policy Signal Index (PSI) alongside State Instability Score (SIS).
+        </figcaption>
+      </figure>`
+    : "";
+
+  const rowsHtml = sorted
+    .map((r, idx) => {
+      const gov = lookupGovernor(registry, r.entity);
+      const execLabel = gov
+        ? `${gov.title === "Minister" ? "Min." : "Gov."} ${gov.executive}`
+        : "State Executive";
+      const psiStr = `${formatNum(r.PSI, 1)} (${formatDelta(r.PSI_delta)})`;
+      const sisStr = `${formatNum(r.SIS, 1)} (${formatDelta(r.SIS_delta)})`;
+      const bg = idx % 2 === 0 ? "#ffffff" : "#f8fafc";
+
+      return `<tr style="background: ${bg}; border-bottom: 1px solid #e2e8f0;">
+        <td style="padding: 9px 10px; font-weight: 700; color: #0f172a; white-space: nowrap;">${idx + 1}</td>
+        <td style="padding: 9px 10px; font-weight: 700; color: #0f172a; white-space: nowrap;">${escapeHtml(r.entity)}</td>
+        <td style="padding: 9px 10px; color: #475569; white-space: nowrap;">${escapeHtml(r.zone || "NC")}</td>
+        <td style="padding: 9px 10px; color: #1e293b; white-space: nowrap;">${escapeHtml(execLabel)}</td>
+        <td style="padding: 9px 10px; font-weight: 600; color: #0369a1; white-space: nowrap;">${escapeHtml(psiStr)}</td>
+        <td style="padding: 9px 10px; font-weight: 600; color: #b45309; white-space: nowrap;">${escapeHtml(sisStr)}</td>
+      </tr>`;
+    })
+    .join("\n");
+
+  return `${chartFigureHtml}
+<div style="margin: 20px 0 24px; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid #cbd5e1; border-radius: 8px; background: #ffffff;">
+  <div style="padding: 12px 14px; background: #0f172a; color: #f8fafc; font-size: 14px; font-weight: 700;">
+    37-Jurisdiction Governance & Executive Ledger (${escapeHtml(dateStr)} UTC)
+  </div>
+  <table style="width: 100%; border-collapse: collapse; font-size: 13px; text-align: left;">
+    <thead>
+      <tr style="background: #f1f5f9; border-bottom: 2px solid #cbd5e1; color: #0f172a;">
+        <th style="padding: 9px 10px; white-space: nowrap;">#</th>
+        <th style="padding: 9px 10px; white-space: nowrap;">Jurisdiction</th>
+        <th style="padding: 9px 10px; white-space: nowrap;">Zone</th>
+        <th style="padding: 9px 10px; white-space: nowrap;">Governor / Minister</th>
+        <th style="padding: 9px 10px; white-space: nowrap;">PSI (Delta)</th>
+        <th style="padding: 9px 10px; white-space: nowrap;">SIS (Delta)</th>
+      </tr>
+    </thead>
+    <tbody>
+      ${rowsHtml}
+    </tbody>
+  </table>
+  <div style="padding: 10px 14px; background: #f8fafc; border-top: 1px solid #e2e8f0; font-size: 13px; color: #334155;">
+    Explore live dashboards:
+    <a href="${GOVERNANCE_POLICY_TRACKER_URL}" style="color: #0284c7; font-weight: 600; text-decoration: none;">Daily Policy Tracker</a>
+     | 
+    <a href="${GOVERNANCE_MACRO_TERMINAL_URL}" style="color: #0284c7; font-weight: 600; text-decoration: none;">Daily Macro Intelligence Terminal</a>
+  </div>
+</div>`;
+}
+
+/* ===========================
+   PURE NODE.JS 1200x600 PNG RENDERER (FOOTBALL CARDS)
    =========================== */
 const CRC_TABLE = (() => {
   const tbl = new Uint32Array(256);
@@ -202,7 +511,6 @@ function parseHexRgba(hex, alpha = 255) {
   ];
 }
 
-// 5x7 crisp glyph bitmap table
 const GLYPHS_5X7 = {
   " ": ["00000", "00000", "00000", "00000", "00000", "00000", "00000"],
   "!": ["00100", "00100", "00100", "00100", "00100", "00000", "00100"],
@@ -1172,7 +1480,7 @@ function buildFootballDraft(selection, metrics, dateStr, repoRoot, assetTagDate)
   };
 }
 
-function buildGovernanceDraft(selection, metrics, dateStr) {
+function buildGovernanceDraft(selection, metrics, dateStr, repoRoot, assetTagDate) {
   const primaryKey = "PSI";
   const secondaryKey = "SIS";
   const metricLabel = "Policy Signal Index";
@@ -1332,6 +1640,17 @@ function buildGovernanceDraft(selection, metrics, dateStr) {
     : ["14"].includes(angleId)
     ? tailOne.entity
     : topEntity;
+
+  const registry = loadGovernorsRegistry(repoRoot);
+  const govEntry = lookupGovernor(registry, featuredState) || lookupGovernor(registry, topEntity);
+  const govImageSrc = (govEntry && govEntry.src) || GOVERNANCE_FALLBACK_BANNER;
+  const govAlt =
+    (govEntry && govEntry.alt) || `${featuredState} ${verticalTag} Telemetry`;
+  const govAriaLabel =
+    (govEntry && govEntry.aria_label) || `${featuredState} Governance Policy Intelligence`;
+  const govExecutiveName = govEntry
+    ? `${govEntry.title === "Minister" ? "Minister" : "Governor"} ${govEntry.executive}`
+    : `${featuredState} Administration`;
 
   let title;
   let summary;
@@ -1616,8 +1935,40 @@ function buildGovernanceDraft(selection, metrics, dateStr) {
     ? `Regional distribution across geopolitical zones spans ${zoneSummary}, capturing broad subnational comparisons without relying on single-location snapshots.`
     : `Subnational comparisons span all 37 jurisdictions nationwide.`;
 
+  // Render PNG chart for subdomain edition
+  const chartStamp = assetTagDate || dateStr;
+  const relChartPath = path.posix.join("assets", "cards", `sub-gov-${chartStamp}.png`);
+  const absChartPath = path.join(repoRoot || ".", "assets", "cards", `sub-gov-${chartStamp}.png`);
+  let chartUrl = "";
+  const chartAlt = `Diploman Governance Score PSI vs SIS Telemetry (${dateStr} UTC)`;
+  try {
+    const chartPng = renderGovernanceTelemetryChartPng({
+      dateStr,
+      angleId,
+      topEntity,
+      topScoreFmt,
+      jurisdictions
+    });
+    if (chartPng) {
+      fs.mkdirSync(path.dirname(absChartPath), { recursive: true });
+      fs.writeFileSync(absChartPath, chartPng);
+      chartUrl = `${GOVERNANCE_REPO_RAW_BASE}/${relChartPath}`;
+    }
+  } catch (err) {
+    console.warn(`Warning: Could not write Governance chart PNG: ${err.message}`);
+  }
+
+  const subdomainTableHtml = buildGovernanceSubdomainTableHtml({
+    dateStr,
+    jurisdictions,
+    registry,
+    chartUrl,
+    chartAlt
+  });
+
   return {
     state: featuredState,
+    executive: govExecutiveName,
     title,
     summary,
     leadNarrative,
@@ -1630,10 +1981,18 @@ function buildGovernanceDraft(selection, metrics, dateStr) {
       `Angle ${angleId}`
     ])],
     featuredImage: {
-      src: GOVERNANCE_FALLBACK_BANNER,
-      alt: `${featuredState} ${verticalTag} Telemetry`,
+      src: govImageSrc,
+      alt: govAlt,
+      aria_label: govAriaLabel,
       target_url: DIPLOMAN_TIMES_URL
-    }
+    },
+    subdomainFeaturedImage: {
+      src: govImageSrc,
+      alt: govAlt,
+      aria_label: govAriaLabel,
+      target_url: GOVERNANCE_SUBDOMAIN_URL
+    },
+    subdomainTableHtml
   };
 }
 
@@ -2017,7 +2376,7 @@ function buildPolicingDraft(selection, metrics, dateStr) {
     case "31":
     default: {
       title = `Pre-Monday Benchmark: ${topEntity} (${topScoreFmt} SPS) Sets Threshold Across 37 Commands`;
-      summary = `Pre-Monday benchmark sets ${topEntity} (${topScoreFmt} SPS) and ${thirdPlace.entity} (${thirdPlaceScoreFmt}) ahead of new week data.`;
+      summary = `Pre-Monday benchmark sets ${topEntity} (${topScoreFmt} PSI) and ${thirdPlace.entity} (${thirdPlaceScoreFmt}) ahead of new week data.`;
       leadNarrative = `Setting the benchmark ahead of fresh weekday data from the ${dateStr} baseline, ${topEntity} stands at ${topScoreFmt} SPS ahead of ${runnerUp.entity} (${runnerUpScoreFmt}) and ${thirdPlace.entity} (${thirdPlaceScoreFmt}).`;
       break;
     }
@@ -2107,12 +2466,12 @@ function buildStoryDraft(vertical, selection, metrics, repoRoot, assetTagDate) {
     return buildFootballDraft(selection, metrics, effectiveDateStr, repoRoot, assetTagDate);
   }
   if (vertical === "governancescore") {
-    return buildGovernanceDraft(selection, metrics, effectiveDateStr);
+    return buildGovernanceDraft(selection, metrics, effectiveDateStr, repoRoot, assetTagDate);
   }
   return buildPolicingDraft(selection, metrics, effectiveDateStr);
 }
 
-function queueScoredBrief({ vertical, selectionPath, metricsPath, queuePath }) {
+function queueScoredBrief({ vertical, selectionPath, metricsPath, queuePath, subdomainQueuePath = "" }) {
   const normalizedVertical = String(vertical || "").toLowerCase();
   const selection = loadJson(selectionPath, null);
   if (!selection) {
@@ -2146,7 +2505,7 @@ function queueScoredBrief({ vertical, selectionPath, metricsPath, queuePath }) {
     ? existingQueue.items
     : [];
 
-  const existingList = promoteDueScheduledItems(rawList, nowIso);
+  const existingList = promoteDueScheduledItems(rawList, nowIso, false);
 
   const alreadyPublishedForDate = existingList.find(
     (item) =>
@@ -2159,16 +2518,16 @@ function queueScoredBrief({ vertical, selectionPath, metricsPath, queuePath }) {
         item.published_utc_date === runDate)
   );
 
-  const writeQueue = (reports) => {
-    if (existingQueue && typeof existingQueue === "object" && !Array.isArray(existingQueue)) {
-      saveJson(queuePath, { ...existingQueue, newsReports: reports });
+  const writeQueue = (targetPath, containerObj, reports) => {
+    if (containerObj && typeof containerObj === "object" && !Array.isArray(containerObj)) {
+      saveJson(targetPath, { ...containerObj, newsReports: reports });
     } else {
-      saveJson(queuePath, { newsReports: reports });
+      saveJson(targetPath, { newsReports: reports });
     }
   };
 
-  if (alreadyPublishedForDate) {
-    writeQueue(existingList);
+  if (alreadyPublishedForDate && !subdomainQueuePath) {
+    writeQueue(queuePath, existingQueue, existingList);
     return {
       status: "SKIPPED_ALREADY_PUBLISHED_FOR_DATE",
       run_date_utc: runDate,
@@ -2185,70 +2544,167 @@ function queueScoredBrief({ vertical, selectionPath, metricsPath, queuePath }) {
     repoRoot,
     runDate
   );
-  const socialExcerpt = buildSocialExcerpt({
-    vertical: normalizedVertical,
-    title: draft.title,
-    summary: draft.summary,
-    url: DIPLOMAN_TIMES_URL
-  });
 
-  const scheduleMeta = resolveScheduleFields(runDate, normalizedVertical, nowIso);
+  let mainResultStatus = "SKIPPED_ALREADY_PUBLISHED_FOR_DATE";
+  let mainEntry = alreadyPublishedForDate || null;
 
-  const entry = {
-    type: "scored_brief",
-    id: dailySlotId,
-    run_date_utc: scheduleMeta.run_date_utc,
-    effective_data_date: effectiveDataDate,
-    cadence_mode: selection.cadence_mode || "standard",
-    weekend_carryover_from_friday: Boolean(selection.weekend_carryover_from_friday),
-    has_new_match_outcomes: Boolean(selection.has_new_match_outcomes),
-    is_quiet_weekday_rotation: Boolean(selection.is_quiet_weekday_rotation),
-    status: scheduleMeta.status,
-    published: false,
-    publish_after_utc: scheduleMeta.publish_after_utc,
-    publish_window_utc: scheduleMeta.publish_window_utc,
-    publish_window_wat: scheduleMeta.publish_window_wat,
-    prepared_at_utc: scheduleMeta.prepared_at_utc,
-    queued_at_utc: scheduleMeta.queued_at_utc,
-    target_url: DIPLOMAN_TIMES_URL,
-    vertical: normalizedVertical,
-    ...(draft.state ? { state: draft.state } : {}),
-    source_domain: selection.domain || DIPLOMAN_TIMES_URL,
-    angle_id: angleId,
-    angle_name: selection.angle_name || "",
-    angle_family: selection.family || "general",
-    opening_class: selection.opening_class || "entity_first",
-    headline_skeleton: selection.headline_skeleton || "",
-    lede_rule: selection.lede_rule || "",
-    ...(normalizedVertical === "footballtally" && selection.weak_points_context
-      ? { weak_points_context: selection.weak_points_context }
-      : {}),
-    title: draft.title,
-    summary: draft.summary,
-    social_excerpt: socialExcerpt,
-    labels: draft.labels,
-    featured_image: draft.featuredImage,
-    lead_narrative: draft.leadNarrative,
-    story_body: draft.storyBody
-  };
+  if (!alreadyPublishedForDate) {
+    const socialExcerpt = buildSocialExcerpt({
+      vertical: normalizedVertical,
+      title: draft.title,
+      summary: draft.summary,
+      url: DIPLOMAN_TIMES_URL
+    });
 
-  const filteredList = existingList.filter((item) => {
-    if (!item) return false;
-    const sameVertical = String(item.vertical || "").toLowerCase() === normalizedVertical;
-    const sameDate =
-      item.id === dailySlotId ||
-      String(item.id || "").startsWith(`${dailySlotId}-`) ||
-      item.run_date_utc === runDate;
-    return !(sameVertical && sameDate && !item.published);
-  });
+    const scheduleMeta = resolveScheduleFields(runDate, normalizedVertical, nowIso);
 
-  const updatedReports = [entry, ...filteredList];
-  writeQueue(updatedReports);
+    mainEntry = {
+      type: "scored_brief",
+      id: dailySlotId,
+      run_date_utc: scheduleMeta.run_date_utc,
+      effective_data_date: effectiveDataDate,
+      cadence_mode: selection.cadence_mode || "standard",
+      weekend_carryover_from_friday: Boolean(selection.weekend_carryover_from_friday),
+      has_new_match_outcomes: Boolean(selection.has_new_match_outcomes),
+      is_quiet_weekday_rotation: Boolean(selection.is_quiet_weekday_rotation),
+      status: scheduleMeta.status,
+      published: false,
+      publish_after_utc: scheduleMeta.publish_after_utc,
+      publish_window_utc: scheduleMeta.publish_window_utc,
+      publish_window_wat: scheduleMeta.publish_window_wat,
+      prepared_at_utc: scheduleMeta.prepared_at_utc,
+      queued_at_utc: scheduleMeta.queued_at_utc,
+      target_url: DIPLOMAN_TIMES_URL,
+      vertical: normalizedVertical,
+      ...(draft.state ? { state: draft.state } : {}),
+      ...(draft.executive ? { executive: draft.executive } : {}),
+      source_domain: selection.domain || DIPLOMAN_TIMES_URL,
+      angle_id: angleId,
+      angle_name: selection.angle_name || "",
+      angle_family: selection.family || "general",
+      opening_class: selection.opening_class || "entity_first",
+      headline_skeleton: selection.headline_skeleton || "",
+      lede_rule: selection.lede_rule || "",
+      ...(normalizedVertical === "footballtally" && selection.weak_points_context
+        ? { weak_points_context: selection.weak_points_context }
+        : {}),
+      title: draft.title,
+      summary: draft.summary,
+      social_excerpt: socialExcerpt,
+      labels: draft.labels,
+      featured_image: draft.featuredImage,
+      lead_narrative: draft.leadNarrative,
+      story_body: draft.storyBody
+    };
+
+    const filteredList = existingList.filter((item) => {
+      if (!item) return false;
+      const sameVertical = String(item.vertical || "").toLowerCase() === normalizedVertical;
+      const sameDate =
+        item.id === dailySlotId ||
+        String(item.id || "").startsWith(`${dailySlotId}-`) ||
+        item.run_date_utc === runDate;
+      return !(sameVertical && sameDate && !item.published);
+    });
+
+    const updatedReports = [mainEntry, ...filteredList];
+    writeQueue(queuePath, existingQueue, updatedReports);
+    mainResultStatus = scheduleMeta.status === "queued" ? "QUEUED" : "SCHEDULED_FOR_RUN_DATE";
+  } else {
+    writeQueue(queuePath, existingQueue, existingList);
+  }
+
+  let subdomainEntry = null;
+  if (subdomainQueuePath) {
+    const existingSubQueue = loadJson(subdomainQueuePath, { newsReports: [] });
+    const rawSubList = Array.isArray(existingSubQueue)
+      ? existingSubQueue
+      : Array.isArray(existingSubQueue.newsReports)
+      ? existingSubQueue.newsReports
+      : Array.isArray(existingSubQueue.items)
+      ? existingSubQueue.items
+      : [];
+
+    const existingSubList = promoteDueScheduledItems(rawSubList, nowIso, true);
+    const subSched = resolveSubdomainScheduleFields(runDate, normalizedVertical, nowIso);
+    const subSlotId = `${subSched.prefix}-${runDate}`;
+
+    const alreadyPublishedSub = existingSubList.find(
+      (item) =>
+        item &&
+        String(item.vertical || "").toLowerCase() === normalizedVertical &&
+        item.published === true &&
+        (item.id === subSlotId ||
+          String(item.id || "").startsWith(`${subSlotId}-`) ||
+          item.run_date_utc === runDate ||
+          item.published_utc_date === runDate)
+    );
+
+    if (!alreadyPublishedSub) {
+      const subDomainUrl = subSched.domain;
+      const subSocialExcerpt = buildSocialExcerpt({
+        vertical: normalizedVertical,
+        title: draft.title,
+        summary: draft.summary,
+        url: subDomainUrl
+      });
+
+      subdomainEntry = {
+        type: "subdomain_brief",
+        id: subSlotId,
+        run_date_utc: subSched.run_date_utc,
+        effective_data_date: effectiveDataDate,
+        cadence_mode: selection.cadence_mode || "standard",
+        weekend_carryover_from_friday: Boolean(selection.weekend_carryover_from_friday),
+        status: subSched.status,
+        published: false,
+        publish_after_utc: subSched.publish_after_utc,
+        publish_window_utc: subSched.windowUtc,
+        publish_window_wat: subSched.windowWat,
+        prepared_at_utc: subSched.prepared_at_utc,
+        queued_at_utc: subSched.queued_at_utc,
+        target_url: subDomainUrl,
+        source_domain: subDomainUrl,
+        vertical: normalizedVertical,
+        ...(draft.state ? { state: draft.state } : {}),
+        ...(draft.executive ? { executive: draft.executive } : {}),
+        angle_id: angleId,
+        angle_name: selection.angle_name || "",
+        angle_family: selection.family || "general",
+        title: draft.title,
+        summary: draft.summary,
+        social_excerpt: subSocialExcerpt,
+        labels: [...new Set(["Subdomain Dispatch", ...draft.labels])],
+        featured_image: draft.subdomainFeaturedImage || {
+          ...draft.featuredImage,
+          target_url: subDomainUrl
+        },
+        lead_narrative: draft.leadNarrative,
+        story_body: draft.storyBody,
+        ...(draft.subdomainTableHtml ? { table_html: draft.subdomainTableHtml } : {})
+      };
+
+      const filteredSubList = existingSubList.filter((item) => {
+        if (!item) return false;
+        const sameVertical = String(item.vertical || "").toLowerCase() === normalizedVertical;
+        const sameDate =
+          item.id === subSlotId ||
+          String(item.id || "").startsWith(`${subSlotId}-`) ||
+          item.run_date_utc === runDate;
+        return !(sameVertical && sameDate && !item.published);
+      });
+
+      writeQueue(subdomainQueuePath, existingSubQueue, [subdomainEntry, ...filteredSubList]);
+    } else {
+      writeQueue(subdomainQueuePath, existingSubQueue, existingSubList);
+    }
+  }
 
   return {
-    status: scheduleMeta.status === "queued" ? "QUEUED" : "SCHEDULED_FOR_RUN_DATE",
+    status: mainResultStatus,
     target_url: DIPLOMAN_TIMES_URL,
-    entry
+    entry: mainEntry,
+    ...(subdomainEntry ? { subdomain_entry: subdomainEntry } : {})
   };
 }
 
@@ -2264,8 +2720,15 @@ if (require.main === module) {
     const selectionPath = getArg("--selection", path.join("state", vertical, "latest_selection.json"));
     const metricsPath = getArg("--metrics", path.join("state", vertical, "daily_metrics_summary.json"));
     const queuePath = getArg("--queue", "news-queue.json");
+    const subdomainQueuePath = getArg("--subdomain-queue", "");
 
-    const result = queueScoredBrief({ vertical, selectionPath, metricsPath, queuePath });
+    const result = queueScoredBrief({
+      vertical,
+      selectionPath,
+      metricsPath,
+      queuePath,
+      subdomainQueuePath
+    });
     console.log(JSON.stringify(result, null, 2));
   } catch (err) {
     console.error(JSON.stringify({ status: "ERROR", message: err.message }, null, 2));
