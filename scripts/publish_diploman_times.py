@@ -21,6 +21,12 @@ VERTICAL_HOMEPAGE_URLS = {
     "footballtally": f"{DIPLOMAN_TIMES_URL}/",
 }
 
+SUBDOMAIN_HOMEPAGE_URLS = {
+    "governancescore": "https://governancescore.diplomantimes.com/",
+    "policingintel": "https://policingintel.diplomantimes.com/",
+    "footballtally": "https://footballtally.diplomantimes.com/",
+}
+
 # Strict publication priority order:
 # 1. Football Tally (6am-8am WAT / 05:00-07:00 UTC)
 # 2. Policing Intel (12pm-2pm WAT / 11:00-13:00 UTC)
@@ -116,8 +122,10 @@ def _is_transient_connection_error(err):
     )
 
 
-def _insert_blogger_post_with_retry(body, is_draft, title, max_attempts=3):
-    blog_id = _env("BLOGGER_BLOG_ID")
+def _insert_blogger_post_with_retry(body, is_draft, title, max_attempts=3, blog_id_env="BLOGGER_BLOG_ID"):
+    blog_id = _env(blog_id_env)
+    if not blog_id:
+        raise ValueError(f"Missing required environment variable: {blog_id_env}")
     for attempt in range(1, max_attempts + 1):
         try:
             service = get_blogger_service()
@@ -153,7 +161,7 @@ def _parse_iso_utc(iso_str):
         return None
 
 
-def get_live_post_state_for_utc_date(service, target_utc_date):
+def get_live_post_state_for_utc_date(service, target_utc_date, blog_id_env="BLOGGER_BLOG_ID"):
     """
     Queries the latest Blogger posts to find:
       1) Which verticals already published on target_utc_date (YYYY-MM-DD)
@@ -161,7 +169,9 @@ def get_live_post_state_for_utc_date(service, target_utc_date):
     """
     already_live = set()
     latest_published_dt = None
-    blog_id = _env("BLOGGER_BLOG_ID")
+    blog_id = _env(blog_id_env)
+    if not blog_id:
+        return already_live, latest_published_dt
     try:
         res = service.posts().list(blogId=blog_id, maxResults=12, fetchBodies=False).execute(num_retries=3)
         for post in res.get("items", []):
@@ -176,7 +186,7 @@ def get_live_post_state_for_utc_date(service, target_utc_date):
                 if v_cfg["label"].lower() in labels:
                     already_live.add(v_key)
     except Exception as e:
-        print(f"Warning: Could not verify existing live posts via Blogger API: {e}")
+        print(f"Warning: Could not verify existing live posts via Blogger API ({blog_id_env}): {e}")
     return already_live, latest_published_dt
 
 
@@ -295,18 +305,19 @@ def resolve_vertical_labels(item):
     return labels
 
 
-def build_social_excerpt(item, share_url=None):
+def build_social_excerpt(item, share_url=None, default_url=None):
     """Builds or updates a ready-to-paste social excerpt with the resolved article URL."""
     v_key = str(item.get("vertical", "")).strip().lower()
     v_cfg = VERTICAL_CONFIG.get(v_key, {})
     title = str(item.get("title") or f"Diploman Times {v_cfg.get('label', 'Report')}").strip()
     summary = str(item.get("summary") or "").strip()
+    fallback_url = default_url or DIPLOMAN_TIMES_URL
     target = str(
         share_url
         or item.get("url")
         or item.get("permalink")
         or item.get("target_url")
-        or DIPLOMAN_TIMES_URL
+        or fallback_url
     ).strip()
     cta = v_cfg.get("social_cta") or "Read the full brief:"
 
@@ -401,23 +412,26 @@ def send_telegram_alert(text, max_attempts=4):
     return False
 
 
-def build_news_report_html(item, governors_registry=None, commissioners_registry=None):
+def build_news_report_html(item, governors_registry=None, commissioners_registry=None, is_subdomain=False):
     v_key = str(item.get("vertical", "")).strip().lower()
     v_cfg = VERTICAL_CONFIG[v_key]
     run_date = item.get("run_date_utc")
     governors_registry = governors_registry or {}
     commissioners_registry = commissioners_registry or {}
 
+    url_map = SUBDOMAIN_HOMEPAGE_URLS if is_subdomain else VERTICAL_HOMEPAGE_URLS
+    homepage_url = url_map.get(v_key, f"{DIPLOMAN_TIMES_URL}/")
+
     html_parts = []
     img_src = ""
     img_alt = replace_iso_dates_in_text(v_cfg["default_alt"], run_date)
-    target_url = DIPLOMAN_TIMES_URL
+    target_url = homepage_url
     aria_label = v_cfg["aria_label"]
 
     queue_img_src = ""
     if "featured_image" in item and isinstance(item["featured_image"], dict):
         img = item["featured_image"]
-        target_url = img.get("target_url") or DIPLOMAN_TIMES_URL
+        target_url = img.get("target_url") or homepage_url
         queue_img_src = img.get("src", "")
         raw_alt = img.get("alt") or item.get("title") or v_cfg["default_alt"]
         img_alt = replace_iso_dates_in_text(raw_alt, run_date)
@@ -520,7 +534,8 @@ def build_news_report_html(item, governors_registry=None, commissioners_registry
                     ).strip()
                 )
 
-    homepage_url = VERTICAL_HOMEPAGE_URLS.get(v_key, f"{DIPLOMAN_TIMES_URL}/")
+    if "table_html" in item and item["table_html"]:
+        html_parts.append(str(item["table_html"]).strip())
 
     html_parts.append(
         textwrap.dedent(
@@ -564,14 +579,21 @@ def _is_item_due(item, today_utc, now_utc=None, respect_publish_after=False):
     return True
 
 
-def find_queue_file_in_repo(repo_dir, override_folder=None, today_utc=None, now_utc=None, respect_publish_after=True):
-    """Locates the active news-queue.json inside a given repository directory."""
+def find_queue_file_in_repo(
+    repo_dir,
+    override_folder=None,
+    today_utc=None,
+    now_utc=None,
+    respect_publish_after=True,
+    queue_filename="news-queue.json",
+):
+    """Locates the active queue file inside a given repository directory."""
     now = now_utc or datetime.datetime.now(datetime.timezone.utc)
     today_str = today_utc or now.strftime("%Y-%m-%d")
     month_key = now.strftime("%b").lower()
     current_month_folder = override_folder or f"{month_key}{now.year}"
-    dynamic_target = os.path.join(repo_dir, current_month_folder, "news-queue.json")
-    root_target = os.path.join(repo_dir, "news-queue.json")
+    dynamic_target = os.path.join(repo_dir, current_month_folder, queue_filename)
+    root_target = os.path.join(repo_dir, queue_filename)
 
     def has_due_unpublished(path):
         try:
@@ -590,7 +612,7 @@ def find_queue_file_in_repo(repo_dir, override_folder=None, today_utc=None, now_
     if os.path.exists(root_target) and has_due_unpublished(root_target):
         return root_target
 
-    all_queues = sorted(glob.glob(os.path.join(repo_dir, "**", "news-queue.json"), recursive=True), reverse=True)
+    all_queues = sorted(glob.glob(os.path.join(repo_dir, "**", queue_filename), recursive=True), reverse=True)
     for q_path in all_queues:
         if has_due_unpublished(q_path):
             return q_path
@@ -602,12 +624,17 @@ def find_queue_file_in_repo(repo_dir, override_folder=None, today_utc=None, now_
     return all_queues[0] if all_queues else None
 
 
-def save_and_push_repo_queue(repo_dir, queue_file_path, data):
-    """Writes updated news-queue.json immediately and pushes back to its Git repository."""
+def save_and_push_repo_queue(repo_dir, queue_file_path, data, is_subdomain=False):
+    """Writes updated queue JSON immediately and pushes back to its Git repository."""
     payload = data if isinstance(data, dict) else {"newsReports": data}
     with open(queue_file_path, "w", encoding="utf-8") as f:
         json.dump(payload, f, indent=2)
     print(f"Updated queue state in {queue_file_path}")
+    commit_msg = (
+        "auto: mark published subdomain dispatches [skip ci]"
+        if is_subdomain
+        else "auto: mark published briefs on Diploman Times [skip ci]"
+    )
     try:
         rel_path = os.path.relpath(queue_file_path, repo_dir)
         subprocess.run(["git", "-C", repo_dir, "config", "user.name", "github-actions[bot]"], check=True)
@@ -621,7 +648,7 @@ def save_and_push_repo_queue(repo_dir, queue_file_path, data):
         )
         if status.stdout.strip():
             subprocess.run(
-                ["git", "-C", repo_dir, "commit", "-m", "auto: mark published briefs on Diploman Times [skip ci]"],
+                ["git", "-C", repo_dir, "commit", "-m", commit_msg],
                 check=True,
             )
             subprocess.run(["git", "-C", repo_dir, "pull", "--rebase", "--autostash"], check=True)
@@ -670,6 +697,8 @@ def publish_across_repos(
     max_per_vertical_daily=1,
     stagger_minutes=0,
     respect_publish_after=True,
+    blog_id_env="BLOGGER_BLOG_ID",
+    queue_filename="news-queue.json",
 ):
     requested_vertical = str(vertical or "all").strip().lower()
     if requested_vertical != "all" and requested_vertical not in ALLOWED_VERTICALS:
@@ -677,23 +706,32 @@ def publish_across_repos(
             f"Unsupported vertical '{vertical}'. Allowed: governancescore, policingintel, footballtally, all"
         )
 
+    is_subdomain = str(blog_id_env or "BLOGGER_BLOG_ID").strip() != "BLOGGER_BLOG_ID"
     now_utc = datetime.datetime.now(datetime.timezone.utc)
     today_utc = now_utc.strftime("%Y-%m-%d")
 
     governors_registry = load_governors_registry(search_roots=repo_dirs)
     commissioners_registry = load_commissioners_registry(search_roots=repo_dirs)
-    print(f"[registry] Loaded governors={len(governors_registry)} keys, commissioners={len(commissioners_registry)} keys")
+    print(
+        f"[registry] Loaded governors={len(governors_registry)} keys, "
+        f"commissioners={len(commissioners_registry)} keys (target={blog_id_env}, queue={queue_filename})"
+    )
 
     vertical_daily_counts = {v: 0 for v in ALLOWED_VERTICALS}
     last_live_post_dt = None
     if not is_draft:
         state_service = get_blogger_service()
-        already_live, last_live_post_dt = get_live_post_state_for_utc_date(state_service, today_utc)
+        already_live, last_live_post_dt = get_live_post_state_for_utc_date(
+            state_service, today_utc, blog_id_env=blog_id_env
+        )
         for v_key in already_live:
             vertical_daily_counts[v_key] = max_per_vertical_daily
-            print(f"[guard] {VERTICAL_CONFIG[v_key]['label']} already published on {today_utc} UTC; locking slot.")
+            print(
+                f"[guard] {VERTICAL_CONFIG[v_key]['label']} already published on {today_utc} UTC "
+                f"({blog_id_env}); locking slot."
+            )
         if last_live_post_dt:
-            print(f"[stagger] Most recent live post today was at {last_live_post_dt.isoformat()}.")
+            print(f"[stagger] Most recent live post today ({blog_id_env}) was at {last_live_post_dt.isoformat()}.")
 
     repo_contexts = {}
     unified_candidates = []
@@ -709,9 +747,10 @@ def publish_across_repos(
             today_utc=today_utc,
             now_utc=now_utc,
             respect_publish_after=respect_publish_after,
+            queue_filename=queue_filename,
         )
         if not queue_path:
-            print(f"No news-queue.json found in {repo_dir}")
+            print(f"No {queue_filename} found in {repo_dir}")
             continue
 
         print(f"Scanning queue: {queue_path}")
@@ -775,7 +814,7 @@ def publish_across_repos(
             print(f"[queue] {held_future_count} brief(s) held in {queue_path}.")
 
     if not unified_candidates:
-        print(f"[queue] No due unpublished items found across checked repos for {today_utc} UTC.")
+        print(f"[queue] No due unpublished items found in {queue_filename} across checked repos for {today_utc} UTC.")
         return
 
     unified_candidates.sort(key=_global_candidate_sort_key)
@@ -813,7 +852,7 @@ def publish_across_repos(
             item["status"] = "skipped_duplicate_daily"
             item["skipped_duplicate_daily"] = True
             item["published_utc_date"] = today_utc
-            save_and_push_repo_queue(repo_dir, ctx["queue_path"], ctx["data"])
+            save_and_push_repo_queue(repo_dir, ctx["queue_path"], ctx["data"], is_subdomain=is_subdomain)
             print(f"[guard] Skipped excess {v_cfg['label']} queued item for {today_utc} UTC: '{item.get('title')}'")
             continue
 
@@ -827,11 +866,12 @@ def publish_across_repos(
         title = item.get("title", f"Diploman Times {v_cfg['label']} Report")
         labels = resolve_vertical_labels(item)
 
-        if item.get("type") in ("news_report", "scored_brief") or "lead_narrative" in item:
+        if item.get("type") in ("news_report", "scored_brief", "subdomain_dispatch") or "lead_narrative" in item:
             content = build_news_report_html(
                 item,
                 governors_registry=governors_registry,
                 commissioners_registry=commissioners_registry,
+                is_subdomain=is_subdomain,
             )
         else:
             content = optimize_blogger_images(item.get("content", "<p>No content provided.</p>"))
@@ -844,7 +884,13 @@ def publish_across_repos(
         }
 
         try:
-            result = _insert_blogger_post_with_retry(body=body, is_draft=is_draft, title=title, max_attempts=3)
+            result = _insert_blogger_post_with_retry(
+                body=body,
+                is_draft=is_draft,
+                title=title,
+                max_attempts=3,
+                blog_id_env=blog_id_env,
+            )
             post_url = result.get("url")
             published_now_dt = datetime.datetime.now(datetime.timezone.utc)
             published_now_iso = published_now_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -852,7 +898,7 @@ def publish_across_repos(
             vertical_daily_counts[v_key] += 1
             total_published += 1
             last_live_post_dt = published_now_dt
-            print(f"[{total_published}] [{v_cfg['label']}] Published at {published_now_iso}: '{title}' -> {post_url}")
+            print(f"[{total_published}] [{v_cfg['label']}] Published ({blog_id_env}) at {published_now_iso}: '{title}' -> {post_url}")
 
             item["published"] = not is_draft
             item["status"] = "draft" if is_draft else "published"
@@ -866,23 +912,24 @@ def publish_across_repos(
                 item["url"] = post_url
                 item["permalink"] = post_url
 
-            item["social_excerpt"] = build_social_excerpt(item, share_url=post_url)
+            default_site_url = SUBDOMAIN_HOMEPAGE_URLS.get(v_key, DIPLOMAN_TIMES_URL) if is_subdomain else DIPLOMAN_TIMES_URL
+            item["social_excerpt"] = build_social_excerpt(item, share_url=post_url, default_url=default_site_url)
             print(f"[social_excerpt]\n{item['social_excerpt']}\n---")
 
             if not is_draft:
                 send_telegram_alert(item["social_excerpt"])
 
-            save_and_push_repo_queue(repo_dir, ctx["queue_path"], ctx["data"])
+            save_and_push_repo_queue(repo_dir, ctx["queue_path"], ctx["data"], is_subdomain=is_subdomain)
 
         except Exception as post_err:
             err_msg = str(post_err)
-            print(f"Warning: Failed to publish '{title}': {err_msg}")
+            print(f"Warning: Failed to publish '{title}' ({blog_id_env}): {err_msg}")
             if "429" in err_msg or "rateLimitExceeded" in err_msg:
                 print("Rate limit reached (429). Halting remaining batch execution.")
                 break
             continue
 
-    print(f"Done. Total briefs deployed across verticals on {today_utc} UTC: {total_published}")
+    print(f"Done. Total briefs deployed ({blog_id_env}) across verticals on {today_utc} UTC: {total_published}")
 
 
 def _parse_sort_num(date_str):
@@ -896,7 +943,7 @@ if __name__ == "__main__":
         "--repo-dirs",
         nargs="+",
         default=["."],
-        help="List of checked-out repository directories containing news-queue.json",
+        help="List of checked-out repository directories containing queue JSON files",
     )
     parser.add_argument("--publish-all", action="store_true", help="Publish every pending item across all queues")
     parser.add_argument("--limit", type=int, default=3, help="Max total posts per run across all 3 verticals (default: 3)")
@@ -926,6 +973,18 @@ if __name__ == "__main__":
         help="Override publish_after_utc gate and publish immediately",
     )
     parser.add_argument("--draft", action="store_true", help="Create posts as Blogger drafts instead of live posts")
+    parser.add_argument(
+        "--blog-id-env",
+        type=str,
+        default="BLOGGER_BLOG_ID",
+        help="Environment variable holding target Blogger Blog ID (default: BLOGGER_BLOG_ID)",
+    )
+    parser.add_argument(
+        "--queue-filename",
+        type=str,
+        default="news-queue.json",
+        help="Queue JSON filename to read in each repo (default: news-queue.json)",
+    )
 
     args = parser.parse_args()
     publish_across_repos(
@@ -937,4 +996,6 @@ if __name__ == "__main__":
         is_draft=args.draft,
         stagger_minutes=args.stagger_minutes,
         respect_publish_after=not args.ignore_publish_after,
+        blog_id_env=args.blog_id_env,
+        queue_filename=args.queue_filename,
     )
