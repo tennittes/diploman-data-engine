@@ -9,8 +9,8 @@
       "weekend_carryover_from_friday": false,
       "has_new_match_outcomes": false,
       "is_quiet_weekday_rotation": false,
-      "status": "queued",
-      "published": false,
+      "status": "published",
+      "published": true,
       "publish_after_utc": "2026-12-11T16:00:00.000Z",
       "publish_window_utc": "15:00-17:00 UTC",
       "publish_window_wat": "16:00-18:00 WAT",
@@ -28,7 +28,7 @@
       "lede_rule": "Sentence 1 summarizes the 7-day window close or Friday rollover headline result; Sentence 2 highlights the top performer and key metric divergence.",
       "title": "Weekly Governance Rollover: Ondo Closes Window at 9.2 PSI Across 37 Jurisdictions",
       "summary": "Friday weekly rollover confirms Ondo at 9.2 PSI across the 37 jurisdictions.",
-      "social_excerpt": "Weekly Governance Rollover: Ondo Closes Window at 9.2 PSI Across 37 Jurisdictions\n\nFriday weekly rollover confirms Ondo at 9.2 PSI across the 37 jurisdictions.\n\nRead the full 37-jurisdiction brief: https://www.diplomantimes.com",
+      "social_excerpt": "Weekly Governance Rollover: Ondo Closes Window at 9.2 PSI Across 37 Jurisdictions\n\nFriday weekly rollover confirms Ondo at 9.2 PSI across the 37 jurisdictions.\n\nRead the full 37-jurisdiction brief: https://www.diplomantimes.com/2026/12/weekly-governance-rollover-ondo-closes.html",
       "labels": [
         "News Report",
         "Diploman Times",
@@ -47,7 +47,13 @@
         "On the State Instability Score side, notable readings include Ondo (2.2 SIS, +2.2), Lagos (2.2 SIS, +2.2), and Akwa Ibom (2.2 SIS, 0), highlighting jurisdictions where secondary risk or instability indicators behave differently from top PSI totals.",
         "Lower-ranked jurisdictions on the PSI board include Bayelsa (5.8 PSI, 0), Yobe (6.0 PSI, 0), and Sokoto (6.0 PSI, 0), illustrating the spread between frontrunners and trailing states as of 2026-12-11.",
         "Regional distribution across geopolitical zones spans SW (6), SS (6), NE (6), NW (7), NC (7), SE (5), capturing broad subnational comparisons without relying on single-location snapshots."
-      ]
+      ],
+      "published_utc_date": "2026-12-11",
+      "published_at_utc": "2026-12-11T19:43:18Z",
+      "blogger_draft": false,
+      "blogger_post_id": "7523562720251660723",
+      "url": "https://www.diplomantimes.com/2026/12/weekly-governance-rollover-ondo-closes.html",
+      "permalink": "https://www.diplomantimes.com/2026/12/weekly-governance-rollover-ondo-closes.html"
     },
     {
       "type": "scored_brief",
