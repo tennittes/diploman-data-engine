@@ -17,59 +17,60 @@ const GOVERNANCE_FALLBACK_BANNER =
 const CARD_WIDTH = 1200;
 const CARD_HEIGHT = 600;
 
-// WAT (UTC+1) target windows:
-// footballtally:   06:00–08:00 WAT => 05:00–07:00 UTC (default publish_after: 06:00 UTC)
-// policingintel:   12:00–14:00 WAT => 11:00–13:00 UTC (default publish_after: 12:00 UTC)
-// governancescore: 16:00–18:00 WAT => 15:00–17:00 UTC (default publish_after: 16:00 UTC)
+// Strict publication priority order (WAT = UTC+1):
+// Subdomains (Slots 1–3):
+//   1. footballtally:   06:00 WAT => 05:00 UTC (window 05:00-05:59 UTC)
+//   2. policingintel:   07:00 WAT => 06:00 UTC (window 06:00-06:59 UTC)
+//   3. governancescore: 08:00 WAT => 07:00 UTC (window 07:00-07:59 UTC)
+// Main Domain — www.diplomantimes.com (Slots 4–6):
+//   4. footballtally:   09:00 WAT => 08:00 UTC (window 08:00-08:59 UTC)
+//   5. policingintel:   10:00 WAT => 09:00 UTC (window 09:00-09:59 UTC)
+//   6. governancescore: 11:00 WAT => 10:00 UTC (window 10:00-10:59 UTC)
 const VERTICAL_SCHEDULE_CONFIG = {
   footballtally: {
     prefix: "scored-ftb",
-    publishAfterTimeUtc: "06:00:00.000Z",
-    windowUtc: "05:00-07:00 UTC",
-    windowWat: "06:00-08:00 WAT"
+    publishAfterTimeUtc: "08:00:00.000Z",
+    windowUtc: "08:00-08:59 UTC",
+    windowWat: "09:00-09:59 WAT"
   },
   policingintel: {
     prefix: "scored-pol",
-    publishAfterTimeUtc: "12:00:00.000Z",
-    windowUtc: "11:00-13:00 UTC",
-    windowWat: "12:00-14:00 WAT"
+    publishAfterTimeUtc: "09:00:00.000Z",
+    windowUtc: "09:00-09:59 UTC",
+    windowWat: "10:00-10:59 WAT"
   },
   governancescore: {
     prefix: "scored-gov",
-    publishAfterTimeUtc: "16:00:00.000Z",
-    windowUtc: "15:00-17:00 UTC",
-    windowWat: "16:00-18:00 WAT"
+    publishAfterTimeUtc: "10:00:00.000Z",
+    windowUtc: "10:00-10:59 UTC",
+    windowWat: "11:00-11:59 WAT"
   }
 };
 
 // Subdomain dispatch schedules (WAT = UTC+1)
-// footballtally:   09:35 UTC = 10:35 AM WAT
-// policingintel:   14:35 UTC = 03:35 PM WAT
-// governancescore: 18:35 UTC = 07:35 PM WAT
 const SUBDOMAIN_SCHEDULE_CONFIG = {
   footballtally: {
     prefix: "sub-ftb",
-    publishAfterTimeUtc: "09:35:00.000Z",
-    windowUtc: "09:35-10:35 UTC",
-    windowWat: "10:35-11:35 WAT",
+    publishAfterTimeUtc: "05:00:00.000Z",
+    windowUtc: "05:00-05:59 UTC",
+    windowWat: "06:00-06:59 WAT",
     domain: "https://footballtally.diplomantimes.com"
   },
   policingintel: {
     prefix: "sub-pol",
-    publishAfterTimeUtc: "14:35:00.000Z",
-    windowUtc: "14:35-15:35 UTC",
-    windowWat: "15:35-16:35 WAT",
+    publishAfterTimeUtc: "06:00:00.000Z",
+    windowUtc: "06:00-06:59 UTC",
+    windowWat: "07:00-07:59 WAT",
     domain: "https://policingintel.diplomantimes.com"
   },
   governancescore: {
     prefix: "sub-gov",
-    publishAfterTimeUtc: "18:35:00.000Z",
-    windowUtc: "18:35-19:35 UTC",
-    windowWat: "19:35-20:35 WAT",
+    publishAfterTimeUtc: "07:00:00.000Z",
+    windowUtc: "07:00-07:59 UTC",
+    windowWat: "08:00-08:59 WAT",
     domain: GOVERNANCE_SUBDOMAIN_URL
   }
 };
-
 const ZONE_BY_STATE = {
   "abia": "SE", "adamawa": "NE", "akwa ibom": "SS", "anambra": "SE",
   "bauchi": "NE", "bayelsa": "SS", "benue": "NC", "borno": "NE",
@@ -247,12 +248,11 @@ function resolveSubdomainScheduleFields(runDateUtc, vertical, nowIso = new Date(
   const sched =
     SUBDOMAIN_SCHEDULE_CONFIG[key] || {
       prefix: `sub-${key || "item"}`,
-      publishAfterTimeUtc: "09:35:00.000Z",
-      windowUtc: "09:35-10:35 UTC",
-      windowWat: "10:35-11:35 WAT",
+      publishAfterTimeUtc: "05:00:00.000Z",
+      windowUtc: "05:00-05:59 UTC",
+      windowWat: "06:00-06:59 WAT",
       domain: DIPLOMAN_TIMES_URL
     };
-
   return {
     prefix: sched.prefix,
     domain: sched.domain,
