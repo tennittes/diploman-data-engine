@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at_utc": "2026-12-12T17:49:20.366Z",
+  "updated_at_utc": "2026-12-12T18:07:10.447Z",
   "items": [
     {
       "id": "scored-gov-2026-12-12",
@@ -8,11 +8,11 @@
       "source_domain": "https://governancescore.diplomantimes.com/",
       "run_date_utc": "2026-12-12",
       "status": "queued",
-      "queued_at_utc": "2026-12-12T17:49:20.366Z",
+      "queued_at_utc": "2026-12-12T18:07:10.445Z",
       "publish_after_utc": "2026-12-12T10:00:00.000Z",
       "publish_window_utc": "10:00-10:59 UTC",
       "publish_window_wat": "11:00-11:59 WAT",
-      "prepared_at_utc": "2026-12-12T17:49:20.366Z",
+      "prepared_at_utc": "2026-12-12T18:07:10.445Z",
       "effective_data_date": "2026-12-11",
       "cadence_mode": "weekend_weekly_summary",
       "iso_week": "2026-W50",
@@ -31,14 +31,14 @@
       "opening_class": "cluster_first",
       "state": "Akwa Ibom",
       "executive": "Governor Umo Eno",
-      "title": "Weekly Governance Chart-Toppers (2026-W50): Akwa Ibom (+2.8 Net) & Ondo (9.20 Avg PSI) Lead",
-      "summary": "Ondo (9.20 avg PSI) tops the 2026-W50 Governance Score chart while Akwa Ibom posts the sharpest weekly gain (+2.8).",
-      "lead_narrative": "Weekly executive performance across 2026-W50 (ending 2026-12-11) puts Ondo (Governor Lucky Aiyedatiwa) at the summit on a 9.20 PSI weekly average, while Akwa Ibom (Governor Umo Eno) delivered the week's strongest net upward climb at +2.8 PSI across the 37-jurisdiction board.",
+      "title": "Weekly Governance Chart-Toppers (2026-W50): Lagos (8.84 Avg PSI) Leads Mon–Fri Table",
+      "summary": "Lagos (8.84 weekly avg PSI, 44.2 cumulative) tops the 2026-W50 (2026-12-07 to 2026-12-11) Governance Score chart ahead of Katsina (8.10) and Oyo (8.02).",
+      "lead_narrative": "Across the five-session 2026-W50 cycle (2026-12-07 to 2026-12-11), Lagos (Governor Babajide Sanwo-Olu) finished at the top of the 37-jurisdiction Governance Score table with an 8.84 weekly PSI average (44.2 cumulative points, +0.5 weekly net), edging Katsina (Governor Dikko Radda, 8.10 avg PSI) and Oyo (Governor Seyi Makinde, 8.02 avg PSI).",
       "story_body": [
-        "Across the 2026-W50 weekly leaderboard, the top three chart-toppers rank at 1. Ondo (9.20 weekly avg PSI, +2.7 net, 9.2 Fri close), 2. Lagos (9.00 weekly avg PSI, -0.3 net, 9.0 Fri close), and 3. Akwa Ibom (8.80 weekly avg PSI, +2.8 net, 8.8 Fri close). Akwa Ibom recorded the sharpest weekly net PSI gain at +2.8 across the 5 active sessions.",
-        "On the weekly State Instability Score watch, upper averages were logged in Ondo (2.20 avg SIS) and Lagos (2.20 avg SIS), while Lagos held the lowest weekly average at 2.20 SIS.",
-        "Lower-ranked jurisdictions across the 2026-W50 weekly average table include Bayelsa (5.80 avg PSI, -0.2), Yobe (6.00 avg PSI, -2.3), and Sokoto (6.00 avg PSI, +0.0), illustrating the full spread between chart-toppers and trailing administrations.",
-        "Regional mean PSI averages rank SW (7.80 PSI), SS (6.78 PSI), NC (6.74 PSI), NE (6.43 PSI), NW (6.37 PSI), SE (6.00 PSI), while mean SIS ranges from SW (2.20 SIS) to NW (2.20 SIS) across all 37 jurisdictions. Full weekly chart-toppers and executive tables are archived on <a href=\"https://governancescore.diplomantimes.com/\">Diploman Governance Score</a>."
+        "On the Monday-through-Friday chart-toppers leaderboard, Lagos held first place on the back of Governor Sanwo-Olu Commissions 24 Red Line Coaches, Hosts EIFO Denmark and Trains Lab Staff, while Katsina (40.5 weekly cumulative, -0.8 weekly net) and Oyo (40.1 weekly cumulative, +2.0 weekly net) completed the top three. Akwa Ibom (Governor Umo Eno) posted the sharpest net weekly climb at +2.7 PSI across the five sessions to close Friday at 8.8 PSI (6.92 weekly average).",
+        "Across the weekly State Instability Score watch, average instability readings stood at 2.20 SIS in Lagos and 2.20 SIS in Sokoto, indicating contained security-and-disruption pressure across the federation during 2026-W50.",
+        "Lower-ranked administrations on the 2026-W50 five-session average table include Sokoto (6.00 avg PSI, -2.9 weekly net), FCT (6.00 avg PSI, -1.8 weekly net), and Anambra (6.00 avg PSI, +0.0 weekly net), highlighting the weekly gap between active project delivery and baseline continuity.",
+        "Geopolitical zone weekly averages rank SW (7.29 avg PSI), NW (6.99 avg PSI), SS (6.90 avg PSI), SE (6.67 avg PSI), NE (6.65 avg PSI), NC (6.60 avg PSI) across all 37 jurisdictions. Inspect the full Monday–Friday chart-toppers ledger on <a href=\"https://governancescore.diplomantimes.com/\">Diploman Governance Score</a>."
       ],
       "labels": [
         "News Report",
@@ -49,12 +49,12 @@
         "Akwa Ibom"
       ],
       "featured_image": {
-        "src": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgl_-Yt0uNjH04EWAb2Sz8XBRMTpYCH7AKlcsJ1HT1oW-YNDJOqoy192NoIjclMIXO0d5dg4Lmj4dxsNBQpCI0_HlpG6xb9yHdEPuxvivMTmZiFnd7wE3n8bxmIkQfGsF20c_b7koMzJdaOduuKWfVY3awZmQ4qIF1EO-ZIJtPMyrh38ZI2tBoy9X9s2Gg/s720-rw/Akwa%20Ibom%20State%20Governor%20Umo%20Eno.png",
+        "src": "",
         "alt": "Akwa Ibom State Governor Umo Eno",
         "aria_label": "Akwa Ibom State Governor Umo Eno Governance Policy Intelligence",
         "target_url": "https://www.diplomantimes.com"
       },
-      "social_excerpt": "Weekly Governance Chart-Toppers (2026-W50): Akwa Ibom (+2.8 Net) & Ondo (9.20 Avg PSI) Lead\n\nOndo (9.20 avg PSI) tops the 2026-W50 Governance Score chart while Akwa Ibom posts the sharpest weekly gain (+2.8).\n\nRead the full 37-jurisdiction brief: https://www.diplomantimes.com",
+      "social_excerpt": "Weekly Governance Chart-Toppers (2026-W50): Lagos (8.84 Avg PSI) Leads Mon–Fri Table\n\nLagos (8.84 weekly avg PSI, 44.2 cumulative) tops the 2026-W50 (2026-12-07 to 2026-12-11) Governance Score chart ahead of Katsina (8.10) and Oyo (8.02).\n\nRead the full 37-jurisdiction brief: https://www.diplomantimes.com",
       "published": false,
       "published_at_utc": null,
       "published_url": null
