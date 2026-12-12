@@ -1,8 +1,10 @@
-name: Publish Subdomain Dispatch — Governance Score (07:35 PM WAT)
+name: Publish Subdomain Dispatch — Governance Score (8am-9am WAT)
 
 on:
   schedule:
-    - cron: "35 18 * * *" # 18:35 UTC = 19:35 WAT (07:35 PM WAT)
+    # Slot 3 (Subdomain governancescore.diplomantimes.com): 08:00-08:59 WAT => 07:00-07:59 UTC
+    # Triggers at 07:05 UTC (08:05 WAT), safely after publishAfterTimeUtc ("07:00:00.000Z")
+    - cron: "5 7 * * *"
   workflow_dispatch:
     inputs:
       draft:
