@@ -1,26 +1,41 @@
+#!/usr/bin/env node
 const fs = require('fs');
 const path = require('path');
 
 const OUTPUT_JSON_DIR = path.join(__dirname, 'dist/json');
 const OUTPUT_HTML_DIR = path.join(__dirname, 'dist/html');
 
-[OUTPUT_JSON_DIR, OUTPUT_HTML_DIR].forEach(dir => {
+[OUTPUT_JSON_DIR, OUTPUT_HTML_DIR].forEach((dir) => {
   if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
 });
 
 /**
- * Compute strict UTC ISO-8601 week metadata (YYYY-Www, isoWeek number, isoYear, dayOfWeek)
+ * Parse a date input safely into a pure UTC midnight Date object
+ */
+function parseUtcDate(dateInput) {
+  if (!dateInput) {
+    const now = new Date();
+    return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+  }
+  const str = String(dateInput).trim();
+  const ymdMatch = str.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (ymdMatch) {
+    return new Date(Date.UTC(Number(ymdMatch[1]), Number(ymdMatch[2]) - 1, Number(ymdMatch[3])));
+  }
+  const parsed = new Date(str);
+  if (Number.isNaN(parsed.getTime())) {
+    const now = new Date();
+    return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+  }
+  return new Date(Date.UTC(parsed.getUTCFullYear(), parsed.getUTCMonth(), parsed.getUTCDate()));
+}
+
+/**
+ * Compute strict UTC ISO-8601 week metadata (YYYY-Www, isoWeekNumber, isoYear, dayOfWeek)
  */
 function getUtcIsoWeekMeta(dateInput) {
-  const parsed = dateInput ? new Date(dateInput) : new Date();
-  const baseDate = Number.isNaN(parsed.getTime()) ? new Date() : parsed;
-
-  // Work purely in UTC to prevent local timezone drift
-  const utcDate = new Date(Date.UTC(
-    baseDate.getUTCFullYear(),
-    baseDate.getUTCMonth(),
-    baseDate.getUTCDate()
-  ));
+  const baseDate = parseUtcDate(dateInput);
+  const utcDate = new Date(baseDate.getTime());
 
   // ISO week date: Thursday determines the ISO year; Monday = 1, Sunday = 7
   const dayNum = utcDate.getUTCDay() || 7;
@@ -28,17 +43,17 @@ function getUtcIsoWeekMeta(dateInput) {
 
   const isoYear = utcDate.getUTCFullYear();
   const yearStart = new Date(Date.UTC(isoYear, 0, 1));
-  const isoWeekNumber = Math.ceil((((utcDate - yearStart) / 86400000) + 1) / 7);
+  const isoWeekNumber = Math.ceil(((utcDate - yearStart) / 86400000 + 1) / 7);
   const isoWeekStr = `${isoYear}-W${String(isoWeekNumber).padStart(2, '0')}`;
 
   const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   const dayOfWeek = dayNames[baseDate.getUTCDay()];
 
   return {
-    isoWeek: isoWeekStr,       // e.g., "2026-W50"
-    isoWeekNumber,             // e.g., 50
-    isoYear,                   // e.g., 2026
-    dayOfWeek,                 // e.g., "Saturday"
+    isoWeek: isoWeekStr,
+    isoWeekNumber,
+    isoYear,
+    dayOfWeek,
     isSaturdaySummary: dayOfWeek === 'Saturday',
     isSundayCumulative: dayOfWeek === 'Sunday',
     utcDate: baseDate.toISOString().split('T')[0],
@@ -47,10 +62,27 @@ function getUtcIsoWeekMeta(dateInput) {
 }
 
 /**
- * Escape HTML special characters safely without single-quote collisions
+ * Convert folder names like "dec2026" or "2026-12" into sortable YYYY-MM keys
  */
+function parseMonthFolderScore(folderName) {
+  const months = {
+    jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6,
+    jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12
+  };
+  const lower = folderName.toLowerCase();
+  const m1 = lower.match(/^([a-z]{3})(\d{4})$/);
+  if (m1 && months[m1[1]]) {
+    return Number(m1[2]) * 100 + months[m1[1]];
+  }
+  const m2 = lower.match(/^(\d{4})[-_]?(\d{2})$/);
+  if (m2) {
+    return Number(m2[1]) * 100 + Number(m2[2]);
+  }
+  return -1;
+}
+
 /**
- * Escape HTML special characters safely without HTML entities or literal quotes
+ * Escape HTML special characters safely without single-quote collisions
  */
 function escapeHtml(value) {
   if (value === null || value === undefined) return '';
@@ -66,13 +98,13 @@ function escapeHtml(value) {
     .split(quot).join(amp + 'quot;')
     .split(apos).join(amp + 'apos;');
 }
+
 /**
- * Safely find the newest master-data.json file by modification time
+ * Safely find the newest master-data.json file chronologically (GitHub Actions checkout safe)
  */
 function findLatestMasterDataFile() {
   const entries = fs.readdirSync(__dirname, { withFileTypes: true });
-  let latestFile = null;
-  let latestMtime = 0;
+  const candidates = [];
 
   for (const entry of entries) {
     if (
@@ -84,21 +116,27 @@ function findLatestMasterDataFile() {
       const candidatePath = path.join(__dirname, entry.name, 'master-data.json');
       if (fs.existsSync(candidatePath)) {
         const stats = fs.statSync(candidatePath);
-        if (stats.mtimeMs > latestMtime) {
-          latestMtime = stats.mtimeMs;
-          latestFile = candidatePath;
-        }
+        candidates.push({
+          filePath: candidatePath,
+          folderName: entry.name,
+          monthScore: parseMonthFolderScore(entry.name),
+          mtimeMs: stats.mtimeMs
+        });
       }
     }
   }
 
-  if (!latestFile) {
-    const rootCandidate = path.join(__dirname, 'master-data.json');
-    if (fs.existsSync(rootCandidate)) return rootCandidate;
-    throw new Error('Could not locate any master-data.json in month folders or root.');
+  if (candidates.length > 0) {
+    candidates.sort((a, b) => {
+      if (b.monthScore !== a.monthScore) return b.monthScore - a.monthScore;
+      return b.mtimeMs - a.mtimeMs;
+    });
+    return candidates[0].filePath;
   }
 
-  return latestFile;
+  const rootCandidate = path.join(__dirname, 'master-data.json');
+  if (fs.existsSync(rootCandidate)) return rootCandidate;
+  throw new Error('Could not locate any master-data.json in month folders or root.');
 }
 
 function sanitizeRawString(rawText) {
@@ -128,9 +166,27 @@ function resolveLatestDayKey(b2) {
   return sorted[sorted.length - 1];
 }
 
+/**
+ * Infer YYYY-MM-DD from folder name (e.g., "dec2026") and numeric day key (e.g., "12")
+ */
+function inferDateFromFolderAndDay(folderName, dayKey) {
+  const score = parseMonthFolderScore(folderName);
+  const dayNum = Number(dayKey);
+  if (score > 0 && Number.isInteger(dayNum) && dayNum >= 1 && dayNum <= 31) {
+    const year = Math.floor(score / 100);
+    const month = String(score % 100).padStart(2, '0');
+    const day = String(dayNum).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+  }
+  return null;
+}
+
 function compileBloggerHTML(b1, b2, b3, dayKey, isoMeta) {
   const b2Data = b2 ? (b2[dayKey] || Object.values(b2).slice(-1)[0]) : null;
-  const formattedDate = escapeHtml(b2Data?.formattedDate || b2Data?.date || 'Daily Briefing');
+  const formattedDate = escapeHtml(b2Data?.formattedDate || b2Data?.date || isoMeta.utcDate || 'Daily Briefing');
+
+  const b1List = Array.isArray(b1) ? b1 : b1 && typeof b1 === 'object' ? Object.values(b1) : [];
+  const b3List = Array.isArray(b3) ? b3 : b3 && typeof b3 === 'object' ? Object.values(b3) : [];
 
   let html = `<!-- DIPLOMAN TIMES INTELLIGENCE BRIEF - ${formattedDate} | ISO_WEEK: ${isoMeta.isoWeek} | UTC: ${isoMeta.utcTimestamp} -->\n`;
   html += `<article data-iso-week="${isoMeta.isoWeek}" data-day-key="${escapeHtml(dayKey)}" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #1e293b; line-height: 1.6;">\n`;
@@ -145,10 +201,10 @@ function compileBloggerHTML(b1, b2, b3, dayKey, isoMeta) {
     html += `  </header>\n\n`;
   }
 
-  if (Array.isArray(b1) && b1.length > 0) {
+  if (b1List.length > 0) {
     html += `  <section style="margin-bottom: 32px;">\n`;
     html += `    <h2 style="font-size: 20px; border-bottom: 2px solid #0f172a; padding-bottom: 8px; margin-bottom: 16px;">State Executive Policy Signals</h2>\n`;
-    b1.forEach((item) => {
+    b1List.forEach((item) => {
       const stateLabel = escapeHtml(item.stateName || item.stateKey || 'Unknown State');
       const psi = escapeHtml(item.psi ?? 'N/A');
       const headline = escapeHtml(item.headline || '');
@@ -165,7 +221,7 @@ function compileBloggerHTML(b1, b2, b3, dayKey, isoMeta) {
     html += `  </section>\n\n`;
   }
 
-  if (Array.isArray(b3) && b3.length > 0) {
+  if (b3List.length > 0) {
     html += `  <section style="margin-bottom: 32px;">\n`;
     html += `    <h2 style="font-size: 20px; border-bottom: 2px solid #0f172a; padding-bottom: 8px; margin-bottom: 16px;">Subnational Risk & Advisory Matrix</h2>\n`;
     html += `    <table style="width: 100%; border-collapse: collapse; font-size: 13px; text-align: left;">\n`;
@@ -175,7 +231,7 @@ function compileBloggerHTML(b1, b2, b3, dayKey, isoMeta) {
     html += `        </tr>\n`;
     html += `      </thead>\n`;
     html += `      <tbody>\n`;
-    b3.forEach((row, i) => {
+    b3List.forEach((row, i) => {
       const bg = i % 2 === 0 ? '#ffffff' : '#f8fafc';
       html += `        <tr style="background: ${bg};">\n`;
       html += `          <td style="padding: 8px; border: 1px solid #e2e8f0;">${escapeHtml(row.stateName ?? '')}</td>\n`;
@@ -195,6 +251,7 @@ function compileBloggerHTML(b1, b2, b3, dayKey, isoMeta) {
 
 function runPipeline() {
   const masterFile = findLatestMasterDataFile();
+  const sourceFolder = path.basename(path.dirname(masterFile));
   console.log(`Processing file: ${masterFile}`);
 
   const rawMaster = sanitizeRawString(fs.readFileSync(masterFile, 'utf8'));
@@ -213,16 +270,23 @@ function runPipeline() {
   const dayKey = resolveLatestDayKey(b2);
   const safeDayKey = String(dayKey).replace(/[^a-zA-Z0-9_-]/g, '_');
 
-  // Derive ISO week from b2 date if available, falling back to current UTC date
+  // Derive ISO week from b2 date, inferred folder+day date, or current UTC date
   const b2Entry = b2 ? (b2[dayKey] || Object.values(b2).slice(-1)[0]) : null;
-  const rawDateCandidate = b2Entry?.isoDate || b2Entry?.date || masterData.date || null;
+  const rawDateCandidate =
+    b2Entry?.isoDate ||
+    b2Entry?.date ||
+    masterData.date ||
+    inferDateFromFolderAndDay(sourceFolder, dayKey);
   const isoMeta = getUtcIsoWeekMeta(rawDateCandidate);
 
   // Stamp isoWeek onto every day entry inside b2 so weekly aggregation queries never miss a day
   if (b2 && typeof b2 === 'object') {
     Object.keys(b2).forEach((k) => {
       if (b2[k] && typeof b2[k] === 'object') {
-        const entryDate = b2[k].isoDate || b2[k].date || null;
+        const entryDate =
+          b2[k].isoDate ||
+          b2[k].date ||
+          inferDateFromFolderAndDay(sourceFolder, k);
         const entryMeta = entryDate ? getUtcIsoWeekMeta(entryDate) : isoMeta;
         b2[k].isoWeek = b2[k].isoWeek || entryMeta.isoWeek;
         b2[k].isoWeekNumber = b2[k].isoWeekNumber || entryMeta.isoWeekNumber;
@@ -236,9 +300,9 @@ function runPipeline() {
   if (b3) fs.writeFileSync(path.join(OUTPUT_JSON_DIR, 'b3.json'), JSON.stringify(b3, null, 2));
   if (b4) fs.writeFileSync(path.join(OUTPUT_JSON_DIR, 'b4.json'), JSON.stringify(b4, null, 2));
 
-  // Write build-meta.json so scripts/queue_scored_brief.js can read isoWeek, dayKey, and dispatch flags directly
+  // Write build-meta.json so scripts/editorial/queue_scored_brief.js can read isoWeek, dayKey, and dispatch flags directly
   const buildMeta = {
-    sourceFolder: path.basename(path.dirname(masterFile)),
+    sourceFolder,
     dayKey,
     ...isoMeta
   };
