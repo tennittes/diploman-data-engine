@@ -1,11 +1,12 @@
-name: Publish Subdomain Dispatch — Policing Intel (03:35 PM WAT)
+name: Publish Subdomain Dispatch — Policing Intel (7am-8am WAT)
 
 on:
   schedule:
-    # Target window: 14:00–16:00 UTC (15:00–17:00 WAT)
-    # Primary run at 14:35 UTC + backup retry at 15:25 UTC
-    - cron: "35 14 * * *"
-    - cron: "25 15 * * *"
+    # Slot 2 (Subdomain policingintel.diplomantimes.com): 07:00-07:59 WAT => 06:00-06:59 UTC
+    # Primary run at 06:05 UTC (07:05 WAT) + backup retry at 06:35 UTC (07:35 WAT),
+    # safely after publishAfterTimeUtc ("06:00:00.000Z")
+    - cron: "5 6 * * *"
+    - cron: "35 6 * * *"
   workflow_dispatch:
     inputs:
       draft:
