@@ -796,5 +796,55 @@
       "url": "https://www.diplomantimes.com/2026/11/subnational-momentum-lifts-zamfara-14.html",
       "permalink": "https://www.diplomantimes.com/2026/11/subnational-momentum-lifts-zamfara-14.html"
     }
-  ]
+  ],
+  "items": [
+    {
+      "id": "scored-gov-2026-12-12",
+      "source_type": "scored_vertical",
+      "vertical": "governancescore",
+      "run_date_utc": "2026-12-12",
+      "status": "queued",
+      "queued_at_utc": "2026-12-12T15:55:50.257Z",
+      "publish_after_utc": "2026-12-12T10:00:00.000Z",
+      "publish_window_utc": "10:00-10:59 UTC",
+      "publish_window_wat": "11:00-11:59 WAT",
+      "prepared_at_utc": "2026-12-12T15:55:50.257Z",
+      "state": "Ondo",
+      "executive": "Governor Lucky Aiyedatiwa",
+      "cadence_mode": "weekend_weekly_summary",
+      "iso_week": "2026-W50",
+      "month_key": "2026-12",
+      "effective_data_date": "2026-12-11",
+      "is_weekend_carryover": true,
+      "selected_angle_id": "28",
+      "selected_angle_name": "",
+      "published": false,
+      "title": "Weekly Governance Chart-Toppers (2026-W50): Akwa Ibom (+2.8 Net) & Ondo (9.20 Avg PSI) Lead",
+      "summary": "Ondo (9.20 avg PSI) tops the 2026-W50 Governance Score chart while Akwa Ibom posts the sharpest weekly gain (+2.8).",
+      "social_excerpt": "Weekly Governance Chart-Toppers (2026-W50): Akwa Ibom (+2.8 Net) & Ondo (9.20 Avg PSI) Lead\n\nOndo (9.20 avg PSI) tops the 2026-W50 Governance Score chart while Akwa Ibom posts the sharpest weekly gain (+2.8).\n\nRead the full 37-jurisdiction brief: https://www.diplomantimes.com",
+      "social_post_text": "Weekly Governance Chart-Toppers (2026-W50): Akwa Ibom (+2.8 Net) & Ondo (9.20 Avg PSI) Lead\n\nOndo (9.20 avg PSI) tops the 2026-W50 Governance Score chart while Akwa Ibom posts the sharpest weekly gain (+2.8).\n\nRead the full 37-jurisdiction brief: https://www.diplomantimes.com",
+      "lead_narrative": "Weekly executive performance across 2026-W50 (ending 2026-12-11) puts Ondo at the summit on a 9.20 PSI weekly average, while Akwa Ibom delivered the week's strongest net upward climb at +2.8 PSI across the 37-jurisdiction board.",
+      "story_body": [
+        "Across the 2026-W50 weekly leaderboard, the top three chart-toppers rank at 1. Ondo (9.20 weekly avg PSI, +2.7 net, 9.2 Fri close), 2. Lagos (9.00 weekly avg PSI, -0.3 net, 9.0 Fri close), and 3. Akwa Ibom (8.80 weekly avg PSI, +2.8 net, 8.8 Fri close). Akwa Ibom recorded the sharpest weekly net PSI gain at +2.8 across the 5 active sessions.",
+        "On the weekly State Instability Score watch, upper averages were logged in Ondo (2.20 avg SIS) and Lagos (2.20 avg SIS), while Lagos held the lowest weekly average at 2.20 SIS.",
+        "Lower-ranked jurisdictions across the 2026-W50 weekly average table include Bayelsa (5.80 avg PSI, -0.2), Yobe (6.00 avg PSI, -2.3), and Sokoto (6.00 avg PSI, +0.0), illustrating the full spread between chart-toppers and trailing administrations.",
+        "Regional mean PSI averages rank SW (7.80 PSI), SS (6.78 PSI), NC (6.74 PSI), NE (6.43 PSI), NW (6.37 PSI), SE (6.00 PSI), while mean SIS ranges from SW (2.20 SIS) to NW (2.20 SIS) across all 37 jurisdictions. Full weekly chart-toppers and executive tables are archived on <a href=\"https://governancescore.diplomantimes.com/\">Diploman Governance Score</a>."
+      ],
+      "labels": [
+        "News Report",
+        "Diploman Times",
+        "Governance Score",
+        "Weekly Chart Toppers",
+        "2026-W50",
+        "Ondo"
+      ],
+      "featured_image": {
+        "src": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiX_b9fvfq3GLJtq0IbCfR3k2fMmF7w-jpNN9zWWuaD4AR_ie_ItyvNxtUw3_n_RgaMPnTH0f5EFpIGWRHr7DjNFtEafS54rxkRa3ePkr8CW4UmHb-9ee-6zZ4lcxJD0b_0UImEbdO3KeZp2WBjFQFbWdnaKUxWS1YKyyZhyYm6JCcWHZNCeFQpK9LYWPs/s720-rw/Ondo%20Governor%20Lucky%20Aiyedatiwa.png",
+        "alt": "Ondo State Governor Lucky Aiyedatiwa",
+        "aria_label": "Ondo State Governor Lucky Aiyedatiwa Governance Policy Intelligence",
+        "target_url": "https://www.diplomantimes.com"
+      }
+    }
+  ],
+  "updated_at_utc": "2026-12-12T15:55:50.257Z"
 }
