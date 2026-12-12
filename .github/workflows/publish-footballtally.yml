@@ -1,8 +1,10 @@
-name: Publish Single Daily Brief — Football Tally (6am-8am WAT)
+name: Publish Single Daily Brief — Football Tally (9am-10am WAT)
 
 on:
   schedule:
-    - cron: "0 6 * * *" # 06:00 UTC = 07:00 AM WAT (inside 06:00-08:00 WAT window)
+    # Slot 4 (Main Domain www.diplomantimes.com): 09:00-09:59 WAT => 08:00-08:59 UTC
+    # Triggers at 08:05 UTC (09:05 WAT), safely after publishAfterTimeUtc ("08:00:00.000Z")
+    - cron: "5 8 * * *"
   workflow_dispatch:
     inputs:
       draft:
