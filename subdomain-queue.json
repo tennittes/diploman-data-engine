@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at_utc": "2026-12-12T18:07:10.451Z",
+  "updated_at_utc": "2026-12-12T22:13:37.951Z",
   "items": [
     {
       "id": "sub-gov-2026-12-12",
@@ -9,11 +9,11 @@
       "subdomain_domain": "https://governancescore.diplomantimes.com",
       "run_date_utc": "2026-12-12",
       "status": "queued",
-      "queued_at_utc": "2026-12-12T18:07:10.445Z",
+      "queued_at_utc": "2026-12-12T22:13:37.945Z",
       "publish_after_utc": "2026-12-12T07:00:00.000Z",
       "publish_window_utc": "07:00-07:59 UTC",
       "publish_window_wat": "08:00-08:59 WAT",
-      "prepared_at_utc": "2026-12-12T18:07:10.445Z",
+      "prepared_at_utc": "2026-12-12T22:13:37.945Z",
       "effective_data_date": "2026-12-11",
       "cadence_mode": "weekend_weekly_summary",
       "iso_week": "2026-W50",
