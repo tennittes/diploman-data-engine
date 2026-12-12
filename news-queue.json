@@ -1,22 +1,27 @@
 {
   "schema_version": "1.0.0",
-  "updated_at_utc": "2026-12-12T22:13:37.947Z",
-  "items": [
+  "updated_at_utc": "2026-12-12T22:26:36.294Z",
+  "newsReports": [
     {
+      "type": "scored_brief",
       "id": "scored-gov-2026-12-12",
-      "vertical": "governancescore",
-      "source_domain": "https://governancescore.diplomantimes.com/",
       "run_date_utc": "2026-12-12",
-      "status": "queued",
-      "queued_at_utc": "2026-12-12T22:13:37.945Z",
-      "publish_after_utc": "2026-12-12T10:00:00.000Z",
-      "publish_window_utc": "10:00-10:59 UTC",
-      "publish_window_wat": "11:00-11:59 WAT",
-      "prepared_at_utc": "2026-12-12T22:13:37.945Z",
       "effective_data_date": "2026-12-11",
       "cadence_mode": "weekend_weekly_summary",
       "iso_week": "2026-W50",
       "month_key": "2026-12",
+      "status": "queued",
+      "published": false,
+      "published_at_utc": null,
+      "published_url": null,
+      "publish_after_utc": "2026-12-12T10:00:00.000Z",
+      "publish_window_utc": "10:00-10:59 UTC",
+      "publish_window_wat": "11:00-11:59 WAT",
+      "prepared_at_utc": "2026-12-12T22:26:36.292Z",
+      "queued_at_utc": "2026-12-12T22:26:36.292Z",
+      "target_url": "https://www.diplomantimes.com",
+      "vertical": "governancescore",
+      "source_domain": "https://governancescore.diplomantimes.com/",
       "weekend_summary_context": {
         "summary_type": "weekly_ending_friday",
         "iso_week": "2026-W50",
@@ -49,15 +54,12 @@
         "Akwa Ibom"
       ],
       "featured_image": {
-        "src": "",
+        "src": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgl_-Yt0uNjH04EWAb2Sz8XBRMTpYCH7AKlcsJ1HT1oW-YNDJOqoy192NoIjclMIXO0d5dg4Lmj4dxsNBQpCI0_HlpG6xb9yHdEPuxvivMTmZiFnd7wE3n8bxmIkQfGsF20c_b7koMzJdaOduuKWfVY3awZmQ4qIF1EO-ZIJtPMyrh38ZI2tBoy9X9s2Gg/s720-rw/Akwa%20Ibom%20State%20Governor%20Umo%20Eno.png",
         "alt": "Akwa Ibom State Governor Umo Eno",
         "aria_label": "Akwa Ibom State Governor Umo Eno Governance Policy Intelligence",
         "target_url": "https://www.diplomantimes.com"
       },
-      "social_excerpt": "Weekly Governance Chart-Toppers (2026-W50): Lagos (8.84 Avg PSI) Leads Mon–Fri Table\n\nLagos (8.84 weekly avg PSI, 44.2 cumulative) tops the 2026-W50 (2026-12-07 to 2026-12-11) Governance Score chart ahead of Katsina (8.10) and Oyo (8.02).\n\nRead the full 37-jurisdiction brief: https://www.diplomantimes.com",
-      "published": false,
-      "published_at_utc": null,
-      "published_url": null
+      "social_excerpt": "Weekly Governance Chart-Toppers (2026-W50): Lagos (8.84 Avg PSI) Leads Mon–Fri Table\n\nLagos (8.84 weekly avg PSI, 44.2 cumulative) tops the 2026-W50 (2026-12-07 to 2026-12-11) Governance Score chart ahead of Katsina (8.10) and Oyo (8.02).\n\nRead the full 37-jurisdiction brief: https://www.diplomantimes.com"
     }
   ]
 }
