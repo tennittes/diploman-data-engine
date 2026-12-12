@@ -49,16 +49,23 @@ function getUtcIsoWeekMeta(dateInput) {
 /**
  * Escape HTML special characters safely without single-quote collisions
  */
+/**
+ * Escape HTML special characters safely without HTML entities or literal quotes
+ */
 function escapeHtml(value) {
   if (value === null || value === undefined) return '';
+  const amp = String.fromCharCode(38);
+  const lt = String.fromCharCode(60);
+  const gt = String.fromCharCode(62);
+  const quot = String.fromCharCode(34);
+  const apos = String.fromCharCode(39);
   return String(value)
-    .replace(/&/g, '&')
-    .replace(/</g, '<')
-    .replace(/>/g, '>')
-    .replace(/"/g, '"')
-    .replace(/\x27/g, ''');
+    .split(amp).join(amp + 'amp;')
+    .split(lt).join(amp + 'lt;')
+    .split(gt).join(amp + 'gt;')
+    .split(quot).join(amp + 'quot;')
+    .split(apos).join(amp + 'apos;');
 }
-
 /**
  * Safely find the newest master-data.json file by modification time
  */
