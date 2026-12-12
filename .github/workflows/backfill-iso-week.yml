@@ -1,0 +1,44 @@
+name: One-Time Backfill ISO Week
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_file:
+        description: "Optional specific JSON path (leave blank to backfill all month folders)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Run ISO Week Backfill
+        run: |
+          if [ -n "${{ github.event.inputs.target_file }}" ]; then
+            node scripts/backfill_iso_week.js "${{ github.event.inputs.target_file }}"
+          else
+            node scripts/backfill_iso_week.js
+          fi
+
+      - name: Commit updated JSON files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Backfill isoWeek across Governance Score JSON files"
+            git push
+          else
+            echo "No changes to commit."
+          fi
