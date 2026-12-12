@@ -186,16 +186,6 @@ function escapeHtml(str) {
     .replaceAll("'", `${amp}#39;`);
 }
 
-function escapeXml(str) {
-  const amp = String.fromCharCode(38);
-  return String(str ?? "")
-    .replaceAll("&", `${amp}amp;`)
-    .replaceAll("<", `${amp}lt;`)
-    .replaceAll(">", `${amp}gt;`)
-    .replaceAll('"', `${amp}quot;`)
-    .replaceAll("'", `${amp}apos;`);
-}
-
 function formatList(items, formatter, conjunction = "and") {
   const list = Array.isArray(items) ? items.filter(Boolean) : [];
   if (list.length === 0) return "";
@@ -480,16 +470,17 @@ function buildGovernanceSubdomainTableHtml({ dateStr, jurisdictions, registry })
 /* ===========================
    GOVERNANCE SUBDOMAIN EXCLUSIVE DISPATCH (MODELED ON POLICING INTEL 3-MODE ARCHITECTURE)
    =========================== */
-function buildGovernanceSubdomainDispatch(selection, metrics, dateStr, registry) {
+function buildGovernanceSubdomainDispatch(selection, metrics, runDateStr, registry) {
   const angleId = String(selection.selected_angle_id || "01").padStart(2, "0");
+  const normalizedRunDate = normalizeUtcDate(runDateStr, new Date().toISOString().slice(0, 10));
   const effectiveDataDate = normalizeUtcDate(
-    selection.effective_data_date || metrics.effective_data_date || dateStr,
-    dateStr
+    selection.effective_data_date || metrics.effective_data_date || normalizedRunDate,
+    normalizedRunDate
   );
-  const isCarryover = effectiveDataDate !== dateStr;
+  const isCarryover = effectiveDataDate !== normalizedRunDate;
   const dataRefPhrase = isCarryover
-    ? `${dateStr} (Friday data baseline ${effectiveDataDate})`
-    : dateStr;
+    ? `${normalizedRunDate} (Friday data baseline ${effectiveDataDate})`
+    : normalizedRunDate;
 
   const jurisdictions = Array.isArray(metrics.jurisdictions) ? metrics.jurisdictions : [];
   const rankedPsi = jurisdictions
@@ -543,7 +534,7 @@ function buildGovernanceSubdomainDispatch(selection, metrics, dateStr, registry)
     return `${gov.title === "Minister" ? "Min." : "Gov."} ${gov.executive}`;
   };
 
-  const daySeed = String(dateStr || "")
+  const daySeed = String(normalizedRunDate || "")
     .split("")
     .reduce((acc, ch) => (acc * 31 + ch.charCodeAt(0)) >>> 0, Number(angleId) || 17);
 
@@ -1537,33 +1528,25 @@ function buildFootballDraft(selection, metrics, dateStr, repoRoot, assetTagDate)
       break;
     }
     case "30": {
-      const highPressure = Number(secScore) >= 4.0;
-      const contrastPeer =
-        pickDistinct(sortedByLowestSecondary, [secWatchLeader.entity], {
-          referenceSecondaryVal: secLeaderVal,
-          minSecondaryDiff: 0.5
-        }) ||
-        (secWatchPeer && secWatchPeer.entity !== secWatchLeader.entity ? secWatchPeer : null);
-
-      const contrastName = contrastPeer ? contrastPeer.entity : null;
-      const contrastScoreFmt = contrastPeer
-        ? formatNum(getSecondaryVal(contrastPeer), 1)
-        : null;
-
-      const frontrunnerNote =
-        topEntity && topEntity !== secWatchLeader.entity && topEntity !== contrastName
-          ? `, alongside PSI leader ${topEntity} (${topScoreFmt} PSI)`
+      focusTag = "Weekly Synthesis: Weak Points & Conversion Audit";
+      const topWpFmt = formatIntDelta(topWpClub.weak_points ?? 0);
+      const lowWpFmt = formatIntDelta(lowestWpClub.weak_points ?? 0);
+      const hasDistinctWp = lowestWpClub.club && lowestWpClub.club !== topWpClub.club;
+      const leaderNote =
+        topEntity && topEntity !== topWpClub.club && topEntity !== lowestWpClub.club
+          ? `, alongside DFT frontrunner ${topEntity} (${topScore} DFT)`
           : "";
 
-      title = highPressure
-        ? `Weekly Synthesis: Delivery & Stability Pressure Around ${secWatchLeader.entity} (${secScoreFmt} SIS)`
-        : `Weekly Synthesis: Stability & Delivery Audit Around ${secWatchLeader.entity} (${secScoreFmt} SIS)`;
-      summary = contrastName
-        ? `Weekly synthesis compares SIS readings in ${secWatchLeader.entity} (${secScoreFmt}) and ${contrastName} (${contrastScoreFmt}) on the ${dateStr} baseline.`
-        : `Weekly synthesis reviews SIS readings around ${secWatchLeader.entity} (${secScoreFmt}) on the ${dateStr} baseline.`;
-      leadNarrative = contrastName
-        ? `Weekly accountability review of the ${dateStr} baseline contrasts ${secWatchLeader.entity} (${secScoreFmt} SIS) against ${contrastName} (${contrastScoreFmt} SIS)${frontrunnerNote}.`
-        : `Weekly accountability review of the ${dateStr} baseline examines ${secWatchLeader.entity} (${secScoreFmt} SIS)${frontrunnerNote}.`;
+      title = hasDistinctWp
+        ? `Weekly Synthesis: Weak Points Spread Between ${topWpClub.club} (${topWpFmt} WP) and ${lowestWpClub.club} (${lowWpFmt} WP)`
+        : `Weekly Synthesis: Weak Points & Conversion Audit Around ${topWpClub.club} (${topWpFmt} WP) in ${leagueName}`;
+      summary = hasDistinctWp
+        ? `Weekly synthesis contrasts Weak Points margins for ${topWpClub.club} (${topWpFmt} WP) and ${lowestWpClub.club} (${lowWpFmt} WP) in ${leagueName}.`
+        : `Weekly synthesis reviews Weak Points margins around ${topWpClub.club} (${topWpFmt} WP) in ${leagueName}.`;
+      leadNarrative = hasDistinctWp
+        ? `Weekly accountability audit of the ${leagueName} (${leagueCode}) through ${dateStr} contrasts ${topWpClub.club} (${topWpFmt} WP) against ${lowestWpClub.club} (${lowWpFmt} WP)${leaderNote}.`
+        : `Weekly accountability audit of the ${leagueName} (${leagueCode}) through ${dateStr} examines ${topWpClub.club} (${topWpFmt} WP)${leaderNote}.`;
+      chartRows = wpTop3.length ? wpTop3.concat(dftTop3.slice(0, 2)) : dftTop3;
       break;
     }
     case "31":
@@ -2477,7 +2460,7 @@ function buildPolicingDraft(selection, metrics, dateStr) {
     case "25": {
       title = `Cumulative Command Telemetry: ${leadMover.entity} Leads ${moverDelta} SPS Gains Behind ${topEntity}`;
       summary = `${leadMover.entity} leads ${moverDelta} SPS gains while ${topEntity} holds ${topScoreFmt} SPS.`;
-      leadNarrative = `Cumulative subnational telemetry across the 37 jurisdictions as of ${dateStr} highlights ${leadMover.entity} (${moverDelta} SPS) for net upward movement while ${topEntity} anchors the overall ${metricLabel} table at ${topScoreFmt} PSI.`;
+      leadNarrative = `Cumulative subnational telemetry across the 37 jurisdictions as of ${dateStr} highlights ${leadMover.entity} (${moverDelta} SPS) for net upward movement while ${topEntity} anchors the overall ${metricLabel} table at ${topScoreFmt} SPS.`;
       break;
     }
     case "26": {
