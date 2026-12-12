@@ -27,9 +27,12 @@ SUBDOMAIN_HOMEPAGE_URLS = {
 }
 
 # Strict publication priority order:
-# 1. Football Tally (6am-8am WAT / 05:00-07:00 UTC)
-# 2. Policing Intel (12pm-2pm WAT / 11:00-13:00 UTC)
-# 3. Governance Score (4pm-6pm WAT / 15:00-17:00 UTC)
+# Subdomains:  1. Football Tally (06:00 WAT / 05:00 UTC)
+#              2. Policing Intel (07:00 WAT / 06:00 UTC)
+#              3. Governance Score (08:00 WAT / 07:00 UTC)
+# Main Domain: 1. Football Tally (09:00 WAT / 08:00 UTC)
+#              2. Policing Intel (10:00 WAT / 09:00 UTC)
+#              3. Governance Score (11:00 WAT / 10:00 UTC)
 VERTICAL_PUBLISH_ORDER = {
     "footballtally": 1,
     "policingintel": 2,
@@ -37,29 +40,41 @@ VERTICAL_PUBLISH_ORDER = {
 }
 
 VERTICAL_CONFIG = {
-    "governancescore": {
-        "label": "Governance Score",
-        "default_alt": "Diploman Times Governance Score Telemetry",
-        "aria_label": "Diploman Times Governance Policy Intelligence",
-        "social_cta": "Read the full 37-jurisdiction brief:",
-        "window_wat": "16:00-18:00 WAT",
-        "window_utc": "15:00-17:00 UTC",
+    "footballtally": {
+        "label": "Football Tally",
+        "default_alt": "Diploman Times Football Tally Standings",
+        "aria_label": "Diploman Times Football Tally Analytics",
+        "social_cta": "Read the full multi-league telemetry brief:",
+        "subdomain_window_wat": "06:00-06:59 WAT",
+        "subdomain_window_utc": "05:00-05:59 UTC",
+        "subdomain_after_utc": "05:00:00",
+        "main_window_wat": "09:00-09:59 WAT",
+        "main_window_utc": "08:00-08:59 UTC",
+        "main_after_utc": "08:00:00",
     },
     "policingintel": {
         "label": "Policing Intel",
         "default_alt": "Diploman Times Policing Intel Telemetry",
         "aria_label": "Diploman Times Policing Intelligence",
         "social_cta": "Read the full 37-jurisdiction brief:",
-        "window_wat": "12:00-14:00 WAT",
-        "window_utc": "11:00-13:00 UTC",
+        "subdomain_window_wat": "07:00-07:59 WAT",
+        "subdomain_window_utc": "06:00-06:59 UTC",
+        "subdomain_after_utc": "06:00:00",
+        "main_window_wat": "10:00-10:59 WAT",
+        "main_window_utc": "09:00-09:59 UTC",
+        "main_after_utc": "09:00:00",
     },
-    "footballtally": {
-        "label": "Football Tally",
-        "default_alt": "Diploman Times Football Tally Standings",
-        "aria_label": "Diploman Times Football Tally Analytics",
-        "social_cta": "Read the full multi-league telemetry brief:",
-        "window_wat": "06:00-08:00 WAT",
-        "window_utc": "05:00-07:00 UTC",
+    "governancescore": {
+        "label": "Governance Score",
+        "default_alt": "Diploman Times Governance Score Telemetry",
+        "aria_label": "Diploman Times Governance Policy Intelligence",
+        "social_cta": "Read the full 37-jurisdiction brief:",
+        "subdomain_window_wat": "08:00-08:59 WAT",
+        "subdomain_window_utc": "07:00-07:59 UTC",
+        "subdomain_after_utc": "07:00:00",
+        "main_window_wat": "11:00-11:59 WAT",
+        "main_window_utc": "10:00-10:59 UTC",
+        "main_after_utc": "10:00:00",
     },
 }
 
@@ -562,7 +577,27 @@ def _get_item_schedule_date(item):
     return ""
 
 
-def _is_item_due(item, today_utc, now_utc=None, respect_publish_after=False):
+def _resolve_effective_publish_after(item, sched_date, is_subdomain=False):
+    v_key = str(item.get("vertical") or "").strip().lower()
+    v_cfg = VERTICAL_CONFIG.get(v_key, {})
+    item_dt = _parse_iso_utc(item.get("publish_after_utc"))
+
+    if not sched_date:
+        return item_dt
+
+    default_time = (
+        v_cfg.get("subdomain_after_utc", "05:00:00")
+        if is_subdomain
+        else v_cfg.get("main_after_utc", "08:00:00")
+    )
+    floor_dt = _parse_iso_utc(f"{sched_date}T{default_time}Z")
+
+    if item_dt and floor_dt:
+        return max(item_dt, floor_dt)
+    return floor_dt or item_dt
+
+
+def _is_item_due(item, today_utc, now_utc=None, respect_publish_after=False, is_subdomain=False):
     if not is_allowed_vertical(item) or item.get("published", False):
         return False
     sched_date = _get_item_schedule_date(item)
@@ -572,8 +607,8 @@ def _is_item_due(item, today_utc, now_utc=None, respect_publish_after=False):
     if status == "scheduled_future" and not sched_date:
         return False
     if respect_publish_after and now_utc is not None:
-        publish_after_dt = _parse_iso_utc(item.get("publish_after_utc"))
-        if publish_after_dt and now_utc < publish_after_dt:
+        effective_after_dt = _resolve_effective_publish_after(item, sched_date, is_subdomain=is_subdomain)
+        if effective_after_dt and now_utc < effective_after_dt:
             return False
     return True
 
@@ -585,6 +620,7 @@ def find_queue_file_in_repo(
     now_utc=None,
     respect_publish_after=True,
     queue_filename="news-queue.json",
+    is_subdomain=False,
 ):
     """Locates the active queue file inside a given repository directory."""
     now = now_utc or datetime.datetime.now(datetime.timezone.utc)
@@ -600,7 +636,13 @@ def find_queue_file_in_repo(
                 content = json.load(f)
                 items = content.get("newsReports", []) if isinstance(content, dict) else content
                 return any(
-                    _is_item_due(item, today_str, now_utc=now, respect_publish_after=respect_publish_after)
+                    _is_item_due(
+                        item,
+                        today_str,
+                        now_utc=now,
+                        respect_publish_after=respect_publish_after,
+                        is_subdomain=is_subdomain,
+                    )
                     for item in items
                 )
         except Exception:
@@ -747,6 +789,7 @@ def publish_across_repos(
             now_utc=now_utc,
             respect_publish_after=respect_publish_after,
             queue_filename=queue_filename,
+            is_subdomain=is_subdomain,
         )
         if not queue_path:
             print(f"No {queue_filename} found in {repo_dir}")
@@ -791,13 +834,19 @@ def publish_across_repos(
                 today_utc,
                 now_utc=now_utc,
                 respect_publish_after=respect_publish_after,
+                is_subdomain=is_subdomain,
             ):
                 held_future_count += 1
                 sched_date = _get_item_schedule_date(entry) or "unspecified"
-                publish_after_str = entry.get("publish_after_utc") or "none"
+                eff_dt = _resolve_effective_publish_after(entry, sched_date, is_subdomain=is_subdomain)
+                publish_after_str = (
+                    eff_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+                    if eff_dt
+                    else (entry.get("publish_after_utc") or "none")
+                )
                 print(
                     f"[hold] Holding {entry.get('vertical')} brief '{entry.get('title')}' "
-                    f"(run_date={sched_date} UTC, publish_after_utc={publish_after_str}, now={now_utc.strftime('%Y-%m-%dT%H:%M:%SZ')})."
+                    f"(run_date={sched_date} UTC, effective_publish_after={publish_after_str}, now={now_utc.strftime('%Y-%m-%dT%H:%M:%SZ')})."
                 )
                 continue
 
