@@ -1,8 +1,10 @@
-name: Publish Subdomain Dispatch — Football Tally (09:30 AM WAT)
+name: Publish Subdomain Dispatch — Football Tally (6am-7am WAT)
 
 on:
   schedule:
-    - cron: "30 8 * * *" # 08:30 UTC = 09:30 AM WAT (2.5h after www.diplomantimes.com brief)
+    # Slot 1 (Subdomain footballtally.diplomantimes.com): 06:00-06:59 WAT => 05:00-05:59 UTC
+    # Triggers at 05:05 UTC (06:05 WAT), safely after publishAfterTimeUtc ("05:00:00.000Z")
+    - cron: "5 5 * * *"
   workflow_dispatch:
     inputs:
       draft:
