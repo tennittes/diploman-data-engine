@@ -1,8 +1,10 @@
-name: Publish Single Daily Brief — Policing Intel (12pm-2pm WAT)
+name: Publish Single Daily Brief — Policing Intel (10am-11am WAT)
 
 on:
   schedule:
-    - cron: "0 12 * * *" # 12:00 UTC = 01:00 PM WAT (inside 12:00-14:00 WAT window)
+    # Slot 5 (Main Domain www.diplomantimes.com): 10:00-10:59 WAT => 09:00-09:59 UTC
+    # Triggers at 09:05 UTC (10:05 WAT), safely after publishAfterTimeUtc ("09:00:00.000Z")
+    - cron: "5 9 * * *"
   workflow_dispatch:
     inputs:
       draft:
