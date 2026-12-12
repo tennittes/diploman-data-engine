@@ -111,15 +111,38 @@ function getExecutiveTitle(entity) {
 
 function getGovernorsImageMap(rootDir) {
   const candidates = [
+    path.join(rootDir, "governors-registry.json"),
+    path.join(rootDir, "config/governors-registry.json"),
     path.join(rootDir, "governors_images.json"),
     path.join(rootDir, "config/governors_images.json"),
     path.join(rootDir, "data/governors_images.json"),
     path.join(rootDir, "state/governancescore/governors_images.json")
   ];
+
   for (const p of candidates) {
-    if (fs.existsSync(p)) {
-      const raw = readJson(p, {});
-      if (raw && typeof raw === "object") return raw;
+    if (!fs.existsSync(p)) continue;
+    const raw = readJson(p, null);
+    if (!raw) continue;
+
+    // Support array-based registry files (e.g. [{ state: "Lagos", image_url: "..." }])
+    if (Array.isArray(raw)) {
+      const normalized = {};
+      for (const item of raw) {
+        const key = item?.state || item?.jurisdiction || item?.entity || item?.name;
+        if (key) normalized[key] = item;
+      }
+      return normalized;
+    }
+
+    // Support wrapped objects (e.g. { governors: {...} } or { jurisdictions: {...} })
+    if (typeof raw === "object") {
+      if (raw.governors && typeof raw.governors === "object" && !Array.isArray(raw.governors)) {
+        return raw.governors;
+      }
+      if (raw.jurisdictions && typeof raw.jurisdictions === "object" && !Array.isArray(raw.jurisdictions)) {
+        return raw.jurisdictions;
+      }
+      return raw;
     }
   }
   return {};
@@ -142,8 +165,18 @@ function buildFeaturedImage(entity, govImagesMap, targetUrl) {
     };
   }
   if (entry && typeof entry === "object") {
+    const resolvedSrc =
+      entry.src ||
+      entry.image_url ||
+      entry.imageUrl ||
+      entry.photo_url ||
+      entry.photoUrl ||
+      entry.url ||
+      entry.image ||
+      entry.featured_image?.src ||
+      "";
     return {
-      src: entry.src || entry.url || entry.image || "",
+      src: resolvedSrc,
       alt: entry.alt || `${entity} State ${exec}`,
       aria_label: entry.aria_label || `${entity} State ${exec} Governance Policy Intelligence`,
       target_url: entry.target_url || targetUrl
@@ -238,7 +271,6 @@ function getWeekendRollupBlock(metrics, selection, runDateStr) {
       }))
       .sort((a, b) => b.weeklyMean - a.weeklyMean || b.weeklyCumulative - a.weeklyCumulative || b.weeklyNetDelta - a.weeklyNetDelta);
 
-    // Zone rankings directly from weekly_zone_rankings (or computed from weekly_rankings)
     const rawZones = Array.isArray(rollups.weekly_zone_rankings) ? rollups.weekly_zone_rankings : [];
     const computedZones = computeZoneAveragesFromRows(rows, "weeklyMean", "secondaryMean");
     const sisByZone = Object.fromEntries(computedZones.map((z) => [z.zone, z.secondaryMean]));
@@ -448,7 +480,6 @@ function buildGovernanceDraft({ metrics, selection, runDateStr, effectiveDataDat
       )
       .join(", ");
 
-    // Focus image on #1 weekly/MTD chart-topper (Lagos) or top weekly/MTD mover
     const spotlightEntity = climber && climber.entity ? climber.entity : first.entity;
     const featuredImage = buildFeaturedImage(spotlightEntity, govImagesMap, mainDomain);
 
@@ -625,10 +656,15 @@ function upsertQueueItem(queuePath, newItem, vertical) {
   const existing = readJson(queuePath, {
     schema_version: "1.0.0",
     updated_at_utc: new Date().toISOString(),
-    items: []
+    newsReports: []
   });
 
-  const existingItems = Array.isArray(existing.items) ? existing.items : [];
+  const existingItems = Array.isArray(existing.newsReports)
+    ? existing.newsReports
+    : Array.isArray(existing.items)
+      ? existing.items
+      : [];
+
   // Keep all historical items; only replace if an item with the exact same ID already exists
   const filtered = existingItems.filter((item) => item.id !== newItem.id);
   filtered.push(newItem);
@@ -636,7 +672,7 @@ function upsertQueueItem(queuePath, newItem, vertical) {
   const updated = {
     schema_version: existing.schema_version || "1.0.0",
     updated_at_utc: new Date().toISOString(),
-    items: filtered
+    newsReports: filtered
   };
   writeJson(queuePath, updated);
   console.log(`[queue_scored_brief] Upserted ${newItem.id} into ${queuePath} (total items: ${filtered.length}, vertical: ${vertical})`);
@@ -686,20 +722,25 @@ function main() {
     };
 
     const mainItem = {
+      type: "scored_brief",
       id: `scored-gov-${runDateStr}`,
-      vertical: "governancescore",
-      source_domain: "https://governancescore.diplomantimes.com/",
       run_date_utc: runDateStr,
-      status: "queued",
-      queued_at_utc: nowIso,
-      publish_after_utc: `${runDateStr}T10:00:00.000Z`,
-      publish_window_utc: "10:00-10:59 UTC",
-      publish_window_wat: "11:00-11:59 WAT",
-      prepared_at_utc: nowIso,
       effective_data_date: effectiveDataDate,
       cadence_mode: draft.cadenceMode,
       iso_week: draft.isoWeek,
       month_key: draft.monthKey,
+      status: "queued",
+      published: false,
+      published_at_utc: null,
+      published_url: null,
+      publish_after_utc: `${runDateStr}T10:00:00.000Z`,
+      publish_window_utc: "10:00-10:59 UTC",
+      publish_window_wat: "11:00-11:59 WAT",
+      prepared_at_utc: nowIso,
+      queued_at_utc: nowIso,
+      target_url: "https://www.diplomantimes.com",
+      vertical: "governancescore",
+      source_domain: "https://governancescore.diplomantimes.com/",
       weekend_summary_context: weekendContext,
       selected_angle_id: selectedAngleId,
       selected_angle_name: selectedAngleName,
@@ -713,28 +754,31 @@ function main() {
       story_body: draft.mainPost.story_body,
       labels: draft.mainPost.labels,
       featured_image: draft.mainPost.featured_image,
-      social_excerpt: draft.mainPost.social_excerpt,
-      published: false,
-      published_at_utc: null,
-      published_url: null
+      social_excerpt: draft.mainPost.social_excerpt
     };
 
     const subItem = {
+      type: "subdomain_dispatch",
       id: `sub-gov-${runDateStr}`,
-      vertical: "governancescore",
-      target_portal: "subdomain",
-      subdomain_domain: "https://governancescore.diplomantimes.com",
       run_date_utc: runDateStr,
-      status: "queued",
-      queued_at_utc: nowIso,
-      publish_after_utc: `${runDateStr}T07:00:00.000Z`,
-      publish_window_utc: "07:00-07:59 UTC",
-      publish_window_wat: "08:00-08:59 WAT",
-      prepared_at_utc: nowIso,
       effective_data_date: effectiveDataDate,
       cadence_mode: draft.cadenceMode,
       iso_week: draft.isoWeek,
       month_key: draft.monthKey,
+      status: "queued",
+      published: false,
+      published_at_utc: null,
+      published_url: null,
+      publish_after_utc: `${runDateStr}T07:00:00.000Z`,
+      publish_window_utc: "07:00-07:59 UTC",
+      publish_window_wat: "08:00-08:59 WAT",
+      prepared_at_utc: nowIso,
+      queued_at_utc: nowIso,
+      target_url: "https://governancescore.diplomantimes.com",
+      target_portal: "subdomain",
+      subdomain_domain: "https://governancescore.diplomantimes.com",
+      vertical: "governancescore",
+      source_domain: "https://governancescore.diplomantimes.com/",
       weekend_summary_context: weekendContext,
       selected_angle_id: selectedAngleId,
       selected_angle_name: selectedAngleName,
@@ -749,10 +793,7 @@ function main() {
       table_html: draft.subdomainPost.table_html,
       labels: draft.subdomainPost.labels,
       featured_image: draft.subdomainPost.featured_image,
-      social_excerpt: draft.subdomainPost.social_excerpt,
-      published: false,
-      published_at_utc: null,
-      published_url: null
+      social_excerpt: draft.subdomainPost.social_excerpt
     };
 
     upsertQueueItem(mainQueuePath, mainItem, vertical);
