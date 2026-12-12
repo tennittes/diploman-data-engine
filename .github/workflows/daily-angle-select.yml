@@ -8,7 +8,9 @@ on:
       - "*/master-data.json"
       - "data/*-matches.json"
   schedule:
-    - cron: "0 15 * * *" # 15:00 UTC daily (Mon-Sun, 16:00 WAT window start)
+    # Pre-dispatch build at 03:30 UTC (04:30 WAT) daily (Mon-Sun),
+    # 90 mins ahead of Slot 1 (sub-ftb at 05:00 UTC / 06:00 WAT)
+    - cron: "30 3 * * *"
   workflow_dispatch:
     inputs:
       run_date_utc:
