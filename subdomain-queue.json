@@ -111,11 +111,11 @@
       "selected_angle_name": "",
       "status": "queued",
       "published": false,
-      "queued_at_utc": "2026-12-12T15:55:50.257Z",
+      "queued_at_utc": "2026-12-12T17:06:13.359Z",
       "publish_after_utc": "2026-12-12T07:00:00.000Z",
       "publish_window_utc": "07:00-07:59 UTC",
       "publish_window_wat": "08:00-08:59 WAT",
-      "prepared_at_utc": "2026-12-12T15:55:50.257Z",
+      "prepared_at_utc": "2026-12-12T17:06:13.359Z",
       "title": "Weekly Governance Chart-Toppers (2026-W50): Ondo (9.20 Avg PSI) & 37-Jurisdiction Ledger",
       "summary": "Weekly chart-toppers for 2026-W50 (ending 2026-12-11) rank Ondo (9.20 avg PSI), Lagos (9.00), and Akwa Ibom (8.80) across 37 jurisdictions.",
       "social_excerpt": "Weekly Governance Chart-Toppers (2026-W50): Ondo (9.20 Avg PSI) & 37-Jurisdiction Ledger\n\nWeekly chart-toppers for 2026-W50 (ending 2026-12-11) rank Ondo (9.20 avg PSI), Lagos (9.00), and Akwa Ibom (8.80) across 37 jurisdictions.\n\nRead the full 37-jurisdiction brief: https://governancescore.diplomantimes.com",
@@ -141,5 +141,5 @@
       }
     }
   ],
-  "updated_at_utc": "2026-12-12T15:55:50.257Z"
+  "updated_at_utc": "2026-12-12T17:06:13.359Z"
 }

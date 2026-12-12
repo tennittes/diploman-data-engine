@@ -804,11 +804,11 @@
       "vertical": "governancescore",
       "run_date_utc": "2026-12-12",
       "status": "queued",
-      "queued_at_utc": "2026-12-12T15:55:50.257Z",
+      "queued_at_utc": "2026-12-12T17:06:13.359Z",
       "publish_after_utc": "2026-12-12T10:00:00.000Z",
       "publish_window_utc": "10:00-10:59 UTC",
       "publish_window_wat": "11:00-11:59 WAT",
-      "prepared_at_utc": "2026-12-12T15:55:50.257Z",
+      "prepared_at_utc": "2026-12-12T17:06:13.359Z",
       "state": "Ondo",
       "executive": "Governor Lucky Aiyedatiwa",
       "cadence_mode": "weekend_weekly_summary",
@@ -846,5 +846,5 @@
       }
     }
   ],
-  "updated_at_utc": "2026-12-12T15:55:50.257Z"
+  "updated_at_utc": "2026-12-12T17:06:13.359Z"
 }
