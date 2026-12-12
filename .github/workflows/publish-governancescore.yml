@@ -1,8 +1,10 @@
-name: Publish Single Daily Brief — Governance Score (4pm-6pm WAT)
+name: Publish Single Daily Brief — Governance Score (11am-12pm WAT)
 
 on:
   schedule:
-    - cron: "0 16 * * *" # 16:00 UTC = 17:00 WAT (inside 16:00-18:00 WAT window)
+    # Slot 6 (Main Domain www.diplomantimes.com): 11:00-11:59 WAT => 10:00-10:59 UTC
+    # Triggers at 10:05 UTC (11:05 WAT), safely after publishAfterTimeUtc ("10:00:00.000Z")
+    - cron: "5 10 * * *"
   workflow_dispatch:
     inputs:
       draft:
