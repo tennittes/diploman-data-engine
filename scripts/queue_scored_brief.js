@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Diploman Times - Scored Editorial & Subdomain Queue Builder
- * File: scripts/editorial/queue_scored_brief.js
+ * File: scripts/queue_scored_brief.js
  */
 
 const fs = require("fs");
@@ -124,7 +124,6 @@ function getGovernorsImageMap(rootDir) {
     const raw = readJson(p, null);
     if (!raw) continue;
 
-    // Support array-based registry files (e.g. [{ state: "Lagos", image_url: "..." }])
     if (Array.isArray(raw)) {
       const normalized = {};
       for (const item of raw) {
@@ -134,7 +133,6 @@ function getGovernorsImageMap(rootDir) {
       return normalized;
     }
 
-    // Support wrapped objects (e.g. { governors: {...} } or { jurisdictions: {...} })
     if (typeof raw === "object") {
       if (raw.governors && typeof raw.governors === "object" && !Array.isArray(raw.governors)) {
         return raw.governors;
@@ -480,12 +478,14 @@ function buildGovernanceDraft({ metrics, selection, runDateStr, effectiveDataDat
       )
       .join(", ");
 
-    const spotlightEntity = climber && climber.entity ? climber.entity : first.entity;
+    // Always feature the #1 chart-topper (e.g. Lagos) so the image matches the #1 ranked state
+    const spotlightEntity = first && first.entity ? first.entity : climber.entity;
     const featuredImage = buildFeaturedImage(spotlightEntity, govImagesMap, mainDomain);
 
     if (isWeekly) {
-      const mainTitle = `Weekly Governance Chart-Toppers (${weekend.isoWeek}): ${first.entity} (${formatNum(first.weeklyMean)} Avg PSI) Leads Mon–Fri Table`;
-      const mainSummary = `${first.entity} (${formatNum(first.weeklyMean)} weekly avg PSI, ${formatNum(first.weeklyCumulative, 1)} cumulative) tops the ${weekend.isoWeek} (${weekend.startDate} to ${weekend.endDate}) Governance Score chart ahead of ${second.entity} (${formatNum(second.weeklyMean)}) and ${third.entity} (${formatNum(third.weeklyMean)}).`;
+      // MAIN DOMAIN: Executive / Winner Framing (slug starts with "lagos-clinches-...")
+      const mainTitle = `${first.entity} Clinches ${weekend.isoWeek} Governance Crown (${formatNum(first.weeklyMean)} Avg PSI) on Weekly Chart-Toppers Table`;
+      const mainSummary = `${getExecutiveTitle(first.entity)} anchors ${first.entity}'s five-session lead (${formatNum(first.weeklyCumulative, 1)} cumulative points) ahead of ${second.entity} and ${third.entity}, while ${climber.entity} posts the sharpest weekly surge (${formatDelta(climber.weeklyNetDelta)} PSI).`;
 
       const mainLead = `Across the five-session ${weekend.isoWeek} cycle (${weekend.startDate} to ${weekend.endDate}), ${first.entity} (${getExecutiveTitle(first.entity)}) finished at the top of the 37-jurisdiction Governance Score table with an ${formatNum(first.weeklyMean)} weekly PSI average (${formatNum(first.weeklyCumulative, 1)} cumulative points, ${formatDelta(first.weeklyNetDelta)} weekly net), edging ${second.entity} (${getExecutiveTitle(second.entity)}, ${formatNum(second.weeklyMean)} avg PSI) and ${third.entity} (${getExecutiveTitle(third.entity)}, ${formatNum(third.weeklyMean)} avg PSI).`;
 
@@ -496,12 +496,13 @@ function buildGovernanceDraft({ metrics, selection, runDateStr, effectiveDataDat
         `Geopolitical zone weekly averages rank ${zSummary} across all 37 jurisdictions. Inspect the full Monday–Friday chart-toppers ledger on <a href="${subDomain}/">Diploman Governance Score</a>.`
       ];
 
-      const subTitle = `Weekly Governance Chart-Toppers (${weekend.isoWeek}, ${weekend.startDate}–${weekend.endDate}): ${first.entity} (${formatNum(first.weeklyMean)} Avg PSI) & Full 37-Jurisdiction Ledger`;
-      const subSummary = `Monday–Friday weekly summary for ${weekend.isoWeek} (${weekend.startDate} to ${weekend.endDate}) ranks ${first.entity} (${formatNum(first.weeklyMean)} avg PSI), ${second.entity} (${formatNum(second.weeklyMean)}), and ${third.entity} (${formatNum(third.weeklyMean)}) across 37 jurisdictions.`;
-      const subLead = `Closing the five-session ${weekend.isoWeek} governance cycle (${weekend.startDate} to ${weekend.endDate}), the <a href="${subDomain}/">Diploman Governance Score</a> weekly chart-toppers ledger crowns ${first.entity} (${getExecutiveTitle(first.entity)}) at an ${formatNum(first.weeklyMean)} PSI weekly average (${formatNum(first.weeklyCumulative, 1)} cumulative), ahead of ${second.entity} (${formatNum(second.weeklyMean)} avg PSI) and ${third.entity} (${formatNum(third.weeklyMean)} avg PSI).`;
+      // SUBDOMAIN: Zonal & 37-State Data Ledger Framing (slug starts with "37-jurisdiction-mon-fri-...")
+      const subTitle = `37-Jurisdiction Mon–Fri PSI Ledger (${weekend.isoWeek}, ${weekend.startDate}–${weekend.endDate}): ${weekend.topZone.zone} Leads Zonal Weekly Chart-Toppers`;
+      const subSummary = `Complete ${weekend.daysTracked}-session dataset for ${weekend.isoWeek}: ${weekend.topZone.zone} leads geopolitical zones (${formatNum(weekend.topZone.primaryMean)} avg PSI) while ${first.entity} (${formatNum(first.weeklyMean)}) and ${second.entity} (${formatNum(second.weeklyMean)}) pace the 37-jurisdiction table.`;
+      const subLead = `Compiled from ${weekend.daysTracked} consecutive tracking sessions (${weekend.startDate} through ${weekend.endDate}), the <a href="${subDomain}/">Diploman Governance Score</a> ${weekend.isoWeek} ledger records ${weekend.topZone.zone} as the highest-performing geopolitical zone at ${formatNum(weekend.topZone.primaryMean)} average PSI, with ${first.entity} (${formatNum(first.weeklyMean)} avg PSI / ${formatNum(first.weeklyCumulative, 1)} cumulative), ${second.entity} (${formatNum(second.weeklyMean)}), and ${third.entity} (${formatNum(third.weeklyMean)}) topping the national standings.`;
       const subBody = [
-        `Across the Monday–Friday sessions tracked in the <a href="${terminalUrl}">Daily Macro Intelligence Terminal</a>, ${climber.entity} (${getExecutiveTitle(climber.entity)}) logged the strongest net weekly PSI gain at ${formatDelta(climber.weeklyNetDelta)} to close Friday at ${formatNum(climber.fridayScore, 1)} PSI, while ${first.entity} sustained the highest five-day average (${formatNum(first.weeklyMean)} PSI) and cumulative score (${formatNum(first.weeklyCumulative, 1)}).`,
-        `On the <a href="${trackerUrl}">Daily Policy Tracker</a>, weekly State Instability Score averages held steady at ${formatNum(sisTop.secondaryMean)} SIS across tracked jurisdictions. Review the complete 37-jurisdiction Monday–Friday chart-toppers table below.`
+        `Telemetry logged in the <a href="${terminalUrl}">Daily Macro Intelligence Terminal</a> shows ${climber.entity} (${getExecutiveTitle(climber.entity)}) recording the cycle's widest positive swing at ${formatDelta(climber.weeklyNetDelta)} PSI to close Friday at ${formatNum(climber.fridayScore, 1)} PSI, contrasting with lower-tier readings in ${low1.entity} (${formatNum(low1.weeklyMean)}) and ${low2.entity} (${formatNum(low2.weeklyMean)}).`,
+        `Cross-referenced against the <a href="${trackerUrl}">Daily Policy Tracker</a>, five-day State Instability Score averages ranged from ${formatNum(sisLow.secondaryMean)} SIS (${sisLow.entity}) to ${formatNum(sisTop.secondaryMean)} SIS (${sisTop.entity}). The complete 37-jurisdiction ${weekend.isoWeek} dataset is tabulated below.`
       ];
 
       return {
@@ -532,8 +533,9 @@ function buildGovernanceDraft({ metrics, selection, runDateStr, effectiveDataDat
     }
 
     // Sunday Month-to-Date Cumulative Summary
-    const mainTitle = `Month-to-Date Governance Chart-Toppers (${weekend.monthKey}): ${first.entity} (${formatNum(first.mtdCumulative, 1)} Cum. PSI) Leads ${weekend.daysTracked}-Session Table`;
-    const mainSummary = `${first.entity} (${formatNum(first.mtdCumulative, 1)} MTD cumulative PSI, ${formatNum(first.mtdMean)} mean) tops the ${weekend.monthKey} Governance Score standings through ${weekend.endDate} ahead of ${second.entity} (${formatNum(second.mtdCumulative, 1)}) and ${third.entity} (${formatNum(third.mtdCumulative, 1)}).`;
+    // MAIN DOMAIN: Winner & Margin Narrative Framing
+    const mainTitle = `${first.entity} Opens ${formatNum(first.mtdCumulative - second.mtdCumulative, 1)}-Point Cushion in ${weekend.monthKey} Governance Chart-Toppers (${formatNum(first.mtdCumulative, 1)} Cum. PSI)`;
+    const mainSummary = `${getExecutiveTitle(first.entity)} paces ${first.entity} through ${weekend.daysTracked} active ${weekend.monthKey} sessions ahead of ${second.entity} (${formatNum(second.mtdCumulative, 1)}) and ${third.entity} (${formatNum(third.mtdCumulative, 1)}), as ${climber.entity} climbs ${formatDelta(climber.mtdNetDelta)} PSI.`;
 
     const mainLead = `Across ${weekend.daysTracked} active governance sessions in ${weekend.monthKey} (through ${weekend.endDate}), ${first.entity} (${getExecutiveTitle(first.entity)}) leads the cumulative Governance Score table with ${formatNum(first.mtdCumulative, 1)} total PSI points (${formatNum(first.mtdMean)} daily mean, ${formatDelta(first.mtdNetDelta)} MTD net), ahead of ${second.entity} (${getExecutiveTitle(second.entity)}, ${formatNum(second.mtdCumulative, 1)} cumulative) and ${third.entity} (${getExecutiveTitle(third.entity)}, ${formatNum(third.mtdCumulative, 1)} cumulative).`;
 
@@ -544,12 +546,13 @@ function buildGovernanceDraft({ metrics, selection, runDateStr, effectiveDataDat
       `Geopolitical zone month-to-date averages rank ${zSummary} across all 37 jurisdictions. Full cumulative ledgers are archived on <a href="${subDomain}/">Diploman Governance Score</a>.`
     ];
 
-    const subTitle = `Month-to-Date Governance Chart-Toppers (${weekend.monthKey} | ${weekend.daysTracked} Sessions): ${first.entity} (${formatNum(first.mtdCumulative, 1)} Cum. PSI) & Full Ledger`;
-    const subSummary = `Month-to-date cumulative summary for ${weekend.monthKey} through ${weekend.endDate} ranks ${first.entity} (${formatNum(first.mtdCumulative, 1)} cum. PSI), ${second.entity} (${formatNum(second.mtdCumulative, 1)}), and ${third.entity} (${formatNum(third.mtdCumulative, 1)}).`;
-    const subLead = `Spanning ${weekend.daysTracked} tracked sessions in ${weekend.monthKey} through ${weekend.endDate}, the <a href="${subDomain}/">Diploman Governance Score</a> cumulative ledger places ${first.entity} (${getExecutiveTitle(first.entity)}) first at ${formatNum(first.mtdCumulative, 1)} cumulative PSI (${formatNum(first.mtdMean)} daily mean), followed by ${second.entity} (${formatNum(second.mtdCumulative, 1)}) and ${third.entity} (${formatNum(third.mtdCumulative, 1)}).`;
+    // SUBDOMAIN: Cumulative Audit & Full Matrix Framing
+    const subTitle = `37-State ${weekend.monthKey} Cumulative Matrix (${weekend.daysTracked} Sessions Through ${weekend.endDate}): Full MTD Governance Chart-Toppers`;
+    const subSummary = `Month-to-date audit across ${weekend.daysTracked} sessions: ${weekend.topZone.zone} tops zonal averages (${formatNum(weekend.topZone.primaryMean)} mean PSI), while ${first.entity} (${formatNum(first.mtdCumulative, 1)} cum. PSI) leads the 37-state cumulative table.`;
+    const subLead = `Aggregating ${weekend.daysTracked} tracked operational sessions in ${weekend.monthKey} through ${weekend.endDate}, the <a href="${subDomain}/">Diploman Governance Score</a> cumulative matrix places ${weekend.topZone.zone} first among geopolitical zones (${formatNum(weekend.topZone.meanCumulative, 1)} avg cumulative PSI) and ranks ${first.entity} (${formatNum(first.mtdCumulative, 1)} cum. PSI), ${second.entity} (${formatNum(second.mtdCumulative, 1)}), and ${third.entity} (${formatNum(third.mtdCumulative, 1)}) atop the national table.`;
     const subBody = [
-      `Across all ${weekend.daysTracked} active ${weekend.monthKey} sessions in the <a href="${terminalUrl}">Daily Macro Intelligence Terminal</a>, ${climber.entity} (${getExecutiveTitle(climber.entity)}) recorded the strongest net MTD climb at ${formatDelta(climber.mtdNetDelta)} PSI, while ${first.entity} held the highest cumulative point total (${formatNum(first.mtdCumulative, 1)}).`,
-      `On the <a href="${trackerUrl}">Daily Policy Tracker</a>, cumulative month-to-date State Instability Score readings stood at ${formatNum(sisTop.mtdSecondaryCumulative, 1)} SIS (${formatNum(sisTop.mtdSecondaryMean)} daily mean). Inspect the complete 37-jurisdiction cumulative ledger below.`
+      `Session-over-session telemetry in the <a href="${terminalUrl}">Daily Macro Intelligence Terminal</a> highlights ${climber.entity} (${getExecutiveTitle(climber.entity)}) with the largest cumulative net gain (${formatDelta(climber.mtdNetDelta)} PSI), whereas ${low1.entity} (${formatNum(low1.mtdCumulative, 1)} cum. PSI) and ${low2.entity} (${formatNum(low2.mtdCumulative, 1)} cum. PSI) anchor the lower bound.`,
+      `On the <a href="${trackerUrl}">Daily Policy Tracker</a>, cumulative State Instability Score totals span from ${formatNum(sisLow.mtdSecondaryCumulative, 1)} SIS (${sisLow.entity}) to ${formatNum(sisTop.mtdSecondaryCumulative, 1)} SIS (${sisTop.entity}). Inspect the full 37-jurisdiction cumulative matrix below.`
     ];
 
     return {
@@ -589,16 +592,25 @@ function buildGovernanceDraft({ metrics, selection, runDateStr, effectiveDataDat
   const top2 = sortedPsi[1] || top1;
   const top3 = sortedPsi[2] || top1;
   const mover = sortedDelta[0] || top1;
-  const spotlight = Math.abs(Number(mover.PSI_delta || 0)) > 1.5 ? mover : top1;
+  const spotlight = top1;
   const featuredImage = buildFeaturedImage(spotlight.entity, govImagesMap, mainDomain);
 
-  const mainTitle = `Governance Score (${effectiveDataDate}): ${top1.entity} (${formatNum(top1.PSI, 1)} PSI) Leads Daily Executive Table`;
-  const mainSummary = `${top1.entity} (${formatNum(top1.PSI, 1)} PSI, ${formatDelta(top1.PSI_delta)}) tops the ${effectiveDataDate} Governance Score table ahead of ${top2.entity} (${formatNum(top2.PSI, 1)}) and ${top3.entity} (${formatNum(top3.PSI, 1)}).`;
-
+  // MAIN DOMAIN: Executive Action & Leader Framing
+  const mainTitle = `${top1.entity} Leads ${effectiveDataDate} Executive Standings (${formatNum(top1.PSI, 1)} PSI) as ${mover.entity} Moves ${formatDelta(mover.PSI_delta)}`;
+  const mainSummary = `${getExecutiveTitle(top1.entity)} paces ${top1.entity} to first place on ${effectiveDataDate} ahead of ${top2.entity} (${formatNum(top2.PSI, 1)} PSI) and ${top3.entity} (${formatNum(top3.PSI, 1)} PSI).`;
   const mainLead = `In the ${effectiveDataDate} <a href="${subDomain}/">Diploman Governance Score</a> index, ${top1.entity} (${getExecutiveTitle(top1.entity)}) leads the 37-jurisdiction table at ${formatNum(top1.PSI, 1)} PSI (${formatDelta(top1.PSI_delta)}), ahead of ${top2.entity} (${formatNum(top2.PSI, 1)} PSI) and ${top3.entity} (${formatNum(top3.PSI, 1)} PSI).`;
   const mainBody = [
     `${top1.entity} anchored the session as ${top1.headline || "policy implementation sustained top-tier momentum"}, while ${mover.entity} (${getExecutiveTitle(mover.entity)}) recorded the day's sharpest net movement at ${formatDelta(mover.PSI_delta)} PSI.`,
     `Full 37-jurisdiction daily metrics and institutional trackers are archived on <a href="${subDomain}/">Diploman Governance Score</a>.`
+  ];
+
+  // SUBDOMAIN: Daily 37-Jurisdiction Telemetry Ledger Framing
+  const subTitle = `37-Jurisdiction Daily PSI & SIS Telemetry (${effectiveDataDate}): ${top1.entity} (${formatNum(top1.PSI, 1)}) Tops Governance Ledger`;
+  const subSummary = `Daily 37-state index readout for ${effectiveDataDate}: ${top1.entity} (${formatNum(top1.PSI, 1)} PSI), ${top2.entity} (${formatNum(top2.PSI, 1)} PSI), and ${top3.entity} (${formatNum(top3.PSI, 1)} PSI) lead session standings.`;
+  const subLead = `Daily session telemetry on <a href="${subDomain}/">Diploman Governance Score</a> for ${effectiveDataDate} logs ${top1.entity} (${formatNum(top1.PSI, 1)} PSI, ${formatDelta(top1.PSI_delta)}) at rank #1 across 37 tracked jurisdictions, followed by ${top2.entity} (${formatNum(top2.PSI, 1)} PSI) and ${top3.entity} (${formatNum(top3.PSI, 1)} PSI).`;
+  const subBody = [
+    `Session delta tracking in the <a href="${terminalUrl}">Daily Macro Intelligence Terminal</a> flags ${mover.entity} (${getExecutiveTitle(mover.entity)}) with the largest daily net shift at ${formatDelta(mover.PSI_delta)} PSI, while ${top1.entity} recorded ${top1.headline || "sustained policy delivery"}.`,
+    `Review the complete 37-jurisdiction PSI, daily delta, and State Instability Score (SIS) ledger for ${effectiveDataDate} below.`
   ];
 
   const tableRows = sortedPsi
@@ -640,14 +652,14 @@ function buildGovernanceDraft({ metrics, selection, runDateStr, effectiveDataDat
       social_excerpt: `${mainTitle}\n\n${mainSummary}\n\nRead the full brief: ${mainDomain}`
     },
     subdomainPost: {
-      title: `Daily Governance Score Ledger (${effectiveDataDate}): ${top1.entity} (${formatNum(top1.PSI, 1)} PSI) Leads`,
-      summary: mainSummary,
-      lead_narrative: mainLead,
-      story_body: mainBody,
+      title: subTitle,
+      summary: subSummary,
+      lead_narrative: subLead,
+      story_body: subBody,
       table_html: tableHtml,
       labels: ["Governance Score", "Diploman Governance Score", effectiveDataDate, spotlight.entity],
       featured_image: { ...featuredImage, target_url: `${subDomain}/` },
-      social_excerpt: `${mainTitle}\n\n${mainSummary}\n\nRead the full ledger: ${subDomain}`
+      social_excerpt: `${subTitle}\n\n${subSummary}\n\nRead the full ledger: ${subDomain}`
     }
   };
 }
@@ -665,7 +677,6 @@ function upsertQueueItem(queuePath, newItem, vertical) {
       ? existing.items
       : [];
 
-  // Keep all historical items; only replace if an item with the exact same ID already exists
   const filtered = existingItems.filter((item) => item.id !== newItem.id);
   filtered.push(newItem);
 
@@ -684,7 +695,7 @@ function main() {
   const vertical = String(args.vertical || "governancescore").toLowerCase();
   const metricsPath = path.resolve(rootDir, args.metrics || `state/${vertical}/daily_metrics_summary.json`);
   const selectionPath = path.resolve(rootDir, args.selection || `state/${vertical}/latest_selection.json`);
-  const mainQueuePath = path.resolve(rootDir, args["main-queue"] || "news-queue.json");
+  const mainQueuePath = path.resolve(rootDir, args["main-queue"] || args.queue || "news-queue.json");
   const subQueuePath = path.resolve(rootDir, args["subdomain-queue"] || "subdomain-queue.json");
 
   const metrics = readJson(metricsPath);
