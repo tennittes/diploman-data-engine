@@ -47,7 +47,7 @@ function getUtcIsoWeekMeta(dateInput) {
 }
 
 /**
- * Escape HTML special characters to prevent broken Blogger markup
+ * Escape HTML special characters safely without single-quote collisions
  */
 function escapeHtml(value) {
   if (value === null || value === undefined) return '';
@@ -56,7 +56,7 @@ function escapeHtml(value) {
     .replace(/</g, '<')
     .replace(/>/g, '>')
     .replace(/"/g, '"')
-    .replace(/'/g, ''');
+    .replace(/\x27/g, ''');
 }
 
 /**
@@ -224,8 +224,6 @@ function runPipeline() {
     });
   }
 
-  // Stamp isoWeek & utcBuildTimestamp on b1/b3 arrays if needed by downstream scripts,
-  // while preserving clean array outputs in dist/json/b1.json & b3.json
   if (b1) fs.writeFileSync(path.join(OUTPUT_JSON_DIR, 'b1.json'), JSON.stringify(b1, null, 2));
   if (b2) fs.writeFileSync(path.join(OUTPUT_JSON_DIR, 'b2.json'), JSON.stringify(b2, null, 2));
   if (b3) fs.writeFileSync(path.join(OUTPUT_JSON_DIR, 'b3.json'), JSON.stringify(b3, null, 2));
