@@ -150,6 +150,17 @@
       "angle_name": "zonal_and_cross_league_benchmark",
       "family": "weekend_and_quiet_cycle_synthesis",
       "opening_class": "cluster_first"
+    },
+    {
+      "run_date_utc": "2026-12-13",
+      "effective_data_date": "2026-12-11",
+      "cadence_mode": "weekend_monthly_cumulative",
+      "iso_week": "2026-W50",
+      "vertical": "governancescore",
+      "angle_id": "31",
+      "angle_name": "pre_cycle_threshold_benchmark",
+      "family": "weekend_and_quiet_cycle_synthesis",
+      "opening_class": "metric_first"
     }
   ]
 }
