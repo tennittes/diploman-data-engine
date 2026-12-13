@@ -170,43 +170,63 @@ def get_blogger_service():
     return build("blogger", "v3", credentials=get_google_credentials())
 
 
-def upload_png_to_blogger_cdn(png_bytes, filename_slug="diploman-chart.png"):
+def upload_png_to_github_cdn(png_bytes, filename_slug="diploman-chart.png"):
     """
-    Uploads a generated PNG image directly to Google's Blogger/Picasa media CDN
-    using the active OAuth token so the returned https://blogger.googleusercontent.com/...
-    URL is permanently hosted by Google and completely detached from GitHub.
+    Uploads a generated PNG chart to the dedicated public GitHub media repo via the
+    GitHub Contents REST API and returns a permanent https://cdn.jsdelivr.net/gh/...
+    URL so Blogger thumbnails and Telegram previews render the exact chart.
     """
+    gh_token = str(_env("MEDIA_GITHUB_TOKEN") or _env("GITHUB_TOKEN") or "").strip()
+    media_repo = str(_env("MEDIA_GITHUB_REPO") or "").strip()
+    if not gh_token or not media_repo or "/" not in media_repo:
+        print("[chart-cdn] MEDIA_GITHUB_TOKEN or MEDIA_GITHUB_REPO not set; cannot upload hosted chart.")
+        return None
+
+    date_prefix = datetime.datetime.now(datetime.timezone.utc).strftime("%Y/%m")
+    repo_path = f"charts/{date_prefix}/{filename_slug}"
+    api_url = f"https://api.github.com/repos/{media_repo}/contents/{repo_path}"
+    b64_content = base64.b64encode(png_bytes).decode("ascii")
+
+    headers = {
+        "Authorization": f"Bearer {gh_token}",
+        "Accept": "application/vnd.github+json",
+        "Content-Type": "application/json",
+        "User-Agent": "DiplomanTimes-Publisher/1.0",
+    }
+
+    # Fetch existing file SHA if re-uploading the same slug so GitHub API overwrites cleanly
+    existing_sha = None
     try:
-        creds = get_google_credentials()
-        creds.refresh(Request())
-        access_token = creds.token
-        if not access_token:
-            return None
+        get_req = urllib.request.Request(api_url, headers=headers, method="GET")
+        with urllib.request.urlopen(get_req, timeout=10) as resp:
+            existing_data = json.loads(resp.read().decode("utf-8"))
+            existing_sha = existing_data.get("sha")
+    except Exception:
+        pass
 
-        upload_url = "https://picasaweb.google.com/data/feed/api/user/default/albumid/default"
-        headers = {
-            "Authorization": f"Bearer {access_token}",
-            "Content-Type": "image/png",
-            "Slug": filename_slug,
-            "GData-Version": "2",
-        }
-        req = urllib.request.Request(upload_url, data=png_bytes, headers=headers, method="POST")
-        with urllib.request.urlopen(req, timeout=20) as resp:
-            xml_body = resp.read().decode("utf-8", errors="replace")
+    payload_dict = {
+        "message": f"chore(media): upload chart {filename_slug}",
+        "content": b64_content,
+        "branch": "main",
+    }
+    if existing_sha:
+        payload_dict["sha"] = existing_sha
 
-        root = ET.fromstring(xml_body)
-        # Look for <content type='image/...' src='https://...'/> or <media:content url='...'/>
-        for elem in root.iter():
-            tag = elem.tag.split("}")[-1]
-            if tag == "content":
-                src = elem.attrib.get("src") or elem.attrib.get("url")
-                if src and src.startswith("http"):
-                    print(f"[chart-cdn] Uploaded detached chart image -> {src}")
-                    return src
+    try:
+        put_req = urllib.request.Request(
+            api_url,
+            data=json.dumps(payload_dict).encode("utf-8"),
+            headers=headers,
+            method="PUT",
+        )
+        with urllib.request.urlopen(put_req, timeout=20) as resp:
+            if resp.status in (200, 201):
+                cdn_url = f"https://cdn.jsdelivr.net/gh/{media_repo}@main/{repo_path}"
+                print(f"[chart-cdn] Hosted chart image -> {cdn_url}")
+                return cdn_url
     except Exception as e:
-        print(f"[chart-cdn] Warning: Google CDN upload unavailable ({e}); falling back to embedded PNG data URI.")
+        print(f"[chart-cdn] Warning: GitHub media upload failed ({e}).")
     return None
-
 
 def _load_font(size, bold=False):
     if not PIL_AVAILABLE:
@@ -667,14 +687,9 @@ def load_commissioners_registry(search_roots=None):
 
 
 def is_image_url_working(url):
-    """Tests if an image URL is reachable and returns HTTP 200 (never trusts raw GitHub URLs)."""
-    if not url:
+    """Tests if an image URL is reachable and returns HTTP 200 (blocks legacy GitHub code-repo paths)."""
+    if not url or not str(url).startswith("http"):
         return False
-    if str(url).startswith("data:image/"):
-        return True
-    if not str(url).startswith("http"):
-        return False
-    # Reject GitHub-hosted URLs so Blogger posts never break when GitHub cards are deleted
     if "raw.githubusercontent.com" in url or "github.com/" in url:
         return False
     try:
@@ -877,14 +892,14 @@ def build_news_report_html(item, governors_registry=None, commissioners_registry
         aria_label = img.get("aria_label") or v_cfg["aria_label"]
 
     if v_key == "footballtally":
-        # Always generate a bespoke, per-article chart image detached from GitHub
-        if queue_img_src and "blogger.googleusercontent.com" in queue_img_src and is_image_url_working(queue_img_src):
+        if queue_img_src and "cdn.jsdelivr.net" in queue_img_src and is_image_url_working(queue_img_src):
             img_src = queue_img_src
         else:
             png_bytes = generate_football_tally_chart_png(item, run_date=run_date, is_subdomain=is_subdomain)
             if png_bytes:
+                scope_prefix = "sub" if is_subdomain else "main"
                 item_slug = re.sub(r"[^a-z0-9\-]+", "-", str(item.get("id") or "ftb-chart").lower()).strip("-")
-                cdn_url = upload_png_to_blogger_cdn(png_bytes, filename_slug=f"{item_slug}.png")
+                cdn_url = upload_png_to_github_cdn(png_bytes, filename_slug=f"{scope_prefix}-{item_slug}.png")
                 if cdn_url:
                     img_src = cdn_url
                     if not isinstance(item.get("featured_image"), dict):
