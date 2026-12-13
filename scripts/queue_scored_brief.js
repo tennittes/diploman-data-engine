@@ -1,11 +1,68 @@
 #!/usr/bin/env node
 /**
- * Diploman Times - Scored Editorial & Subdomain Queue Builder
+ * Diploman Times - Scored Editorial & Subdomain Queue Builder (Governance Score)
  * File: scripts/queue_scored_brief.js
  */
 
 const fs = require("fs");
 const path = require("path");
+
+const MAIN_DOMAIN_URL = "https://www.diplomantimes.com";
+const GOV_SUBDOMAIN_URL = "https://governancescore.diplomantimes.com";
+const TERMINAL_URL = `${GOV_SUBDOMAIN_URL}/p/daily-macro-intelligence-terminal.html`;
+const TRACKER_URL = `${GOV_SUBDOMAIN_URL}/p/daily-policy-tracker.html`;
+
+const GOV_SCHEDULE = {
+  vertical: "governancescore",
+  prefix: "scored-gov",
+  subdomainPrefix: "sub-gov",
+  publishAfterTimeUtc: "10:00:00.000Z",
+  subdomainPublishAfterTimeUtc: "07:00:00.000Z",
+  windowUtc: "10:00-10:59 UTC",
+  windowWat: "11:00-11:59 WAT",
+  subdomainWindowUtc: "07:00-07:59 UTC",
+  subdomainWindowWat: "08:00-08:59 WAT"
+};
+
+const EXECUTIVE_BY_KEY = {
+  abia: "Governor Alex Otti",
+  adamawa: "Governor Ahmadu Fintiri",
+  "akwa-ibom": "Governor Umo Eno",
+  anambra: "Governor Chukwuma Soludo",
+  bauchi: "Governor Bala Mohammed",
+  bayelsa: "Governor Douye Diri",
+  benue: "Governor Hyacinth Alia",
+  borno: "Governor Babagana Zulum",
+  "cross-river": "Governor Bassey Otu",
+  delta: "Governor Sheriff Oborevwori",
+  ebonyi: "Governor Francis Nwifuru",
+  edo: "Governor Monday Okpebholo",
+  ekiti: "Governor Biodun Oyebanji",
+  enugu: "Governor Peter Mbah",
+  fct: "Minister Nyesom Wike",
+  gombe: "Governor Inuwa Yahaya",
+  imo: "Governor Hope Uzodimma",
+  jigawa: "Governor Umar Namadi",
+  kaduna: "Governor Uba Sani",
+  kano: "Governor Abba Kabir Yusuf",
+  katsina: "Governor Dikko Radda",
+  kebbi: "Governor Nasir Idris",
+  kogi: "Governor Usman Ododo",
+  kwara: "Governor AbdulRahman AbdulRazaq",
+  lagos: "Governor Babajide Sanwo-Olu",
+  nasarawa: "Governor Abdullahi Sule",
+  niger: "Governor Umar Bago",
+  ogun: "Governor Dapo Abiodun",
+  ondo: "Governor Lucky Aiyedatiwa",
+  osun: "Governor Ademola Adeleke",
+  oyo: "Governor Seyi Makinde",
+  plateau: "Governor Caleb Mutfwang",
+  rivers: "Governor Siminalayi Fubara",
+  sokoto: "Governor Ahmad Aliyu",
+  taraba: "Governor Agbu Kefas",
+  yobe: "Governor Mai Mala Buni",
+  zamfara: "Governor Dauda Lawal"
+};
 
 function parseArgs(argv) {
   const args = {};
@@ -14,9 +71,7 @@ function parseArgs(argv) {
     if (!token.startsWith("--")) continue;
     const eqIndex = token.indexOf("=");
     if (eqIndex !== -1) {
-      const key = token.slice(2, eqIndex);
-      const val = token.slice(eqIndex + 1);
-      args[key] = val;
+      args[token.slice(2, eqIndex)] = token.slice(eqIndex + 1);
     } else {
       const key = token.slice(2);
       const next = argv[i + 1];
@@ -38,7 +93,7 @@ function ensureDir(dirPath) {
 }
 
 function readJson(filePath, fallback = null) {
-  if (!fs.existsSync(filePath)) return fallback;
+  if (!filePath || !fs.existsSync(filePath)) return fallback;
   return JSON.parse(fs.readFileSync(filePath, "utf8"));
 }
 
@@ -47,66 +102,78 @@ function writeJson(filePath, data) {
   fs.writeFileSync(filePath, `${JSON.stringify(data, null, 2)}\n`, "utf8");
 }
 
+function normalizeUtcDate(dateStr, fallbackDate) {
+  const raw = String(dateStr || "").trim().slice(0, 10);
+  if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) return raw;
+  return fallbackDate;
+}
+
+function shiftUtcDays(dateStr, deltaDays) {
+  const clean = normalizeUtcDate(dateStr, "2026-01-01");
+  const d = new Date(`${clean}T00:00:00Z`);
+  if (Number.isNaN(d.getTime())) return clean;
+  d.setUTCDate(d.getUTCDate() + Number(deltaDays || 0));
+  return d.toISOString().slice(0, 10);
+}
+
+function getUtcDow(dateStr) {
+  const clean = normalizeUtcDate(dateStr, "2026-01-01");
+  const d = new Date(`${clean}T00:00:00Z`);
+  return Number.isNaN(d.getTime()) ? 1 : d.getUTCDay();
+}
+
+function deriveMondayOfWeek(dateStr) {
+  const clean = normalizeUtcDate(dateStr, "2026-01-01");
+  const dow = getUtcDow(clean);
+  const offset = dow === 0 ? -6 : 1 - dow;
+  return shiftUtcDays(clean, offset);
+}
+
+function normalizeJurisdictionKey(entity) {
+  const raw = String(entity || "").trim();
+  const lower = raw.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  if (lower === "fct" || lower === "fct abuja" || lower === "abuja") return "fct";
+  return lower.replace(/\s+/g, "-");
+}
+
 function slugify(str) {
-  return String(str || "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
+  return normalizeJurisdictionKey(str) || "default";
+}
+
+function escapeXml(str) {
+  const amp = String.fromCharCode(38);
+  const lt = String.fromCharCode(60);
+  const gt = String.fromCharCode(62);
+  const quot = String.fromCharCode(34);
+  const apos = String.fromCharCode(39);
+  return String(str ?? "")
+    .split(amp).join(`${amp}amp;`)
+    .split(lt).join(`${amp}lt;`)
+    .split(gt).join(`${amp}gt;`)
+    .split(quot).join(`${amp}quot;`)
+    .split(apos).join(`${amp}apos;`);
 }
 
 function formatNum(val, decimals = 2) {
   const n = Number(val);
-  if (!Number.isFinite(n)) return "0.00";
+  if (!Number.isFinite(n)) return (0).toFixed(decimals);
   return n.toFixed(decimals);
 }
 
 function formatDelta(val, decimals = 1) {
   const n = Number(val);
-  if (!Number.isFinite(n)) return "0.0";
+  if (!Number.isFinite(n)) return (0).toFixed(decimals);
   return n >= 0 ? `+${n.toFixed(decimals)}` : n.toFixed(decimals);
 }
 
-function getExecutiveTitle(entity) {
-  const map = {
-    Abia: "Governor Alex Otti",
-    Adamawa: "Governor Ahmadu Fintiri",
-    "Akwa Ibom": "Governor Umo Eno",
-    Anambra: "Governor Chukwuma Soludo",
-    Bauchi: "Governor Bala Mohammed",
-    Bayelsa: "Governor Douye Diri",
-    Benue: "Governor Hyacinth Alia",
-    Borno: "Governor Babagana Zulum",
-    "Cross River": "Governor Bassey Otu",
-    Delta: "Governor Sheriff Oborevwori",
-    Ebonyi: "Governor Francis Nwifuru",
-    Edo: "Governor Monday Okpebholo",
-    Ekiti: "Governor Biodun Oyebanji",
-    Enugu: "Governor Peter Mbah",
-    FCT: "Minister Nyesom Wike",
-    Gombe: "Governor Inuwa Yahaya",
-    Imo: "Governor Hope Uzodimma",
-    Jigawa: "Governor Umar Namadi",
-    Kaduna: "Governor Uba Sani",
-    Kano: "Governor Abba Kabir Yusuf",
-    Katsina: "Governor Dikko Radda",
-    Kebbi: "Governor Nasir Idris",
-    Kogi: "Governor Usman Ododo",
-    Kwara: "Governor AbdulRahman AbdulRazaq",
-    Lagos: "Governor Babajide Sanwo-Olu",
-    Nasarawa: "Governor Abdullahi Sule",
-    Niger: "Governor Umar Bago",
-    Ogun: "Governor Dapo Abiodun",
-    Ondo: "Governor Lucky Aiyedatiwa",
-    Osun: "Governor Ademola Adeleke",
-    Oyo: "Governor Seyi Makinde",
-    Plateau: "Governor Caleb Mutfwang",
-    Rivers: "Governor Siminalayi Fubara",
-    Sokoto: "Governor Ahmad Aliyu",
-    Taraba: "Governor Agbu Kefas",
-    Yobe: "Governor Mai Mala Buni",
-    Zamfara: "Governor Dauda Lawal"
-  };
-  return map[entity] || `${entity} Executive`;
+function getExecutiveTitle(entity, registryMap = {}) {
+  const key = normalizeJurisdictionKey(entity);
+  const regEntry = registryMap[entity] || registryMap[key] || null;
+  if (regEntry && typeof regEntry === "object") {
+    const fromReg = regEntry.executive || regEntry.governor || regEntry.title || "";
+    if (String(fromReg).trim()) return String(fromReg).trim();
+  }
+  return EXECUTIVE_BY_KEY[key] || `${String(entity || "Jurisdiction").trim()} Executive`;
 }
 
 function getGovernorsImageMap(rootDir) {
@@ -128,37 +195,44 @@ function getGovernorsImageMap(rootDir) {
       const normalized = {};
       for (const item of raw) {
         const key = item?.state || item?.jurisdiction || item?.entity || item?.name;
-        if (key) normalized[key] = item;
+        if (key) {
+          normalized[key] = item;
+          normalized[normalizeJurisdictionKey(key)] = item;
+        }
       }
       return normalized;
     }
 
     if (typeof raw === "object") {
-      if (raw.governors && typeof raw.governors === "object" && !Array.isArray(raw.governors)) {
-        return raw.governors;
+      const sourceObj =
+        raw.governors && typeof raw.governors === "object" && !Array.isArray(raw.governors)
+          ? raw.governors
+          : raw.jurisdictions && typeof raw.jurisdictions === "object" && !Array.isArray(raw.jurisdictions)
+          ? raw.jurisdictions
+          : raw;
+
+      const normalized = { ...sourceObj };
+      for (const [k, v] of Object.entries(sourceObj)) {
+        const normKey = normalizeJurisdictionKey(k);
+        if (normKey && !normalized[normKey]) normalized[normKey] = v;
       }
-      if (raw.jurisdictions && typeof raw.jurisdictions === "object" && !Array.isArray(raw.jurisdictions)) {
-        return raw.jurisdictions;
-      }
-      return raw;
+      return normalized;
     }
   }
   return {};
 }
 
 function buildFeaturedImage(entity, govImagesMap, targetUrl) {
-  const exec = getExecutiveTitle(entity);
-  const entry =
-    govImagesMap[entity] ||
-    govImagesMap[entity.toLowerCase()] ||
-    govImagesMap[slugify(entity)] ||
-    null;
+  const cleanEntity = String(entity || "Jurisdiction").trim();
+  const exec = getExecutiveTitle(cleanEntity, govImagesMap);
+  const normKey = normalizeJurisdictionKey(cleanEntity);
+  const entry = govImagesMap[cleanEntity] || govImagesMap[normKey] || govImagesMap[slugify(cleanEntity)] || null;
 
   if (entry && typeof entry === "string") {
     return {
       src: entry,
-      alt: `${entity} State ${exec}`,
-      aria_label: `${entity} State ${exec} Governance Policy Intelligence`,
+      alt: `${cleanEntity} ${exec}`,
+      aria_label: `${cleanEntity} ${exec} Governance Policy Intelligence`,
       target_url: targetUrl
     };
   }
@@ -175,21 +249,22 @@ function buildFeaturedImage(entity, govImagesMap, targetUrl) {
       "";
     return {
       src: resolvedSrc,
-      alt: entry.alt || `${entity} State ${exec}`,
-      aria_label: entry.aria_label || `${entity} State ${exec} Governance Policy Intelligence`,
+      alt: entry.alt || `${cleanEntity} ${exec}`,
+      aria_label: entry.aria_label || `${cleanEntity} ${exec} Governance Policy Intelligence`,
       target_url: entry.target_url || targetUrl
     };
   }
   return {
     src: "",
-    alt: `${entity} State ${exec}`,
-    aria_label: `${entity} State ${exec} Governance Policy Intelligence`,
+    alt: `${cleanEntity} ${exec}`,
+    aria_label: `${cleanEntity} ${exec} Governance Policy Intelligence`,
     target_url: targetUrl
   };
 }
 
 function getIsoWeekInfo(dateStr) {
-  const date = new Date(`${dateStr}T00:00:00Z`);
+  const clean = normalizeUtcDate(dateStr, "2026-01-01");
+  const date = new Date(`${clean}T00:00:00Z`);
   const dayNum = date.getUTCDay() || 7;
   date.setUTCDate(date.getUTCDate() + 4 - dayNum);
   const yearStart = new Date(Date.UTC(date.getUTCFullYear(), 0, 1));
@@ -199,6 +274,49 @@ function getIsoWeekInfo(dateStr) {
     isoWeek: weekNo,
     isoWeekStr: `${date.getUTCFullYear()}-W${String(weekNo).padStart(2, "0")}`
   };
+}
+
+function resolveScheduleFields(runDateUtc, nowIso = new Date().toISOString(), isSubdomain = false) {
+  const todayUtc = nowIso.slice(0, 10);
+  const targetDate = normalizeUtcDate(runDateUtc, todayUtc);
+  const isDue = targetDate <= todayUtc;
+  const afterTime = isSubdomain ? GOV_SCHEDULE.subdomainPublishAfterTimeUtc : GOV_SCHEDULE.publishAfterTimeUtc;
+  const winUtc = isSubdomain ? GOV_SCHEDULE.subdomainWindowUtc : GOV_SCHEDULE.windowUtc;
+  const winWat = isSubdomain ? GOV_SCHEDULE.subdomainWindowWat : GOV_SCHEDULE.windowWat;
+
+  return {
+    run_date_utc: targetDate,
+    status: isDue ? "queued" : "scheduled_future",
+    queued_at_utc: isDue ? nowIso : null,
+    publish_after_utc: `${targetDate}T${afterTime}`,
+    publish_window_utc: winUtc,
+    publish_window_wat: winWat,
+    prepared_at_utc: nowIso
+  };
+}
+
+function promoteDueScheduledItems(items, nowIso = new Date().toISOString(), isSubdomain = false) {
+  const todayUtc = nowIso.slice(0, 10);
+  const afterTime = isSubdomain ? GOV_SCHEDULE.subdomainPublishAfterTimeUtc : GOV_SCHEDULE.publishAfterTimeUtc;
+  const winUtc = isSubdomain ? GOV_SCHEDULE.subdomainWindowUtc : GOV_SCHEDULE.windowUtc;
+  const winWat = isSubdomain ? GOV_SCHEDULE.subdomainWindowWat : GOV_SCHEDULE.windowWat;
+
+  return (Array.isArray(items) ? items : []).map((item) => {
+    if (!item || item.published === true) return item;
+    const itemRunDate = normalizeUtcDate(item.run_date_utc, todayUtc);
+    const isDue = itemRunDate <= todayUtc;
+    if (isDue && (item.status === "scheduled_future" || !item.queued_at_utc)) {
+      return {
+        ...item,
+        status: "queued",
+        queued_at_utc: nowIso,
+        publish_after_utc: item.publish_after_utc || `${itemRunDate}T${afterTime}`,
+        publish_window_utc: item.publish_window_utc || winUtc,
+        publish_window_wat: item.publish_window_wat || winWat
+      };
+    }
+    return item;
+  });
 }
 
 function computeZoneAveragesFromRows(rows, primaryField, secondaryField) {
@@ -221,43 +339,40 @@ function computeZoneAveragesFromRows(rows, primaryField, secondaryField) {
 }
 
 function getWeekendRollupBlock(metrics, selection, runDateStr) {
-  const dt = new Date(`${runDateStr}T00:00:00Z`);
-  const dow = dt.getUTCDay(); // 6 = Saturday, 0 = Sunday
+  const dow = getUtcDow(runDateStr);
   const role = String(selection?.role || "").toLowerCase();
   const cadenceMode = String(selection?.cadence_mode || metrics?.cadence_mode || "").toLowerCase();
   const summaryType = String(selection?.weekend_summary_context?.summary_type || "").toLowerCase();
-  const angleId = Number(selection?.selected_angle_id || 0);
+  const angleId = String(selection?.selected_angle_id || "").padStart(2, "0");
+  const angleNum = Number(angleId || 0);
 
   const isSaturday =
     role === "saturday_weekly_summary" ||
     cadenceMode === "weekend_weekly_summary" ||
     summaryType === "weekly_ending_friday" ||
-    (angleId >= 26 && angleId <= 28) ||
+    (angleNum >= 26 && angleNum <= 28) ||
     dow === 6;
 
   const isSunday =
     !isSaturday &&
     (role === "sunday_monthly_average" ||
       role === "sunday_monthly_cumulative" ||
+      role === "sunday_synthesis" ||
       cadenceMode === "weekend_monthly_average" ||
       cadenceMode === "weekend_monthly_cumulative" ||
       summaryType === "monthly_average_shift_mtd" ||
       summaryType === "monthly_cumulative_mtd" ||
-      (angleId >= 29 && angleId <= 31) ||
+      (angleNum >= 29 && angleNum <= 31) ||
       dow === 0);
 
   if (!isSaturday && !isSunday) return null;
 
   const rollups = metrics?.weekend_rollups || {};
   const ctx = selection?.weekend_summary_context || {};
+  const fallbackJurisdictions = Array.isArray(metrics?.jurisdictions) ? metrics.jurisdictions : [];
 
-  // =========================================================================
-  // SATURDAY: MONDAY-FRIDAY WEEKLY SUMMARY (metrics.weekend_rollups.weekly_*)
-  // =========================================================================
   if (isSaturday) {
     const rawWeekly = Array.isArray(rollups.weekly_rankings) ? rollups.weekly_rankings : [];
-    const fallbackJurisdictions = Array.isArray(metrics?.jurisdictions) ? metrics.jurisdictions : [];
-
     const rows = (rawWeekly.length > 0 ? rawWeekly : fallbackJurisdictions)
       .map((r) => ({
         entity: r.entity,
@@ -275,36 +390,47 @@ function getWeekendRollupBlock(metrics, selection, runDateStr) {
     const computedZones = computeZoneAveragesFromRows(rows, "weeklyMean", "secondaryMean");
     const sisByZone = Object.fromEntries(computedZones.map((z) => [z.zone, z.secondaryMean]));
 
-    const zoneRows = rawZones.length > 0
-      ? rawZones
-          .map((z) => ({
-            zone: z.zone,
-            primaryMean: Number(z.mean_score ?? 0),
-            secondaryMean: sisByZone[z.zone] ?? 2.2,
-            entityCount: Number(z.entity_count ?? 0)
-          }))
-          .sort((a, b) => b.primaryMean - a.primaryMean)
-      : computedZones;
+    const zoneRows =
+      rawZones.length > 0
+        ? rawZones
+            .map((z) => ({
+              zone: z.zone,
+              primaryMean: Number(z.mean_score ?? 0),
+              secondaryMean: sisByZone[z.zone] ?? 2.2,
+              entityCount: Number(z.entity_count ?? 0)
+            }))
+            .sort((a, b) => b.primaryMean - a.primaryMean)
+        : computedZones;
 
     const topMoverObj = rollups.weekly_top_mover;
-    const topClimber = topMoverObj && topMoverObj.entity
-      ? {
-          entity: topMoverObj.entity,
-          zone: topMoverObj.zone || "N/A",
-          weeklyMean: Number(topMoverObj.weekly_mean ?? 0),
-          weeklyNetDelta: Number(topMoverObj.weekly_net_delta ?? 0),
-          fridayScore: Number(topMoverObj.friday_score ?? 0),
-          headline: String(topMoverObj.headline || "").trim()
-        }
-      : [...rows].sort((a, b) => b.weeklyNetDelta - a.weeklyNetDelta)[0] || rows[0];
+    const topClimber =
+      topMoverObj && topMoverObj.entity
+        ? {
+            entity: topMoverObj.entity,
+            zone: topMoverObj.zone || "N/A",
+            weeklyMean: Number(topMoverObj.weekly_mean ?? 0),
+            weeklyNetDelta: Number(topMoverObj.weekly_net_delta ?? 0),
+            fridayScore: Number(topMoverObj.friday_score ?? 0),
+            headline: String(topMoverObj.headline || "").trim()
+          }
+        : [...rows].sort((a, b) => b.weeklyNetDelta - a.weeklyNetDelta)[0] || rows[0];
 
-    const startDate = rollups.week_start_date || ctx.week_start_date || rollups.week_ending_friday || ctx.week_ending_friday;
-    const endDate = rollups.week_end_date || rollups.week_ending_friday || ctx.week_ending_friday || metrics.effective_data_date;
+    const endDate =
+      rollups.week_end_date ||
+      rollups.week_ending_friday ||
+      ctx.week_ending_friday ||
+      metrics?.effective_data_date ||
+      runDateStr;
+    const startDate =
+      rollups.week_start_date ||
+      ctx.week_start_date ||
+      deriveMondayOfWeek(endDate);
     const daysTracked = Number(rollups.days_tracked_in_week ?? ctx.days_tracked_in_week ?? 5);
-    const isoWeek = rollups.iso_week || ctx.iso_week || metrics.iso_week || getIsoWeekInfo(endDate).isoWeekStr;
+    const isoWeek = rollups.iso_week || ctx.iso_week || metrics?.iso_week || getIsoWeekInfo(endDate).isoWeekStr;
 
     return {
       mode: "saturday_weekly",
+      cadenceMode: "weekend_weekly_summary",
       isoWeek,
       startDate,
       endDate,
@@ -315,17 +441,13 @@ function getWeekendRollupBlock(metrics, selection, runDateStr) {
       topClimber,
       sisSorted: [...rows].sort((a, b) => b.secondaryMean - a.secondaryMean),
       zoneRows,
-      topZone: zoneRows[0],
-      bottomZone: zoneRows[zoneRows.length - 1]
+      topZone: zoneRows[0] || { zone: "SW", primaryMean: 0, secondaryMean: 2.2, entityCount: 0 },
+      bottomZone: zoneRows[zoneRows.length - 1] || { zone: "NE", primaryMean: 0, secondaryMean: 2.2, entityCount: 0 }
     };
   }
 
-  // =========================================================================
-  // SUNDAY: MONTH-TO-DATE AVERAGES, SHIFTS & DELTAS (metrics.weekend_rollups.monthly_*)
-  // =========================================================================
+  // Sunday: Averages, Shifts & Deltas ONLY (no cumulative sums)
   const rawMonthly = Array.isArray(rollups.monthly_rankings) ? rollups.monthly_rankings : [];
-  const fallbackJurisdictions = Array.isArray(metrics?.jurisdictions) ? metrics.jurisdictions : [];
-
   const rows = (rawMonthly.length > 0 ? rawMonthly : fallbackJurisdictions)
     .map((r) => ({
       entity: r.entity,
@@ -343,35 +465,43 @@ function getWeekendRollupBlock(metrics, selection, runDateStr) {
   const computedMonthlyZones = computeZoneAveragesFromRows(rows, "mtdMean", "mtdSecondaryMean");
   const mtdSisByZone = Object.fromEntries(computedMonthlyZones.map((z) => [z.zone, z.secondaryMean]));
 
-  const zoneRows = rawMonthlyZones.length > 0
-    ? rawMonthlyZones
-        .map((z) => ({
-          zone: z.zone,
-          primaryMean: Number(z.mean_score ?? z.mean_cumulative ?? 0),
-          secondaryMean: mtdSisByZone[z.zone] ?? 2.2,
-          entityCount: Number(z.entity_count ?? 0)
-        }))
-        .sort((a, b) => b.primaryMean - a.primaryMean)
-    : computedMonthlyZones;
+  const zoneRows =
+    rawMonthlyZones.length > 0
+      ? rawMonthlyZones
+          .map((z) => ({
+            zone: z.zone,
+            primaryMean: Number(z.mean_score ?? 0),
+            secondaryMean: mtdSisByZone[z.zone] ?? 2.2,
+            entityCount: Number(z.entity_count ?? 0)
+          }))
+          .sort((a, b) => b.primaryMean - a.primaryMean)
+      : computedMonthlyZones;
 
   const topMonthlyMoverObj = rollups.monthly_top_mover;
-  const topClimber = topMonthlyMoverObj && topMonthlyMoverObj.entity
-    ? {
-        entity: topMonthlyMoverObj.entity,
-        zone: topMonthlyMoverObj.zone || "N/A",
-        mtdMean: Number(topMonthlyMoverObj.mtd_mean ?? 0),
-        mtdNetDelta: Number(topMonthlyMoverObj.mtd_net_delta ?? 0),
-        fridayScore: Number(topMonthlyMoverObj.friday_score ?? 0),
-        headline: String(topMonthlyMoverObj.headline || "").trim()
-      }
-    : [...rows].sort((a, b) => b.mtdNetDelta - a.mtdNetDelta)[0] || rows[0];
+  const topClimber =
+    topMonthlyMoverObj && topMonthlyMoverObj.entity
+      ? {
+          entity: topMonthlyMoverObj.entity,
+          zone: topMonthlyMoverObj.zone || "N/A",
+          mtdMean: Number(topMonthlyMoverObj.mtd_mean ?? 0),
+          mtdNetDelta: Number(topMonthlyMoverObj.mtd_net_delta ?? 0),
+          fridayScore: Number(topMonthlyMoverObj.friday_score ?? 0),
+          headline: String(topMonthlyMoverObj.headline || "").trim()
+        }
+      : [...rows].sort((a, b) => b.mtdNetDelta - a.mtdNetDelta)[0] || rows[0];
 
-  const monthKey = rollups.month_key || ctx.month_key || metrics.month_key || String(runDateStr).slice(0, 7);
+  const monthKey = rollups.month_key || ctx.month_key || metrics?.month_key || String(runDateStr).slice(0, 7);
   const daysTracked = Number(rollups.days_tracked_in_month ?? ctx.days_tracked_in_month ?? 9);
-  const endDate = rollups.week_end_date || rollups.week_ending_friday || ctx.week_ending_friday || metrics.effective_data_date;
+  const endDate =
+    rollups.week_end_date ||
+    rollups.week_ending_friday ||
+    ctx.week_ending_friday ||
+    metrics?.effective_data_date ||
+    runDateStr;
 
   return {
     mode: "sunday_monthly",
+    cadenceMode: "weekend_monthly_average",
     monthKey,
     endDate,
     daysTracked,
@@ -381,16 +511,16 @@ function getWeekendRollupBlock(metrics, selection, runDateStr) {
     topClimber,
     sisSorted: [...rows].sort((a, b) => b.mtdSecondaryMean - a.mtdSecondaryMean),
     zoneRows,
-    topZone: zoneRows[0],
-    bottomZone: zoneRows[zoneRows.length - 1]
+    topZone: zoneRows[0] || { zone: "SW", primaryMean: 0, secondaryMean: 2.2, entityCount: 0 },
+    bottomZone: zoneRows[zoneRows.length - 1] || { zone: "NE", primaryMean: 0, secondaryMean: 2.2, entityCount: 0 }
   };
 }
 
 function buildGovernanceWeekendTableHtml(rollup) {
   const isWeekly = rollup.mode === "saturday_weekly";
   const headerTitle = isWeekly
-    ? `WEEKLY GOVERNANCE CHART-TOPPERS LEDGER (${rollup.isoWeek} | ${rollup.startDate} to ${rollup.endDate} | ${rollup.daysTracked} Sessions)`
-    : `MONTH-TO-DATE AVERAGE & SHIFT GOVERNANCE LEDGER (${rollup.monthKey} | Through ${rollup.endDate} | ${rollup.daysTracked} Sessions)`;
+    ? `WEEKLY GOVERNANCE CHART-TOPPERS LEDGER (${escapeXml(rollup.isoWeek)} | ${escapeXml(rollup.startDate)} to ${escapeXml(rollup.endDate)} | ${escapeXml(rollup.daysTracked)} Sessions)`
+    : `MONTH-TO-DATE AVERAGE & SHIFT GOVERNANCE LEDGER (${escapeXml(rollup.monthKey)} | Through ${escapeXml(rollup.endDate)} | ${escapeXml(rollup.daysTracked)} Sessions)`;
 
   const headers = isWeekly
     ? ["Rank", "Jurisdiction", "Zone", "Weekly Avg PSI", "Weekly Net Δ", "Fri Close", "Avg SIS", "Key Weekly Policy Action"]
@@ -402,13 +532,13 @@ function buildGovernanceWeekendTableHtml(rollup) {
       const bg = idx % 2 === 0 ? "#ffffff" : "#f8fafc";
       const netVal = isWeekly ? r.weeklyNetDelta : r.mtdNetDelta;
       const deltaColor = netVal > 0 ? "#15803d" : netVal < 0 ? "#b91c1c" : "#475569";
-      const headlineText = r.headline || "Baseline institutional continuity maintained";
+      const headlineText = escapeXml(r.headline || "Baseline institutional continuity maintained");
 
       if (isWeekly) {
         return `<tr style="background:${bg};border-bottom:1px solid #e2e8f0;">
   <td style="padding:8px 10px;font-weight:700;color:#0f172a;">#${rank}</td>
-  <td style="padding:8px 10px;font-weight:600;color:#0f172a;">${r.entity}</td>
-  <td style="padding:8px 10px;color:#475569;">${r.zone}</td>
+  <td style="padding:8px 10px;font-weight:600;color:#0f172a;">${escapeXml(r.entity)}</td>
+  <td style="padding:8px 10px;color:#475569;">${escapeXml(r.zone)}</td>
   <td style="padding:8px 10px;font-weight:700;color:#0f172a;">${formatNum(r.weeklyMean)}</td>
   <td style="padding:8px 10px;font-weight:600;color:${deltaColor};">${formatDelta(r.weeklyNetDelta)}</td>
   <td style="padding:8px 10px;color:#334155;">${formatNum(r.fridayScore, 1)}</td>
@@ -419,8 +549,8 @@ function buildGovernanceWeekendTableHtml(rollup) {
 
       return `<tr style="background:${bg};border-bottom:1px solid #e2e8f0;">
   <td style="padding:8px 10px;font-weight:700;color:#0f172a;">#${rank}</td>
-  <td style="padding:8px 10px;font-weight:600;color:#0f172a;">${r.entity}</td>
-  <td style="padding:8px 10px;color:#475569;">${r.zone}</td>
+  <td style="padding:8px 10px;font-weight:600;color:#0f172a;">${escapeXml(r.entity)}</td>
+  <td style="padding:8px 10px;color:#475569;">${escapeXml(r.zone)}</td>
   <td style="padding:8px 10px;font-weight:700;color:#0f172a;">${formatNum(r.mtdMean)}</td>
   <td style="padding:8px 10px;font-weight:600;color:${deltaColor};">${formatDelta(r.mtdNetDelta)}</td>
   <td style="padding:8px 10px;color:#334155;">${formatNum(r.fridayScore, 1)}</td>
@@ -437,7 +567,7 @@ function buildGovernanceWeekendTableHtml(rollup) {
   <table style="width: 100%; border-collapse: collapse; font-size: 13px; text-align: left;">
     <thead>
       <tr style="background: #f1f5f9; border-bottom: 2px solid #cbd5e1; color: #0f172a;">
-        ${headers.map((h) => `<th style="padding: 9px 10px; font-weight: 700;">${h}</th>`).join("")}
+        ${headers.map((h) => `<th style="padding: 9px 10px; font-weight: 700;">${escapeXml(h)}</th>`).join("")}
       </tr>
     </thead>
     <tbody>
@@ -448,58 +578,51 @@ function buildGovernanceWeekendTableHtml(rollup) {
 }
 
 function buildGovernanceDraft({ metrics, selection, runDateStr, effectiveDataDate, govImagesMap }) {
-  const mainDomain = "https://www.diplomantimes.com";
-  const subDomain = "https://governancescore.diplomantimes.com";
-  const terminalUrl = `${subDomain}/p/daily-macro-intelligence-terminal.html`;
-  const trackerUrl = `${subDomain}/p/daily-policy-tracker.html`;
-
   const weekend = getWeekendRollupBlock(metrics, selection, runDateStr);
+  const angleId = String(selection?.selected_angle_id || "").padStart(2, "0");
 
-  // =========================================================================
-  // WEEKEND DISPATCHES (SATURDAY WEEKLY SUMMARY / SUNDAY MONTHLY AVERAGE & SHIFT)
-  // =========================================================================
   if (weekend) {
     const isWeekly = weekend.mode === "saturday_weekly";
     const [first, second, third] = weekend.top3;
     const [low1, low2, low3] = weekend.bottom3;
     const climber = weekend.topClimber;
-    const sisTop = weekend.sisSorted[0];
-    const sisLow = weekend.sisSorted[weekend.sisSorted.length - 1];
+    const sisTop = weekend.sisSorted[0] || first;
+    const sisLow = weekend.sisSorted[weekend.sisSorted.length - 1] || first;
     const zSummary = weekend.zoneRows
       .map((z) => `${z.zone} (${formatNum(z.primaryMean)} avg PSI)`)
       .join(", ");
 
-    // Always feature the #1 chart-topper (e.g. Lagos) so the image matches the #1 ranked state
-    const spotlightEntity = first && first.entity ? first.entity : climber.entity;
-    const featuredImage = buildFeaturedImage(spotlightEntity, govImagesMap, mainDomain);
+    const spotlightEntity =
+      angleId === "30" && climber?.entity
+        ? climber.entity
+        : first && first.entity
+        ? first.entity
+        : climber.entity;
+    const featuredImage = buildFeaturedImage(spotlightEntity, govImagesMap, MAIN_DOMAIN_URL);
 
     if (isWeekly) {
-      // MAIN DOMAIN: Executive / Winner Framing
       const mainTitle = `${first.entity} Clinches ${weekend.isoWeek} Governance Crown (${formatNum(first.weeklyMean)} Avg PSI) on Weekly Chart-Toppers Table`;
-      const mainSummary = `${getExecutiveTitle(first.entity)} anchors ${first.entity}'s five-session average lead (${formatNum(first.weeklyMean)} avg PSI, ${formatDelta(first.weeklyNetDelta)} weekly net) ahead of ${second.entity} and ${third.entity}, while ${climber.entity} posts the sharpest weekly shift (${formatDelta(climber.weeklyNetDelta)} PSI).`;
-
-      const mainLead = `Across the five-session ${weekend.isoWeek} cycle (${weekend.startDate} to ${weekend.endDate}), ${first.entity} (${getExecutiveTitle(first.entity)}) finished at the top of the 37-jurisdiction Governance Score table with an ${formatNum(first.weeklyMean)} weekly PSI average (${formatDelta(first.weeklyNetDelta)} weekly net shift), edging ${second.entity} (${getExecutiveTitle(second.entity)}, ${formatNum(second.weeklyMean)} avg PSI) and ${third.entity} (${getExecutiveTitle(third.entity)}, ${formatNum(third.weeklyMean)} avg PSI).`;
-
+      const mainSummary = `${getExecutiveTitle(first.entity, govImagesMap)} anchors ${first.entity}'s five-session average lead (${formatNum(first.weeklyMean)} avg PSI, ${formatDelta(first.weeklyNetDelta)} weekly net) ahead of ${second.entity} and ${third.entity}, while ${climber.entity} posts the sharpest weekly shift (${formatDelta(climber.weeklyNetDelta)} PSI).`;
+      const mainLead = `Across the five-session ${weekend.isoWeek} cycle (${weekend.startDate} to ${weekend.endDate}), ${first.entity} (${getExecutiveTitle(first.entity, govImagesMap)}) finished at the top of the 37-jurisdiction Governance Score table with an ${formatNum(first.weeklyMean)} weekly PSI average (${formatDelta(first.weeklyNetDelta)} weekly net shift), edging ${second.entity} (${getExecutiveTitle(second.entity, govImagesMap)}, ${formatNum(second.weeklyMean)} avg PSI) and ${third.entity} (${getExecutiveTitle(third.entity, govImagesMap)}, ${formatNum(third.weeklyMean)} avg PSI).`;
       const mainBody = [
-        `On the Monday-through-Friday chart-toppers leaderboard, ${first.entity} held first place on the back of ${first.headline || "sustained executive execution"}, while ${second.entity} (${formatNum(second.weeklyMean)} avg PSI, ${formatDelta(second.weeklyNetDelta)} weekly net) and ${third.entity} (${formatNum(third.weeklyMean)} avg PSI, ${formatDelta(third.weeklyNetDelta)} weekly net) completed the top three. ${climber.entity} (${getExecutiveTitle(climber.entity)}) posted the sharpest net weekly shift at ${formatDelta(climber.weeklyNetDelta)} PSI across the five sessions to close Friday at ${formatNum(climber.fridayScore, 1)} PSI (${formatNum(climber.weeklyMean)} weekly average).`,
+        `On the Monday-through-Friday chart-toppers leaderboard, ${first.entity} held first place on the back of ${first.headline || "sustained executive execution"}, while ${second.entity} (${formatNum(second.weeklyMean)} avg PSI, ${formatDelta(second.weeklyNetDelta)} weekly net) and ${third.entity} (${formatNum(third.weeklyMean)} avg PSI, ${formatDelta(third.weeklyNetDelta)} weekly net) completed the top three. ${climber.entity} (${getExecutiveTitle(climber.entity, govImagesMap)}) posted the sharpest net weekly shift at ${formatDelta(climber.weeklyNetDelta)} PSI across the five sessions to close Friday at ${formatNum(climber.fridayScore, 1)} PSI (${formatNum(climber.weeklyMean)} weekly average).`,
         `Across the weekly State Instability Score watch, average instability readings stood at ${formatNum(sisTop.secondaryMean)} SIS in ${sisTop.entity} and ${formatNum(sisLow.secondaryMean)} SIS in ${sisLow.entity}, indicating contained security-and-disruption pressure across the federation during ${weekend.isoWeek}.`,
         `Lower-ranked administrations on the ${weekend.isoWeek} five-session average table include ${low1.entity} (${formatNum(low1.weeklyMean)} avg PSI, ${formatDelta(low1.weeklyNetDelta)} weekly net), ${low2.entity} (${formatNum(low2.weeklyMean)} avg PSI, ${formatDelta(low2.weeklyNetDelta)} weekly net), and ${low3.entity} (${formatNum(low3.weeklyMean)} avg PSI, ${formatDelta(low3.weeklyNetDelta)} weekly net), highlighting the weekly gap between active project delivery and baseline continuity.`,
-        `Geopolitical zone weekly averages rank ${zSummary} across all 37 jurisdictions. Inspect the full Monday–Friday chart-toppers ledger on <a href="${subDomain}/">Diploman Governance Score</a>.`
+        `Geopolitical zone weekly averages rank ${zSummary} across all 37 jurisdictions. Inspect the full Monday–Friday chart-toppers ledger on <a href="${GOV_SUBDOMAIN_URL}/">Diploman Governance Score</a>.`
       ];
 
-      // SUBDOMAIN: Zonal & 37-State Data Ledger Framing
       const subTitle = `37-Jurisdiction Mon–Fri PSI Ledger (${weekend.isoWeek}, ${weekend.startDate}–${weekend.endDate}): ${weekend.topZone.zone} Leads Zonal Weekly Chart-Toppers`;
       const subSummary = `Complete ${weekend.daysTracked}-session dataset for ${weekend.isoWeek}: ${weekend.topZone.zone} leads geopolitical zones (${formatNum(weekend.topZone.primaryMean)} avg PSI) while ${first.entity} (${formatNum(first.weeklyMean)}) and ${second.entity} (${formatNum(second.weeklyMean)}) pace the 37-jurisdiction table.`;
-      const subLead = `Compiled from ${weekend.daysTracked} consecutive tracking sessions (${weekend.startDate} through ${weekend.endDate}), the <a href="${subDomain}/">Diploman Governance Score</a> ${weekend.isoWeek} ledger records ${weekend.topZone.zone} as the highest-performing geopolitical zone at ${formatNum(weekend.topZone.primaryMean)} average PSI, with ${first.entity} (${formatNum(first.weeklyMean)} avg PSI, ${formatDelta(first.weeklyNetDelta)} net), ${second.entity} (${formatNum(second.weeklyMean)}), and ${third.entity} (${formatNum(third.weeklyMean)}) topping the national standings.`;
+      const subLead = `Compiled from ${weekend.daysTracked} consecutive tracking sessions (${weekend.startDate} through ${weekend.endDate}), the <a href="${GOV_SUBDOMAIN_URL}/">Diploman Governance Score</a> ${weekend.isoWeek} ledger records ${weekend.topZone.zone} as the highest-performing geopolitical zone at ${formatNum(weekend.topZone.primaryMean)} average PSI, with ${first.entity} (${formatNum(first.weeklyMean)} avg PSI, ${formatDelta(first.weeklyNetDelta)} net), ${second.entity} (${formatNum(second.weeklyMean)}), and ${third.entity} (${formatNum(third.weeklyMean)}) topping the national standings.`;
       const subBody = [
-        `Telemetry logged in the <a href="${terminalUrl}">Daily Macro Intelligence Terminal</a> shows ${climber.entity} (${getExecutiveTitle(climber.entity)}) recording the cycle's widest positive shift at ${formatDelta(climber.weeklyNetDelta)} PSI to close Friday at ${formatNum(climber.fridayScore, 1)} PSI, contrasting with lower-tier averages in ${low1.entity} (${formatNum(low1.weeklyMean)}) and ${low2.entity} (${formatNum(low2.weeklyMean)}).`,
-        `Cross-referenced against the <a href="${trackerUrl}">Daily Policy Tracker</a>, five-day State Instability Score averages ranged from ${formatNum(sisLow.secondaryMean)} SIS (${sisLow.entity}) to ${formatNum(sisTop.secondaryMean)} SIS (${sisTop.entity}). The complete 37-jurisdiction ${weekend.isoWeek} dataset is tabulated below.`
+        `Telemetry logged in the <a href="${TERMINAL_URL}">Daily Macro Intelligence Terminal</a> shows ${climber.entity} (${getExecutiveTitle(climber.entity, govImagesMap)}) recording the cycle's widest positive shift at ${formatDelta(climber.weeklyNetDelta)} PSI to close Friday at ${formatNum(climber.fridayScore, 1)} PSI, contrasting with lower-tier averages in ${low1.entity} (${formatNum(low1.weeklyMean)}) and ${low2.entity} (${formatNum(low2.weeklyMean)}).`,
+        `Cross-referenced against the <a href="${TRACKER_URL}">Daily Policy Tracker</a>, five-day State Instability Score averages ranged from ${formatNum(sisLow.secondaryMean)} SIS (${sisLow.entity}) to ${formatNum(sisTop.secondaryMean)} SIS (${sisTop.entity}). The complete 37-jurisdiction ${weekend.isoWeek} dataset is tabulated below.`
       ];
 
       return {
-        cadenceMode: "weekend_weekly_summary",
+        cadenceMode: weekend.cadenceMode,
         isoWeek: weekend.isoWeek,
-        monthKey: metrics.month_key || String(runDateStr).slice(0, 7),
+        monthKey: metrics?.month_key || String(runDateStr).slice(0, 7),
         spotlightEntity,
         mainPost: {
           title: mainTitle,
@@ -508,7 +631,7 @@ function buildGovernanceDraft({ metrics, selection, runDateStr, effectiveDataDat
           story_body: mainBody,
           labels: ["News Report", "Diploman Times", "Governance Score", "Weekly Chart Toppers", weekend.isoWeek, spotlightEntity],
           featured_image: featuredImage,
-          social_excerpt: `${mainTitle}\n\n${mainSummary}\n\nRead the full 37-jurisdiction brief: ${mainDomain}`
+          social_excerpt: `${mainTitle}\n\n${mainSummary}\n\nRead the full 37-jurisdiction brief: ${MAIN_DOMAIN_URL}`
         },
         subdomainPost: {
           title: subTitle,
@@ -517,38 +640,41 @@ function buildGovernanceDraft({ metrics, selection, runDateStr, effectiveDataDat
           story_body: subBody,
           table_html: buildGovernanceWeekendTableHtml(weekend),
           labels: ["Governance Score", "Diploman Governance Score", "Weekly Chart Toppers", weekend.isoWeek, spotlightEntity],
-          featured_image: { ...featuredImage, target_url: `${subDomain}/` },
-          social_excerpt: `${subTitle}\n\n${subSummary}\n\nRead the full 37-jurisdiction brief: ${subDomain}`
+          featured_image: { ...featuredImage, target_url: `${GOV_SUBDOMAIN_URL}/` },
+          social_excerpt: `${subTitle}\n\n${subSummary}\n\nRead the full 37-jurisdiction brief: ${GOV_SUBDOMAIN_URL}`
         }
       };
     }
 
-    // Sunday Month-to-Date Average & Shift Summary
-    // MAIN DOMAIN: Mean Score & Delta Narrative Framing
-    const mainTitle = `${first.entity} Leads ${weekend.monthKey} Governance Standings (${formatNum(first.mtdMean)} Avg PSI) as ${climber.entity} Shifts ${formatDelta(climber.mtdNetDelta)}`;
-    const mainSummary = `${getExecutiveTitle(first.entity)} paces ${first.entity} across ${weekend.daysTracked} active ${weekend.monthKey} sessions (${formatNum(first.mtdMean)} avg PSI, ${formatDelta(first.mtdNetDelta)} MTD shift) ahead of ${second.entity} (${formatNum(second.mtdMean)}) and ${third.entity} (${formatNum(third.mtdMean)}).`;
+    const isPreMondayBenchmark = angleId === "31";
+    const mainTitle = isPreMondayBenchmark
+      ? `Pre-Monday Benchmark: ${first.entity} (${formatNum(first.mtdMean)} Avg PSI) Sets ${weekend.monthKey} Threshold Across 37 Jurisdictions`
+      : `${first.entity} Leads ${weekend.monthKey} Governance Standings (${formatNum(first.mtdMean)} Avg PSI) as ${climber.entity} Shifts ${formatDelta(climber.mtdNetDelta)}`;
 
-    const mainLead = `Across ${weekend.daysTracked} active governance sessions in ${weekend.monthKey} (through ${weekend.endDate}), ${first.entity} (${getExecutiveTitle(first.entity)}) leads the 37-jurisdiction Governance Score table at ${formatNum(first.mtdMean)} average PSI (${formatDelta(first.mtdNetDelta)} MTD net shift), ahead of ${second.entity} (${getExecutiveTitle(second.entity)}, ${formatNum(second.mtdMean)} avg PSI) and ${third.entity} (${getExecutiveTitle(third.entity)}, ${formatNum(third.mtdMean)} avg PSI).`;
+    const mainSummary = `${getExecutiveTitle(first.entity, govImagesMap)} paces ${first.entity} across ${weekend.daysTracked} active ${weekend.monthKey} sessions (${formatNum(first.mtdMean)} avg PSI, ${formatDelta(first.mtdNetDelta)} MTD shift) ahead of ${second.entity} (${formatNum(second.mtdMean)}) and ${third.entity} (${formatNum(third.mtdMean)}).`;
+
+    const mainLead = isPreMondayBenchmark
+      ? `Heading into the next active data cycle from baseline ${effectiveDataDate}, ${first.entity} anchors the ${weekend.monthKey} 37-jurisdiction average benchmark at ${formatNum(first.mtdMean)} average PSI across ${weekend.daysTracked} sessions (${formatDelta(first.mtdNetDelta)} MTD net shift) while ${climber.entity} logs the widest MTD shift at ${formatDelta(climber.mtdNetDelta)}. Across ${weekend.daysTracked} active ${weekend.monthKey} sessions, ${first.entity} (${formatNum(first.mtdMean)} avg PSI), ${second.entity} (${formatNum(second.mtdMean)} avg PSI), and ${third.entity} (${formatNum(third.mtdMean)} avg PSI) form the top three.`
+      : `Across ${weekend.daysTracked} active governance sessions in ${weekend.monthKey} (through ${weekend.endDate}), ${first.entity} (${getExecutiveTitle(first.entity, govImagesMap)}) leads the 37-jurisdiction Governance Score table at ${formatNum(first.mtdMean)} average PSI (${formatDelta(first.mtdNetDelta)} MTD net shift), ahead of ${second.entity} (${getExecutiveTitle(second.entity, govImagesMap)}, ${formatNum(second.mtdMean)} avg PSI) and ${third.entity} (${getExecutiveTitle(third.entity, govImagesMap)}, ${formatNum(third.mtdMean)} avg PSI).`;
 
     const mainBody = [
-      `On the ${weekend.monthKey} average-and-shift leaderboard, ${first.entity} held first place at ${formatNum(first.mtdMean)} average PSI (${formatDelta(first.mtdNetDelta)} MTD net shift), ahead of ${second.entity} (${formatNum(second.mtdMean)} avg PSI, ${formatDelta(second.mtdNetDelta)} MTD shift) and ${third.entity} (${formatNum(third.mtdMean)} avg PSI, ${formatDelta(third.mtdNetDelta)} MTD shift). ${climber.entity} (${getExecutiveTitle(climber.entity)}) registered the sharpest month-to-date net shift at ${formatDelta(climber.mtdNetDelta)} PSI across the ${weekend.daysTracked} sessions, averaging ${formatNum(climber.mtdMean)} PSI and closing at ${formatNum(climber.fridayScore, 1)} PSI.`,
+      `On the ${weekend.monthKey} average-and-shift leaderboard (${weekend.daysTracked} tracked sessions, carryover baseline ${effectiveDataDate}), ${first.entity} held first place at ${formatNum(first.mtdMean)} average PSI (${formatDelta(first.mtdNetDelta)} MTD net shift), ahead of ${second.entity} (${formatNum(second.mtdMean)} avg PSI, ${formatDelta(second.mtdNetDelta)} MTD shift) and ${third.entity} (${formatNum(third.mtdMean)} avg PSI, ${formatDelta(third.mtdNetDelta)} MTD shift). ${climber.entity} (${getExecutiveTitle(climber.entity, govImagesMap)}) registered the sharpest month-to-date net shift at ${formatDelta(climber.mtdNetDelta)} PSI across the ${weekend.daysTracked} sessions, averaging ${formatNum(climber.mtdMean)} PSI and closing at ${formatNum(climber.fridayScore, 1)} PSI.`,
       `On the month-to-date State Instability Score watch, average instability readings stood at ${formatNum(sisTop.mtdSecondaryMean)} SIS in ${sisTop.entity} versus ${formatNum(sisLow.mtdSecondaryMean)} SIS in ${sisLow.entity}.`,
-      `Trailing jurisdictions on the ${weekend.monthKey} mean-score table include ${low1.entity} (${formatNum(low1.mtdMean)} avg PSI, ${formatDelta(low1.mtdNetDelta)} MTD shift), ${low2.entity} (${formatNum(low2.mtdMean)} avg PSI, ${formatDelta(low2.mtdNetDelta)} MTD shift), and ${low3.entity} (${formatNum(low3.mtdMean)} avg PSI, ${formatDelta(low3.mtdNetDelta)} MTD shift).`,
-      `Geopolitical zone month-to-date averages rank ${zSummary} across all 37 jurisdictions. Full period ledgers are archived on <a href="${subDomain}/">Diploman Governance Score</a>.`
+      `Lower-bound jurisdictions on the ${weekend.monthKey} mean-score table include ${low1.entity} (${formatNum(low1.mtdMean)} avg PSI, ${formatDelta(low1.mtdNetDelta)} MTD shift), ${low2.entity} (${formatNum(low2.mtdMean)} avg PSI, ${formatDelta(low2.mtdNetDelta)} MTD shift), and ${low3.entity} (${formatNum(low3.mtdMean)} avg PSI, ${formatDelta(low3.mtdNetDelta)} MTD shift).`,
+      `Geopolitical zone month-to-date averages rank ${zSummary} across all 37 jurisdictions. Full period ledgers are archived on <a href="${GOV_SUBDOMAIN_URL}/">Diploman Governance Score</a>.`
     ];
 
-    // SUBDOMAIN: Period Audit & Full Matrix Framing
     const subTitle = `37-State ${weekend.monthKey} Governance Matrix (${weekend.daysTracked} Sessions Through ${weekend.endDate}): ${weekend.topZone.zone} Leads Zonal Mean PSI`;
     const subSummary = `Month-to-date average and delta audit across ${weekend.daysTracked} sessions: ${weekend.topZone.zone} tops zonal averages (${formatNum(weekend.topZone.primaryMean)} avg PSI), while ${first.entity} (${formatNum(first.mtdMean)}) and ${second.entity} (${formatNum(second.mtdMean)}) pace the 37-state table.`;
-    const subLead = `Aggregating ${weekend.daysTracked} tracked operational sessions in ${weekend.monthKey} through ${weekend.endDate}, the <a href="${subDomain}/">Diploman Governance Score</a> matrix places ${weekend.topZone.zone} first among geopolitical zones (${formatNum(weekend.topZone.primaryMean)} avg PSI) and ranks ${first.entity} (${formatNum(first.mtdMean)} avg PSI, ${formatDelta(first.mtdNetDelta)} shift), ${second.entity} (${formatNum(second.mtdMean)}), and ${third.entity} (${formatNum(third.mtdMean)}) atop the national table.`;
+    const subLead = `Aggregating ${weekend.daysTracked} tracked operational sessions in ${weekend.monthKey} through ${weekend.endDate} (carryover from ${effectiveDataDate}), the <a href="${GOV_SUBDOMAIN_URL}/">Diploman Governance Score</a> matrix places ${weekend.topZone.zone} first among geopolitical zones (${formatNum(weekend.topZone.primaryMean)} avg PSI) and ranks ${first.entity} (${formatNum(first.mtdMean)} avg PSI, ${formatDelta(first.mtdNetDelta)} shift), ${second.entity} (${formatNum(second.mtdMean)}), and ${third.entity} (${formatNum(third.mtdMean)}) atop the national table.`;
     const subBody = [
-      `Session-over-session telemetry in the <a href="${terminalUrl}">Daily Macro Intelligence Terminal</a> highlights ${climber.entity} (${getExecutiveTitle(climber.entity)}) with the largest net shift (${formatDelta(climber.mtdNetDelta)} PSI), whereas ${low1.entity} (${formatNum(low1.mtdMean)} avg PSI) and ${low2.entity} (${formatNum(low2.mtdMean)} avg PSI) anchor the lower bound.`,
-      `On the <a href="${trackerUrl}">Daily Policy Tracker</a>, average State Instability Score readings span from ${formatNum(sisLow.mtdSecondaryMean)} SIS (${sisLow.entity}) to ${formatNum(sisTop.mtdSecondaryMean)} SIS (${sisTop.entity}). Inspect the full 37-jurisdiction mean and shift matrix below.`
+      `Session-over-session telemetry in the <a href="${TERMINAL_URL}">Daily Macro Intelligence Terminal</a> highlights ${climber.entity} (${getExecutiveTitle(climber.entity, govImagesMap)}) with the largest net shift (${formatDelta(climber.mtdNetDelta)} PSI), whereas ${low1.entity} (${formatNum(low1.mtdMean)} avg PSI) and ${low2.entity} (${formatNum(low2.mtdMean)} avg PSI) anchor the lower bound.`,
+      `On the <a href="${TRACKER_URL}">Daily Policy Tracker</a>, average State Instability Score readings span from ${formatNum(sisLow.mtdSecondaryMean)} SIS (${sisLow.entity}) to ${formatNum(sisTop.mtdSecondaryMean)} SIS (${sisTop.entity}). Inspect the full 37-jurisdiction mean and shift matrix below.`
     ];
 
     return {
-      cadenceMode: "weekend_monthly_average",
-      isoWeek: metrics.iso_week || getIsoWeekInfo(effectiveDataDate).isoWeekStr,
+      cadenceMode: weekend.cadenceMode,
+      isoWeek: metrics?.iso_week || getIsoWeekInfo(effectiveDataDate).isoWeekStr,
       monthKey: weekend.monthKey,
       spotlightEntity,
       mainPost: {
@@ -558,7 +684,7 @@ function buildGovernanceDraft({ metrics, selection, runDateStr, effectiveDataDat
         story_body: mainBody,
         labels: ["News Report", "Diploman Times", "Governance Score", "Monthly Chart Toppers", weekend.monthKey, spotlightEntity],
         featured_image: featuredImage,
-        social_excerpt: `${mainTitle}\n\n${mainSummary}\n\nRead the full 37-jurisdiction brief: ${mainDomain}`
+        social_excerpt: `${mainTitle}\n\n${mainSummary}\n\nRead the full 37-jurisdiction brief: ${MAIN_DOMAIN_URL}`
       },
       subdomainPost: {
         title: subTitle,
@@ -567,40 +693,42 @@ function buildGovernanceDraft({ metrics, selection, runDateStr, effectiveDataDat
         story_body: subBody,
         table_html: buildGovernanceWeekendTableHtml(weekend),
         labels: ["Governance Score", "Diploman Governance Score", "Monthly Chart Toppers", weekend.monthKey, spotlightEntity],
-        featured_image: { ...featuredImage, target_url: `${subDomain}/` },
-        social_excerpt: `${subTitle}\n\n${subSummary}\n\nRead the full 37-jurisdiction brief: ${subDomain}`
+        featured_image: { ...featuredImage, target_url: `${GOV_SUBDOMAIN_URL}/` },
+        social_excerpt: `${subTitle}\n\n${subSummary}\n\nRead the full 37-jurisdiction brief: ${GOV_SUBDOMAIN_URL}`
       }
     };
   }
 
-  // =========================================================================
-  // WEEKDAY (MONDAY-FRIDAY) DAILY GOVERNANCE DISPATCH
-  // =========================================================================
   const jurisdictions = Array.isArray(metrics?.jurisdictions) ? metrics.jurisdictions : [];
   const sortedPsi = [...jurisdictions].sort((a, b) => Number(b.PSI || 0) - Number(a.PSI || 0));
   const sortedDelta = [...jurisdictions].sort((a, b) => Number(b.PSI_delta || 0) - Number(a.PSI_delta || 0));
-  const top1 = sortedPsi[0] || { entity: "Lagos", zone: "SW", PSI: 6.0, PSI_delta: 0, SIS: 2.2, headline: "" };
+  const top1 = sortedPsi[0] || {
+    entity: metrics?.top_primary_entity || "Lagos",
+    zone: "SW",
+    PSI: metrics?.top_primary_score ?? 6.0,
+    PSI_delta: 0,
+    SIS: 2.2,
+    headline: ""
+  };
   const top2 = sortedPsi[1] || top1;
   const top3 = sortedPsi[2] || top1;
   const mover = sortedDelta[0] || top1;
-  const spotlight = top1;
-  const featuredImage = buildFeaturedImage(spotlight.entity, govImagesMap, mainDomain);
+  const spotlight = angleId === "03" || angleId === "08" ? mover : top1;
+  const featuredImage = buildFeaturedImage(spotlight.entity, govImagesMap, MAIN_DOMAIN_URL);
 
-  // MAIN DOMAIN: Executive Action & Leader Framing
   const mainTitle = `${top1.entity} Leads ${effectiveDataDate} Executive Standings (${formatNum(top1.PSI, 1)} PSI) as ${mover.entity} Moves ${formatDelta(mover.PSI_delta)}`;
-  const mainSummary = `${getExecutiveTitle(top1.entity)} paces ${top1.entity} to first place on ${effectiveDataDate} ahead of ${top2.entity} (${formatNum(top2.PSI, 1)} PSI) and ${top3.entity} (${formatNum(top3.PSI, 1)} PSI).`;
-  const mainLead = `In the ${effectiveDataDate} <a href="${subDomain}/">Diploman Governance Score</a> index, ${top1.entity} (${getExecutiveTitle(top1.entity)}) leads the 37-jurisdiction table at ${formatNum(top1.PSI, 1)} PSI (${formatDelta(top1.PSI_delta)}), ahead of ${top2.entity} (${formatNum(top2.PSI, 1)} PSI) and ${top3.entity} (${formatNum(top3.PSI, 1)} PSI).`;
+  const mainSummary = `${getExecutiveTitle(top1.entity, govImagesMap)} paces ${top1.entity} to first place on ${effectiveDataDate} ahead of ${top2.entity} (${formatNum(top2.PSI, 1)} PSI) and ${top3.entity} (${formatNum(top3.PSI, 1)} PSI).`;
+  const mainLead = `In the ${effectiveDataDate} <a href="${GOV_SUBDOMAIN_URL}/">Diploman Governance Score</a> index, ${top1.entity} (${getExecutiveTitle(top1.entity, govImagesMap)}) leads the 37-jurisdiction table at ${formatNum(top1.PSI, 1)} PSI (${formatDelta(top1.PSI_delta)}), ahead of ${top2.entity} (${formatNum(top2.PSI, 1)} PSI) and ${top3.entity} (${formatNum(top3.PSI, 1)} PSI).`;
   const mainBody = [
-    `${top1.entity} anchored the session as ${top1.headline || "policy implementation sustained top-tier momentum"}, while ${mover.entity} (${getExecutiveTitle(mover.entity)}) recorded the day's sharpest net movement at ${formatDelta(mover.PSI_delta)} PSI.`,
-    `Full 37-jurisdiction daily metrics and institutional trackers are archived on <a href="${subDomain}/">Diploman Governance Score</a>.`
+    `${top1.entity} anchored the session as ${top1.headline || "policy implementation sustained top-tier momentum"}, while ${mover.entity} (${getExecutiveTitle(mover.entity, govImagesMap)}) recorded the day's sharpest net movement at ${formatDelta(mover.PSI_delta)} PSI.`,
+    `Full 37-jurisdiction daily metrics and institutional trackers are archived on <a href="${GOV_SUBDOMAIN_URL}/">Diploman Governance Score</a>.`
   ];
 
-  // SUBDOMAIN: Daily 37-Jurisdiction Telemetry Ledger Framing
   const subTitle = `37-Jurisdiction Daily PSI & SIS Telemetry (${effectiveDataDate}): ${top1.entity} (${formatNum(top1.PSI, 1)}) Tops Governance Ledger`;
   const subSummary = `Daily 37-state index readout for ${effectiveDataDate}: ${top1.entity} (${formatNum(top1.PSI, 1)} PSI), ${top2.entity} (${formatNum(top2.PSI, 1)} PSI), and ${top3.entity} (${formatNum(top3.PSI, 1)} PSI) lead session standings.`;
-  const subLead = `Daily session telemetry on <a href="${subDomain}/">Diploman Governance Score</a> for ${effectiveDataDate} logs ${top1.entity} (${formatNum(top1.PSI, 1)} PSI, ${formatDelta(top1.PSI_delta)}) at rank #1 across 37 tracked jurisdictions, followed by ${top2.entity} (${formatNum(top2.PSI, 1)} PSI) and ${top3.entity} (${formatNum(top3.PSI, 1)} PSI).`;
+  const subLead = `Daily session telemetry on <a href="${GOV_SUBDOMAIN_URL}/">Diploman Governance Score</a> for ${effectiveDataDate} logs ${top1.entity} (${formatNum(top1.PSI, 1)} PSI, ${formatDelta(top1.PSI_delta)}) at rank #1 across 37 tracked jurisdictions, followed by ${top2.entity} (${formatNum(top2.PSI, 1)} PSI) and ${top3.entity} (${formatNum(top3.PSI, 1)} PSI).`;
   const subBody = [
-    `Session delta tracking in the <a href="${terminalUrl}">Daily Macro Intelligence Terminal</a> flags ${mover.entity} (${getExecutiveTitle(mover.entity)}) with the largest daily net shift at ${formatDelta(mover.PSI_delta)} PSI, while ${top1.entity} recorded ${top1.headline || "sustained policy delivery"}.`,
+    `Session delta tracking in the <a href="${TERMINAL_URL}">Daily Macro Intelligence Terminal</a> flags ${mover.entity} (${getExecutiveTitle(mover.entity, govImagesMap)}) with the largest daily net shift at ${formatDelta(mover.PSI_delta)} PSI, while ${top1.entity} recorded ${top1.headline || "sustained policy delivery"}.`,
     `Review the complete 37-jurisdiction PSI, daily delta, and State Instability Score (SIS) ledger for ${effectiveDataDate} below.`
   ];
 
@@ -608,18 +736,18 @@ function buildGovernanceDraft({ metrics, selection, runDateStr, effectiveDataDat
     .map(
       (r, idx) => `<tr style="background:${idx % 2 === 0 ? "#ffffff" : "#f8fafc"};border-bottom:1px solid #e2e8f0;">
   <td style="padding:8px 10px;font-weight:700;">#${idx + 1}</td>
-  <td style="padding:8px 10px;font-weight:600;">${r.entity}</td>
-  <td style="padding:8px 10px;">${r.zone || "N/A"}</td>
+  <td style="padding:8px 10px;font-weight:600;">${escapeXml(r.entity)}</td>
+  <td style="padding:8px 10px;">${escapeXml(r.zone || "N/A")}</td>
   <td style="padding:8px 10px;font-weight:700;">${formatNum(r.PSI, 1)}</td>
   <td style="padding:8px 10px;">${formatDelta(r.PSI_delta)}</td>
   <td style="padding:8px 10px;">${formatNum(r.SIS, 1)}</td>
-  <td style="padding:8px 10px;font-size:12px;">${r.headline || "Baseline continuity"}</td>
+  <td style="padding:8px 10px;font-size:12px;">${escapeXml(r.headline || "Baseline continuity")}</td>
 </tr>`
     )
     .join("\n");
 
   const tableHtml = `<div style="margin:20px 0 24px;overflow-x:auto;border:1px solid #cbd5e1;border-radius:8px;background:#ffffff;">
-  <div style="padding:12px 14px;background:#0f172a;color:#ffffff;font-size:13px;font-weight:700;">DAILY GOVERNANCE SCORE LEDGER (${effectiveDataDate})</div>
+  <div style="padding:12px 14px;background:#0f172a;color:#ffffff;font-size:13px;font-weight:700;">DAILY GOVERNANCE SCORE LEDGER (${escapeXml(effectiveDataDate)})</div>
   <table style="width:100%;border-collapse:collapse;font-size:13px;text-align:left;">
     <thead><tr style="background:#f1f5f9;border-bottom:2px solid #cbd5e1;">
       <th style="padding:9px 10px;">Rank</th><th style="padding:9px 10px;">Jurisdiction</th><th style="padding:9px 10px;">Zone</th><th style="padding:9px 10px;">PSI</th><th style="padding:9px 10px;">Δ</th><th style="padding:9px 10px;">SIS</th><th style="padding:9px 10px;">Key Action</th>
@@ -629,9 +757,9 @@ function buildGovernanceDraft({ metrics, selection, runDateStr, effectiveDataDat
 </div>`;
 
   return {
-    cadenceMode: "daily_weekday",
-    isoWeek: metrics.iso_week || getIsoWeekInfo(effectiveDataDate).isoWeekStr,
-    monthKey: metrics.month_key || String(effectiveDataDate).slice(0, 7),
+    cadenceMode: selection?.cadence_mode || metrics?.cadence_mode || "daily_weekday",
+    isoWeek: metrics?.iso_week || getIsoWeekInfo(effectiveDataDate).isoWeekStr,
+    monthKey: metrics?.month_key || String(effectiveDataDate).slice(0, 7),
     spotlightEntity: spotlight.entity,
     mainPost: {
       title: mainTitle,
@@ -640,7 +768,7 @@ function buildGovernanceDraft({ metrics, selection, runDateStr, effectiveDataDat
       story_body: mainBody,
       labels: ["News Report", "Diploman Times", "Governance Score", effectiveDataDate, spotlight.entity],
       featured_image: featuredImage,
-      social_excerpt: `${mainTitle}\n\n${mainSummary}\n\nRead the full brief: ${mainDomain}`
+      social_excerpt: `${mainTitle}\n\n${mainSummary}\n\nRead the full brief: ${MAIN_DOMAIN_URL}`
     },
     subdomainPost: {
       title: subTitle,
@@ -649,158 +777,305 @@ function buildGovernanceDraft({ metrics, selection, runDateStr, effectiveDataDat
       story_body: subBody,
       table_html: tableHtml,
       labels: ["Governance Score", "Diploman Governance Score", effectiveDataDate, spotlight.entity],
-      featured_image: { ...featuredImage, target_url: `${subDomain}/` },
-      social_excerpt: `${subTitle}\n\n${subSummary}\n\nRead the full ledger: ${subDomain}`
+      featured_image: { ...featuredImage, target_url: `${GOV_SUBDOMAIN_URL}/` },
+      social_excerpt: `${subTitle}\n\n${subSummary}\n\nRead the full ledger: ${GOV_SUBDOMAIN_URL}`
     }
   };
 }
 
-function upsertQueueItem(queuePath, newItem, vertical) {
+function isSameVerticalAndDate(item, slotId, runDate, vertical) {
+  if (!item) return false;
+  const sameVertical = String(item.vertical || "").toLowerCase() === vertical;
+  const sameDate =
+    item.id === slotId ||
+    String(item.id || "").startsWith(`${slotId}-`) ||
+    item.run_date_utc === runDate ||
+    item.published_utc_date === runDate;
+  return sameVertical && sameDate;
+}
+
+function upsertQueueItemSafe(queuePath, newItem, { slotId, runDate, vertical, nowIso, isSubdomain }) {
   const existing = readJson(queuePath, {
     schema_version: "1.0.0",
-    updated_at_utc: new Date().toISOString(),
+    updated_at_utc: nowIso,
     newsReports: []
   });
 
-  const existingItems = Array.isArray(existing.newsReports)
+  const rawList = Array.isArray(existing)
+    ? existing
+    : Array.isArray(existing.newsReports)
     ? existing.newsReports
     : Array.isArray(existing.items)
-      ? existing.items
-      : [];
+    ? existing.items
+    : [];
 
-  const filtered = existingItems.filter((item) => item.id !== newItem.id);
-  filtered.push(newItem);
+  const promotedList = promoteDueScheduledItems(rawList, nowIso, isSubdomain);
+  const alreadyPublished = promotedList.find(
+    (item) => isSameVerticalAndDate(item, slotId, runDate, vertical) && item.published === true
+  );
 
-  const updated = {
-    schema_version: existing.schema_version || "1.0.0",
-    updated_at_utc: new Date().toISOString(),
-    newsReports: filtered
+  const writeContainer = (reports) => {
+    if (existing && typeof existing === "object" && !Array.isArray(existing)) {
+      writeJson(queuePath, {
+        ...existing,
+        updated_at_utc: nowIso,
+        newsReports: reports
+      });
+    } else {
+      writeJson(queuePath, {
+        schema_version: "1.0.0",
+        updated_at_utc: nowIso,
+        newsReports: reports
+      });
+    }
   };
-  writeJson(queuePath, updated);
-  console.log(`[queue_scored_brief] Upserted ${newItem.id} into ${queuePath} (total items: ${filtered.length}, vertical: ${vertical})`);
+
+  if (alreadyPublished) {
+    writeContainer(promotedList);
+    return {
+      skippedPublished: true,
+      existingId: alreadyPublished.id
+    };
+  }
+
+  const remaining = promotedList.filter(
+    (item) => !(isSameVerticalAndDate(item, slotId, runDate, vertical) && !item.published)
+  );
+  const updatedReports = [newItem, ...remaining];
+  writeContainer(updatedReports);
+
+  return {
+    skippedPublished: false,
+    totalItems: updatedReports.length
+  };
 }
 
-function main() {
+function queueScoredBrief({
+  vertical = "governancescore",
+  selectionPath,
+  metricsPath,
+  queuePath,
+  subdomainQueuePath,
+  runDateOverride = "",
+  rootDir = process.cwd()
+}) {
+  const activeVertical = String(vertical || "governancescore").toLowerCase();
+  if (activeVertical !== "governancescore") {
+    throw new Error(`Unsupported vertical for governance queue builder: ${activeVertical}`);
+  }
+
+  const metrics = readJson(metricsPath, null);
+  if (!metrics) {
+    throw new Error(`Metrics file not found at: ${metricsPath}`);
+  }
+  const selection = readJson(selectionPath, {});
+  const nowIso = new Date().toISOString();
+  const todayUtc = nowIso.slice(0, 10);
+
+  const runDateStr = normalizeUtcDate(
+    runDateOverride || selection.run_date_utc || metrics.run_date_utc,
+    todayUtc
+  );
+  const effectiveDataDate = normalizeUtcDate(
+    selection.effective_data_date || metrics.effective_data_date,
+    runDateStr
+  );
+
+  const govImagesMap = getGovernorsImageMap(rootDir);
+  const draft = buildGovernanceDraft({
+    metrics,
+    selection,
+    runDateStr,
+    effectiveDataDate,
+    govImagesMap
+  });
+
+  const mainSlotId = `${GOV_SCHEDULE.prefix}-${runDateStr}`;
+  const subSlotId = `${GOV_SCHEDULE.subdomainPrefix}-${runDateStr}`;
+  const resolvedQueueDir = path.dirname(path.resolve(queuePath));
+  const resolvedSubQueuePath =
+    subdomainQueuePath || path.join(resolvedQueueDir, "subdomain-queue.json");
+
+  const selectedAngleId = String(selection.selected_angle_id || "");
+  const selectedAngleName = selection.angle_name || selection.selected_angle_name || "";
+  const angleFamily = selection.family || selection.angle_family || "";
+  const openingClass = selection.opening_class || "";
+  const headlineSkeleton = selection.headline_skeleton || "";
+  const ledeRule = selection.lede_rule || "";
+
+  const weekendContext = {
+    summary_type:
+      draft.cadenceMode === "weekend_weekly_summary"
+        ? "weekly_ending_friday"
+        : "monthly_average_shift_mtd",
+    iso_week: draft.isoWeek,
+    week_start_date:
+      selection?.weekend_summary_context?.week_start_date ||
+      metrics?.weekend_rollups?.week_start_date ||
+      deriveMondayOfWeek(effectiveDataDate),
+    week_ending_friday:
+      selection?.weekend_summary_context?.week_ending_friday ||
+      metrics?.weekend_rollups?.week_end_date ||
+      effectiveDataDate,
+    days_tracked_in_week:
+      selection?.weekend_summary_context?.days_tracked_in_week ||
+      metrics?.weekend_rollups?.days_tracked_in_week ||
+      5,
+    month_key: draft.monthKey,
+    days_tracked_in_month:
+      selection?.weekend_summary_context?.days_tracked_in_month ||
+      metrics?.weekend_rollups?.days_tracked_in_month ||
+      9
+  };
+
+  const subSchedule = resolveScheduleFields(runDateStr, nowIso, true);
+  const subItem = {
+    type: "subdomain_dispatch",
+    id: subSlotId,
+    run_date_utc: subSchedule.run_date_utc,
+    effective_data_date: effectiveDataDate,
+    cadence_mode: draft.cadenceMode,
+    iso_week: draft.isoWeek,
+    month_key: draft.monthKey,
+    status: subSchedule.status,
+    published: false,
+    published_at_utc: null,
+    published_url: null,
+    publish_after_utc: subSchedule.publish_after_utc,
+    publish_window_utc: subSchedule.publish_window_utc,
+    publish_window_wat: subSchedule.publish_window_wat,
+    prepared_at_utc: subSchedule.prepared_at_utc,
+    queued_at_utc: subSchedule.queued_at_utc,
+    target_url: GOV_SUBDOMAIN_URL,
+    target_portal: "subdomain",
+    subdomain_domain: GOV_SUBDOMAIN_URL,
+    vertical: activeVertical,
+    source_domain: `${GOV_SUBDOMAIN_URL}/`,
+    weekend_summary_context: weekendContext,
+    selected_angle_id: selectedAngleId,
+    selected_angle_name: selectedAngleName,
+    family: angleFamily,
+    opening_class: openingClass,
+    headline_skeleton: headlineSkeleton,
+    lede_rule: ledeRule,
+    state: draft.spotlightEntity,
+    executive: getExecutiveTitle(draft.spotlightEntity, govImagesMap),
+    title: draft.subdomainPost.title,
+    summary: draft.subdomainPost.summary,
+    lead_narrative: draft.subdomainPost.lead_narrative,
+    story_body: draft.subdomainPost.story_body,
+    table_html: draft.subdomainPost.table_html,
+    labels: draft.subdomainPost.labels,
+    featured_image: draft.subdomainPost.featured_image,
+    social_excerpt: draft.subdomainPost.social_excerpt
+  };
+
+  const subResult = upsertQueueItemSafe(resolvedSubQueuePath, subItem, {
+    slotId: subSlotId,
+    runDate: runDateStr,
+    vertical: activeVertical,
+    nowIso,
+    isSubdomain: true
+  });
+
+  const mainSchedule = resolveScheduleFields(runDateStr, nowIso, false);
+  const mainItem = {
+    type: "scored_brief",
+    id: mainSlotId,
+    run_date_utc: mainSchedule.run_date_utc,
+    effective_data_date: effectiveDataDate,
+    cadence_mode: draft.cadenceMode,
+    iso_week: draft.isoWeek,
+    month_key: draft.monthKey,
+    status: mainSchedule.status,
+    published: false,
+    published_at_utc: null,
+    published_url: null,
+    publish_after_utc: mainSchedule.publish_after_utc,
+    publish_window_utc: mainSchedule.publish_window_utc,
+    publish_window_wat: mainSchedule.publish_window_wat,
+    prepared_at_utc: mainSchedule.prepared_at_utc,
+    queued_at_utc: mainSchedule.queued_at_utc,
+    target_url: MAIN_DOMAIN_URL,
+    vertical: activeVertical,
+    source_domain: selection.domain || `${GOV_SUBDOMAIN_URL}/`,
+    weekend_summary_context: weekendContext,
+    selected_angle_id: selectedAngleId,
+    selected_angle_name: selectedAngleName,
+    family: angleFamily,
+    opening_class: openingClass,
+    headline_skeleton: headlineSkeleton,
+    lede_rule: ledeRule,
+    state: draft.spotlightEntity,
+    executive: getExecutiveTitle(draft.spotlightEntity, govImagesMap),
+    title: draft.mainPost.title,
+    summary: draft.mainPost.summary,
+    lead_narrative: draft.mainPost.lead_narrative,
+    story_body: draft.mainPost.story_body,
+    labels: draft.mainPost.labels,
+    featured_image: draft.mainPost.featured_image,
+    social_excerpt: draft.mainPost.social_excerpt
+  };
+
+  const mainResult = upsertQueueItemSafe(queuePath, mainItem, {
+    slotId: mainSlotId,
+    runDate: runDateStr,
+    vertical: activeVertical,
+    nowIso,
+    isSubdomain: false
+  });
+
+  if (mainResult.skippedPublished) {
+    return {
+      status: "SKIPPED_ALREADY_PUBLISHED_FOR_DATE",
+      run_date_utc: runDateStr,
+      vertical: activeVertical,
+      existing_id: mainResult.existingId,
+      subdomain_status: subResult.skippedPublished ? "SKIPPED_ALREADY_PUBLISHED" : subSchedule.status.toUpperCase()
+    };
+  }
+
+  return {
+    status: mainSchedule.status === "queued" ? "QUEUED" : "SCHEDULED_FOR_RUN_DATE",
+    target_url: MAIN_DOMAIN_URL,
+    entry: mainItem,
+    subdomain_entry: subResult.skippedPublished ? null : subItem
+  };
+}
+
+if (require.main === module) {
   const args = parseArgs(process.argv);
   const rootDir = process.cwd();
   const vertical = String(args.vertical || "governancescore").toLowerCase();
   const metricsPath = path.resolve(rootDir, args.metrics || `state/${vertical}/daily_metrics_summary.json`);
   const selectionPath = path.resolve(rootDir, args.selection || `state/${vertical}/latest_selection.json`);
-  const mainQueuePath = path.resolve(rootDir, args["main-queue"] || args.queue || "news-queue.json");
-  const subQueuePath = path.resolve(rootDir, args["subdomain-queue"] || "subdomain-queue.json");
+  const queuePath = path.resolve(rootDir, args["main-queue"] || args.queue || "news-queue.json");
+  const subQueuePath = args["subdomain-queue"] ? path.resolve(rootDir, args["subdomain-queue"]) : "";
+  const runDateOverride = args["run-date"] || "";
 
-  const metrics = readJson(metricsPath);
-  if (!metrics) {
-    throw new Error(`Metrics file not found at ${metricsPath}`);
-  }
-  const selection = readJson(selectionPath, {});
-  const nowIso = new Date().toISOString();
-
-  const runDateStr = args["run-date"] || selection.run_date_utc || metrics.run_date_utc || nowIso.slice(0, 10);
-  const effectiveDataDate = selection.effective_data_date || metrics.effective_data_date || runDateStr;
-
-  if (vertical === "governancescore") {
-    const govImagesMap = getGovernorsImageMap(rootDir);
-    const draft = buildGovernanceDraft({
-      metrics,
-      selection,
-      runDateStr,
-      effectiveDataDate,
-      govImagesMap
+  try {
+    const result = queueScoredBrief({
+      vertical,
+      selectionPath,
+      metricsPath,
+      queuePath,
+      subdomainQueuePath: subQueuePath,
+      runDateOverride,
+      rootDir
     });
-
-    const selectedAngleId = String(selection.selected_angle_id || "");
-    const selectedAngleName = selection.angle_name || selection.selected_angle_name || "";
-    const angleFamily = selection.family || selection.angle_family || "";
-    const openingClass = selection.opening_class || "";
-    const weekendContext = selection.weekend_summary_context || {
-      summary_type: draft.cadenceMode === "weekend_weekly_summary" ? "weekly_ending_friday" : "monthly_average_shift_mtd",
-      iso_week: draft.isoWeek,
-      week_start_date: metrics?.weekend_rollups?.week_start_date || effectiveDataDate,
-      week_ending_friday: metrics?.weekend_rollups?.week_end_date || effectiveDataDate,
-      days_tracked_in_week: metrics?.weekend_rollups?.days_tracked_in_week || 5,
-      month_key: draft.monthKey,
-      days_tracked_in_month: metrics?.weekend_rollups?.days_tracked_in_month || 9
-    };
-
-    const mainItem = {
-      type: "scored_brief",
-      id: `scored-gov-${runDateStr}`,
-      run_date_utc: runDateStr,
-      effective_data_date: effectiveDataDate,
-      cadence_mode: draft.cadenceMode,
-      iso_week: draft.isoWeek,
-      month_key: draft.monthKey,
-      status: "queued",
-      published: false,
-      published_at_utc: null,
-      published_url: null,
-      publish_after_utc: `${runDateStr}T10:00:00.000Z`,
-      publish_window_utc: "10:00-10:59 UTC",
-      publish_window_wat: "11:00-11:59 WAT",
-      prepared_at_utc: nowIso,
-      queued_at_utc: nowIso,
-      target_url: "https://www.diplomantimes.com",
-      vertical: "governancescore",
-      source_domain: "https://governancescore.diplomantimes.com/",
-      weekend_summary_context: weekendContext,
-      selected_angle_id: selectedAngleId,
-      selected_angle_name: selectedAngleName,
-      family: angleFamily,
-      opening_class: openingClass,
-      state: draft.spotlightEntity,
-      executive: getExecutiveTitle(draft.spotlightEntity),
-      title: draft.mainPost.title,
-      summary: draft.mainPost.summary,
-      lead_narrative: draft.mainPost.lead_narrative,
-      story_body: draft.mainPost.story_body,
-      labels: draft.mainPost.labels,
-      featured_image: draft.mainPost.featured_image,
-      social_excerpt: draft.mainPost.social_excerpt
-    };
-
-    const subItem = {
-      type: "subdomain_dispatch",
-      id: `sub-gov-${runDateStr}`,
-      run_date_utc: runDateStr,
-      effective_data_date: effectiveDataDate,
-      cadence_mode: draft.cadenceMode,
-      iso_week: draft.isoWeek,
-      month_key: draft.monthKey,
-      status: "queued",
-      published: false,
-      published_at_utc: null,
-      published_url: null,
-      publish_after_utc: `${runDateStr}T07:00:00.000Z`,
-      publish_window_utc: "07:00-07:59 UTC",
-      publish_window_wat: "08:00-08:59 WAT",
-      prepared_at_utc: nowIso,
-      queued_at_utc: nowIso,
-      target_url: "https://governancescore.diplomantimes.com",
-      target_portal: "subdomain",
-      subdomain_domain: "https://governancescore.diplomantimes.com",
-      vertical: "governancescore",
-      source_domain: "https://governancescore.diplomantimes.com/",
-      weekend_summary_context: weekendContext,
-      selected_angle_id: selectedAngleId,
-      selected_angle_name: selectedAngleName,
-      family: angleFamily,
-      opening_class: openingClass,
-      state: draft.spotlightEntity,
-      executive: getExecutiveTitle(draft.spotlightEntity),
-      title: draft.subdomainPost.title,
-      summary: draft.subdomainPost.summary,
-      lead_narrative: draft.subdomainPost.lead_narrative,
-      story_body: draft.subdomainPost.story_body,
-      table_html: draft.subdomainPost.table_html,
-      labels: draft.subdomainPost.labels,
-      featured_image: draft.subdomainPost.featured_image,
-      social_excerpt: draft.subdomainPost.social_excerpt
-    };
-
-    upsertQueueItem(mainQueuePath, mainItem, vertical);
-    upsertQueueItem(subQueuePath, subItem, vertical);
+    console.log(JSON.stringify(result, null, 2));
+  } catch (err) {
+    console.error(JSON.stringify({ status: "ERROR", message: err.message }, null, 2));
+    process.exit(1);
   }
 }
 
-main();
+module.exports = {
+  queueScoredBrief,
+  buildGovernanceDraft,
+  getWeekendRollupBlock,
+  resolveScheduleFields,
+  promoteDueScheduledItems,
+  getExecutiveTitle,
+  buildFeaturedImage
+};
