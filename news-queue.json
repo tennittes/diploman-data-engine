@@ -1,7 +1,69 @@
 {
   "schema_version": "1.0.0",
-  "updated_at_utc": "2026-12-13T18:14:54.157Z",
+  "updated_at_utc": "2026-12-13T23:32:43.931Z",
   "newsReports": [
+    {
+      "type": "scored_brief",
+      "id": "scored-gov-2026-12-13",
+      "run_date_utc": "2026-12-13",
+      "effective_data_date": "2026-12-11",
+      "cadence_mode": "weekend_monthly_average",
+      "iso_week": "2026-W50",
+      "month_key": "2026-12",
+      "status": "queued",
+      "published": false,
+      "published_at_utc": null,
+      "published_url": null,
+      "publish_after_utc": "2026-12-13T10:00:00.000Z",
+      "publish_window_utc": "10:00-10:59 UTC",
+      "publish_window_wat": "11:00-11:59 WAT",
+      "prepared_at_utc": "2026-12-13T23:32:43.931Z",
+      "queued_at_utc": "2026-12-13T23:32:43.931Z",
+      "target_url": "https://www.diplomantimes.com",
+      "vertical": "governancescore",
+      "source_domain": "https://governancescore.diplomantimes.com/",
+      "weekend_summary_context": {
+        "summary_type": "monthly_average_shift_mtd",
+        "iso_week": "2026-W50",
+        "week_start_date": "2026-12-07",
+        "week_ending_friday": "2026-12-11",
+        "days_tracked_in_week": 5,
+        "month_key": "2026-12",
+        "days_tracked_in_month": 9
+      },
+      "selected_angle_id": "31",
+      "selected_angle_name": "pre_cycle_threshold_benchmark",
+      "family": "weekend_and_quiet_cycle_synthesis",
+      "opening_class": "metric_first",
+      "headline_skeleton": "Pre-Monday Benchmark: [State] ([Score] PSI) Sets Threshold Across 37 Jurisdictions",
+      "lede_rule": "Sentence 1 establishes the threshold scores and point margins heading into the next active data cycle; Sentence 2 lists the top three pacesetters.",
+      "state": "Lagos",
+      "executive": "Babajide Sanwo Olu",
+      "title": "Pre-Monday Benchmark: Lagos (8.52 Avg PSI) Sets 2026-12 Threshold Across 37 Jurisdictions",
+      "summary": "Babajide Sanwo Olu paces Lagos across 9 active 2026-12 sessions (8.52 avg PSI, +0.9 MTD shift) ahead of Edo (7.94) and Enugu (7.90).",
+      "lead_narrative": "Heading into the next active data cycle from baseline 2026-12-11, Lagos anchors the 2026-12 37-jurisdiction average benchmark at 8.52 average PSI across 9 sessions (+0.9 MTD net shift) while Ondo logs the widest MTD shift at +3.2. Across 9 active 2026-12 sessions, Lagos (8.52 avg PSI), Edo (7.94 avg PSI), and Enugu (7.90 avg PSI) form the top three.",
+      "story_body": [
+        "On the 2026-12 average-and-shift leaderboard (9 tracked sessions, carryover baseline 2026-12-11), Lagos held first place at 8.52 average PSI (+0.9 MTD net shift), ahead of Edo (7.94 avg PSI, -2.5 MTD shift) and Enugu (7.90 avg PSI, -2.6 MTD shift). Ondo (Lucky Aiyedatiwa) registered the sharpest month-to-date net shift at +3.2 PSI across the 9 sessions, averaging 6.67 PSI and closing at 9.2 PSI.",
+        "On the month-to-date State Instability Score watch, average instability readings stood at 2.20 SIS in Lagos versus 2.20 SIS in Borno.",
+        "Lower-bound jurisdictions on the 2026-12 mean-score table include Anambra (6.00 avg PSI, +0.0 MTD shift), Bauchi (6.00 avg PSI, +0.0 MTD shift), and Borno (6.00 avg PSI, +0.0 MTD shift).",
+        "Geopolitical zone month-to-date averages rank SW (7.03 avg PSI), SS (6.97 avg PSI), NW (6.90 avg PSI), SE (6.84 avg PSI), NC (6.77 avg PSI), NE (6.58 avg PSI) across all 37 jurisdictions. Full period ledgers are archived on <a href=\"https://governancescore.diplomantimes.com/\">Diploman Governance Score</a>."
+      ],
+      "labels": [
+        "News Report",
+        "Diploman Times",
+        "Governance Score",
+        "Monthly Chart Toppers",
+        "2026-12",
+        "Lagos"
+      ],
+      "featured_image": {
+        "src": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjgzwOe8R8Ri1Ytj0gjjcId86U5mspgOT5Tm0049oXbgXscatcaWmvIMgd0KAk8TiysoiF616VHnrZqr_tJhOTbhjCZLIXZkmOOvUTLXJwTWQuIN8DbK1COLgyQMgIbOhkHgBcXvhlefK_oXen8TEyexTXhig9UDAZ1NZBk8th2KE2emAKl4v4VbZUt7LM/s600-rw/Lagos%20Governor%20Babajide%20Sanwo%20Olu.png",
+        "alt": "Lagos State Governor Babajide Sanwo Olu",
+        "aria_label": "Lagos State Governor Babajide Sanwo Olu Governance Policy Intelligence",
+        "target_url": "https://www.diplomantimes.com"
+      },
+      "social_excerpt": "Pre-Monday Benchmark: Lagos (8.52 Avg PSI) Sets 2026-12 Threshold Across 37 Jurisdictions\n\nBabajide Sanwo Olu paces Lagos across 9 active 2026-12 sessions (8.52 avg PSI, +0.9 MTD shift) ahead of Edo (7.94) and Enugu (7.90).\n\nRead the full 37-jurisdiction brief: https://www.diplomantimes.com"
+    },
     {
       "type": "scored_brief",
       "id": "scored-gov-2026-12-12",
@@ -60,65 +122,6 @@
         "target_url": "https://www.diplomantimes.com"
       },
       "social_excerpt": "Lagos Clinches 2026-W50 Governance Crown (8.84 Avg PSI) on Weekly Chart-Toppers Table\n\nGovernor Babajide Sanwo-Olu anchors Lagos's five-session lead (44.2 cumulative points) ahead of Katsina and Oyo, while Akwa Ibom posts the sharpest weekly surge (+2.7 PSI).\n\nRead the full 37-jurisdiction brief: https://www.diplomantimes.com"
-    },
-    {
-      "type": "scored_brief",
-      "id": "scored-gov-2026-12-13",
-      "run_date_utc": "2026-12-13",
-      "effective_data_date": "2026-12-11",
-      "cadence_mode": "weekend_monthly_cumulative",
-      "iso_week": "2026-W50",
-      "month_key": "2026-12",
-      "status": "queued",
-      "published": false,
-      "published_at_utc": null,
-      "published_url": null,
-      "publish_after_utc": "2026-12-13T10:00:00.000Z",
-      "publish_window_utc": "10:00-10:59 UTC",
-      "publish_window_wat": "11:00-11:59 WAT",
-      "prepared_at_utc": "2026-12-13T18:14:54.155Z",
-      "queued_at_utc": "2026-12-13T18:14:54.155Z",
-      "target_url": "https://www.diplomantimes.com",
-      "vertical": "governancescore",
-      "source_domain": "https://governancescore.diplomantimes.com/",
-      "weekend_summary_context": {
-        "summary_type": "monthly_cumulative_mtd",
-        "iso_week": "2026-W50",
-        "week_ending_friday": "2026-12-11",
-        "days_tracked_in_week": 5,
-        "month_key": "2026-12",
-        "days_tracked_in_month": 9
-      },
-      "selected_angle_id": "31",
-      "selected_angle_name": "pre_cycle_threshold_benchmark",
-      "family": "weekend_and_quiet_cycle_synthesis",
-      "opening_class": "metric_first",
-      "state": "Lagos",
-      "executive": "Governor Babajide Sanwo-Olu",
-      "title": "Lagos Opens 5.2-Point Cushion in 2026-12 Governance Chart-Toppers (76.7 Cum. PSI)",
-      "summary": "Governor Babajide Sanwo-Olu paces Lagos through 9 active 2026-12 sessions ahead of Edo (71.5) and Enugu (71.1), as Ondo climbs +3.2 PSI.",
-      "lead_narrative": "Across 9 active governance sessions in 2026-12 (through 2026-12-11), Lagos (Governor Babajide Sanwo-Olu) leads the cumulative Governance Score table with 76.7 total PSI points (8.52 daily mean, +0.9 MTD net), ahead of Edo (Governor Monday Okpebholo, 71.5 cumulative) and Enugu (Governor Peter Mbah, 71.1 cumulative).",
-      "story_body": [
-        "On the 2026-12 cumulative leaderboard, Lagos maintained a 5.2-point cushion over second-place Edo (7.94 mean PSI) and Enugu (7.90 mean PSI). Ondo (Governor Lucky Aiyedatiwa) registered the sharpest month-to-date net surge at +3.2 PSI across the 9 sessions, climbing to 60.0 cumulative points.",
-        "On the month-to-date State Instability Score watch, cumulative instability stood at 19.8 SIS (2.20 daily mean) in Lagos versus 19.8 SIS in Borno.",
-        "Trailing jurisdictions on the 2026-12 cumulative table include Anambra (54.0 cumulative PSI, 6.00 mean), Bauchi (54.0 cumulative PSI, 6.00 mean), and Borno (54.0 cumulative PSI, 6.00 mean).",
-        "Geopolitical zone month-to-date averages rank SW (63.3 avg cum. / 7.03 mean PSI), SS (62.8 avg cum. / 6.97 mean PSI), NW (62.1 avg cum. / 6.90 mean PSI), SE (61.6 avg cum. / 6.84 mean PSI), NC (60.9 avg cum. / 6.77 mean PSI), NE (59.2 avg cum. / 6.58 mean PSI) across all 37 jurisdictions. Full cumulative ledgers are archived on <a href=\"https://governancescore.diplomantimes.com/\">Diploman Governance Score</a>."
-      ],
-      "labels": [
-        "News Report",
-        "Diploman Times",
-        "Governance Score",
-        "Monthly Chart Toppers",
-        "2026-12",
-        "Lagos"
-      ],
-      "featured_image": {
-        "src": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjgzwOe8R8Ri1Ytj0gjjcId86U5mspgOT5Tm0049oXbgXscatcaWmvIMgd0KAk8TiysoiF616VHnrZqr_tJhOTbhjCZLIXZkmOOvUTLXJwTWQuIN8DbK1COLgyQMgIbOhkHgBcXvhlefK_oXen8TEyexTXhig9UDAZ1NZBk8th2KE2emAKl4v4VbZUt7LM/s600-rw/Lagos%20Governor%20Babajide%20Sanwo%20Olu.png",
-        "alt": "Lagos State Governor Babajide Sanwo Olu",
-        "aria_label": "Lagos State Governor Babajide Sanwo Olu Governance Policy Intelligence",
-        "target_url": "https://www.diplomantimes.com"
-      },
-      "social_excerpt": "Lagos Opens 5.2-Point Cushion in 2026-12 Governance Chart-Toppers (76.7 Cum. PSI)\n\nGovernor Babajide Sanwo-Olu paces Lagos through 9 active 2026-12 sessions ahead of Edo (71.5) and Enugu (71.1), as Ondo climbs +3.2 PSI.\n\nRead the full 37-jurisdiction brief: https://www.diplomantimes.com"
     }
   ]
 }
