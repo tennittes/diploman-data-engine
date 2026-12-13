@@ -423,8 +423,11 @@ def generate_football_tally_chart_png(item, run_date=None, is_subdomain=False):
     font_row = _load_font(18, bold=True)
     font_val = _load_font(16, bold=True)
 
-    # Header badge & league/date line
-    draw.rounded_rectangle([(56, 36), (360, 72)], radius=6, fill=palette["badge_bg"], outline=palette["accent"], width=2)
+    # Header badge & league/date line (auto-sized to exact text width)
+    tag_bbox = draw.textbbox((0, 0), channel_tag, font=font_tag)
+    tag_w = tag_bbox[2] - tag_bbox[0]
+    badge_right = int(56 + tag_w + 32)
+    draw.rounded_rectangle([(56, 36), (badge_right, 72)], radius=6, fill=palette["badge_bg"], outline=palette["accent"], width=2)
     draw.text((72, 45), channel_tag, fill="#f8fafc", font=font_tag)
     meta_text = f"{league_name.upper()} [{league_code}]  •  {human_date.upper()}"
     draw.text((1144, 45), meta_text, fill="#94a3b8", font=font_meta, anchor="ra")
