@@ -782,14 +782,15 @@ def build_news_report_html(item, governors_registry=None, commissioners_registry
                 cdn_url = upload_png_to_blogger_cdn(png_bytes, filename_slug=f"{item_slug}.png")
                 if cdn_url:
                     img_src = cdn_url
-                    if not isinstance(item.get("featured_image"), dict):
-                        item["featured_image"] = {}
-                    item["featured_image"]["src"] = img_src
-                    item["featured_image"]["alt"] = img_alt
-                    item["featured_image"]["target_url"] = target_url
                 else:
                     b64_str = base64.b64encode(png_bytes).decode("ascii")
                     img_src = f"data:image/png;base64,{b64_str}"
+                # Persist resolved detached URL back onto queue item
+                if not isinstance(item.get("featured_image"), dict):
+                    item["featured_image"] = {}
+                item["featured_image"]["src"] = img_src
+                item["featured_image"]["alt"] = img_alt
+                item["featured_image"]["target_url"] = target_url
     elif queue_img_src and is_image_url_working(queue_img_src):
         img_src = queue_img_src
     elif v_key == "policingintel" and commissioners_registry:
