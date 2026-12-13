@@ -60,6 +60,8 @@ jobs:
           BLOGGER_BLOG_ID_FTB: ${{ secrets.BLOGGER_BLOG_ID_FTB }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          MEDIA_GITHUB_TOKEN: ${{ secrets.MEDIA_GITHUB_TOKEN }}
+          MEDIA_GITHUB_REPO: ${{ secrets.MEDIA_GITHUB_REPO }}
         run: |
           EXTRA_ARGS="--respect-publish-after"
           if [ "${{ inputs.draft }}" = "true" ]; then
