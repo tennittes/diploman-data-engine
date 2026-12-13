@@ -237,8 +237,11 @@ function getWeekendRollupBlock(metrics, selection, runDateStr) {
 
   const isSunday =
     !isSaturday &&
-    (role === "sunday_monthly_cumulative" ||
+    (role === "sunday_monthly_average" ||
+      role === "sunday_monthly_cumulative" ||
+      cadenceMode === "weekend_monthly_average" ||
       cadenceMode === "weekend_monthly_cumulative" ||
+      summaryType === "monthly_average_shift_mtd" ||
       summaryType === "monthly_cumulative_mtd" ||
       (angleId >= 29 && angleId <= 31) ||
       dow === 0);
@@ -261,13 +264,12 @@ function getWeekendRollupBlock(metrics, selection, runDateStr) {
         zone: r.zone || "N/A",
         daysTracked: Number(r.days_tracked ?? rollups.days_tracked_in_week ?? ctx.days_tracked_in_week ?? 5),
         weeklyMean: Number(r.weekly_mean ?? r.PSI ?? 0),
-        weeklyCumulative: Number(r.weekly_cumulative ?? r.PSI ?? 0),
         weeklyNetDelta: Number(r.weekly_net_delta ?? r.PSI_delta ?? 0),
         fridayScore: Number(r.friday_score ?? r.PSI ?? 0),
         secondaryMean: Number(r.secondary_mean ?? r.SIS ?? 2.2),
         headline: String(r.headline || "").trim()
       }))
-      .sort((a, b) => b.weeklyMean - a.weeklyMean || b.weeklyCumulative - a.weeklyCumulative || b.weeklyNetDelta - a.weeklyNetDelta);
+      .sort((a, b) => b.weeklyMean - a.weeklyMean || b.weeklyNetDelta - a.weeklyNetDelta);
 
     const rawZones = Array.isArray(rollups.weekly_zone_rankings) ? rollups.weekly_zone_rankings : [];
     const computedZones = computeZoneAveragesFromRows(rows, "weeklyMean", "secondaryMean");
@@ -290,7 +292,6 @@ function getWeekendRollupBlock(metrics, selection, runDateStr) {
           entity: topMoverObj.entity,
           zone: topMoverObj.zone || "N/A",
           weeklyMean: Number(topMoverObj.weekly_mean ?? 0),
-          weeklyCumulative: Number(topMoverObj.weekly_cumulative ?? 0),
           weeklyNetDelta: Number(topMoverObj.weekly_net_delta ?? 0),
           fridayScore: Number(topMoverObj.friday_score ?? 0),
           headline: String(topMoverObj.headline || "").trim()
@@ -320,7 +321,7 @@ function getWeekendRollupBlock(metrics, selection, runDateStr) {
   }
 
   // =========================================================================
-  // SUNDAY: MONTH-TO-DATE CUMULATIVE SUMMARY (metrics.weekend_rollups.monthly_*)
+  // SUNDAY: MONTH-TO-DATE AVERAGES, SHIFTS & DELTAS (metrics.weekend_rollups.monthly_*)
   // =========================================================================
   const rawMonthly = Array.isArray(rollups.monthly_rankings) ? rollups.monthly_rankings : [];
   const fallbackJurisdictions = Array.isArray(metrics?.jurisdictions) ? metrics.jurisdictions : [];
@@ -330,15 +331,13 @@ function getWeekendRollupBlock(metrics, selection, runDateStr) {
       entity: r.entity,
       zone: r.zone || "N/A",
       daysTracked: Number(r.days_tracked ?? rollups.days_tracked_in_month ?? ctx.days_tracked_in_month ?? 9),
-      mtdCumulative: Number(r.mtd_cumulative ?? r.PSI ?? 0),
       mtdMean: Number(r.mtd_mean ?? r.PSI ?? 0),
       mtdNetDelta: Number(r.mtd_net_delta ?? r.PSI_delta ?? 0),
       fridayScore: Number(r.friday_score ?? r.PSI ?? 0),
-      mtdSecondaryCumulative: Number(r.mtd_secondary_cumulative ?? r.SIS ?? 0),
       mtdSecondaryMean: Number(r.mtd_secondary_mean ?? r.SIS ?? 2.2),
       headline: String(r.headline || "").trim()
     }))
-    .sort((a, b) => b.mtdCumulative - a.mtdCumulative || b.mtdMean - a.mtdMean || b.mtdNetDelta - a.mtdNetDelta);
+    .sort((a, b) => b.mtdMean - a.mtdMean || b.mtdNetDelta - a.mtdNetDelta);
 
   const rawMonthlyZones = Array.isArray(rollups.monthly_zone_rankings) ? rollups.monthly_zone_rankings : [];
   const computedMonthlyZones = computeZoneAveragesFromRows(rows, "mtdMean", "mtdSecondaryMean");
@@ -348,12 +347,11 @@ function getWeekendRollupBlock(metrics, selection, runDateStr) {
     ? rawMonthlyZones
         .map((z) => ({
           zone: z.zone,
-          meanCumulative: Number(z.mean_cumulative ?? 0),
-          primaryMean: Number(z.mean_score ?? 0),
+          primaryMean: Number(z.mean_score ?? z.mean_cumulative ?? 0),
           secondaryMean: mtdSisByZone[z.zone] ?? 2.2,
           entityCount: Number(z.entity_count ?? 0)
         }))
-        .sort((a, b) => b.meanCumulative - a.meanCumulative || b.primaryMean - a.primaryMean)
+        .sort((a, b) => b.primaryMean - a.primaryMean)
     : computedMonthlyZones;
 
   const topMonthlyMoverObj = rollups.monthly_top_mover;
@@ -361,7 +359,6 @@ function getWeekendRollupBlock(metrics, selection, runDateStr) {
     ? {
         entity: topMonthlyMoverObj.entity,
         zone: topMonthlyMoverObj.zone || "N/A",
-        mtdCumulative: Number(topMonthlyMoverObj.mtd_cumulative ?? 0),
         mtdMean: Number(topMonthlyMoverObj.mtd_mean ?? 0),
         mtdNetDelta: Number(topMonthlyMoverObj.mtd_net_delta ?? 0),
         fridayScore: Number(topMonthlyMoverObj.friday_score ?? 0),
@@ -380,9 +377,9 @@ function getWeekendRollupBlock(metrics, selection, runDateStr) {
     daysTracked,
     rows,
     top3: rows.slice(0, 3),
-    bottom3: [...rows].sort((a, b) => a.mtdCumulative - b.mtdCumulative || a.mtdMean - b.mtdMean).slice(0, 3),
+    bottom3: [...rows].sort((a, b) => a.mtdMean - b.mtdMean || a.mtdNetDelta - b.mtdNetDelta).slice(0, 3),
     topClimber,
-    sisSorted: [...rows].sort((a, b) => b.mtdSecondaryCumulative - a.mtdSecondaryCumulative),
+    sisSorted: [...rows].sort((a, b) => b.mtdSecondaryMean - a.mtdSecondaryMean),
     zoneRows,
     topZone: zoneRows[0],
     bottomZone: zoneRows[zoneRows.length - 1]
@@ -393,11 +390,11 @@ function buildGovernanceWeekendTableHtml(rollup) {
   const isWeekly = rollup.mode === "saturday_weekly";
   const headerTitle = isWeekly
     ? `WEEKLY GOVERNANCE CHART-TOPPERS LEDGER (${rollup.isoWeek} | ${rollup.startDate} to ${rollup.endDate} | ${rollup.daysTracked} Sessions)`
-    : `MONTH-TO-DATE CUMULATIVE GOVERNANCE LEDGER (${rollup.monthKey} | Through ${rollup.endDate} | ${rollup.daysTracked} Sessions)`;
+    : `MONTH-TO-DATE AVERAGE & SHIFT GOVERNANCE LEDGER (${rollup.monthKey} | Through ${rollup.endDate} | ${rollup.daysTracked} Sessions)`;
 
   const headers = isWeekly
-    ? ["Rank", "Jurisdiction", "Zone", "Weekly Avg PSI", "Weekly Cum. PSI", "Weekly Net Δ", "Fri Close", "Avg SIS", "Key Weekly Policy Action"]
-    : ["Rank", "Jurisdiction", "Zone", "MTD Cum. PSI", "MTD Avg PSI", "MTD Net Δ", "Fri Close", "MTD Cum. SIS", "Key MTD Policy Action"];
+    ? ["Rank", "Jurisdiction", "Zone", "Weekly Avg PSI", "Weekly Net Δ", "Fri Close", "Avg SIS", "Key Weekly Policy Action"]
+    : ["Rank", "Jurisdiction", "Zone", "MTD Avg PSI", "MTD Net Δ", "Fri Close", "Avg SIS", "Key MTD Policy Action"];
 
   const rowsHtml = rollup.rows
     .map((r, idx) => {
@@ -413,7 +410,6 @@ function buildGovernanceWeekendTableHtml(rollup) {
   <td style="padding:8px 10px;font-weight:600;color:#0f172a;">${r.entity}</td>
   <td style="padding:8px 10px;color:#475569;">${r.zone}</td>
   <td style="padding:8px 10px;font-weight:700;color:#0f172a;">${formatNum(r.weeklyMean)}</td>
-  <td style="padding:8px 10px;color:#334155;">${formatNum(r.weeklyCumulative, 1)}</td>
   <td style="padding:8px 10px;font-weight:600;color:${deltaColor};">${formatDelta(r.weeklyNetDelta)}</td>
   <td style="padding:8px 10px;color:#334155;">${formatNum(r.fridayScore, 1)}</td>
   <td style="padding:8px 10px;color:#334155;">${formatNum(r.secondaryMean)}</td>
@@ -425,11 +421,10 @@ function buildGovernanceWeekendTableHtml(rollup) {
   <td style="padding:8px 10px;font-weight:700;color:#0f172a;">#${rank}</td>
   <td style="padding:8px 10px;font-weight:600;color:#0f172a;">${r.entity}</td>
   <td style="padding:8px 10px;color:#475569;">${r.zone}</td>
-  <td style="padding:8px 10px;font-weight:700;color:#0f172a;">${formatNum(r.mtdCumulative, 1)}</td>
-  <td style="padding:8px 10px;color:#334155;">${formatNum(r.mtdMean)}</td>
+  <td style="padding:8px 10px;font-weight:700;color:#0f172a;">${formatNum(r.mtdMean)}</td>
   <td style="padding:8px 10px;font-weight:600;color:${deltaColor};">${formatDelta(r.mtdNetDelta)}</td>
   <td style="padding:8px 10px;color:#334155;">${formatNum(r.fridayScore, 1)}</td>
-  <td style="padding:8px 10px;color:#334155;">${formatNum(r.mtdSecondaryCumulative, 1)}</td>
+  <td style="padding:8px 10px;color:#334155;">${formatNum(r.mtdSecondaryMean)}</td>
   <td style="padding:8px 10px;color:#334155;font-size:12px;">${headlineText}</td>
 </tr>`;
     })
@@ -461,7 +456,7 @@ function buildGovernanceDraft({ metrics, selection, runDateStr, effectiveDataDat
   const weekend = getWeekendRollupBlock(metrics, selection, runDateStr);
 
   // =========================================================================
-  // WEEKEND DISPATCHES (SATURDAY WEEKLY SUMMARY / SUNDAY MONTHLY CUMULATIVE)
+  // WEEKEND DISPATCHES (SATURDAY WEEKLY SUMMARY / SUNDAY MONTHLY AVERAGE & SHIFT)
   // =========================================================================
   if (weekend) {
     const isWeekly = weekend.mode === "saturday_weekly";
@@ -471,11 +466,7 @@ function buildGovernanceDraft({ metrics, selection, runDateStr, effectiveDataDat
     const sisTop = weekend.sisSorted[0];
     const sisLow = weekend.sisSorted[weekend.sisSorted.length - 1];
     const zSummary = weekend.zoneRows
-      .map((z) =>
-        isWeekly
-          ? `${z.zone} (${formatNum(z.primaryMean)} avg PSI)`
-          : `${z.zone} (${formatNum(z.meanCumulative, 1)} avg cum. / ${formatNum(z.primaryMean)} mean PSI)`
-      )
+      .map((z) => `${z.zone} (${formatNum(z.primaryMean)} avg PSI)`)
       .join(", ");
 
     // Always feature the #1 chart-topper (e.g. Lagos) so the image matches the #1 ranked state
@@ -483,25 +474,25 @@ function buildGovernanceDraft({ metrics, selection, runDateStr, effectiveDataDat
     const featuredImage = buildFeaturedImage(spotlightEntity, govImagesMap, mainDomain);
 
     if (isWeekly) {
-      // MAIN DOMAIN: Executive / Winner Framing (slug starts with "lagos-clinches-...")
+      // MAIN DOMAIN: Executive / Winner Framing
       const mainTitle = `${first.entity} Clinches ${weekend.isoWeek} Governance Crown (${formatNum(first.weeklyMean)} Avg PSI) on Weekly Chart-Toppers Table`;
-      const mainSummary = `${getExecutiveTitle(first.entity)} anchors ${first.entity}'s five-session lead (${formatNum(first.weeklyCumulative, 1)} cumulative points) ahead of ${second.entity} and ${third.entity}, while ${climber.entity} posts the sharpest weekly surge (${formatDelta(climber.weeklyNetDelta)} PSI).`;
+      const mainSummary = `${getExecutiveTitle(first.entity)} anchors ${first.entity}'s five-session average lead (${formatNum(first.weeklyMean)} avg PSI, ${formatDelta(first.weeklyNetDelta)} weekly net) ahead of ${second.entity} and ${third.entity}, while ${climber.entity} posts the sharpest weekly shift (${formatDelta(climber.weeklyNetDelta)} PSI).`;
 
-      const mainLead = `Across the five-session ${weekend.isoWeek} cycle (${weekend.startDate} to ${weekend.endDate}), ${first.entity} (${getExecutiveTitle(first.entity)}) finished at the top of the 37-jurisdiction Governance Score table with an ${formatNum(first.weeklyMean)} weekly PSI average (${formatNum(first.weeklyCumulative, 1)} cumulative points, ${formatDelta(first.weeklyNetDelta)} weekly net), edging ${second.entity} (${getExecutiveTitle(second.entity)}, ${formatNum(second.weeklyMean)} avg PSI) and ${third.entity} (${getExecutiveTitle(third.entity)}, ${formatNum(third.weeklyMean)} avg PSI).`;
+      const mainLead = `Across the five-session ${weekend.isoWeek} cycle (${weekend.startDate} to ${weekend.endDate}), ${first.entity} (${getExecutiveTitle(first.entity)}) finished at the top of the 37-jurisdiction Governance Score table with an ${formatNum(first.weeklyMean)} weekly PSI average (${formatDelta(first.weeklyNetDelta)} weekly net shift), edging ${second.entity} (${getExecutiveTitle(second.entity)}, ${formatNum(second.weeklyMean)} avg PSI) and ${third.entity} (${getExecutiveTitle(third.entity)}, ${formatNum(third.weeklyMean)} avg PSI).`;
 
       const mainBody = [
-        `On the Monday-through-Friday chart-toppers leaderboard, ${first.entity} held first place on the back of ${first.headline || "sustained executive execution"}, while ${second.entity} (${formatNum(second.weeklyCumulative, 1)} weekly cumulative, ${formatDelta(second.weeklyNetDelta)} weekly net) and ${third.entity} (${formatNum(third.weeklyCumulative, 1)} weekly cumulative, ${formatDelta(third.weeklyNetDelta)} weekly net) completed the top three. ${climber.entity} (${getExecutiveTitle(climber.entity)}) posted the sharpest net weekly climb at ${formatDelta(climber.weeklyNetDelta)} PSI across the five sessions to close Friday at ${formatNum(climber.fridayScore, 1)} PSI (${formatNum(climber.weeklyMean)} weekly average).`,
+        `On the Monday-through-Friday chart-toppers leaderboard, ${first.entity} held first place on the back of ${first.headline || "sustained executive execution"}, while ${second.entity} (${formatNum(second.weeklyMean)} avg PSI, ${formatDelta(second.weeklyNetDelta)} weekly net) and ${third.entity} (${formatNum(third.weeklyMean)} avg PSI, ${formatDelta(third.weeklyNetDelta)} weekly net) completed the top three. ${climber.entity} (${getExecutiveTitle(climber.entity)}) posted the sharpest net weekly shift at ${formatDelta(climber.weeklyNetDelta)} PSI across the five sessions to close Friday at ${formatNum(climber.fridayScore, 1)} PSI (${formatNum(climber.weeklyMean)} weekly average).`,
         `Across the weekly State Instability Score watch, average instability readings stood at ${formatNum(sisTop.secondaryMean)} SIS in ${sisTop.entity} and ${formatNum(sisLow.secondaryMean)} SIS in ${sisLow.entity}, indicating contained security-and-disruption pressure across the federation during ${weekend.isoWeek}.`,
         `Lower-ranked administrations on the ${weekend.isoWeek} five-session average table include ${low1.entity} (${formatNum(low1.weeklyMean)} avg PSI, ${formatDelta(low1.weeklyNetDelta)} weekly net), ${low2.entity} (${formatNum(low2.weeklyMean)} avg PSI, ${formatDelta(low2.weeklyNetDelta)} weekly net), and ${low3.entity} (${formatNum(low3.weeklyMean)} avg PSI, ${formatDelta(low3.weeklyNetDelta)} weekly net), highlighting the weekly gap between active project delivery and baseline continuity.`,
         `Geopolitical zone weekly averages rank ${zSummary} across all 37 jurisdictions. Inspect the full Monday–Friday chart-toppers ledger on <a href="${subDomain}/">Diploman Governance Score</a>.`
       ];
 
-      // SUBDOMAIN: Zonal & 37-State Data Ledger Framing (slug starts with "37-jurisdiction-mon-fri-...")
+      // SUBDOMAIN: Zonal & 37-State Data Ledger Framing
       const subTitle = `37-Jurisdiction Mon–Fri PSI Ledger (${weekend.isoWeek}, ${weekend.startDate}–${weekend.endDate}): ${weekend.topZone.zone} Leads Zonal Weekly Chart-Toppers`;
       const subSummary = `Complete ${weekend.daysTracked}-session dataset for ${weekend.isoWeek}: ${weekend.topZone.zone} leads geopolitical zones (${formatNum(weekend.topZone.primaryMean)} avg PSI) while ${first.entity} (${formatNum(first.weeklyMean)}) and ${second.entity} (${formatNum(second.weeklyMean)}) pace the 37-jurisdiction table.`;
-      const subLead = `Compiled from ${weekend.daysTracked} consecutive tracking sessions (${weekend.startDate} through ${weekend.endDate}), the <a href="${subDomain}/">Diploman Governance Score</a> ${weekend.isoWeek} ledger records ${weekend.topZone.zone} as the highest-performing geopolitical zone at ${formatNum(weekend.topZone.primaryMean)} average PSI, with ${first.entity} (${formatNum(first.weeklyMean)} avg PSI / ${formatNum(first.weeklyCumulative, 1)} cumulative), ${second.entity} (${formatNum(second.weeklyMean)}), and ${third.entity} (${formatNum(third.weeklyMean)}) topping the national standings.`;
+      const subLead = `Compiled from ${weekend.daysTracked} consecutive tracking sessions (${weekend.startDate} through ${weekend.endDate}), the <a href="${subDomain}/">Diploman Governance Score</a> ${weekend.isoWeek} ledger records ${weekend.topZone.zone} as the highest-performing geopolitical zone at ${formatNum(weekend.topZone.primaryMean)} average PSI, with ${first.entity} (${formatNum(first.weeklyMean)} avg PSI, ${formatDelta(first.weeklyNetDelta)} net), ${second.entity} (${formatNum(second.weeklyMean)}), and ${third.entity} (${formatNum(third.weeklyMean)}) topping the national standings.`;
       const subBody = [
-        `Telemetry logged in the <a href="${terminalUrl}">Daily Macro Intelligence Terminal</a> shows ${climber.entity} (${getExecutiveTitle(climber.entity)}) recording the cycle's widest positive swing at ${formatDelta(climber.weeklyNetDelta)} PSI to close Friday at ${formatNum(climber.fridayScore, 1)} PSI, contrasting with lower-tier readings in ${low1.entity} (${formatNum(low1.weeklyMean)}) and ${low2.entity} (${formatNum(low2.weeklyMean)}).`,
+        `Telemetry logged in the <a href="${terminalUrl}">Daily Macro Intelligence Terminal</a> shows ${climber.entity} (${getExecutiveTitle(climber.entity)}) recording the cycle's widest positive shift at ${formatDelta(climber.weeklyNetDelta)} PSI to close Friday at ${formatNum(climber.fridayScore, 1)} PSI, contrasting with lower-tier averages in ${low1.entity} (${formatNum(low1.weeklyMean)}) and ${low2.entity} (${formatNum(low2.weeklyMean)}).`,
         `Cross-referenced against the <a href="${trackerUrl}">Daily Policy Tracker</a>, five-day State Instability Score averages ranged from ${formatNum(sisLow.secondaryMean)} SIS (${sisLow.entity}) to ${formatNum(sisTop.secondaryMean)} SIS (${sisTop.entity}). The complete 37-jurisdiction ${weekend.isoWeek} dataset is tabulated below.`
       ];
 
@@ -532,31 +523,31 @@ function buildGovernanceDraft({ metrics, selection, runDateStr, effectiveDataDat
       };
     }
 
-    // Sunday Month-to-Date Cumulative Summary
-    // MAIN DOMAIN: Winner & Margin Narrative Framing
-    const mainTitle = `${first.entity} Opens ${formatNum(first.mtdCumulative - second.mtdCumulative, 1)}-Point Cushion in ${weekend.monthKey} Governance Chart-Toppers (${formatNum(first.mtdCumulative, 1)} Cum. PSI)`;
-    const mainSummary = `${getExecutiveTitle(first.entity)} paces ${first.entity} through ${weekend.daysTracked} active ${weekend.monthKey} sessions ahead of ${second.entity} (${formatNum(second.mtdCumulative, 1)}) and ${third.entity} (${formatNum(third.mtdCumulative, 1)}), as ${climber.entity} climbs ${formatDelta(climber.mtdNetDelta)} PSI.`;
+    // Sunday Month-to-Date Average & Shift Summary
+    // MAIN DOMAIN: Mean Score & Delta Narrative Framing
+    const mainTitle = `${first.entity} Leads ${weekend.monthKey} Governance Standings (${formatNum(first.mtdMean)} Avg PSI) as ${climber.entity} Shifts ${formatDelta(climber.mtdNetDelta)}`;
+    const mainSummary = `${getExecutiveTitle(first.entity)} paces ${first.entity} across ${weekend.daysTracked} active ${weekend.monthKey} sessions (${formatNum(first.mtdMean)} avg PSI, ${formatDelta(first.mtdNetDelta)} MTD shift) ahead of ${second.entity} (${formatNum(second.mtdMean)}) and ${third.entity} (${formatNum(third.mtdMean)}).`;
 
-    const mainLead = `Across ${weekend.daysTracked} active governance sessions in ${weekend.monthKey} (through ${weekend.endDate}), ${first.entity} (${getExecutiveTitle(first.entity)}) leads the cumulative Governance Score table with ${formatNum(first.mtdCumulative, 1)} total PSI points (${formatNum(first.mtdMean)} daily mean, ${formatDelta(first.mtdNetDelta)} MTD net), ahead of ${second.entity} (${getExecutiveTitle(second.entity)}, ${formatNum(second.mtdCumulative, 1)} cumulative) and ${third.entity} (${getExecutiveTitle(third.entity)}, ${formatNum(third.mtdCumulative, 1)} cumulative).`;
+    const mainLead = `Across ${weekend.daysTracked} active governance sessions in ${weekend.monthKey} (through ${weekend.endDate}), ${first.entity} (${getExecutiveTitle(first.entity)}) leads the 37-jurisdiction Governance Score table at ${formatNum(first.mtdMean)} average PSI (${formatDelta(first.mtdNetDelta)} MTD net shift), ahead of ${second.entity} (${getExecutiveTitle(second.entity)}, ${formatNum(second.mtdMean)} avg PSI) and ${third.entity} (${getExecutiveTitle(third.entity)}, ${formatNum(third.mtdMean)} avg PSI).`;
 
     const mainBody = [
-      `On the ${weekend.monthKey} cumulative leaderboard, ${first.entity} maintained a ${formatNum(first.mtdCumulative - second.mtdCumulative, 1)}-point cushion over second-place ${second.entity} (${formatNum(second.mtdMean)} mean PSI) and ${third.entity} (${formatNum(third.mtdMean)} mean PSI). ${climber.entity} (${getExecutiveTitle(climber.entity)}) registered the sharpest month-to-date net surge at ${formatDelta(climber.mtdNetDelta)} PSI across the ${weekend.daysTracked} sessions, climbing to ${formatNum(climber.mtdCumulative, 1)} cumulative points.`,
-      `On the month-to-date State Instability Score watch, cumulative instability stood at ${formatNum(sisTop.mtdSecondaryCumulative, 1)} SIS (${formatNum(sisTop.mtdSecondaryMean)} daily mean) in ${sisTop.entity} versus ${formatNum(sisLow.mtdSecondaryCumulative, 1)} SIS in ${sisLow.entity}.`,
-      `Trailing jurisdictions on the ${weekend.monthKey} cumulative table include ${low1.entity} (${formatNum(low1.mtdCumulative, 1)} cumulative PSI, ${formatNum(low1.mtdMean)} mean), ${low2.entity} (${formatNum(low2.mtdCumulative, 1)} cumulative PSI, ${formatNum(low2.mtdMean)} mean), and ${low3.entity} (${formatNum(low3.mtdCumulative, 1)} cumulative PSI, ${formatNum(low3.mtdMean)} mean).`,
-      `Geopolitical zone month-to-date averages rank ${zSummary} across all 37 jurisdictions. Full cumulative ledgers are archived on <a href="${subDomain}/">Diploman Governance Score</a>.`
+      `On the ${weekend.monthKey} average-and-shift leaderboard, ${first.entity} held first place at ${formatNum(first.mtdMean)} average PSI (${formatDelta(first.mtdNetDelta)} MTD net shift), ahead of ${second.entity} (${formatNum(second.mtdMean)} avg PSI, ${formatDelta(second.mtdNetDelta)} MTD shift) and ${third.entity} (${formatNum(third.mtdMean)} avg PSI, ${formatDelta(third.mtdNetDelta)} MTD shift). ${climber.entity} (${getExecutiveTitle(climber.entity)}) registered the sharpest month-to-date net shift at ${formatDelta(climber.mtdNetDelta)} PSI across the ${weekend.daysTracked} sessions, averaging ${formatNum(climber.mtdMean)} PSI and closing at ${formatNum(climber.fridayScore, 1)} PSI.`,
+      `On the month-to-date State Instability Score watch, average instability readings stood at ${formatNum(sisTop.mtdSecondaryMean)} SIS in ${sisTop.entity} versus ${formatNum(sisLow.mtdSecondaryMean)} SIS in ${sisLow.entity}.`,
+      `Trailing jurisdictions on the ${weekend.monthKey} mean-score table include ${low1.entity} (${formatNum(low1.mtdMean)} avg PSI, ${formatDelta(low1.mtdNetDelta)} MTD shift), ${low2.entity} (${formatNum(low2.mtdMean)} avg PSI, ${formatDelta(low2.mtdNetDelta)} MTD shift), and ${low3.entity} (${formatNum(low3.mtdMean)} avg PSI, ${formatDelta(low3.mtdNetDelta)} MTD shift).`,
+      `Geopolitical zone month-to-date averages rank ${zSummary} across all 37 jurisdictions. Full period ledgers are archived on <a href="${subDomain}/">Diploman Governance Score</a>.`
     ];
 
-    // SUBDOMAIN: Cumulative Audit & Full Matrix Framing
-    const subTitle = `37-State ${weekend.monthKey} Cumulative Matrix (${weekend.daysTracked} Sessions Through ${weekend.endDate}): Full MTD Governance Chart-Toppers`;
-    const subSummary = `Month-to-date audit across ${weekend.daysTracked} sessions: ${weekend.topZone.zone} tops zonal averages (${formatNum(weekend.topZone.primaryMean)} mean PSI), while ${first.entity} (${formatNum(first.mtdCumulative, 1)} cum. PSI) leads the 37-state cumulative table.`;
-    const subLead = `Aggregating ${weekend.daysTracked} tracked operational sessions in ${weekend.monthKey} through ${weekend.endDate}, the <a href="${subDomain}/">Diploman Governance Score</a> cumulative matrix places ${weekend.topZone.zone} first among geopolitical zones (${formatNum(weekend.topZone.meanCumulative, 1)} avg cumulative PSI) and ranks ${first.entity} (${formatNum(first.mtdCumulative, 1)} cum. PSI), ${second.entity} (${formatNum(second.mtdCumulative, 1)}), and ${third.entity} (${formatNum(third.mtdCumulative, 1)}) atop the national table.`;
+    // SUBDOMAIN: Period Audit & Full Matrix Framing
+    const subTitle = `37-State ${weekend.monthKey} Governance Matrix (${weekend.daysTracked} Sessions Through ${weekend.endDate}): ${weekend.topZone.zone} Leads Zonal Mean PSI`;
+    const subSummary = `Month-to-date average and delta audit across ${weekend.daysTracked} sessions: ${weekend.topZone.zone} tops zonal averages (${formatNum(weekend.topZone.primaryMean)} avg PSI), while ${first.entity} (${formatNum(first.mtdMean)}) and ${second.entity} (${formatNum(second.mtdMean)}) pace the 37-state table.`;
+    const subLead = `Aggregating ${weekend.daysTracked} tracked operational sessions in ${weekend.monthKey} through ${weekend.endDate}, the <a href="${subDomain}/">Diploman Governance Score</a> matrix places ${weekend.topZone.zone} first among geopolitical zones (${formatNum(weekend.topZone.primaryMean)} avg PSI) and ranks ${first.entity} (${formatNum(first.mtdMean)} avg PSI, ${formatDelta(first.mtdNetDelta)} shift), ${second.entity} (${formatNum(second.mtdMean)}), and ${third.entity} (${formatNum(third.mtdMean)}) atop the national table.`;
     const subBody = [
-      `Session-over-session telemetry in the <a href="${terminalUrl}">Daily Macro Intelligence Terminal</a> highlights ${climber.entity} (${getExecutiveTitle(climber.entity)}) with the largest cumulative net gain (${formatDelta(climber.mtdNetDelta)} PSI), whereas ${low1.entity} (${formatNum(low1.mtdCumulative, 1)} cum. PSI) and ${low2.entity} (${formatNum(low2.mtdCumulative, 1)} cum. PSI) anchor the lower bound.`,
-      `On the <a href="${trackerUrl}">Daily Policy Tracker</a>, cumulative State Instability Score totals span from ${formatNum(sisLow.mtdSecondaryCumulative, 1)} SIS (${sisLow.entity}) to ${formatNum(sisTop.mtdSecondaryCumulative, 1)} SIS (${sisTop.entity}). Inspect the full 37-jurisdiction cumulative matrix below.`
+      `Session-over-session telemetry in the <a href="${terminalUrl}">Daily Macro Intelligence Terminal</a> highlights ${climber.entity} (${getExecutiveTitle(climber.entity)}) with the largest net shift (${formatDelta(climber.mtdNetDelta)} PSI), whereas ${low1.entity} (${formatNum(low1.mtdMean)} avg PSI) and ${low2.entity} (${formatNum(low2.mtdMean)} avg PSI) anchor the lower bound.`,
+      `On the <a href="${trackerUrl}">Daily Policy Tracker</a>, average State Instability Score readings span from ${formatNum(sisLow.mtdSecondaryMean)} SIS (${sisLow.entity}) to ${formatNum(sisTop.mtdSecondaryMean)} SIS (${sisTop.entity}). Inspect the full 37-jurisdiction mean and shift matrix below.`
     ];
 
     return {
-      cadenceMode: "weekend_monthly_cumulative",
+      cadenceMode: "weekend_monthly_average",
       isoWeek: metrics.iso_week || getIsoWeekInfo(effectiveDataDate).isoWeekStr,
       monthKey: weekend.monthKey,
       spotlightEntity,
@@ -723,7 +714,7 @@ function main() {
     const angleFamily = selection.family || selection.angle_family || "";
     const openingClass = selection.opening_class || "";
     const weekendContext = selection.weekend_summary_context || {
-      summary_type: draft.cadenceMode === "weekend_weekly_summary" ? "weekly_ending_friday" : "monthly_cumulative_mtd",
+      summary_type: draft.cadenceMode === "weekend_weekly_summary" ? "weekly_ending_friday" : "monthly_average_shift_mtd",
       iso_week: draft.isoWeek,
       week_start_date: metrics?.weekend_rollups?.week_start_date || effectiveDataDate,
       week_ending_friday: metrics?.weekend_rollups?.week_end_date || effectiveDataDate,
