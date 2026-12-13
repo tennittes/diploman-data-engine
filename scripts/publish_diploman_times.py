@@ -1,6 +1,7 @@
 import argparse
 import datetime
 import glob
+import html
 import json
 import os
 import re
@@ -8,6 +9,7 @@ import subprocess
 import textwrap
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 
 from google.oauth2.credentials import Credentials
@@ -76,6 +78,17 @@ VERTICAL_CONFIG = {
         "main_window_utc": "10:00-10:59 UTC",
         "main_after_utc": "10:00:00",
     },
+}
+
+LEAGUE_THEME_PALETTE = {
+    "PL": {"name": "Premier League", "accent": "#38bdf8", "badge_bg": "#0c4a6e"},
+    "PD": {"name": "La Liga", "accent": "#fb923c", "badge_bg": "#7c2d12"},
+    "SA": {"name": "Serie A", "accent": "#34d399", "badge_bg": "#064e3b"},
+    "BL1": {"name": "Bundesliga", "accent": "#f87171", "badge_bg": "#7f1d1d"},
+    "FL1": {"name": "Ligue 1", "accent": "#a78bfa", "badge_bg": "#4c1d95"},
+    "DED": {"name": "Eredivisie", "accent": "#f97316", "badge_bg": "#7c2d12"},
+    "PPL": {"name": "Primeira Liga", "accent": "#10b981", "badge_bg": "#065f46"},
+    "BSA": {"name": "Brasileirão Série A", "accent": "#facc15", "badge_bg": "#713f12"},
 }
 
 ALLOWED_VERTICALS = set(VERTICAL_CONFIG.keys())
@@ -282,6 +295,7 @@ def _load_registry_file(filename, search_roots=None):
                                     entry.get("state")
                                     or entry.get("jurisdiction")
                                     or entry.get("entity")
+                                    or entry.get("club")
                                     or entry.get("name")
                                 )
                                 if k:
@@ -289,7 +303,7 @@ def _load_registry_file(filename, search_roots=None):
                         if normalized:
                             return normalized
                     elif isinstance(loaded, dict):
-                        for wrapper_key in ("governors", "commissioners", "jurisdictions"):
+                        for wrapper_key in ("governors", "commissioners", "jurisdictions", "clubs"):
                             if isinstance(loaded.get(wrapper_key), dict):
                                 return loaded[wrapper_key]
                         return loaded
@@ -306,9 +320,17 @@ def load_commissioners_registry(search_roots=None):
     return _load_registry_file("commissioners-registry.json", search_roots=search_roots)
 
 
+def load_football_clubs_registry(search_roots=None):
+    return _load_registry_file("football-clubs-registry.json", search_roots=search_roots)
+
+
 def is_image_url_working(url):
-    """Tests if an image URL is reachable and returns HTTP 200."""
-    if not url or not url.startswith("http"):
+    """Tests if an image URL is reachable and returns HTTP 200 (or is a valid data URI)."""
+    if not url:
+        return False
+    if str(url).startswith("data:image/"):
+        return True
+    if not str(url).startswith("http"):
         return False
     try:
         req = urllib.request.Request(
@@ -319,6 +341,122 @@ def is_image_url_working(url):
             return response.status == 200
     except Exception:
         return False
+
+
+def _extract_football_metrics_badges(item):
+    """Extracts up to 3 numeric telemetry pills (DFT Pts, STD Pts, Weak Points) from item headline/lead."""
+    title = str(item.get("title") or "")
+    lead = str(item.get("lead_narrative") or "")
+    combined = f"{title} {lead}"
+
+    badges = []
+    dft_m = re.search(r"\b(\d+)\s*DFT(?:\s*Pts?)?\b", combined, flags=re.IGNORECASE)
+    std_m = re.search(r"\b(\d+)\s*STD(?:\s*Pts?)?\b", combined, flags=re.IGNORECASE)
+    wp_m = re.search(r"\b(\d+)\s*(?:Weak\s*Points?|WP)\b", combined, flags=re.IGNORECASE)
+
+    if dft_m:
+        badges.append(("DFT INDEX", f"{dft_m.group(1)} PTS", "#10b981"))
+    if std_m:
+        badges.append(("STD TABLE", f"{std_m.group(1)} PTS", "#38bdf8"))
+    if wp_m:
+        badges.append(("WEAK PTS", f"{wp_m.group(1)} WP", "#f59e0b"))
+
+    if not badges:
+        badges = [
+            ("TELEMETRY", "8 LEAGUES", "#38bdf8"),
+            ("ENGINE", "DFT vs STD", "#10b981"),
+        ]
+    return badges[:3]
+
+
+def build_football_featured_svg_data_uri(item, run_date=None, is_subdomain=False):
+    """
+    Generates a context-matched 1200x630 SVG telemetry banner tailored to the specific
+    Football Tally league, featured club, angle, and headline so every article gets its
+    own visual card rather than repeating a generic daily image.
+    """
+    img_meta = item.get("featured_image") if isinstance(item.get("featured_image"), dict) else {}
+    league_code = str(
+        item.get("league_code") or img_meta.get("league_code") or "PL"
+    ).strip().upper()
+    palette = LEAGUE_THEME_PALETTE.get(
+        league_code, {"name": "European & South American Telemetry", "accent": "#38bdf8", "badge_bg": "#0c4a6e"}
+    )
+    league_name = str(
+        item.get("league_name") or palette["name"]
+    ).strip()
+    featured_club = str(
+        item.get("club") or img_meta.get("club") or "League Telemetry"
+    ).strip()
+    angle_id = str(item.get("angle_id") or img_meta.get("angle_id") or "").strip()
+    human_date = format_human_date(run_date or item.get("run_date_utc") or "")
+    channel_label = "DIPLOMAN FOOTBALL TALLY" if is_subdomain else "DIPLOMAN TIMES • FOOTBALL TALLY"
+
+    raw_title = replace_iso_dates_in_text(
+        str(item.get("title") or f"{league_name}: {featured_club} Telemetry"), run_date
+    )
+    wrapped_lines = textwrap.wrap(raw_title, width=44)[:3]
+    if len(textwrap.wrap(raw_title, width=44)) > 3 and wrapped_lines:
+        wrapped_lines[-1] = wrapped_lines[-1].rstrip(" .,:;") + "..."
+
+    title_tspans = ""
+    for idx, line in enumerate(wrapped_lines):
+        dy = 0 if idx == 0 else 46
+        title_tspans += f'<tspan x="64" dy="{dy}">{html.escape(line)}</tspan>'
+
+    badges = _extract_football_metrics_badges(item)
+    badge_svg = ""
+    for idx, (b_label, b_val, b_color) in enumerate(badges):
+        bx = 64 + idx * 240
+        badge_svg += f"""
+        <g transform="translate({bx}, 488)">
+          <rect x="0" y="0" width="220" height="78" rx="10" fill="#0f172a" stroke="{b_color}" stroke-width="1.5" stroke-opacity="0.65"/>
+          <text x="16" y="28" fill="#94a3b8" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1.2">{html.escape(b_label)}</text>
+          <text x="16" y="59" fill="{b_color}" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="800">{html.escape(b_val)}</text>
+        </g>
+        """
+
+    angle_pill = f" • ANGLE {html.escape(angle_id)}" if angle_id else ""
+    club_initials = "".join(part[0] for part in re.findall(r"[A-Za-z0-9]+", featured_club)[:3]).upper() or league_code
+
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060d1b"/>
+      <stop offset="55%" stop-color="#0b172e"/>
+      <stop offset="100%" stop-color="#112240"/>
+    </linearGradient>
+    <linearGradient id="accentBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="{palette['accent']}"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bgGrad)"/>
+  <rect x="0" y="0" width="1200" height="8" fill="url(#accentBar)"/>
+  <g opacity="0.08" stroke="#94a3b8" stroke-width="1">
+    <line x1="0" y1="120" x2="1200" y2="120"/>
+    <line x1="0" y1="455" x2="1200" y2="455"/>
+    <circle cx="1015" cy="315" r="155" fill="none" stroke-width="2"/>
+    <circle cx="1015" cy="315" r="95" fill="none" stroke-width="1.5"/>
+  </g>
+  <rect x="64" y="46" width="360" height="38" rx="6" fill="{palette['badge_bg']}" stroke="{palette['accent']}" stroke-width="1"/>
+  <text x="80" y="70" fill="#f8fafc" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="800" letter-spacing="1.4">{html.escape(channel_label)}</text>
+  <text x="1136" y="70" text-anchor="end" fill="#94a3b8" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="0.8">{html.escape(league_name.upper())} [{html.escape(league_code)}]{angle_pill} • {html.escape(human_date.upper())}</text>
+
+  <text x="64" y="168" fill="{palette['accent']}" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="800" letter-spacing="1.2">SPOTLIGHT: {html.escape(featured_club.upper())}</text>
+  <text x="64" y="232" fill="#ffffff" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="37" font-weight="800">{title_tspans}</text>
+
+  <g transform="translate(915, 215)">
+    <rect x="0" y="0" width="200" height="200" rx="28" fill="#0f172a" stroke="{palette['accent']}" stroke-width="2.5"/>
+    <text x="100" y="88" text-anchor="middle" fill="{palette['accent']}" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="800" letter-spacing="2">{html.escape(league_code)}</text>
+    <text x="100" y="142" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="48" font-weight="900">{html.escape(club_initials)}</text>
+  </g>
+
+  {badge_svg}
+  <text x="1136" y="560" text-anchor="end" fill="#64748b" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700">footballtally.diplomantimes.com</text>
+</svg>"""
+    encoded = urllib.parse.quote(svg, safe=":,;/")
+    return f"data:image/svg+xml;utf8,{encoded}"
 
 
 def extract_state_from_item(item, registry, v_key="governancescore"):
@@ -484,12 +622,19 @@ def send_telegram_alert(text, max_attempts=4):
     return False
 
 
-def build_news_report_html(item, governors_registry=None, commissioners_registry=None, is_subdomain=False):
+def build_news_report_html(
+    item,
+    governors_registry=None,
+    commissioners_registry=None,
+    clubs_registry=None,
+    is_subdomain=False,
+):
     v_key = str(item.get("vertical", "")).strip().lower()
     v_cfg = VERTICAL_CONFIG[v_key]
     run_date = item.get("run_date_utc")
     governors_registry = governors_registry or {}
     commissioners_registry = commissioners_registry or {}
+    clubs_registry = clubs_registry or {}
 
     url_map = SUBDOMAIN_HOMEPAGE_URLS if is_subdomain else VERTICAL_HOMEPAGE_URLS
     homepage_url = url_map.get(v_key, f"{DIPLOMAN_TIMES_URL}/")
@@ -509,7 +654,38 @@ def build_news_report_html(item, governors_registry=None, commissioners_registry
         img_alt = replace_iso_dates_in_text(raw_alt, run_date)
         aria_label = img.get("aria_label") or v_cfg["aria_label"]
 
-    if queue_img_src and is_image_url_working(queue_img_src):
+    if v_key == "footballtally":
+        club_name = str(item.get("club") or "").strip()
+        league_code = str(item.get("league_code") or "").strip().upper()
+        league_name = str(item.get("league_name") or league_code or "Football Tally").strip()
+        reg = clubs_registry.get(club_name) or clubs_registry.get(league_code) or {}
+        reg_src = (
+            reg.get("src")
+            or reg.get("image_url")
+            or reg.get("imageUrl")
+            or reg.get("photo_url")
+            or reg.get("url")
+            or reg.get("image")
+            or ""
+        )
+
+        # Only accept queue_img_src if it is reachable AND not a generic one-size-fits-all daily image
+        is_generic_daily = bool(
+            re.search(r"/(featured|daily|latest|\d{4}-\d{2}-\d{2})\.(png|jpg|jpeg|webp)(\?|$)", queue_img_src, re.I)
+            and "club=" not in queue_img_src.lower()
+        )
+        if queue_img_src and not is_generic_daily and is_image_url_working(queue_img_src):
+            img_src = queue_img_src
+        elif reg_src and is_image_url_working(reg_src):
+            img_src = reg_src
+        else:
+            img_src = build_football_featured_svg_data_uri(item, run_date=run_date, is_subdomain=is_subdomain)
+
+        if not img_alt or img_alt == v_cfg["default_alt"]:
+            img_alt = replace_iso_dates_in_text(
+                f"{league_name} — {club_name or 'Standings'} Football Tally Telemetry", run_date
+            )
+    elif queue_img_src and is_image_url_working(queue_img_src):
         img_src = queue_img_src
     elif v_key == "policingintel" and commissioners_registry:
         state_name = extract_state_from_item(item, commissioners_registry, v_key=v_key)
@@ -828,9 +1004,11 @@ def publish_across_repos(
 
     governors_registry = load_governors_registry(search_roots=repo_dirs)
     commissioners_registry = load_commissioners_registry(search_roots=repo_dirs)
+    clubs_registry = load_football_clubs_registry(search_roots=repo_dirs)
     print(
         f"[registry] Loaded governors={len(governors_registry)} keys, "
-        f"commissioners={len(commissioners_registry)} keys (target={blog_id_env}, queue={queue_filename})"
+        f"commissioners={len(commissioners_registry)} keys, "
+        f"clubs={len(clubs_registry)} keys (target={blog_id_env}, queue={queue_filename})"
     )
 
     vertical_daily_counts = {v: 0 for v in ALLOWED_VERTICALS}
@@ -994,6 +1172,7 @@ def publish_across_repos(
                 item,
                 governors_registry=governors_registry,
                 commissioners_registry=commissioners_registry,
+                clubs_registry=clubs_registry,
                 is_subdomain=is_subdomain,
             )
         else:
