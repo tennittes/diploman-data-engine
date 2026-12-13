@@ -778,8 +778,7 @@ def build_news_report_html(item, governors_registry=None, commissioners_registry
         else:
             png_bytes = generate_football_tally_chart_png(item, run_date=run_date, is_subdomain=is_subdomain)
             if png_bytes:
-                item_slug = re.sub(r"[^a-z0-9\-]+", "-", str(item.get("id") or "ftb-chart").lower()).strip("-")
-                cdn_url = upload_png_to_blogger_cdn(png_bytes, filename_slug=f"{item_slug}.png")
+if png_bytes:
             item_slug = re.sub(r"[^a-z0-9\-]+", "-", str(item.get("id") or "ftb-chart").lower()).strip("-")
             cdn_url = upload_png_to_blogger_cdn(png_bytes, filename_slug=f"{item_slug}.png")
             if cdn_url:
