@@ -235,51 +235,153 @@ def _load_font(size, bold=False):
 
 def _extract_chart_rows_from_item(item):
     """
-    Parses club comparison rows (club_name, std_pts, dft_pts) from item['table_html']
-    or falls back to headline/lead metrics so each post's chart reflects its own data.
+    Extracts up to 6 club comparison rows (club_name, std_pts, dft_pts) from:
+      1) item['table_html'] (when present)
+      2) Cross-league telemetry line in story_body ('BSA: Flamengo (53 DFT / Flamengo 82 STD), ...')
+      3) Podium standings line in story_body ('1. RB Leipzig (18 DFT, 22 STD, 4 WP), ...')
+      4) Spotlight club fallback from lead_narrative/story_body
     """
     rows = []
     table_html = str(item.get("table_html") or "")
+    known_leagues = {
+        "premier league", "la liga", "serie a", "bundesliga", "ligue 1",
+        "eredivisie", "primeira liga", "brasileirão", "brasileirao",
+        "pl", "pd", "sa", "bl1", "fl1", "ded", "ppl", "bsa",
+    }
+
+    # 1. Parse HTML table if available
     if table_html:
+        header_cells = re.findall(r"<th[^>]*>(.*?)</th>", table_html, flags=re.IGNORECASE | re.DOTALL)
+        clean_headers = [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", h)).strip().lower() for h in header_cells]
+        std_col_idx = next((i for i, h in enumerate(clean_headers) if "std" in h or "standard" in h), None)
+        dft_col_idx = next((i for i, h in enumerate(clean_headers) if "dft" in h or "index" in h), None)
+
         tr_blocks = re.findall(r"<tr[^>]*>(.*?)</tr>", table_html, flags=re.IGNORECASE | re.DOTALL)
         for tr in tr_blocks:
-            cells = re.findall(r"<td[^>]*>(.*?)</td>", tr, flags=re.IGNORECASE | re.DOTALL)
-            if len(cells) < 4:
+            cells = re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", tr, flags=re.IGNORECASE | re.DOTALL)
+            if len(cells) < 3:
                 continue
             clean_cells = [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", c)).strip() for c in cells]
-            # Typical Football Tally table columns: Rank | Club | MP | STD Pts | DFT Pts | ...
+            if any(h in clean_cells[0].lower() for h in ("rank", "pos", "club", "team", "#")):
+                if not re.fullmatch(r"#?\d+", clean_cells[0]):
+                    continue
+
             club_name = ""
-            nums = []
             for idx, val in enumerate(clean_cells):
-                if idx == 0 and re.fullmatch(r"#?\d+", val):
+                if idx == 0 and re.fullmatch(r"#?\d+\.?", val):
                     continue
-                if not club_name and re.search(r"[A-Za-z]{2,}", val):
-                    club_name = re.sub(r"^\d+\.\s*", "", val).strip()
-                    continue
-                num_m = re.search(r"(-?\d+(?:\.\d+)?)", val)
-                if num_m:
-                    nums.append(float(num_m.group(1)))
-            if club_name and len(nums) >= 2:
-                # If MP is present first (e.g. [MP, STD, DFT]), take last two before delta or [STD, DFT]
+                cleaned_text = re.sub(r"^\d+\.\s*", "", val).strip()
+                if re.search(r"[A-Za-z]{2,}", cleaned_text) and cleaned_text.lower() not in known_leagues:
+                    club_name = cleaned_text
+                    break
+
+            std_pts, dft_pts = None, None
+            if std_col_idx is not None and dft_col_idx is not None and max(std_col_idx, dft_col_idx) < len(clean_cells):
+                sm = re.search(r"(-?\d+(?:\.\d+)?)", clean_cells[std_col_idx])
+                dm = re.search(r"(-?\d+(?:\.\d+)?)", clean_cells[dft_col_idx])
+                if sm and dm:
+                    std_pts, dft_pts = float(sm.group(1)), float(dm.group(1))
+
+            if std_pts is None or dft_pts is None:
+                nums = []
+                for idx, val in enumerate(clean_cells):
+                    if idx == 0 and re.fullmatch(r"#?\d+\.?", val):
+                        continue
+                    if re.fullmatch(r"[A-Z]{2,3}\d?", val):
+                        continue
+                    num_m = re.search(r"(-?\d+(?:\.\d+)?)", val)
+                    if num_m:
+                        nums.append(float(num_m.group(1)))
                 if len(nums) >= 3 and nums[0] <= 46 and nums[1] >= nums[0]:
                     std_pts, dft_pts = nums[1], nums[2]
-                else:
+                elif len(nums) >= 2:
                     std_pts, dft_pts = nums[0], nums[1]
-                rows.append((club_name[:22], std_pts, dft_pts))
+
+            if club_name and std_pts is not None and dft_pts is not None:
+                rows.append((club_name[:24], std_pts, dft_pts))
             if len(rows) >= 6:
                 break
 
+    story_paras = item.get("story_body") if isinstance(item.get("story_body"), list) else []
+    full_story = "\n".join(str(p) for p in story_paras if p)
+    angle_family = str(item.get("angle_family") or "").strip().lower()
+
+    # 2. Cross-league telemetry format:
+    #    "BSA: Flamengo (53 DFT / Flamengo 82 STD), PD: Barca (38 DFT / Barça 48 STD), ..."
+    if not rows and ("cross_league" in angle_family or "across all" in full_story.lower()):
+        cross_matches = re.finditer(
+            r"\b([A-Z]{2,3}\d?):\s*([^(,]+?)\s*\((\d+(?:\.\d+)?)\s*DFT\s*/\s*([^)]*?)\b(\d+(?:\.\d+)?)\s*STD\)",
+            full_story,
+        )
+        for m in cross_matches:
+            lg_code = m.group(1).strip()
+            dft_club = m.group(2).strip()
+            dft_val = float(m.group(3))
+            std_val = float(m.group(5))
+            label = f"{dft_club} [{lg_code}]"
+            rows.append((label[:24], std_val, dft_val))
+            if len(rows) >= 6:
+                break
+
+    # 3. Single-league podium format in story_body:
+    #    "1. RB Leipzig (18 DFT, 22 STD, 4 WP), 2. Freiburg (16 DFT, 27 STD, 11 WP), and 3. Leverkusen (16 DFT, 25 STD, 9 WP)"
+    if not rows and full_story:
+        podium_matches = re.finditer(
+            r"\b\d+\.\s*([A-Z][A-Za-z0-9\s\.\-&']+?)\s*\(([^)]*\b\d+\s*(?:DFT|STD)[^)]*)\)",
+            full_story,
+        )
+        seen = set()
+        for m in podium_matches:
+            c_name = m.group(1).strip(" -–—:,.")
+            metrics = m.group(2)
+            dft_m = re.search(r"(\d+(?:\.\d+)?)\s*DFT", metrics, flags=re.IGNORECASE)
+            std_m = re.search(r"(\d+(?:\.\d+)?)\s*STD", metrics, flags=re.IGNORECASE)
+            if c_name.lower() not in seen and dft_m and std_m:
+                rows.append((c_name[:24], float(std_m.group(1)), float(dft_m.group(1))))
+                seen.add(c_name.lower())
+            if len(rows) >= 6:
+                break
+
+        # Also check any additional "Club (XX WP; YY STD vs. ZZ DFT)" mentions in Weak Points watch list
+        if 0 < len(rows) < 6:
+            extra_matches = re.finditer(
+                r"\b([A-Z][A-Za-z0-9\s\.\-&']{2,22}?)\s*\(([^)]*\b\d+\s*STD\s*vs\.?\s*\d+\s*DFT[^)]*)\)",
+                full_story,
+            )
+            for m in extra_matches:
+                c_name = m.group(1).strip(" -–—:,.")
+                metrics = m.group(2)
+                std_m = re.search(r"(\d+(?:\.\d+)?)\s*STD", metrics, flags=re.IGNORECASE)
+                dft_m = re.search(r"(\d+(?:\.\d+)?)\s*DFT", metrics, flags=re.IGNORECASE)
+                if c_name.lower() not in seen and dft_m and std_m:
+                    rows.append((c_name[:24], float(std_m.group(1)), float(dft_m.group(1))))
+                    seen.add(c_name.lower())
+                if len(rows) >= 6:
+                    break
+
+    # 4. Final fallback: match spotlight club specifically in story/lead so we never borrow another club's points
     if not rows:
         club = str(item.get("club") or "Spotlight Club").strip()
-        combined = f"{item.get('title', '')} {item.get('lead_narrative', '')}"
-        dft_m = re.search(r"\b(\d+)\s*DFT(?:\s*Pts?)?\b", combined, flags=re.IGNORECASE)
-        std_m = re.search(r"\b(\d+)\s*STD(?:\s*Pts?)?\b", combined, flags=re.IGNORECASE)
-        dft_val = float(dft_m.group(1)) if dft_m else 42.0
-        std_val = float(std_m.group(1)) if std_m else 38.0
-        rows.append((club[:22], std_val, dft_val))
+        combined = f"{item.get('lead_narrative', '')} {full_story}"
+        club_specific = re.search(
+            rf"{re.escape(club)}[^(]{{0,25}}\(([^)]*\b\d+\s*(?:DFT|STD)[^)]*)\)",
+            combined,
+            flags=re.IGNORECASE,
+        )
+        if club_specific:
+            metrics = club_specific.group(1)
+            dft_m = re.search(r"(\d+(?:\.\d+)?)\s*DFT", metrics, flags=re.IGNORECASE)
+            std_m = re.search(r"(\d+(?:\.\d+)?)\s*STD", metrics, flags=re.IGNORECASE)
+            dft_val = float(dft_m.group(1)) if dft_m else 20.0
+            std_val = float(std_m.group(1)) if std_m else dft_val
+        else:
+            dft_m = re.search(r"\b(\d+)\s*DFT\b", combined, flags=re.IGNORECASE)
+            std_m = re.search(r"\b(\d+)\s*STD\b", combined, flags=re.IGNORECASE)
+            dft_val = float(dft_m.group(1)) if dft_m else 20.0
+            std_val = float(std_m.group(1)) if std_m else dft_val
+        rows.append((club[:24], std_val, dft_val))
 
     return rows[:6]
-
 
 def generate_football_tally_chart_png(item, run_date=None, is_subdomain=False):
     """
