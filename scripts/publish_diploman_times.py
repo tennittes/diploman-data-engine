@@ -920,24 +920,22 @@ def build_news_report_html(item, governors_registry=None, commissioners_registry
         aria_label = img.get("aria_label") or v_cfg["aria_label"]
 
     if v_key == "footballtally":
-        if queue_img_src and "cdn.jsdelivr.net" in queue_img_src and is_image_url_working(queue_img_src):
-            img_src = queue_img_src
-        else:
-            png_bytes = generate_football_tally_chart_png(item, run_date=run_date, is_subdomain=is_subdomain)
-            if png_bytes:
-                scope_prefix = "sub" if is_subdomain else "main"
-                item_slug = re.sub(r"[^a-z0-9\-]+", "-", str(item.get("id") or "ftb-chart").lower()).strip("-")
-                cdn_url = upload_png_to_github_cdn(png_bytes, filename_slug=f"{scope_prefix}-{item_slug}.png")
-                if cdn_url:
-                    img_src = cdn_url
-                    if not isinstance(item.get("featured_image"), dict):
-                        item["featured_image"] = {}
-                    item["featured_image"]["src"] = img_src
-                    item["featured_image"]["alt"] = img_alt
-                    item["featured_image"]["target_url"] = target_url
-                else:
-                    b64_str = base64.b64encode(png_bytes).decode("ascii")
-                    img_src = f"data:image/png;base64,{b64_str}"
+        png_bytes = generate_football_tally_chart_png(item, run_date=run_date, is_subdomain=is_subdomain)
+        if png_bytes:
+            scope_prefix = "sub" if is_subdomain else "main"
+            item_slug = re.sub(r"[^a-z0-9\-]+", "-", str(item.get("id") or "ftb-chart").lower()).strip("-")
+            ts_tag = datetime.datetime.now(datetime.timezone.utc).strftime("%H%M%S")
+            cdn_url = upload_png_to_github_cdn(png_bytes, filename_slug=f"{scope_prefix}-{item_slug}-{ts_tag}.png")
+            if cdn_url:
+                img_src = cdn_url
+                if not isinstance(item.get("featured_image"), dict):
+                    item["featured_image"] = {}
+                item["featured_image"]["src"] = img_src
+                item["featured_image"]["alt"] = img_alt
+                item["featured_image"]["target_url"] = target_url
+            else:
+                b64_str = base64.b64encode(png_bytes).decode("ascii")
+                img_src = f"data:image/png;base64,{b64_str}"
     elif queue_img_src and is_image_url_working(queue_img_src):
         img_src = queue_img_src
     elif v_key == "policingintel" and commissioners_registry:
