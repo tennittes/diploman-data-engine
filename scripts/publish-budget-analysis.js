@@ -1,6 +1,7 @@
 /**
  * Diploman Times Capital & Expenditure Engine V2.0 (COFOG Standardized)
  * 37-Jurisdiction Distinct Editorial Angle & Prose-Dominant Blogger Publisher
+ * Includes responsive Governor featured image header and dynamic <!--more--> jump break
  */
 
 const fs = require('fs');
@@ -640,7 +641,7 @@ function generateEditorialPayload(entry, governorRecord) {
   const itemizedTotal = lineItems.reduce((sum, item) => sum + (Number(item.budget) || 0), 0);
   const itemizedSharePct = totalPool > 0 ? ((itemizedTotal / totalPool) * 100).toFixed(1) : '0.0';
 
-  // Featured Governor Header (First <img> in post becomes Blogger's featured thumbnail)
+  // Responsive Featured Governor Header (First <img> in post becomes Blogger's featured thumbnail)
   let featuredHeroHtml = '';
   if (governorRecord && governorRecord.src) {
     const execName = governorRecord.executive || '';
@@ -649,27 +650,26 @@ function generateEditorialPayload(entry, governorRecord) {
     const imgAria = governorRecord.aria_label || `${jurisdiction} ${execTitle} ${execName} Governance Policy Intelligence`;
 
     featuredHeroHtml = `
-  <header style="display: flex; align-items: center; gap: 14px; border-bottom: 2px solid #193731; padding-bottom: 14px; margin-bottom: 18px;">
-    <img src="${escapeHtml(governorRecord.src)}" alt="${escapeHtml(imgAlt)}" aria-label="${escapeHtml(imgAria)}" style="width: 68px; height: 68px; object-fit: cover; border-radius: 4px; border: 1px solid #cbd5e1; flex-shrink: 0;" />
-    <div>
-      <div style="font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #193731;">
-        ${escapeHtml(badge)} • ${escapeHtml(releaseDate)} UTC
-      </div>
-      <div style="font-size: 15px; font-weight: 800; color: #1e293b; margin: 2px 0;">
-        Executive Authority: ${escapeHtml(execTitle)} ${escapeHtml(execName)} (${escapeHtml(jurisdiction)})
-      </div>
-      <div style="font-size: 12px; color: #64748b;">
-        Standardized under Diploman Times Capital & Expenditure Engine V2.0 (UN COFOG)
-      </div>
+  <header style="border-bottom: 2px solid #193731; padding-bottom: 14px; margin-bottom: 18px;">
+    <img src="${escapeHtml(governorRecord.src)}" alt="${escapeHtml(imgAlt)}" aria-label="${escapeHtml(imgAria)}" style="width: 100%; max-height: 380px; object-fit: cover; object-position: top center; border-radius: 4px; border: 1px solid #cbd5e1; display: block; margin-bottom: 10px;" />
+    <div style="font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #193731;">
+      ${escapeHtml(badge)} • ${escapeHtml(releaseDate)} UTC
+    </div>
+    <div style="font-size: 15px; font-weight: 800; color: #1e293b; margin: 2px 0;">
+      Executive Authority: ${escapeHtml(execTitle)} ${escapeHtml(execName)} (${escapeHtml(jurisdiction)})
+    </div>
+    <div style="font-size: 12px; color: #64748b;">
+      Standardized under Diploman Times Capital & Expenditure Engine V2.0 (UN COFOG)
     </div>
   </header>`;
   }
 
-  // Opening journalistic lead paragraph
+  // Opening journalistic lead paragraph (appears above Blogger's <!--more--> jump break)
   const leadNarrative = `
   <p style="margin: 0 0 16px 0; font-size: 15px; color: #1e293b; line-height: 1.75;">
     <strong>${escapeHtml(jurisdiction)}</strong> has formalized a <strong>${formatNairaShort(totalPool)}</strong> (${formatNairaFull(totalPool)}) ${escapeHtml(financialType.toLowerCase())} under its ${escapeHtml(badge)}, ${escapeHtml(angle.context)}. A standardized United Nations Classification of the Functions of Government (COFOG) audit conducted by Diploman Governance Score shows that capital commitments are distributed across <strong>${activeSectors.length} active functional divisions</strong>, led by <strong>${escapeHtml(topSector.sector)}</strong> at <strong>${topSector.pct}% (${formatNairaShort(topSector.amount)})</strong>${secondSector ? ` and <strong>${escapeHtml(secondSector.sector)}</strong> at <strong>${secondSector.pct}% (${formatNairaShort(secondSector.amount)})</strong>` : ''}.
-  </p>`;
+  </p>
+  <!--more-->`;
 
   // Section 1: Macro Capital Concentration (Prose)
   const macroSectionHtml = `
