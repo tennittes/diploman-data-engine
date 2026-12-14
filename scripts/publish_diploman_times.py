@@ -228,6 +228,7 @@ def upload_png_to_github_cdn(png_bytes, filename_slug="diploman-chart.png"):
         print(f"[chart-cdn] Warning: GitHub media upload failed ({e}).")
     return None
 
+
 def _load_font(size, bold=False):
     if not PIL_AVAILABLE:
         return None
@@ -251,6 +252,24 @@ def _load_font(size, bold=False):
             except Exception:
                 continue
     return ImageFont.load_default()
+
+
+def _compact_chart_label(text, max_len=20):
+    clean = re.sub(
+        r"campeonato brasileiro s[ée]rie a",
+        "Brasileirão",
+        str(text or ""),
+        flags=re.IGNORECASE,
+    )
+    clean = re.sub(
+        r"campeonato brasileiro",
+        "Brasileirão",
+        clean,
+        flags=re.IGNORECASE,
+    ).strip()
+    if len(clean) <= max_len:
+        return clean
+    return clean[: max_len - 1].rstrip() + "…"
 
 
 def _extract_chart_rows_from_item(item):
@@ -318,7 +337,7 @@ def _extract_chart_rows_from_item(item):
                     std_pts, dft_pts = nums[0], nums[1]
 
             if club_name and std_pts is not None and dft_pts is not None:
-                rows.append((club_name[:24], std_pts, dft_pts))
+                rows.append((_compact_chart_label(club_name), std_pts, dft_pts))
             if len(rows) >= 6:
                 break
 
@@ -339,7 +358,7 @@ def _extract_chart_rows_from_item(item):
             dft_val = float(m.group(3))
             std_val = float(m.group(5))
             label = f"{dft_club} [{lg_code}]"
-            rows.append((label[:24], std_val, dft_val))
+            rows.append((_compact_chart_label(label), std_val, dft_val))
             if len(rows) >= 6:
                 break
 
@@ -357,7 +376,7 @@ def _extract_chart_rows_from_item(item):
             dft_m = re.search(r"(\d+(?:\.\d+)?)\s*DFT", metrics, flags=re.IGNORECASE)
             std_m = re.search(r"(\d+(?:\.\d+)?)\s*STD", metrics, flags=re.IGNORECASE)
             if c_name.lower() not in seen and dft_m and std_m:
-                rows.append((c_name[:24], float(std_m.group(1)), float(dft_m.group(1))))
+                rows.append((_compact_chart_label(c_name), float(std_m.group(1)), float(dft_m.group(1))))
                 seen.add(c_name.lower())
             if len(rows) >= 6:
                 break
@@ -374,7 +393,7 @@ def _extract_chart_rows_from_item(item):
                 std_m = re.search(r"(\d+(?:\.\d+)?)\s*STD", metrics, flags=re.IGNORECASE)
                 dft_m = re.search(r"(\d+(?:\.\d+)?)\s*DFT", metrics, flags=re.IGNORECASE)
                 if c_name.lower() not in seen and dft_m and std_m:
-                    rows.append((c_name[:24], float(std_m.group(1)), float(dft_m.group(1))))
+                    rows.append((_compact_chart_label(c_name), float(std_m.group(1)), float(dft_m.group(1))))
                     seen.add(c_name.lower())
                 if len(rows) >= 6:
                     break
@@ -399,9 +418,10 @@ def _extract_chart_rows_from_item(item):
             std_m = re.search(r"\b(\d+)\s*STD\b", combined, flags=re.IGNORECASE)
             dft_val = float(dft_m.group(1)) if dft_m else 20.0
             std_val = float(std_m.group(1)) if std_m else dft_val
-        rows.append((club[:24], std_val, dft_val))
+        rows.append((_compact_chart_label(club), std_val, dft_val))
 
     return rows[:6]
+
 
 def generate_football_tally_chart_png(item, run_date=None, is_subdomain=False):
     """
@@ -481,9 +501,10 @@ def generate_football_tally_chart_png(item, run_date=None, is_subdomain=False):
     rows = _extract_chart_rows_from_item(item)
     max_pts = max([max(std_p, dft_p) for _, std_p, dft_p in rows] + [10.0])
 
-    bar_area_left = 310
+    bar_area_left = 335
     bar_area_right = 1045
     max_bar_w = bar_area_right - bar_area_left
+    max_label_px = bar_area_left - 102
     start_y = panel_top + 54
     available_h = (panel_bottom - 18) - start_y
     row_step = max(46, available_h // max(1, len(rows)))
@@ -501,7 +522,14 @@ def generate_football_tally_chart_png(item, run_date=None, is_subdomain=False):
             )
 
         label_color = palette["accent"] if is_spotlight else "#f1f5f9"
-        draw.text((86, ry + 6), f"{idx + 1}. {club_label}", fill=label_color, font=font_row)
+        row_text = f"{idx + 1}. {club_label}"
+        while (
+            len(row_text) > 6
+            and (draw.textbbox((0, 0), row_text, font=font_row)[2] - draw.textbbox((0, 0), row_text, font=font_row)[0])
+            > max_label_px
+        ):
+            row_text = row_text[:-2].rstrip() + "…"
+        draw.text((86, ry + 6), row_text, fill=label_color, font=font_row)
 
         # DFT Index bar (top bar)
         dft_w = max(8, int((dft_pts / max_pts) * max_bar_w))
