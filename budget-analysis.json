@@ -1,89 +1,91 @@
 [
   {
-  "jurisdiction": "Cross River State",
-  "releaseType": "Annual Budget",
-  "releaseDate": "2026-12-14",
-  "badge": "2027 Appropriation Law (Passed)",
-  "financialType": "Statutory Annual Budget",
-  "totalCapitalPool": 708430000000.00,
-  "dataSourceUrl": "Cross River State House of Assembly (CRHA) Legislative Passage Release",
-  "macroSectorBreakdown": {
-    "Economic Affairs": 66,
-    "Housing & Community Amenities": 3,
-    "Education": 13,
-    "Health": 15,
-    "General Public Services": 0,
-    "Social Protection": 3,
-    "Environmental Protection": 0,
-    "Public Order & Safety": 0,
-    "Recreation, Culture & Religion": 0,
-    "Defense": 0
-  },
-  "lineItems": [
-    {
-      "id": "CRR-AB-01",
-      "title": "Ministry of Works Capital Road & Civil Infrastructure Development",
-      "sector": "Economic Affairs",
-      "budget": 117900000000.00,
-      "area": "Statewide",
-      "details": "Largest single ministerial capital allocation approved by CRHA for state road construction, bridges, and regional transport connectivity.",
-      "metricMultiplier": {
-        "label": "Road & Infrastructure Projects",
-        "unit": "Projects",
-        "ratioPerBillion": 1.15
-      }
+    "jurisdiction": "Cross River State",
+    "releaseType": "Annual Budget",
+    "releaseDate": "2026-12-14",
+    "badge": "2027 Appropriation Law (Passed)",
+    "financialType": "Statutory Annual Budget",
+    "totalCapitalPool": 708430000000.00,
+    "previousYearBudget": 538000000000.00,
+    "dataSourceUrl": "Cross River State House of Assembly (CRHA) Legislative Passage Release",
+    "editorialBrief": "Christened the Budget of Consolidation and Renewed Hope (₦987.81B total outlay with 71.72% capital weighting), Cross River's 2027 capital pool prioritizes trunk road connectivity, grid electrification, secondary and primary healthcare upgrades, public school rehabilitation, and agribusiness enterprise credit.",
+    "macroSectorBreakdown": {
+      "Economic Affairs": 66,
+      "Housing & Community Amenities": 3,
+      "Education": 13,
+      "Health": 15,
+      "General Public Services": 0,
+      "Social Protection": 3,
+      "Environmental Protection": 0,
+      "Public Order & Safety": 0,
+      "Recreation, Culture & Religion": 0,
+      "Defense": 0
     },
-    {
-      "id": "CRR-AB-02",
-      "title": "Ministry of Health Secondary & Primary Healthcare Delivery",
-      "sector": "Health",
-      "budget": 32500000000.00,
-      "area": "Statewide",
-      "details": "Approved statutory allocation for hospital rehabilitation, medical equipment procurement, and statewide healthcare service delivery.",
-      "metricMultiplier": {
-        "label": "Healthcare Facilities Upgraded",
-        "unit": "Facilities",
-        "ratioPerBillion": 2.40
-      }
-    },
-    {
-      "id": "CRR-AB-03",
-      "title": "Ministry of Education School Infrastructure & Academic Operations",
-      "sector": "Education",
-      "budget": 29080000000.00,
-      "area": "Statewide",
-      "details": "Priority budgetary funding for public school renovation, instructional materials, and educational development initiatives.",
-      "metricMultiplier": {
-        "label": "Students & Schools Supported",
-        "unit": "Students",
-        "ratioPerBillion": 450.00
-      }
-    },
-    {
-      "id": "CRR-AB-04",
-      "title": "Ministry of Power Grid Expansion & Electrification Projects",
-      "sector": "Economic Affairs",
-      "budget": 14400000000.00,
-      "area": "Statewide",
-      "details": "Capital investment in power generation, distribution networks, and rural/urban electrification projects across Cross River State.",
-      "metricMultiplier": {
-        "label": "Transformer & Grid Installations",
-        "unit": "Units",
-        "ratioPerBillion": 3.50
-      }
-    },
-    {
-      "id": "CRR-AB-05",
-      "title": "Ministry of Agriculture & Microfinance Enterprise Support (MEDA)",
-      "sector": "Economic Affairs",
-      "budget": 18600000000.00,
-      "area": "Statewide",
-      "details": "Combined ₦13.2bn agricultural productivity funding and ₦5.4bn MEDA allocation to stimulate agribusiness, MSMEs, and job creation.",
-      "metricMultiplier": {
-        "label": "Agribusiness & MSME Beneficiaries",
-        "unit": "Enterprises",
-        "ratioPerBillion": 120.00
-      }
+    "lineItems": [
+      {
+        "id": "CRR-AB-01",
+        "title": "Ministry of Works Capital Road & Civil Infrastructure Development",
+        "sector": "Economic Affairs",
+        "budget": 117900000000.00,
+        "area": "Statewide",
+        "details": "Largest single ministerial capital allocation approved by CRHA for state road construction, bridges, and regional transport connectivity.",
+        "metricMultiplier": {
+          "label": "Road & Infrastructure Projects",
+          "unit": "Projects",
+          "ratioPerBillion": 1.15
+        }
+      },
+      {
+        "id": "CRR-AB-02",
+        "title": "Ministry of Health Secondary & Primary Healthcare Delivery",
+        "sector": "Health",
+        "budget": 32500000000.00,
+        "area": "Statewide",
+        "details": "Approved statutory allocation for hospital rehabilitation, medical equipment procurement, and statewide healthcare service delivery.",
+        "metricMultiplier": {
+          "label": "Healthcare Facilities Upgraded",
+          "unit": "Facilities",
+          "ratioPerBillion": 2.40
+        }
+      },
+      {
+        "id": "CRR-AB-03",
+        "title": "Ministry of Education School Infrastructure & Academic Operations",
+        "sector": "Education",
+        "budget": 29080000000.00,
+        "area": "Statewide",
+        "details": "Priority budgetary funding for public school renovation, instructional materials, and educational development initiatives.",
+        "metricMultiplier": {
+          "label": "Students & Schools Supported",
+          "unit": "Students",
+          "ratioPerBillion": 450.00
+        }
+      },
+      {
+        "id": "CRR-AB-04",
+        "title": "Ministry of Power Grid Expansion & Electrification Projects",
+        "sector": "Economic Affairs",
+        "budget": 14400000000.00,
+        "area": "Statewide",
+        "details": "Capital investment in power generation, distribution networks, and rural/urban electrification projects across Cross River State.",
+        "metricMultiplier": {
+          "label": "Transformer & Grid Installations",
+          "unit": "Units",
+          "ratioPerBillion": 3.50
+        }
+      },
+      {
+        "id": "CRR-AB-05",
+        "title": "Ministry of Agriculture & Microfinance Enterprise Support (MEDA)",
+        "sector": "Economic Affairs",
+        "budget": 18600000000.00,
+        "area": "Statewide",
+        "details": "Combined ₦13.2bn agricultural productivity funding and ₦5.4bn MEDA allocation to stimulate agribusiness, MSMEs, and job creation.",
+        "metricMultiplier": {
+          "label": "Agribusiness & MSME Beneficiaries",
+          "unit": "Enterprises",
+          "ratioPerBillion": 120.00
+        }
       }
     ]
   }
