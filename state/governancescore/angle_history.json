@@ -161,6 +161,17 @@
       "angle_name": "pre_cycle_threshold_benchmark",
       "family": "weekend_and_quiet_cycle_synthesis",
       "opening_class": "metric_first"
+    },
+    {
+      "run_date_utc": "2026-12-14",
+      "effective_data_date": "2026-12-14",
+      "cadence_mode": "weekday_active",
+      "iso_week": "2026-W51",
+      "vertical": "governancescore",
+      "angle_id": "18",
+      "angle_name": "oversight_audit_or_accountability_event",
+      "family": "operational_event_triggers",
+      "opening_class": "process_first"
     }
   ]
 }
