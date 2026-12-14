@@ -1,6 +1,7 @@
 /**
  * Diploman Times Capital & Expenditure Engine V2.0 (COFOG Standardized)
  * Automated Budget Analysis Publisher for Blogger REST API v3
+ * Pulls Governor featured portrait dynamically from governors-registry.json
  */
 
 const fs = require('fs');
@@ -8,6 +9,7 @@ const path = require('path');
 
 const ROOT_DIR = path.resolve(__dirname, '..');
 const BUDGET_FILE = path.join(ROOT_DIR, 'budget-analysis.json');
+const GOVERNORS_FILE = path.join(ROOT_DIR, 'governors-registry.json');
 const QUEUE_FILE = path.join(ROOT_DIR, 'budget-news-queue.json');
 const TERMINAL_BASE_URL = 'https://governancescore.diplomantimes.com/p/periodic-budget-analysis.html';
 
@@ -52,6 +54,21 @@ function buildCompositeKey(entry) {
   const type = normalizeSlug(entry.releaseType);
   const date = String(entry.releaseDate).trim();
   return `${jur}_${type}_${date}`;
+}
+
+function resolveGovernorRecord(jurisdiction, governorsRegistry) {
+  if (!governorsRegistry || typeof governorsRegistry !== 'object') return null;
+
+  const cleanTarget = String(jurisdiction || '')
+    .replace(/\s+state$/i, '')
+    .trim()
+    .toLowerCase();
+
+  const matchedKey = Object.keys(governorsRegistry).find(
+    (key) => key.trim().toLowerCase() === cleanTarget
+  );
+
+  return matchedKey ? governorsRegistry[matchedKey] : null;
 }
 
 function validateV2Schema(entry, index) {
@@ -142,7 +159,7 @@ async function getBloggerAccessToken() {
   return data.access_token;
 }
 
-function generateEditorialPayload(entry) {
+function generateEditorialPayload(entry, governorRecord) {
   const jurisdiction = entry.jurisdiction;
   const stateShortName = jurisdiction.replace(/\s+State$/i, '').trim();
   const stateSlug = normalizeSlug(jurisdiction);
@@ -154,6 +171,31 @@ function generateEditorialPayload(entry) {
   const sourceDoc = entry.dataSourceUrl || 'Official State Legislative & Executive Release';
   const breakdown = entry.macroSectorBreakdown;
   const lineItems = entry.lineItems;
+
+  // Featured image block (First <img> in post becomes Blogger's featured thumbnail)
+  let featuredHeroHtml = '';
+  if (governorRecord && governorRecord.src) {
+    const execName = governorRecord.executive || '';
+    const execTitle = governorRecord.title || 'Governor';
+    const imgAlt = governorRecord.alt || `${jurisdiction} ${execTitle} ${execName}`;
+    const imgAria = governorRecord.aria_label || `${jurisdiction} ${execTitle} ${execName} Governance Policy Intelligence`;
+
+    featuredHeroHtml = `
+  <div style="display: flex; align-items: center; gap: 14px; background-color: #ffffff; border: 1px solid #cbd5e1; border-left: 4px solid #193731; border-radius: 4px; padding: 12px 16px; margin-bottom: 16px;">
+    <img src="${escapeHtml(governorRecord.src)}" alt="${escapeHtml(imgAlt)}" aria-label="${escapeHtml(imgAria)}" style="width: 72px; height: 72px; object-fit: cover; border-radius: 4px; border: 1px solid #cbd5e1; flex-shrink: 0;" />
+    <div>
+      <div style="font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #64748b;">
+        ${escapeHtml(jurisdiction)} • Executive Fiscal Authority
+      </div>
+      <div style="font-size: 16px; font-weight: 900; color: #193731; margin: 2px 0;">
+        ${escapeHtml(execTitle)} ${escapeHtml(execName)}
+      </div>
+      <div style="font-size: 11.5px; font-weight: 600; color: #475569;">
+        ${escapeHtml(badge)} • Standardized UN COFOG Expenditure Audit
+      </div>
+    </div>
+  </div>`;
+  }
 
   // Sort active COFOG sectors descending by share
   const activeSectors = ALL_COFOG_SECTORS
@@ -169,7 +211,6 @@ function generateEditorialPayload(entry) {
   const secondSector = activeSectors[1] || null;
   const thirdSector = activeSectors[2] || null;
 
-  // Synthesize executive analytical lead from V2.0 schema fields
   let prioritySummary = `<strong>${escapeHtml(topSector.sector)}</strong> anchors the expenditure framework at <strong>${topSector.pct}% (${formatNairaShort(topSector.amount)})</strong>`;
   if (secondSector && thirdSector) {
     prioritySummary += `, followed by <strong>${escapeHtml(secondSector.sector)}</strong> at <strong>${secondSector.pct}% (${formatNairaShort(secondSector.amount)})</strong> and <strong>${escapeHtml(thirdSector.sector)}</strong> at <strong>${thirdSector.pct}% (${formatNairaShort(thirdSector.amount)})</strong>.`;
@@ -234,6 +275,8 @@ function generateEditorialPayload(entry) {
 
   const content = `
 <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #1e293b; line-height: 1.65;">
+  ${featuredHeroHtml}
+
   <div style="background-color: #f8fafc; border: 1px solid #cbd5e1; border-top: 4px solid #193731; border-radius: 4px; padding: 16px 20px; margin-bottom: 20px;">
     <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px;">
       <span style="background-color: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 800; text-transform: uppercase;">${escapeHtml(badge)}</span>
@@ -347,6 +390,16 @@ async function run() {
 
   budgetEntries.forEach((entry, idx) => validateV2Schema(entry, idx));
 
+  let governorsRegistry = {};
+  if (fs.existsSync(GOVERNORS_FILE)) {
+    try {
+      const rawGovText = fs.readFileSync(GOVERNORS_FILE, 'utf8').replace(/,\s*([\]}])/g, '$1');
+      governorsRegistry = JSON.parse(rawGovText);
+    } catch (err) {
+      console.warn('Warning: Could not parse governors-registry.json:', err.message);
+    }
+  }
+
   let queue = [];
   if (fs.existsSync(QUEUE_FILE)) {
     try {
@@ -379,9 +432,14 @@ async function run() {
 
   for (const entry of pendingEntries) {
     const compositeKey = buildCompositeKey(entry);
-    console.log(`Generating V2.0 COFOG editorial report for: ${compositeKey}`);
+    const governorRecord = resolveGovernorRecord(entry.jurisdiction, governorsRegistry);
 
-    const postPayload = generateEditorialPayload(entry);
+    console.log(
+      `Generating V2.0 COFOG editorial report for: ${compositeKey}` +
+      (governorRecord ? ` (Governor: ${governorRecord.executive})` : ' (No governor image matched)')
+    );
+
+    const postPayload = generateEditorialPayload(entry, governorRecord);
     const publishedPost = await publishToBlogger(blogId, accessToken, postPayload);
 
     const queueRecord = {
@@ -390,6 +448,7 @@ async function run() {
       releaseType: entry.releaseType,
       releaseDate: entry.releaseDate,
       totalCapitalPool: entry.totalCapitalPool,
+      governor: governorRecord ? governorRecord.executive : null,
       status: 'PUBLISHED',
       bloggerPostId: publishedPost.id,
       publishedUrl: publishedPost.url,
