@@ -1,7 +1,6 @@
 /**
- * Diploman Governance Score — Automated COFOG Budget Analysis Publisher
- * Detects new releases in budget-analysis.json, builds an institutional-grade
- * COFOG editorial brief, publishes via Blogger REST API v3, and updates budget-news-queue.json.
+ * Diploman Times Capital & Expenditure Engine V2.0 (COFOG Standardized)
+ * Automated Budget Analysis Publisher for Blogger REST API v3
  */
 
 const fs = require('fs');
@@ -13,17 +12,19 @@ const QUEUE_FILE = path.join(ROOT_DIR, 'budget-news-queue.json');
 const TERMINAL_BASE_URL = 'https://governancescore.diplomantimes.com/p/periodic-budget-analysis.html';
 
 const ALL_COFOG_SECTORS = [
-  'Economic Affairs',
-  'Housing & Community Amenities',
-  'Education',
-  'Health',
   'General Public Services',
-  'Social Protection',
-  'Environmental Protection',
+  'Defense',
   'Public Order & Safety',
+  'Economic Affairs',
+  'Environmental Protection',
+  'Housing & Community Amenities',
+  'Health',
   'Recreation, Culture & Religion',
-  'Defense'
+  'Education',
+  'Social Protection'
 ];
+
+const VALID_RELEASE_TYPES = ['Annual Budget', 'Supplementary Budget'];
 
 const SECTOR_COLORS = {
   'General Public Services': '#193731',
@@ -48,9 +49,48 @@ function normalizeSlug(text) {
 
 function buildCompositeKey(entry) {
   const jur = normalizeSlug(entry.jurisdiction);
-  const type = normalizeSlug(entry.releaseType || 'annual-budget');
-  const date = String(entry.releaseDate || 'undated').trim();
+  const type = normalizeSlug(entry.releaseType);
+  const date = String(entry.releaseDate).trim();
   return `${jur}_${type}_${date}`;
+}
+
+function validateV2Schema(entry, index) {
+  const label = entry && entry.jurisdiction ? entry.jurisdiction : `Entry #${index}`;
+
+  if (!entry || typeof entry !== 'object') {
+    throw new Error(`${label}: Invalid object.`);
+  }
+  if (!entry.jurisdiction || typeof entry.jurisdiction !== 'string') {
+    throw new Error(`${label}: Missing required "jurisdiction" string.`);
+  }
+  if (!VALID_RELEASE_TYPES.includes(entry.releaseType)) {
+    throw new Error(`${label}: "releaseType" must strictly be "Annual Budget" or "Supplementary Budget".`);
+  }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(entry.releaseDate || ''))) {
+    throw new Error(`${label}: "releaseDate" must follow ISO format "YYYY-MM-DD".`);
+  }
+  if (typeof entry.totalCapitalPool !== 'number' || entry.totalCapitalPool <= 0) {
+    throw new Error(`${label}: "totalCapitalPool" must be a positive raw Naira number.`);
+  }
+  if (!entry.macroSectorBreakdown || typeof entry.macroSectorBreakdown !== 'object') {
+    throw new Error(`${label}: Missing "macroSectorBreakdown" object.`);
+  }
+
+  const sectorSum = ALL_COFOG_SECTORS.reduce((acc, sector) => {
+    const val = Number(entry.macroSectorBreakdown[sector]);
+    if (Number.isNaN(val) || val < 0) {
+      throw new Error(`${label}: Invalid percentage for COFOG sector "${sector}".`);
+    }
+    return acc + val;
+  }, 0);
+
+  if (Math.round(sectorSum) !== 100) {
+    throw new Error(`${label}: "macroSectorBreakdown" must total exactly 100% (currently ${sectorSum}%).`);
+  }
+
+  if (!Array.isArray(entry.lineItems) || entry.lineItems.length === 0) {
+    throw new Error(`${label}: "lineItems" must contain at least 1 initiative.`);
+  }
 }
 
 function formatNairaShort(amount) {
@@ -103,20 +143,19 @@ async function getBloggerAccessToken() {
 }
 
 function generateEditorialPayload(entry) {
-  const jurisdiction = entry.jurisdiction || 'Tracked Jurisdiction';
+  const jurisdiction = entry.jurisdiction;
   const stateShortName = jurisdiction.replace(/\s+State$/i, '').trim();
   const stateSlug = normalizeSlug(jurisdiction);
-  const releaseType = entry.releaseType || 'Annual Budget';
+  const releaseType = entry.releaseType;
   const badge = entry.badge || 'Statutory Fiscal Release';
   const financialType = entry.financialType || 'Statutory Annual Budget';
-  const releaseDate = entry.releaseDate || new Date().toISOString().slice(0, 10);
-  const totalPool = Number(entry.totalCapitalPool) || 0;
-  const prevPool = Number(entry.previousYearBudget) || 0;
+  const releaseDate = entry.releaseDate;
+  const totalPool = Number(entry.totalCapitalPool);
   const sourceDoc = entry.dataSourceUrl || 'Official State Legislative & Executive Release';
-  const breakdown = entry.macroSectorBreakdown || {};
-  const lineItems = Array.isArray(entry.lineItems) ? entry.lineItems : [];
+  const breakdown = entry.macroSectorBreakdown;
+  const lineItems = entry.lineItems;
 
-  // Rank non-zero COFOG sectors
+  // Sort active COFOG sectors descending by share
   const activeSectors = ALL_COFOG_SECTORS
     .map((sector) => {
       const pct = Number(breakdown[sector]) || 0;
@@ -126,27 +165,23 @@ function generateEditorialPayload(entry) {
     .filter((s) => s.pct > 0)
     .sort((a, b) => b.pct - a.pct);
 
-  const topSector = activeSectors[0] || { sector: 'General Public Services', pct: 0, amount: 0 };
+  const topSector = activeSectors[0];
   const secondSector = activeSectors[1] || null;
+  const thirdSector = activeSectors[2] || null;
 
-  // YoY comparison block if previousYearBudget is supplied
-  let yoyNarrative = '';
-  if (prevPool > 0 && totalPool > 0) {
-    const diff = totalPool - prevPool;
-    const pctChange = ((diff / prevPool) * 100).toFixed(1);
-    const direction = diff >= 0 ? 'an expansion' : 'a contraction';
-    yoyNarrative = ` Compared against the preceding fiscal baseline of <strong>${formatNairaShort(prevPool)}</strong>, the approved envelope represents <strong>${direction} of ${Math.abs(Number(pctChange))}%</strong> (${diff >= 0 ? '+' : ''}${formatNairaShort(diff)}).`;
+  // Synthesize executive analytical lead from V2.0 schema fields
+  let prioritySummary = `<strong>${escapeHtml(topSector.sector)}</strong> anchors the expenditure framework at <strong>${topSector.pct}% (${formatNairaShort(topSector.amount)})</strong>`;
+  if (secondSector && thirdSector) {
+    prioritySummary += `, followed by <strong>${escapeHtml(secondSector.sector)}</strong> at <strong>${secondSector.pct}% (${formatNairaShort(secondSector.amount)})</strong> and <strong>${escapeHtml(thirdSector.sector)}</strong> at <strong>${thirdSector.pct}% (${formatNairaShort(thirdSector.amount)})</strong>.`;
+  } else if (secondSector) {
+    prioritySummary += `, followed by <strong>${escapeHtml(secondSector.sector)}</strong> at <strong>${secondSector.pct}% (${formatNairaShort(secondSector.amount)})</strong>.`;
+  } else {
+    prioritySummary += `.`;
   }
 
-  const customBrief = entry.editorialBrief
-    ? `<p style="margin: 0 0 14px 0; color: #334155; font-size: 14px; line-height: 1.65;">${escapeHtml(entry.editorialBrief)}</p>`
-    : '';
+  const itemizedTotal = lineItems.reduce((sum, item) => sum + (Number(item.budget) || 0), 0);
+  const itemizedSharePct = totalPool > 0 ? ((itemizedTotal / totalPool) * 100).toFixed(1) : '0.0';
 
-  const sectorConcentrationText = secondSector
-    ? `<strong>${escapeHtml(topSector.sector)}</strong> commands the single largest functional share at <strong>${topSector.pct}% (${formatNairaShort(topSector.amount)})</strong>, followed by <strong>${escapeHtml(secondSector.sector)}</strong> at <strong>${secondSector.pct}% (${formatNairaShort(secondSector.amount)})</strong>.`
-    : `<strong>${escapeHtml(topSector.sector)}</strong> commands the primary functional allocation at <strong>${topSector.pct}% (${formatNairaShort(topSector.amount)})</strong>.`;
-
-  // Build COFOG Sector Table Rows
   const sectorRowsHtml = activeSectors
     .map(
       (s) => `
@@ -161,7 +196,6 @@ function generateEditorialPayload(entry) {
     )
     .join('');
 
-  // Build Line Items & Multiplier Cards
   const lineItemsHtml = lineItems
     .map((item) => {
       const itemBudget = Number(item.budget) || 0;
@@ -170,12 +204,7 @@ function generateEditorialPayload(entry) {
 
       if (item.metricMultiplier && itemBudget > 0) {
         const mult = item.metricMultiplier;
-        const ratio =
-          mult.ratioPerBillion !== undefined
-            ? Number(mult.ratioPerBillion)
-            : mult.ratioPerMillion !== undefined
-            ? Number(mult.ratioPerMillion) * 1000
-            : 0;
+        const ratio = Number(mult.ratioPerBillion) || 0;
         const outputVal = Math.round(itemBillions * ratio);
         if (outputVal > 0) {
           projectedMetricHtml = `
@@ -201,7 +230,6 @@ function generateEditorialPayload(entry) {
     .join('');
 
   const terminalDeepLink = `${TERMINAL_BASE_URL}?state=${encodeURIComponent(stateSlug)}`;
-
   const title = `COFOG Fiscal Audit: ${jurisdiction} ${releaseType} (${formatNairaShort(totalPool)} Allocation Breakdown)`;
 
   const content = `
@@ -212,17 +240,19 @@ function generateEditorialPayload(entry) {
       <span style="font-size: 11.5px; font-weight: 700; color: #64748b; text-transform: uppercase;">Release Date: ${escapeHtml(releaseDate)} UTC</span>
     </div>
     <p style="margin: 0; font-size: 14.5px; color: #1e293b;">
-      <strong>${escapeHtml(jurisdiction)}</strong> has formalized a <strong>${formatNairaShort(totalPool)}</strong> (${formatNairaFull(totalPool)}) ${escapeHtml(financialType.toLowerCase())}. Under Diploman Governance Score's standardized United Nations Classification of the Functions of Government (COFOG) audit, ${sectorConcentrationText}${yoyNarrative}
+      <strong>${escapeHtml(jurisdiction)}</strong> has approved a <strong>${formatNairaShort(totalPool)}</strong> (${formatNairaFull(totalPool)}) ${escapeHtml(financialType.toLowerCase())}. Under Diploman Times' Capital and Expenditure Engine V2.0 (UN COFOG Standardized), ${prioritySummary}
     </p>
   </div>
 
-  ${customBrief}
+  <p style="margin: 0 0 16px 0; font-size: 14px; color: #334155;">
+    Across ${activeSectors.length} active UN COFOG Level-1 functional divisions, the ${lineItems.length} flagship capital line items audited below account for <strong>${formatNairaShort(itemizedTotal)}</strong> (${itemizedSharePct}% of the total capital pool), establishing measurable execution benchmarks across ${escapeHtml(stateShortName)}.
+  </p>
 
   <h3 style="color: #193731; font-size: 16px; font-weight: 900; text-transform: uppercase; border-bottom: 2px solid #193731; padding-bottom: 6px; margin: 24px 0 12px 0;">
     1. Standardized UN COFOG Functional Distribution
   </h3>
   <p style="margin: 0 0 12px 0; font-size: 13.5px; color: #475569;">
-    Mapping statutory appropriations across standardized international COFOG divisions isolates core capital priorities from recurrent overhead:
+    Normalized 100% sectoral allocation across standardized United Nations COFOG classifications:
   </p>
   <div style="overflow-x: auto; margin-bottom: 22px;">
     <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; border: 1px solid #e2e8f0;">
@@ -240,10 +270,10 @@ function generateEditorialPayload(entry) {
   </div>
 
   <h3 style="color: #193731; font-size: 16px; font-weight: 900; text-transform: uppercase; border-bottom: 2px solid #193731; padding-bottom: 6px; margin: 24px 0 12px 0;">
-    2. Key Approved Capital Line Items & Execution Multipliers
+    2. Executive Bill of Approved Financial Approvals & Multipliers
   </h3>
   <p style="margin: 0 0 14px 0; font-size: 13.5px; color: #475569;">
-    Itemized review of priority ministerial allocations and physical delivery benchmarks extracted from the legislative passage records:
+    Itemized breakdown of approved statutory allocations and projected physical delivery outputs per billion Naira allocated:
   </p>
   ${lineItemsHtml}
 
@@ -255,7 +285,7 @@ function generateEditorialPayload(entry) {
       Model ${escapeHtml(stateShortName)} COFOG Reallocations Live
     </h4>
     <p style="margin: 0 0 14px 0; font-size: 13px; color: #e2e8f0; line-height: 1.5;">
-      Adjust functional COFOG sliders to simulate how shifting capital between Economic Affairs, Health, and Education alters physical infrastructure delivery in ${escapeHtml(jurisdiction)}.
+      Adjust functional COFOG sliders to simulate how shifting capital between sectors alters physical infrastructure delivery in ${escapeHtml(jurisdiction)}.
     </p>
     <a href="${terminalDeepLink}" style="display: inline-block; background-color: #ffffff; color: #193731; font-weight: 900; font-size: 12px; text-transform: uppercase; text-decoration: none; padding: 10px 16px; border-radius: 4px;">
       Launch ${escapeHtml(stateShortName)} Fiscal Terminal →
@@ -263,7 +293,7 @@ function generateEditorialPayload(entry) {
   </div>
 
   <p style="font-size: 12px; color: #64748b; border-top: 1px solid #e2e8f0; padding-top: 12px; margin-top: 20px;">
-    <strong>Primary Source Documentation:</strong> ${escapeHtml(sourceDoc)}. Standardized and audited by Diploman Governance Score.
+    <strong>Primary Source Documentation:</strong> ${escapeHtml(sourceDoc)}. Standardized and audited under Diploman Times Capital & Expenditure Engine V2.0.
   </p>
 </div>`;
 
@@ -315,6 +345,8 @@ async function run() {
     throw new Error('budget-analysis.json must contain a top-level JSON array.');
   }
 
+  budgetEntries.forEach((entry, idx) => validateV2Schema(entry, idx));
+
   let queue = [];
   if (fs.existsSync(QUEUE_FILE)) {
     try {
@@ -330,7 +362,7 @@ async function run() {
   );
 
   const pendingEntries = budgetEntries.filter(
-    (entry) => entry && entry.jurisdiction && !publishedKeys.has(buildCompositeKey(entry))
+    (entry) => !publishedKeys.has(buildCompositeKey(entry))
   );
 
   if (pendingEntries.length === 0) {
@@ -347,7 +379,7 @@ async function run() {
 
   for (const entry of pendingEntries) {
     const compositeKey = buildCompositeKey(entry);
-    console.log(`Generating COFOG editorial report for: ${compositeKey}`);
+    console.log(`Generating V2.0 COFOG editorial report for: ${compositeKey}`);
 
     const postPayload = generateEditorialPayload(entry);
     const publishedPost = await publishToBlogger(blogId, accessToken, postPayload);
@@ -355,8 +387,8 @@ async function run() {
     const queueRecord = {
       compositeKey,
       jurisdiction: entry.jurisdiction,
-      releaseType: entry.releaseType || 'Annual Budget',
-      releaseDate: entry.releaseDate || null,
+      releaseType: entry.releaseType,
+      releaseDate: entry.releaseDate,
       totalCapitalPool: entry.totalCapitalPool,
       status: 'PUBLISHED',
       bloggerPostId: publishedPost.id,
