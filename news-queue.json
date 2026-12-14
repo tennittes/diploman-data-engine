@@ -10,9 +10,9 @@
       "cadence_mode": "weekend_monthly_average",
       "iso_week": "2026-W50",
       "month_key": "2026-12",
-      "status": "queued",
-      "published": false,
-      "published_at_utc": null,
+      "status": "published",
+      "published": true,
+      "published_at_utc": "2026-12-14T01:36:09Z",
       "published_url": null,
       "publish_after_utc": "2026-12-13T10:00:00.000Z",
       "publish_window_utc": "10:00-10:59 UTC",
@@ -62,7 +62,12 @@
         "aria_label": "Lagos State Governor Babajide Sanwo Olu Governance Policy Intelligence",
         "target_url": "https://www.diplomantimes.com"
       },
-      "social_excerpt": "Pre-Monday Benchmark: Lagos (8.52 Avg PSI) Sets 2026-12 Threshold Across 37 Jurisdictions\n\nBabajide Sanwo Olu paces Lagos across 9 active 2026-12 sessions (8.52 avg PSI, +0.9 MTD shift) ahead of Edo (7.94) and Enugu (7.90).\n\nRead the full 37-jurisdiction brief: https://www.diplomantimes.com"
+      "social_excerpt": "Pre-Monday Benchmark: Lagos (8.52 Avg PSI) Sets 2026-12 Threshold Across 37 Jurisdictions\n\nBabajide Sanwo Olu paces Lagos across 9 active 2026-12 sessions (8.52 avg PSI, +0.9 MTD shift) ahead of Edo (7.94) and Enugu (7.90).\n\nRead the full 37-jurisdiction brief: https://www.diplomantimes.com/2026/12/pre-monday-benchmark-lagos-852-avg-psi.html",
+      "published_utc_date": "2026-12-14",
+      "blogger_draft": false,
+      "blogger_post_id": "6777643064764936354",
+      "url": "https://www.diplomantimes.com/2026/12/pre-monday-benchmark-lagos-852-avg-psi.html",
+      "permalink": "https://www.diplomantimes.com/2026/12/pre-monday-benchmark-lagos-852-avg-psi.html"
     },
     {
       "type": "scored_brief",
@@ -105,7 +110,7 @@
         "On the Monday-through-Friday chart-toppers leaderboard, Lagos held first place on the back of Governor Sanwo-Olu Commissions 24 Red Line Coaches, Hosts EIFO Denmark and Trains Lab Staff, while Katsina (40.5 weekly cumulative, -0.8 weekly net) and Oyo (40.1 weekly cumulative, +2.0 weekly net) completed the top three. Akwa Ibom (Governor Umo Eno) posted the sharpest net weekly climb at +2.7 PSI across the five sessions to close Friday at 8.8 PSI (6.92 weekly average).",
         "Across the weekly State Instability Score watch, average instability readings stood at 2.20 SIS in Lagos and 2.20 SIS in Sokoto, indicating contained security-and-disruption pressure across the federation during 2026-W50.",
         "Lower-ranked administrations on the 2026-W50 five-session average table include Sokoto (6.00 avg PSI, -2.9 weekly net), FCT (6.00 avg PSI, -1.8 weekly net), and Anambra (6.00 avg PSI, +0.0 weekly net), highlighting the weekly gap between active project delivery and baseline continuity.",
-        "Geopolitical zone weekly averages rank SW (7.29 avg PSI), NW (6.99 avg PSI), SS (6.90 avg PSI), SE (6.67 avg PSI), NE (6.65 avg PSI), NC (6.60 avg PSI) across all 37 jurisdictions. Inspect the full Monday–Friday chart-toppers ledger on <a href=\"https://governancescore.diplomantimes.com/\">Diploman Governance Score</a>."
+        "Geopolitical zone weekly averages rank SW (7.29 avg PSI), NW (6.99 avg PSI), SS (6.90 avg PSI), SE (6.67 avg PSI), NE (6.65 avg PSI), NC (6.60 avg PSI) across all 37 jurisdictions. Inspect the full Monday\u2013Friday chart-toppers ledger on <a href=\"https://governancescore.diplomantimes.com/\">Diploman Governance Score</a>."
       ],
       "labels": [
         "News Report",
