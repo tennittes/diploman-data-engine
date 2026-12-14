@@ -17,11 +17,6 @@ on:
         type: boolean
         required: false
         default: false
-      limit:
-        description: "Max posts allowed per UTC day for subdomain"
-        type: string
-        required: false
-        default: "5"
 
 permissions:
   contents: write
@@ -44,7 +39,7 @@ jobs:
         with:
           repository: tennittes/diploman-football-tally
           path: repos/football
-          token: ${{ secrets.GH_PAT || secrets.MEDIA_GITHUB_TOKEN }}
+          token: ${{ secrets.GH_PAT || secrets.GITHUB_TOKEN }}
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -56,7 +51,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install google-api-python-client google-auth
           pip install google-api-python-client google-auth-httplib2 google-auth-oauthlib pillow
-
+          
       - name: Publish Football Tally subdomain dispatch
         env:
           BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
@@ -79,16 +74,11 @@ jobs:
             fi
           fi
 
-          DAILY_LIMIT="${{ inputs.limit }}"
-          if [ -z "$DAILY_LIMIT" ]; then
-            DAILY_LIMIT="5"
-          fi
-
           python central/scripts/publish_diploman_times.py \
-            --repo-dirs central repos/football \
+            --repo-dirs repos/football \
             --vertical footballtally \
             --blog-id-env BLOGGER_BLOG_ID_FTB \
             --queue-filename subdomain-queue.json \
-            --limit "$DAILY_LIMIT" \
+            --limit 1 \
             --stagger-minutes 0 \
             $EXTRA_ARGS
