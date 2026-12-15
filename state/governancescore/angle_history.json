@@ -172,6 +172,17 @@
       "angle_name": "oversight_audit_or_accountability_event",
       "family": "operational_event_triggers",
       "opening_class": "process_first"
+    },
+    {
+      "run_date_utc": "2026-12-15",
+      "effective_data_date": "2026-12-15",
+      "cadence_mode": "weekday_active",
+      "iso_week": "2026-W51",
+      "vertical": "governancescore",
+      "angle_id": "01",
+      "angle_name": "single_day_breakout_surge",
+      "family": "baseline_deviations",
+      "opening_class": "entity_first"
     }
   ]
 }

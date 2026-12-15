@@ -1,8 +1,8 @@
 {
   "schema_version": "2.1.0",
   "angle_bank_size": 31,
-  "run_date_utc": "2026-12-14",
-  "effective_data_date": "2026-12-14",
+  "run_date_utc": "2026-12-15",
+  "effective_data_date": "2026-12-15",
   "iso_week": "2026-W51",
   "month_key": "2026-12",
   "cadence_mode": "weekday_active",
@@ -19,17 +19,17 @@
     "summary_type": "none",
     "iso_week": "2026-W51",
     "week_ending_friday": null,
-    "days_tracked_in_week": 1,
+    "days_tracked_in_week": 2,
     "month_key": "2026-12",
-    "days_tracked_in_month": 10
+    "days_tracked_in_month": 11
   },
-  "selected_angle_id": "18",
-  "angle_name": "oversight_audit_or_accountability_event",
-  "family": "operational_event_triggers",
+  "selected_angle_id": "01",
+  "angle_name": "single_day_breakout_surge",
+  "family": "baseline_deviations",
   "role": "standard",
-  "opening_class": "process_first",
-  "headline_skeleton": "Grant Audit Compliance Lifts [State] Policy Credibility to [Score] PSI",
-  "lede_rule": "Sentence 1 details the audit, arraignment, disciplinary ruling, or matchday disciplinary event; Sentence 2 shows how it reflects in the relevant score or half tally.",
+  "opening_class": "entity_first",
+  "headline_skeleton": "[State] Posts +[Δ] Policy Surge to [Score] PSI Following [Fiscal/Policy Event]",
+  "lede_rule": "Sentence 1 states the exact breakout score and positive delta alongside the concrete real-world trigger; Sentence 2 provides the secondary contrast metric or runner-up context.",
   "weak_points_context": {
     "has_divergence": false,
     "top_club": null,
@@ -53,9 +53,11 @@
     "24",
     "17",
     "28",
-    "31"
+    "31",
+    "18"
   ],
   "excluded_recent_families": [
-    "weekend_and_quiet_cycle_synthesis"
+    "weekend_and_quiet_cycle_synthesis",
+    "operational_event_triggers"
   ]
 }
