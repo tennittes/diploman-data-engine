@@ -789,8 +789,7 @@ function isSameVerticalAndDate(item, slotId, runDate, vertical) {
   const sameDate =
     item.id === slotId ||
     String(item.id || "").startsWith(`${slotId}-`) ||
-    item.run_date_utc === runDate ||
-    item.published_utc_date === runDate;
+    item.run_date_utc === runDate;
   return sameVertical && sameDate;
 }
 
