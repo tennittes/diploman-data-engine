@@ -534,75 +534,99 @@ function buildGovernanceWeekendTableHtml(rollup) {
       const netVal = isWeekly ? r.weeklyNetDelta : r.mtdNetDelta;
       const deltaColor = netVal > 0 ? "#15803d" : netVal < 0 ? "#b91c1c" : "#475569";
       const headlineText = escapeXml(r.headline || "Baseline institutional continuity maintained");
+      const stickyCellStyle = `padding:7px 10px;font-weight:700;color:#0f172a;white-space:nowrap;position:sticky;left:0;z-index:2;background:${bg};box-shadow:2px 0 4px rgba(15,23,42,0.06);`;
+      const numCellStyle = "padding:7px 10px;white-space:nowrap;";
+      const actionCellStyle = "padding:7px 10px;font-size:12px;line-height:1.35;min-width:220px;color:#334155;";
 
       if (isWeekly) {
         return `<tr style="background:${bg};border-bottom:1px solid #e2e8f0;">
-  <td style="padding:8px 10px;font-weight:700;color:#0f172a;">#${rank}</td>
-  <td style="padding:8px 10px;font-weight:600;color:#0f172a;">${escapeXml(r.entity)}</td>
-  <td style="padding:8px 10px;color:#475569;">${escapeXml(r.zone)}</td>
-  <td style="padding:8px 10px;font-weight:700;color:#0f172a;">${formatNum(r.weeklyMean)}</td>
-  <td style="padding:8px 10px;font-weight:600;color:${deltaColor};">${formatDelta(r.weeklyNetDelta)}</td>
-  <td style="padding:8px 10px;color:#334155;">${formatNum(r.fridayScore, 1)}</td>
-  <td style="padding:8px 10px;color:#334155;">${formatNum(r.secondaryMean)}</td>
-  <td style="padding:8px 10px;color:#334155;font-size:12px;">${headlineText}</td>
+  <td style="${numCellStyle}font-weight:700;color:#0f172a;">#${rank}</td>
+  <td style="${stickyCellStyle}">${escapeXml(r.entity)}</td>
+  <td style="${numCellStyle}color:#475569;">${escapeXml(r.zone)}</td>
+  <td style="${numCellStyle}font-weight:700;color:#0f172a;">${formatNum(r.weeklyMean)}</td>
+  <td style="${numCellStyle}font-weight:600;color:${deltaColor};">${formatDelta(r.weeklyNetDelta)}</td>
+  <td style="${numCellStyle}color:#334155;">${formatNum(r.fridayScore, 1)}</td>
+  <td style="${numCellStyle}color:#334155;">${formatNum(r.secondaryMean)}</td>
+  <td style="${actionCellStyle}">${headlineText}</td>
 </tr>`;
       }
 
       return `<tr style="background:${bg};border-bottom:1px solid #e2e8f0;">
-  <td style="padding:8px 10px;font-weight:700;color:#0f172a;">#${rank}</td>
-  <td style="padding:8px 10px;font-weight:600;color:#0f172a;">${escapeXml(r.entity)}</td>
-  <td style="padding:8px 10px;color:#475569;">${escapeXml(r.zone)}</td>
-  <td style="padding:8px 10px;font-weight:700;color:#0f172a;">${formatNum(r.mtdMean)}</td>
-  <td style="padding:8px 10px;font-weight:600;color:${deltaColor};">${formatDelta(r.mtdNetDelta)}</td>
-  <td style="padding:8px 10px;color:#334155;">${formatNum(r.fridayScore, 1)}</td>
-  <td style="padding:8px 10px;color:#334155;">${formatNum(r.mtdSecondaryMean)}</td>
-  <td style="padding:8px 10px;color:#334155;font-size:12px;">${headlineText}</td>
+  <td style="${numCellStyle}font-weight:700;color:#0f172a;">#${rank}</td>
+  <td style="${stickyCellStyle}">${escapeXml(r.entity)}</td>
+  <td style="${numCellStyle}color:#475569;">${escapeXml(r.zone)}</td>
+  <td style="${numCellStyle}font-weight:700;color:#0f172a;">${formatNum(r.mtdMean)}</td>
+  <td style="${numCellStyle}font-weight:600;color:${deltaColor};">${formatDelta(r.mtdNetDelta)}</td>
+  <td style="${numCellStyle}color:#334155;">${formatNum(r.fridayScore, 1)}</td>
+  <td style="${numCellStyle}color:#334155;">${formatNum(r.mtdSecondaryMean)}</td>
+  <td style="${actionCellStyle}">${headlineText}</td>
 </tr>`;
     })
     .join("\n");
 
-  return `<div style="margin: 20px 0 24px; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid #cbd5e1; border-radius: 8px; background: #ffffff;">
-  <div style="padding: 12px 14px; background: #0f172a; color: #ffffff; font-size: 13px; font-weight: 700; letter-spacing: 0.4px;">
+  const thHtml = headers
+    .map((h, i) => {
+      if (i === 1) {
+        return `<th style="padding:9px 10px;font-weight:700;white-space:nowrap;position:sticky;left:0;z-index:3;background:#f1f5f9;box-shadow:2px 0 4px rgba(15,23,42,0.06);">${escapeXml(h)}</th>`;
+      }
+      const minW = i === headers.length - 1 ? "min-width:220px;" : "";
+      return `<th style="padding:9px 10px;font-weight:700;white-space:nowrap;${minW}">${escapeXml(h)}</th>`;
+    })
+    .join("");
+
+  return `<div style="margin:20px 0 24px;border:1px solid #cbd5e1;border-radius:8px;overflow:hidden;background:#ffffff;">
+  <div style="padding:11px 14px;background:#0f172a;color:#ffffff;font-size:13px;font-weight:700;letter-spacing:0.4px;line-height:1.35;">
     ${headerTitle}
   </div>
-  <table style="width: 100%; border-collapse: collapse; font-size: 13px; text-align: left;">
-    <thead>
-      <tr style="background: #f1f5f9; border-bottom: 2px solid #cbd5e1; color: #0f172a;">
-        ${headers.map((h) => `<th style="padding: 9px 10px; font-weight: 700;">${escapeXml(h)}</th>`).join("")}
-      </tr>
-    </thead>
-    <tbody>
-      ${rowsHtml}
-    </tbody>
-  </table>
+  <div style="width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;">
+    <table style="width:100%;border-collapse:collapse;font-size:13px;line-height:1.35;text-align:left;">
+      <thead>
+        <tr style="background:#f1f5f9;border-bottom:2px solid #cbd5e1;color:#0f172a;">
+          ${thHtml}
+        </tr>
+      </thead>
+      <tbody>
+        ${rowsHtml}
+      </tbody>
+    </table>
+  </div>
 </div>`;
 }
 
 function buildGovernanceWeekdayTableHtml(sortedPsi, effectiveDataDate) {
   const tableRows = sortedPsi
     .map((r, idx) => {
+      const bg = idx % 2 === 0 ? "#ffffff" : "#f8fafc";
       const deltaVal = Number(r.PSI_delta || 0);
       const deltaColor = deltaVal > 0 ? "#15803d" : deltaVal < 0 ? "#b91c1c" : "#475569";
-      return `<tr style="background:${idx % 2 === 0 ? "#ffffff" : "#f8fafc"};border-bottom:1px solid #e2e8f0;">
-  <td style="padding:8px 10px;font-weight:700;">#${idx + 1}</td>
-  <td style="padding:8px 10px;font-weight:600;">${escapeXml(r.entity)}</td>
-  <td style="padding:8px 10px;">${escapeXml(r.zone || "N/A")}</td>
-  <td style="padding:8px 10px;font-weight:700;">${formatNum(r.PSI, 1)}</td>
-  <td style="padding:8px 10px;font-weight:600;color:${deltaColor};">${formatDelta(r.PSI_delta)}</td>
-  <td style="padding:8px 10px;">${formatNum(r.SIS, 1)}</td>
-  <td style="padding:8px 10px;font-size:12px;">${escapeXml(r.headline || "Baseline continuity")}</td>
+      return `<tr style="background:${bg};border-bottom:1px solid #e2e8f0;">
+  <td style="padding:7px 10px;font-weight:700;color:#0f172a;white-space:nowrap;">#${idx + 1}</td>
+  <td style="padding:7px 10px;font-weight:700;color:#0f172a;white-space:nowrap;position:sticky;left:0;z-index:2;background:${bg};box-shadow:2px 0 4px rgba(15,23,42,0.06);">${escapeXml(r.entity)}</td>
+  <td style="padding:7px 10px;color:#475569;white-space:nowrap;">${escapeXml(r.zone || "N/A")}</td>
+  <td style="padding:7px 10px;font-weight:700;color:#0f172a;white-space:nowrap;">${formatNum(r.PSI, 1)}</td>
+  <td style="padding:7px 10px;font-weight:600;color:${deltaColor};white-space:nowrap;">${formatDelta(r.PSI_delta)}</td>
+  <td style="padding:7px 10px;color:#334155;white-space:nowrap;">${formatNum(r.SIS, 1)}</td>
+  <td style="padding:7px 10px;font-size:12px;line-height:1.35;min-width:240px;color:#334155;">${escapeXml(r.headline || "Baseline continuity")}</td>
 </tr>`;
     })
     .join("\n");
 
-  return `<div style="margin:20px 0 24px;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid #cbd5e1;border-radius:8px;background:#ffffff;">
-  <div style="padding:12px 14px;background:#0f172a;color:#ffffff;font-size:13px;font-weight:700;letter-spacing:0.4px;">DAILY GOVERNANCE SCORE LEDGER (${escapeXml(effectiveDataDate)})</div>
-  <table style="width:100%;border-collapse:collapse;font-size:13px;text-align:left;">
-    <thead><tr style="background:#f1f5f9;border-bottom:2px solid #cbd5e1;color:#0f172a;">
-      <th style="padding:9px 10px;">Rank</th><th style="padding:9px 10px;">Jurisdiction</th><th style="padding:9px 10px;">Zone</th><th style="padding:9px 10px;">PSI</th><th style="padding:9px 10px;">Δ</th><th style="padding:9px 10px;">SIS</th><th style="padding:9px 10px;">Key Action</th>
-    </tr></thead>
-    <tbody>${tableRows}</tbody>
-  </table>
+  return `<div style="margin:20px 0 24px;border:1px solid #cbd5e1;border-radius:8px;overflow:hidden;background:#ffffff;">
+  <div style="padding:11px 14px;background:#0f172a;color:#ffffff;font-size:13px;font-weight:700;letter-spacing:0.4px;line-height:1.35;">DAILY GOVERNANCE SCORE LEDGER (${escapeXml(effectiveDataDate)})</div>
+  <div style="width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;">
+    <table style="width:100%;border-collapse:collapse;font-size:13px;line-height:1.35;text-align:left;">
+      <thead><tr style="background:#f1f5f9;border-bottom:2px solid #cbd5e1;color:#0f172a;">
+        <th style="padding:9px 10px;white-space:nowrap;">Rank</th>
+        <th style="padding:9px 10px;white-space:nowrap;position:sticky;left:0;z-index:3;background:#f1f5f9;box-shadow:2px 0 4px rgba(15,23,42,0.06);">Jurisdiction</th>
+        <th style="padding:9px 10px;white-space:nowrap;">Zone</th>
+        <th style="padding:9px 10px;white-space:nowrap;">PSI</th>
+        <th style="padding:9px 10px;white-space:nowrap;">Δ</th>
+        <th style="padding:9px 10px;white-space:nowrap;">SIS</th>
+        <th style="padding:9px 10px;white-space:nowrap;min-width:240px;">Key Action</th>
+      </tr></thead>
+      <tbody>${tableRows}</tbody>
+    </table>
+  </div>
 </div>`;
 }
 
@@ -632,7 +656,6 @@ function buildWeekdayEditorialAngle({
   const execMover = getExecutiveTitle(mover.entity, govImagesMap);
   const spreadTop12 = formatNum(Number(top1.PSI || 0) - Number(top2.PSI || 0), 1);
 
-  // Bucket 1: Mover / Breakout / Momentum Shift (Angles 03, 04, 08, 13, 18, 23 or mover/momentum family)
   const isMoverAngle =
     [3, 4, 8, 13, 18, 23].includes(angleNum) ||
     family.includes("mover") ||
@@ -654,7 +677,6 @@ function buildWeekdayEditorialAngle({
     };
   }
 
-  // Bucket 2: Policy Tracker / Head-to-Head / Instability Spread (Angles 05, 10, 15, 20, 25 or instability/spread/tracker family)
   const isTrackerSpreadAngle =
     [5, 10, 15, 20, 25].includes(angleNum) ||
     family.includes("instability") ||
@@ -677,7 +699,6 @@ function buildWeekdayEditorialAngle({
     };
   }
 
-  // Bucket 3: Geopolitical Zone / Regional Benchmark (Angles 06, 07, 11, 16, 21 or zone/regional family)
   const isZonalAngle =
     [6, 7, 11, 16, 21].includes(angleNum) ||
     family.includes("zone") ||
@@ -697,7 +718,6 @@ function buildWeekdayEditorialAngle({
     };
   }
 
-  // Bucket 4: Lower-Tier / Baseline Continuity Audit (Angles 09, 14, 19, 24 or laggard/bottom/floor family)
   const isFloorAuditAngle =
     [9, 14, 19, 24].includes(angleNum) ||
     family.includes("bottom") ||
@@ -720,7 +740,6 @@ function buildWeekdayEditorialAngle({
     };
   }
 
-  // Bucket 5: Standard Podium / Frontrunner Readout (Angles 01, 02, 12, 17, 22 & default)
   const isPodiumVariant = [2, 12, 17, 22].includes(angleNum);
   return {
     spotlight: top1,
