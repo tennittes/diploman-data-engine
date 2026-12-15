@@ -279,13 +279,6 @@ def _compact_chart_label(text, max_len=20):
 
 
 def _extract_chart_rows_from_item(item):
-    """
-    Extracts up to 6 club comparison rows (club_name, std_pts, dft_pts) from:
-      1) item['table_html'] (when present)
-      2) Cross-league telemetry line in story_body ('BSA: Flamengo (53 DFT / Flamengo 82 STD), ...')
-      3) Podium standings line in story_body ('1. RB Leipzig (18 DFT, 22 STD, 4 WP), ...')
-      4) Spotlight club fallback from lead_narrative/story_body
-    """
     rows = []
     table_html = str(item.get("table_html") or "")
     known_leagues = {
@@ -423,10 +416,6 @@ def _extract_chart_rows_from_item(item):
 
 
 def generate_football_tally_chart_png(item, run_date=None, is_subdomain=False):
-    """
-    Dynamically renders a unique 1200x630 PNG telemetry bar chart for a single
-    Football Tally article using its own league, club, title, date, and standings data.
-    """
     if not PIL_AVAILABLE:
         return None
 
@@ -1090,30 +1079,16 @@ def _resolve_effective_publish_after(item, sched_date, is_subdomain=False):
     return floor_dt or item_dt
 
 
-def _is_item_stale_carryover(item, today_utc):
-    """Returns True if an unpublished item belongs to a past UTC date (< today_utc)."""
+def _is_item_due(item, today_utc, now_utc=None, respect_publish_after=False, is_subdomain=False):
+    """
+    Any unpublished item whose schedule date (<= today_utc) and publish_after_utc
+    timestamp (<= now_utc) have elapsed is eligible to publish immediately.
+    """
     if not is_allowed_vertical(item) or item.get("published", False):
         return False
     sched_date = _get_item_schedule_date(item)
-    return bool(sched_date and sched_date < today_utc)
-
-
-def _is_item_due(
-    item,
-    today_utc,
-    now_utc=None,
-    respect_publish_after=False,
-    is_subdomain=False,
-    allow_carryover=False,
-):
-    if not is_allowed_vertical(item) or item.get("published", False):
+    if sched_date and sched_date > today_utc:
         return False
-    sched_date = _get_item_schedule_date(item)
-    if sched_date:
-        if sched_date > today_utc:
-            return False
-        if not allow_carryover and sched_date < today_utc:
-            return False
     status = str(item.get("status") or "").strip().lower()
     if status == "scheduled_future" and not sched_date:
         return False
@@ -1132,7 +1107,6 @@ def find_queue_file_in_repo(
     respect_publish_after=True,
     queue_filename="news-queue.json",
     is_subdomain=False,
-    allow_carryover=False,
 ):
     """Locates the active queue file inside a given repository directory."""
     now = now_utc or datetime.datetime.now(datetime.timezone.utc)
@@ -1154,7 +1128,6 @@ def find_queue_file_in_repo(
                         now_utc=now,
                         respect_publish_after=respect_publish_after,
                         is_subdomain=is_subdomain,
-                        allow_carryover=allow_carryover,
                     )
                     for item in items
                 )
@@ -1178,7 +1151,7 @@ def find_queue_file_in_repo(
     return all_queues[0] if all_queues else None
 
 
-def _sync_item_fields_into_disk_queue(queue_file_path, local_data, is_subdomain=False):
+def _sync_item_fields_into_disk_queue(queue_file_path, local_data):
     """
     Re-reads the latest queue file from disk after a git pull and merges updated
     status/publication metadata by item ID so concurrent workflow commits never conflict.
@@ -1190,7 +1163,6 @@ def _sync_item_fields_into_disk_queue(queue_file_path, local_data, is_subdomain=
         if isinstance(entry, dict) and entry.get("id") and entry.get("published")
     }
 
-    disk_data = None
     try:
         with open(queue_file_path, "r", encoding="utf-8") as f:
             disk_data = json.load(f)
@@ -1210,10 +1182,10 @@ def _sync_item_fields_into_disk_queue(queue_file_path, local_data, is_subdomain=
                     "published",
                     "status",
                     "skipped_duplicate_daily",
-                    "expired_carryover",
                     "queued_at_utc",
                     "published_utc_date",
                     "published_at_utc",
+                    "published_url",
                     "blogger_draft",
                     "blogger_post_id",
                     "url",
@@ -1264,7 +1236,7 @@ def save_and_push_repo_queue(repo_dir, queue_file_path, data, is_subdomain=False
                 print(f"[git] Rebase conflict in {repo_dir}; resolving via JSON state merge...")
                 subprocess.run(["git", "-C", repo_dir, "rebase", "--abort"], check=False)
                 subprocess.run(["git", "-C", repo_dir, "reset", "--hard", "origin/HEAD"], check=True)
-                _sync_item_fields_into_disk_queue(queue_file_path, payload, is_subdomain=is_subdomain)
+                _sync_item_fields_into_disk_queue(queue_file_path, payload)
                 subprocess.run(["git", "-C", repo_dir, "add", rel_path], check=True)
                 subprocess.run(["git", "-C", repo_dir, "commit", "-m", commit_msg], check=True)
 
@@ -1280,13 +1252,13 @@ def _global_candidate_sort_key(candidate):
     """
     Orders candidates strictly by:
       1. Vertical priority: footballtally (1) -> policingintel (2) -> governancescore (3)
-      2. Newest schedule date first, then list_index
+      2. Oldest elapsed schedule date first (so carryover posts drain in chronological order), then list_index
     """
     item = candidate["item"]
     v_key = str(item.get("vertical") or "").strip().lower()
     priority = VERTICAL_PUBLISH_ORDER.get(v_key, 99)
     run_date = _get_item_schedule_date(item)
-    return (priority, -_parse_sort_num(run_date), candidate.get("list_index", 0))
+    return (priority, _parse_sort_num(run_date), candidate.get("list_index", 0))
 
 
 def _sleep_with_heartbeat(seconds_to_wait, reason_label):
@@ -1315,7 +1287,6 @@ def publish_across_repos(
     respect_publish_after=True,
     blog_id_env="BLOGGER_BLOG_ID",
     queue_filename="news-queue.json",
-    allow_carryover=False,
 ):
     requested_vertical = str(vertical or "all").strip().lower()
     if requested_vertical != "all" and requested_vertical not in ALLOWED_VERTICALS:
@@ -1323,7 +1294,18 @@ def publish_across_repos(
             f"Unsupported vertical '{vertical}'. Allowed: governancescore, policingintel, footballtally, all"
         )
 
-    is_subdomain = str(blog_id_env or "BLOGGER_BLOG_ID").strip() != "BLOGGER_BLOG_ID"
+    is_subdomain = (
+        str(blog_id_env or "BLOGGER_BLOG_ID").strip() != "BLOGGER_BLOG_ID"
+        or "subdomain" in str(queue_filename or "").lower()
+    )
+
+    if "subdomain" in str(queue_filename or "").lower() and str(blog_id_env or "").strip() == "BLOGGER_BLOG_ID":
+        print(
+            "[WARN] queue_filename is a subdomain queue ('%s') but --blog-id-env is still 'BLOGGER_BLOG_ID'! "
+            "Pass your subdomain Blog ID env var (e.g., --blog-id-env GOVERNANCE_BLOG_ID) so subdomain dispatches "
+            "do not collide with main-domain posts." % queue_filename
+        )
+
     now_utc = datetime.datetime.now(datetime.timezone.utc)
     today_utc = now_utc.strftime("%Y-%m-%d")
 
@@ -1334,18 +1316,33 @@ def publish_across_repos(
         f"commissioners={len(commissioners_registry)} keys (target={blog_id_env}, queue={queue_filename})"
     )
 
-    vertical_daily_counts = {v: 0 for v in ALLOWED_VERTICALS}
+    # Track counts per (vertical, run_date_utc) so an elapsed carryover from yesterday
+    # never blocks today's own scheduled post!
+    vertical_slot_counts = {}
+    live_post_titles_today = set()
     last_live_post_dt = None
+
     if not is_draft:
         state_service = get_blogger_service()
         already_live, last_live_post_dt = get_live_post_state_for_utc_date(
             state_service, today_utc, blog_id_env=blog_id_env
         )
+        # Only lock today's slot on THIS specific blog_id_env if a post for today is already live on THIS blog
+        try:
+            b_id = _env(blog_id_env)
+            if b_id:
+                res = state_service.posts().list(blogId=b_id, maxResults=25, fetchBodies=False).execute(num_retries=3)
+                for p in res.get("items", []):
+                    p_title = str(p.get("title") or "").strip().lower()
+                    if p_title:
+                        live_post_titles_today.add(p_title)
+        except Exception:
+            pass
+
         for v_key in already_live:
-            vertical_daily_counts[v_key] = max_per_vertical_daily
             print(
-                f"[guard] {VERTICAL_CONFIG[v_key]['label']} already published on {today_utc} UTC "
-                f"({blog_id_env}); locking slot."
+                f"[info] {VERTICAL_CONFIG[v_key]['label']} already has a live post published on {today_utc} UTC "
+                f"in {blog_id_env}."
             )
         if last_live_post_dt:
             print(f"[stagger] Most recent live post today ({blog_id_env}) was at {last_live_post_dt.isoformat()}.")
@@ -1366,7 +1363,6 @@ def publish_across_repos(
             respect_publish_after=respect_publish_after,
             queue_filename=queue_filename,
             is_subdomain=is_subdomain,
-            allow_carryover=allow_carryover,
         )
         if not queue_path:
             print(f"No {queue_filename} found in {repo_dir}")
@@ -1393,32 +1389,17 @@ def publish_across_repos(
             "data": data,
         }
 
-        expired_count = 0
+        # Seed already-published slots by (vertical, run_date_utc) from the queue itself
         for entry in items:
             if (
                 is_allowed_vertical(entry)
                 and entry.get("published")
-                and not entry.get("expired_carryover")
-                and entry.get("published_utc_date") == today_utc
+                and not entry.get("skipped_duplicate_daily")
             ):
                 v_k = str(entry.get("vertical", "")).strip().lower()
-                vertical_daily_counts[v_k] = max(vertical_daily_counts[v_k], max_per_vertical_daily)
-
-            # Expire past-date unpublished items so they do not hijack today's slot
-            if not allow_carryover and not is_draft and _is_item_stale_carryover(entry, today_utc):
-                v_k = str(entry.get("vertical", "")).strip().lower()
-                if requested_vertical == "all" or v_k == requested_vertical:
-                    entry["published"] = True
-                    entry["status"] = "expired_carryover"
-                    entry["expired_carryover"] = True
-                    expired_count += 1
-                    print(
-                        f"[cleanup] Expired stale {v_k} carryover brief '{entry.get('title')}' "
-                        f"(run_date={_get_item_schedule_date(entry)} < today={today_utc}) without consuming today's slot."
-                    )
-
-        if expired_count:
-            save_and_push_repo_queue(repo_dir, queue_path, data, is_subdomain=is_subdomain)
+                s_date = _get_item_schedule_date(entry) or str(entry.get("published_utc_date") or today_utc)
+                slot_key = (v_k, s_date)
+                vertical_slot_counts[slot_key] = vertical_slot_counts.get(slot_key, 0) + 1
 
         held_future_count = 0
         for idx, entry in enumerate(items):
@@ -1434,7 +1415,6 @@ def publish_across_repos(
                 now_utc=now_utc,
                 respect_publish_after=respect_publish_after,
                 is_subdomain=is_subdomain,
-                allow_carryover=allow_carryover,
             ):
                 held_future_count += 1
                 sched_date = _get_item_schedule_date(entry) or "unspecified"
@@ -1476,7 +1456,7 @@ def publish_across_repos(
     )
 
     total_published = 0
-    cap_logged_verticals = set()
+    cap_logged_slots = set()
     stagger_seconds = max(0, int(stagger_minutes) * 60)
 
     for candidate in unified_candidates:
@@ -1489,19 +1469,23 @@ def publish_across_repos(
         item = candidate["item"]
         v_key = str(item.get("vertical", "")).strip().lower()
         v_cfg = VERTICAL_CONFIG[v_key]
+        sched_date = _get_item_schedule_date(item) or today_utc
+        slot_key = (v_key, sched_date)
+        title_norm = str(item.get("title") or "").strip().lower()
 
-        if vertical_daily_counts[v_key] >= max_per_vertical_daily:
+        is_exact_title_live = bool(title_norm and title_norm in live_post_titles_today)
+        if vertical_slot_counts.get(slot_key, 0) >= max_per_vertical_daily or is_exact_title_live:
             if is_draft:
-                if v_key not in cap_logged_verticals:
-                    cap_logged_verticals.add(v_key)
-                    print(f"[guard] Daily cap ({max_per_vertical_daily}) reached for {v_cfg['label']} in draft mode; skipping '{item.get('title')}'")
+                if slot_key not in cap_logged_slots:
+                    cap_logged_slots.add(slot_key)
+                    print(f"[guard] Slot cap ({max_per_vertical_daily}) reached for {v_cfg['label']} ({sched_date}) in draft mode; skipping '{item.get('title')}'")
                 continue
             item["published"] = True
             item["status"] = "skipped_duplicate_daily"
             item["skipped_duplicate_daily"] = True
             item["published_utc_date"] = today_utc
             save_and_push_repo_queue(repo_dir, ctx["queue_path"], ctx["data"], is_subdomain=is_subdomain)
-            print(f"[guard] Skipped excess {v_cfg['label']} queued item for {today_utc} UTC: '{item.get('title')}'")
+            print(f"[guard] Skipped duplicate {v_cfg['label']} queued item for {sched_date} UTC: '{item.get('title')}'")
             continue
 
         if not is_draft and stagger_seconds > 0 and last_live_post_dt is not None:
@@ -1543,7 +1527,9 @@ def publish_across_repos(
             published_now_dt = datetime.datetime.now(datetime.timezone.utc)
             published_now_iso = published_now_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
 
-            vertical_daily_counts[v_key] += 1
+            vertical_slot_counts[slot_key] = vertical_slot_counts.get(slot_key, 0) + 1
+            if title_norm:
+                live_post_titles_today.add(title_norm)
             total_published += 1
             last_live_post_dt = published_now_dt
             print(f"[{total_published}] [{v_cfg['label']}] Published ({blog_id_env}) at {published_now_iso}: '{title}' -> {post_url}")
@@ -1554,6 +1540,7 @@ def publish_across_repos(
                 item["queued_at_utc"] = published_now_iso
             item["published_utc_date"] = today_utc
             item["published_at_utc"] = published_now_iso
+            item["published_url"] = post_url
             item["blogger_draft"] = bool(is_draft)
             item["blogger_post_id"] = result.get("id")
             if post_url:
@@ -1620,11 +1607,6 @@ if __name__ == "__main__":
         action="store_true",
         help="Override publish_after_utc gate and publish immediately",
     )
-    parser.add_argument(
-        "--allow-carryover",
-        action="store_true",
-        help="Allow publishing past-date unpublished carryover briefs instead of expiring them",
-    )
     parser.add_argument("--draft", action="store_true", help="Create posts as Blogger drafts instead of live posts")
     parser.add_argument(
         "--blog-id-env",
@@ -1651,5 +1633,4 @@ if __name__ == "__main__":
         respect_publish_after=not args.ignore_publish_after,
         blog_id_env=args.blog_id_env,
         queue_filename=args.queue_filename,
-        allow_carryover=args.allow_carryover,
     )
