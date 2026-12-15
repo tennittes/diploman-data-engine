@@ -4,65 +4,6 @@
   "newsReports": [
     {
       "type": "scored_brief",
-      "id": "scored-gov-2026-12-15",
-      "run_date_utc": "2026-12-15",
-      "effective_data_date": "2026-12-15",
-      "cadence_mode": "weekday_active",
-      "iso_week": "2026-W51",
-      "month_key": "2026-12",
-      "status": "queued",
-      "published": false,
-      "published_at_utc": null,
-      "published_url": null,
-      "publish_after_utc": "2026-12-15T10:00:00.000Z",
-      "publish_window_utc": "10:00-10:59 UTC",
-      "publish_window_wat": "11:00-11:59 WAT",
-      "prepared_at_utc": "2026-12-15T07:59:28.570Z",
-      "queued_at_utc": "2026-12-15T07:59:28.570Z",
-      "target_url": "https://www.diplomantimes.com",
-      "vertical": "governancescore",
-      "source_domain": "https://governancescore.diplomantimes.com/",
-      "weekend_summary_context": {
-        "summary_type": "monthly_average_shift_mtd",
-        "iso_week": "2026-W51",
-        "week_start_date": "2026-12-14",
-        "week_ending_friday": "2026-12-15",
-        "days_tracked_in_week": 2,
-        "month_key": "2026-12",
-        "days_tracked_in_month": 11
-      },
-      "selected_angle_id": "01",
-      "selected_angle_name": "single_day_breakout_surge",
-      "family": "baseline_deviations",
-      "opening_class": "entity_first",
-      "headline_skeleton": "[State] Posts +[Δ] Policy Surge to [Score] PSI Following [Fiscal/Policy Event]",
-      "lede_rule": "Sentence 1 states the exact breakout score and positive delta alongside the concrete real-world trigger; Sentence 2 provides the secondary contrast metric or runner-up context.",
-      "state": "Katsina",
-      "executive": "Dikko Radda",
-      "title": "Katsina Leads 2026-12-15 Executive Standings (9.1 PSI) as Enugu Moves +3.5",
-      "summary": "Dikko Radda paces Katsina to first place on 2026-12-15 ahead of Niger (8.7 PSI) and Edo (8.6 PSI).",
-      "lead_narrative": "In the 2026-12-15 <a href=\"https://governancescore.diplomantimes.com/\">Diploman Governance Score</a> index, Katsina (Dikko Radda) leads the 37-jurisdiction table at 9.1 PSI (-0.2), ahead of Niger (8.7 PSI) and Edo (8.6 PSI).",
-      "story_body": [
-        "Katsina anchored the session as Katsina Governor Radda Distributes 3,000 E-Bikes to Rural Teachers and Inspects Medical Plants, while Enugu (Peter Mbah) recorded the day's sharpest net movement at +3.5 PSI.",
-        "Full 37-jurisdiction daily metrics and institutional trackers are archived on <a href=\"https://governancescore.diplomantimes.com/\">Diploman Governance Score</a>."
-      ],
-      "labels": [
-        "News Report",
-        "Diploman Times",
-        "Governance Score",
-        "2026-12-15",
-        "Katsina"
-      ],
-      "featured_image": {
-        "src": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjefCGdm-9Tnb3pMytIBJKXfF6P8o7Euq91ArKSA9JWrU7AL-PpXr6aPpao7gaRyLO8_zpNxcT9IfBzYuLeb9pVJvI3gKxvoyrSkbkLcdY4gnKyo5Hovd1cMCxJ9l90Cfc-8kcwn4isgZICSl0I4YzFGdXzcPjNheZvYbJSChJItWvNwfGM_QkHJLTPp-I/s720-rw/Katsina%20Governor%20Dikko%20Radda.png",
-        "alt": "Katsina State Governor Dikko Radda",
-        "aria_label": "Katsina State Governor Dikko Radda Governance Policy Intelligence",
-        "target_url": "https://www.diplomantimes.com"
-      },
-      "social_excerpt": "Katsina Leads 2026-12-15 Executive Standings (9.1 PSI) as Enugu Moves +3.5\n\nDikko Radda paces Katsina to first place on 2026-12-15 ahead of Niger (8.7 PSI) and Edo (8.6 PSI).\n\nRead the full brief: https://www.diplomantimes.com"
-    },
-    {
-      "type": "scored_brief",
       "id": "scored-gov-2026-12-14",
       "run_date_utc": "2026-12-14",
       "effective_data_date": "2026-12-14",
