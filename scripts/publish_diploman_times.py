@@ -1,3 +1,9 @@
+#!/usr/bin/env python3
+"""
+Diploman Times - Central 3-Vertical Blogger Publisher
+File: publish_diploman_times.py
+"""
+
 import argparse
 import base64
 import datetime
@@ -11,9 +17,7 @@ import textwrap
 import time
 import urllib.error
 import urllib.request
-import xml.etree.ElementTree as ET
 
-from google.auth.transport.requests import Request
 from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
 
@@ -108,6 +112,7 @@ GOVERNOR_ALIASES = {
     "eno": "Akwa Ibom",
     "soludo": "Anambra",
     "bala mohammed": "Bauchi",
+    "mohammed": "Bauchi",
     "diri": "Bayelsa",
     "alia": "Benue",
     "zulum": "Borno",
@@ -126,6 +131,7 @@ GOVERNOR_ALIASES = {
     "yusuf": "Kano",
     "radda": "Katsina",
     "nasir idris": "Kebbi",
+    "idris": "Kebbi",
     "ododo": "Kogi",
     "abdulrazaq": "Kwara",
     "sanwo-olu": "Lagos",
@@ -138,6 +144,7 @@ GOVERNOR_ALIASES = {
     "mutfwang": "Plateau",
     "fubara": "Rivers",
     "ahmad aliyu": "Sokoto",
+    "aliyu": "Sokoto",
     "kefas": "Taraba",
     "buni": "Yobe",
     "lawal": "Zamfara",
@@ -194,7 +201,6 @@ def upload_png_to_github_cdn(png_bytes, filename_slug="diploman-chart.png"):
         "User-Agent": "DiplomanTimes-Publisher/1.0",
     }
 
-    # Fetch existing file SHA if re-uploading the same slug so GitHub API overwrites cleanly
     existing_sha = None
     try:
         get_req = urllib.request.Request(api_url, headers=headers, method="GET")
@@ -288,7 +294,6 @@ def _extract_chart_rows_from_item(item):
         "pl", "pd", "sa", "bl1", "fl1", "ded", "ppl", "bsa",
     }
 
-    # 1. Parse HTML table if available
     if table_html:
         header_cells = re.findall(r"<th[^>]*>(.*?)</th>", table_html, flags=re.IGNORECASE | re.DOTALL)
         clean_headers = [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", h)).strip().lower() for h in header_cells]
@@ -345,8 +350,6 @@ def _extract_chart_rows_from_item(item):
     full_story = "\n".join(str(p) for p in story_paras if p)
     angle_family = str(item.get("angle_family") or "").strip().lower()
 
-    # 2. Cross-league telemetry format:
-    #    "BSA: Flamengo (53 DFT / Flamengo 82 STD), PD: Barca (38 DFT / Barça 48 STD), ..."
     if not rows and ("cross_league" in angle_family or "across all" in full_story.lower()):
         cross_matches = re.finditer(
             r"\b([A-Z]{2,3}\d?):\s*([^(,]+?)\s*\((\d+(?:\.\d+)?)\s*DFT\s*/\s*([^)]*?)\b(\d+(?:\.\d+)?)\s*STD\)",
@@ -362,8 +365,6 @@ def _extract_chart_rows_from_item(item):
             if len(rows) >= 6:
                 break
 
-    # 3. Single-league podium format in story_body:
-    #    "1. RB Leipzig (18 DFT, 22 STD, 4 WP), 2. Freiburg (16 DFT, 27 STD, 11 WP), and 3. Leverkusen (16 DFT, 25 STD, 9 WP)"
     if not rows and full_story:
         podium_matches = re.finditer(
             r"\b\d+\.\s*([A-Z][A-Za-z0-9\s\.\-&']+?)\s*\(([^)]*\b\d+\s*(?:DFT|STD)[^)]*)\)",
@@ -381,7 +382,6 @@ def _extract_chart_rows_from_item(item):
             if len(rows) >= 6:
                 break
 
-        # Also check any additional "Club (XX WP; YY STD vs. ZZ DFT)" mentions in Weak Points watch list
         if 0 < len(rows) < 6:
             extra_matches = re.finditer(
                 r"\b([A-Z][A-Za-z0-9\s\.\-&']{2,22}?)\s*\(([^)]*\b\d+\s*STD\s*vs\.?\s*\d+\s*DFT[^)]*)\)",
@@ -398,7 +398,6 @@ def _extract_chart_rows_from_item(item):
                 if len(rows) >= 6:
                     break
 
-    # 4. Final fallback: match spotlight club specifically in story/lead so we never borrow another club's points
     if not rows:
         club = str(item.get("club") or "Spotlight Club").strip()
         combined = f"{item.get('lead_narrative', '')} {full_story}"
@@ -449,7 +448,6 @@ def generate_football_tally_chart_png(item, run_date=None, is_subdomain=False):
     img = Image.new("RGB", (width, height), "#07101f")
     draw = ImageDraw.Draw(img)
 
-    # Subtle background grid & top accent bar
     for gx in range(0, width, 60):
         draw.line([(gx, 0), (gx, height)], fill="#0d1b33", width=1)
     for gy in range(0, height, 60):
@@ -463,7 +461,6 @@ def generate_football_tally_chart_png(item, run_date=None, is_subdomain=False):
     font_row = _load_font(18, bold=True)
     font_val = _load_font(16, bold=True)
 
-    # Header badge & league/date line (auto-sized to exact text width)
     tag_bbox = draw.textbbox((0, 0), channel_tag, font=font_tag)
     tag_w = tag_bbox[2] - tag_bbox[0]
     badge_right = int(56 + tag_w + 32)
@@ -472,14 +469,12 @@ def generate_football_tally_chart_png(item, run_date=None, is_subdomain=False):
     meta_text = f"{league_name.upper()} [{league_code}]  •  {human_date.upper()}"
     draw.text((1144, 45), meta_text, fill="#94a3b8", font=font_meta, anchor="ra")
 
-    # Dynamic Article Headline (up to 2 lines)
     wrapped = textwrap.wrap(raw_title, width=62)[:2]
     y_cursor = 94
     for line in wrapped:
         draw.text((56, y_cursor), line, fill="#ffffff", font=font_title)
         y_cursor += 38
 
-    # Chart Panel Container
     panel_top = y_cursor + 18
     panel_bottom = 576
     draw.rounded_rectangle(
@@ -490,7 +485,6 @@ def generate_football_tally_chart_png(item, run_date=None, is_subdomain=False):
         width=2,
     )
 
-    # Legend inside chart panel
     legend_y = panel_top + 18
     draw.text((82, legend_y), "DFT INDEX PTS vs. STANDARD TABLE PTS", fill="#cbd5e1", font=font_tag)
     draw.rectangle([(780, legend_y + 2), (798, legend_y + 16)], fill="#10b981")
@@ -531,12 +525,10 @@ def generate_football_tally_chart_png(item, run_date=None, is_subdomain=False):
             row_text = row_text[:-2].rstrip() + "…"
         draw.text((86, ry + 6), row_text, fill=label_color, font=font_row)
 
-        # DFT Index bar (top bar)
         dft_w = max(8, int((dft_pts / max_pts) * max_bar_w))
         draw.rounded_rectangle([(bar_area_left, ry + 2), (bar_area_left + dft_w, ry + 15)], radius=4, fill="#10b981")
         draw.text((bar_area_left + dft_w + 10, ry - 1), f"{int(round(dft_pts))} DFT", fill="#34d399", font=font_val)
 
-        # Standard Pts bar (bottom bar)
         std_w = max(8, int((std_pts / max_pts) * max_bar_w))
         draw.rounded_rectangle(
             [(bar_area_left, ry + 19), (bar_area_left + std_w, ry + 32)],
@@ -545,7 +537,6 @@ def generate_football_tally_chart_png(item, run_date=None, is_subdomain=False):
         )
         draw.text((bar_area_left + std_w + 10, ry + 16), f"{int(round(std_pts))} STD", fill="#cbd5e1", font=font_val)
 
-    # Footer watermark
     draw.text((1144, 592), "footballtally.diplomantimes.com", fill="#64748b", font=font_sub, anchor="ra")
 
     buf = io.BytesIO()
@@ -622,7 +613,7 @@ def get_live_post_state_for_utc_date(service, target_utc_date, blog_id_env="BLOG
     if not blog_id:
         return already_live, latest_published_dt
     try:
-        res = service.posts().list(blogId=blog_id, maxResults=12, fetchBodies=False).execute(num_retries=3)
+        res = service.posts().list(blogId=blog_id, maxResults=25, fetchBodies=False).execute(num_retries=3)
         for post in res.get("items", []):
             pub_raw = str(post.get("published", ""))
             if not pub_raw.startswith(target_utc_date):
@@ -1099,12 +1090,30 @@ def _resolve_effective_publish_after(item, sched_date, is_subdomain=False):
     return floor_dt or item_dt
 
 
-def _is_item_due(item, today_utc, now_utc=None, respect_publish_after=False, is_subdomain=False):
+def _is_item_stale_carryover(item, today_utc):
+    """Returns True if an unpublished item belongs to a past UTC date (< today_utc)."""
     if not is_allowed_vertical(item) or item.get("published", False):
         return False
     sched_date = _get_item_schedule_date(item)
-    if sched_date and sched_date > today_utc:
+    return bool(sched_date and sched_date < today_utc)
+
+
+def _is_item_due(
+    item,
+    today_utc,
+    now_utc=None,
+    respect_publish_after=False,
+    is_subdomain=False,
+    allow_carryover=False,
+):
+    if not is_allowed_vertical(item) or item.get("published", False):
         return False
+    sched_date = _get_item_schedule_date(item)
+    if sched_date:
+        if sched_date > today_utc:
+            return False
+        if not allow_carryover and sched_date < today_utc:
+            return False
     status = str(item.get("status") or "").strip().lower()
     if status == "scheduled_future" and not sched_date:
         return False
@@ -1123,6 +1132,7 @@ def find_queue_file_in_repo(
     respect_publish_after=True,
     queue_filename="news-queue.json",
     is_subdomain=False,
+    allow_carryover=False,
 ):
     """Locates the active queue file inside a given repository directory."""
     now = now_utc or datetime.datetime.now(datetime.timezone.utc)
@@ -1144,6 +1154,7 @@ def find_queue_file_in_repo(
                         now_utc=now,
                         respect_publish_after=respect_publish_after,
                         is_subdomain=is_subdomain,
+                        allow_carryover=allow_carryover,
                     )
                     for item in items
                 )
@@ -1167,8 +1178,58 @@ def find_queue_file_in_repo(
     return all_queues[0] if all_queues else None
 
 
+def _sync_item_fields_into_disk_queue(queue_file_path, local_data, is_subdomain=False):
+    """
+    Re-reads the latest queue file from disk after a git pull and merges updated
+    status/publication metadata by item ID so concurrent workflow commits never conflict.
+    """
+    local_items = local_data.get("newsReports", []) if isinstance(local_data, dict) else local_data
+    updates_by_id = {
+        str(entry["id"]): entry
+        for entry in (local_items or [])
+        if isinstance(entry, dict) and entry.get("id") and entry.get("published")
+    }
+
+    disk_data = None
+    try:
+        with open(queue_file_path, "r", encoding="utf-8") as f:
+            disk_data = json.load(f)
+    except Exception:
+        disk_data = local_data
+
+    payload = disk_data if isinstance(disk_data, dict) else {"newsReports": disk_data}
+    disk_items = payload.get("newsReports", [])
+    if isinstance(disk_items, list):
+        for entry in disk_items:
+            if not isinstance(entry, dict):
+                continue
+            eid = str(entry.get("id") or "")
+            if eid in updates_by_id:
+                src = updates_by_id[eid]
+                for field in (
+                    "published",
+                    "status",
+                    "skipped_duplicate_daily",
+                    "expired_carryover",
+                    "queued_at_utc",
+                    "published_utc_date",
+                    "published_at_utc",
+                    "blogger_draft",
+                    "blogger_post_id",
+                    "url",
+                    "permalink",
+                    "social_excerpt",
+                    "featured_image",
+                ):
+                    if field in src:
+                        entry[field] = src[field]
+
+    with open(queue_file_path, "w", encoding="utf-8") as f:
+        json.dump(payload, f, indent=2)
+
+
 def save_and_push_repo_queue(repo_dir, queue_file_path, data, is_subdomain=False):
-    """Writes updated queue JSON immediately and pushes back to its Git repository."""
+    """Writes updated queue JSON immediately and pushes back to its Git repository safely."""
     payload = data if isinstance(data, dict) else {"newsReports": data}
     with open(queue_file_path, "w", encoding="utf-8") as f:
         json.dump(payload, f, indent=2)
@@ -1194,7 +1255,19 @@ def save_and_push_repo_queue(repo_dir, queue_file_path, data, is_subdomain=False
                 ["git", "-C", repo_dir, "commit", "-m", commit_msg],
                 check=True,
             )
-            subprocess.run(["git", "-C", repo_dir, "pull", "--rebase", "--autostash"], check=True)
+            rebase_res = subprocess.run(
+                ["git", "-C", repo_dir, "pull", "--rebase", "--autostash"],
+                capture_output=True,
+                text=True,
+            )
+            if rebase_res.returncode != 0:
+                print(f"[git] Rebase conflict in {repo_dir}; resolving via JSON state merge...")
+                subprocess.run(["git", "-C", repo_dir, "rebase", "--abort"], check=False)
+                subprocess.run(["git", "-C", repo_dir, "reset", "--hard", "origin/HEAD"], check=True)
+                _sync_item_fields_into_disk_queue(queue_file_path, payload, is_subdomain=is_subdomain)
+                subprocess.run(["git", "-C", repo_dir, "add", rel_path], check=True)
+                subprocess.run(["git", "-C", repo_dir, "commit", "-m", commit_msg], check=True)
+
             subprocess.run(["git", "-C", repo_dir, "push"], check=True)
             print(f"[git] Pushed queue update to {repo_dir} ({rel_path})")
         else:
@@ -1242,6 +1315,7 @@ def publish_across_repos(
     respect_publish_after=True,
     blog_id_env="BLOGGER_BLOG_ID",
     queue_filename="news-queue.json",
+    allow_carryover=False,
 ):
     requested_vertical = str(vertical or "all").strip().lower()
     if requested_vertical != "all" and requested_vertical not in ALLOWED_VERTICALS:
@@ -1292,6 +1366,7 @@ def publish_across_repos(
             respect_publish_after=respect_publish_after,
             queue_filename=queue_filename,
             is_subdomain=is_subdomain,
+            allow_carryover=allow_carryover,
         )
         if not queue_path:
             print(f"No {queue_filename} found in {repo_dir}")
@@ -1318,10 +1393,32 @@ def publish_across_repos(
             "data": data,
         }
 
+        expired_count = 0
         for entry in items:
-            if is_allowed_vertical(entry) and entry.get("published") and entry.get("published_utc_date") == today_utc:
+            if (
+                is_allowed_vertical(entry)
+                and entry.get("published")
+                and not entry.get("expired_carryover")
+                and entry.get("published_utc_date") == today_utc
+            ):
                 v_k = str(entry.get("vertical", "")).strip().lower()
                 vertical_daily_counts[v_k] = max(vertical_daily_counts[v_k], max_per_vertical_daily)
+
+            # Expire past-date unpublished items so they do not hijack today's slot
+            if not allow_carryover and not is_draft and _is_item_stale_carryover(entry, today_utc):
+                v_k = str(entry.get("vertical", "")).strip().lower()
+                if requested_vertical == "all" or v_k == requested_vertical:
+                    entry["published"] = True
+                    entry["status"] = "expired_carryover"
+                    entry["expired_carryover"] = True
+                    expired_count += 1
+                    print(
+                        f"[cleanup] Expired stale {v_k} carryover brief '{entry.get('title')}' "
+                        f"(run_date={_get_item_schedule_date(entry)} < today={today_utc}) without consuming today's slot."
+                    )
+
+        if expired_count:
+            save_and_push_repo_queue(repo_dir, queue_path, data, is_subdomain=is_subdomain)
 
         held_future_count = 0
         for idx, entry in enumerate(items):
@@ -1337,6 +1434,7 @@ def publish_across_repos(
                 now_utc=now_utc,
                 respect_publish_after=respect_publish_after,
                 is_subdomain=is_subdomain,
+                allow_carryover=allow_carryover,
             ):
                 held_future_count += 1
                 sched_date = _get_item_schedule_date(entry) or "unspecified"
@@ -1522,6 +1620,11 @@ if __name__ == "__main__":
         action="store_true",
         help="Override publish_after_utc gate and publish immediately",
     )
+    parser.add_argument(
+        "--allow-carryover",
+        action="store_true",
+        help="Allow publishing past-date unpublished carryover briefs instead of expiring them",
+    )
     parser.add_argument("--draft", action="store_true", help="Create posts as Blogger drafts instead of live posts")
     parser.add_argument(
         "--blog-id-env",
@@ -1548,4 +1651,5 @@ if __name__ == "__main__":
         respect_publish_after=not args.ignore_publish_after,
         blog_id_env=args.blog_id_env,
         queue_filename=args.queue_filename,
+        allow_carryover=args.allow_carryover,
     )
