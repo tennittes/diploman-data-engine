@@ -1,8 +1,8 @@
 {
   "schema_version": "2.1.0",
   "angle_bank_size": 31,
-  "run_date_utc": "2026-12-14",
-  "effective_data_date": "2026-12-14",
+  "run_date_utc": "2026-12-15",
+  "effective_data_date": "2026-12-15",
   "iso_week": "2026-W51",
   "month_key": "2026-12",
   "cadence_mode": "weekday_active",
@@ -19,17 +19,17 @@
     "summary_type": "none",
     "iso_week": "2026-W51",
     "week_ending_friday": null,
-    "days_tracked_in_week": 1,
+    "days_tracked_in_week": 2,
     "month_key": "2026-12",
-    "days_tracked_in_month": 10
+    "days_tracked_in_month": 11
   },
-  "selected_angle_id": "07",
-  "angle_name": "inverse_divergence_hidden_weakness",
-  "family": "paired_metric_tension",
+  "selected_angle_id": "03",
+  "angle_name": "chronic_baseline_stagnation",
+  "family": "baseline_deviations",
   "role": "standard",
-  "opening_class": "contrast_first",
-  "headline_skeleton": "Low Instability ([Score] SIS) Masks Sub-Baseline Policy Execution in [State]",
-  "lede_rule": "Sentence 1 exposes the gap between a favorable surface reading and a lagging underlying metric; Sentence 2 names the specific entity and exact figures.",
+  "opening_class": "metric_first",
+  "headline_skeleton": "Policy Output Holds Flat at +0.0 Across [State A], [State B], and [State C]",
+  "lede_rule": "Sentence 1 highlights the unchanged baseline or zero-delta persistence across named jurisdictions or clubs; Sentence 2 notes where active movement occurred elsewhere in the table.",
   "weak_points_context": {
     "has_divergence": false,
     "top_club": null,
@@ -52,12 +52,13 @@
     "13",
     "24",
     "17",
-    "01",
     "08",
     "26",
-    "31"
+    "31",
+    "07"
   ],
   "excluded_recent_families": [
-    "weekend_and_quiet_cycle_synthesis"
+    "weekend_and_quiet_cycle_synthesis",
+    "paired_metric_tension"
   ]
 }
