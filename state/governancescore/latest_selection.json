@@ -1,8 +1,8 @@
 {
   "schema_version": "2.1.0",
   "angle_bank_size": 31,
-  "run_date_utc": "2026-12-15",
-  "effective_data_date": "2026-12-15",
+  "run_date_utc": "2026-12-16",
+  "effective_data_date": "2026-12-16",
   "iso_week": "2026-W51",
   "month_key": "2026-12",
   "cadence_mode": "weekday_active",
@@ -19,17 +19,17 @@
     "summary_type": "none",
     "iso_week": "2026-W51",
     "week_ending_friday": null,
-    "days_tracked_in_week": 2,
+    "days_tracked_in_week": 3,
     "month_key": "2026-12",
-    "days_tracked_in_month": 11
+    "days_tracked_in_month": 12
   },
-  "selected_angle_id": "01",
-  "angle_name": "single_day_breakout_surge",
-  "family": "baseline_deviations",
+  "selected_angle_id": "08",
+  "angle_name": "enforcement_to_justice_throughput_gap",
+  "family": "paired_metric_tension",
   "role": "standard",
-  "opening_class": "entity_first",
-  "headline_skeleton": "[State] Posts +[Δ] Policy Surge to [Score] PSI Following [Fiscal/Policy Event]",
-  "lede_rule": "Sentence 1 states the exact breakout score and positive delta alongside the concrete real-world trigger; Sentence 2 provides the secondary contrast metric or runner-up context.",
+  "opening_class": "process_first",
+  "headline_skeleton": "Executive Policy Filings Outpace Legislative Action in [State] ([Score] PSI vs. [Score] SIS)",
+  "lede_rule": "Sentence 1 details the operational or executive output count; Sentence 2 contrasts the follow-through or secondary index standing.",
   "weak_points_context": {
     "has_divergence": false,
     "top_club": null,
@@ -54,10 +54,11 @@
     "17",
     "28",
     "31",
-    "18"
+    "18",
+    "01"
   ],
   "excluded_recent_families": [
-    "weekend_and_quiet_cycle_synthesis",
-    "operational_event_triggers"
+    "operational_event_triggers",
+    "baseline_deviations"
   ]
 }
