@@ -132,15 +132,6 @@
       "opening_class": "process_first"
     },
     {
-      "run_date_utc": "2026-12-11",
-      "effective_data_date": "2026-12-11",
-      "vertical": "governancescore",
-      "angle_id": "23",
-      "angle_name": "friday_weekly_rollover_anchor",
-      "family": "temporal_rollover_trajectory",
-      "opening_class": "rollover_first"
-    },
-    {
       "run_date_utc": "2026-12-12",
       "effective_data_date": "2026-12-11",
       "cadence_mode": "weekend_weekly_summary",
@@ -194,6 +185,17 @@
       "angle_name": "enforcement_to_justice_throughput_gap",
       "family": "paired_metric_tension",
       "opening_class": "process_first"
+    },
+    {
+      "run_date_utc": "2026-12-11",
+      "effective_data_date": "2026-12-11",
+      "cadence_mode": "friday_rollover_anchor",
+      "iso_week": "2026-W50",
+      "vertical": "governancescore",
+      "angle_id": "23",
+      "angle_name": "friday_weekly_rollover_anchor",
+      "family": "temporal_rollover_trajectory",
+      "opening_class": "rollover_first"
     }
   ]
 }
