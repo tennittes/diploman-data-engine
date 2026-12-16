@@ -136,6 +136,12 @@ function normalizeJurisdictionKey(entity) {
   return lower.replace(/\s+/g, "-");
 }
 
+function sameEntity(a, b) {
+  const na = normalizeJurisdictionKey(a);
+  const nb = normalizeJurisdictionKey(b);
+  return Boolean(na && nb && na === nb);
+}
+
 function slugify(str) {
   return normalizeJurisdictionKey(str) || "default";
 }
@@ -508,7 +514,7 @@ function getWeekendRollupBlock(metrics, selection, runDateStr) {
     daysTracked,
     rows,
     top3: rows.slice(0, 3),
-    bottom3: [...rows].sort((a, b) => a.mtdMean - a.mtdMean || a.mtdNetDelta - b.mtdNetDelta).slice(0, 3),
+    bottom3: [...rows].sort((a, b) => a.mtdMean - b.mtdMean || a.mtdNetDelta - b.mtdNetDelta).slice(0, 3),
     topClimber,
     sisSorted: [...rows].sort((a, b) => b.mtdSecondaryMean - a.mtdSecondaryMean),
     zoneRows,
@@ -655,6 +661,7 @@ function buildWeekdayEditorialAngle({
   const execTop3 = getExecutiveTitle(top3.entity, govImagesMap);
   const execMover = getExecutiveTitle(mover.entity, govImagesMap);
   const spreadTop12 = formatNum(Number(top1.PSI || 0) - Number(top2.PSI || 0), 1);
+  const moverIsTop1 = sameEntity(mover.entity, top1.entity);
 
   const isMoverAngle =
     [3, 4, 8, 13, 18, 23].includes(angleNum) ||
@@ -666,13 +673,25 @@ function buildWeekdayEditorialAngle({
     angleName.includes("shift");
 
   if (isMoverAngle) {
+    if (moverIsTop1) {
+      return {
+        spotlight: top1,
+        mainTitle: `${top1.entity} Posts ${formatDelta(top1.PSI_delta)} PSI Surge on ${effectiveDataDate} to Claim #1 National Rank (${formatNum(top1.PSI, 1)})`,
+        mainSummary: `${execTop1} drives ${top1.entity}'s session-leading ${formatDelta(top1.PSI_delta)} PSI surge to ${formatNum(top1.PSI, 1)} PSI, taking first place ahead of ${top2.entity} (${formatNum(top2.PSI, 1)}) and ${top3.entity} (${formatNum(top3.PSI, 1)}).`,
+        mainLead: `Session momentum centered on ${top1.entity} (${execTop1}) on ${effectiveDataDate}, where a ${formatDelta(top1.PSI_delta)} PSI surge propelled the jurisdiction to #1 overall at ${formatNum(top1.PSI, 1)} PSI in the <a href="${GOV_SUBDOMAIN_URL}/">Diploman Governance Score</a> index, ahead of ${top2.entity} (${execTop2}, ${formatNum(top2.PSI, 1)} PSI) and ${top3.entity} (${execTop3}, ${formatNum(top3.PSI, 1)} PSI).`,
+        subTitle: `Session Momentum & Delta Audit (${effectiveDataDate}): ${top1.entity} (${formatDelta(top1.PSI_delta)} PSI) Leads Daily Movers`,
+        subSummary: `Daily delta telemetry for ${effectiveDataDate} flags ${top1.entity} (${formatDelta(top1.PSI_delta)} to ${formatNum(top1.PSI, 1)} PSI) as the session's widest gainer ahead of ${top2.entity} (${formatNum(top2.PSI, 1)}) and ${top3.entity} (${formatNum(top3.PSI, 1)}).`,
+        subLead: `Tracking net daily shifts across all 37 jurisdictions on <a href="${GOV_SUBDOMAIN_URL}/">Diploman Governance Score</a> for ${effectiveDataDate}, ${top1.entity} (${execTop1}) recorded the session's largest movement at ${formatDelta(top1.PSI_delta)} PSI to secure rank #1 at ${formatNum(top1.PSI, 1)} PSI, ahead of ${top2.entity} (${formatNum(top2.PSI, 1)} PSI) and ${top3.entity} (${formatNum(top3.PSI, 1)} PSI).`
+      };
+    }
+
     return {
       spotlight: mover,
       mainTitle: `${mover.entity} Posts ${formatDelta(mover.PSI_delta)} PSI Surge on ${effectiveDataDate} as ${top1.entity} Holds #1 (${formatNum(top1.PSI, 1)})`,
       mainSummary: `${execMover} drives ${mover.entity}'s session-leading ${formatDelta(mover.PSI_delta)} PSI movement to ${formatNum(mover.PSI, 1)}, while ${top1.entity} (${formatNum(top1.PSI, 1)} PSI) retains the national top rank.`,
       mainLead: `Session momentum centered on ${mover.entity} (${execMover}) on ${effectiveDataDate}, where a ${formatDelta(mover.PSI_delta)} PSI shift lifted the jurisdiction to ${formatNum(mover.PSI, 1)} PSI in the <a href="${GOV_SUBDOMAIN_URL}/">Diploman Governance Score</a> index, even as ${top1.entity} (${execTop1}) held first place overall at ${formatNum(top1.PSI, 1)} PSI.`,
       subTitle: `Session Momentum & Delta Audit (${effectiveDataDate}): ${mover.entity} (${formatDelta(mover.PSI_delta)} PSI) Leads Daily Movers`,
-      subSummary: `Daily delta telemetry for ${effectiveDataDate} flags ${mover.entity} (${formatDelta(mover.PSI_delta)} to ${formatNum(mover.PSI, 1)} PSI) as the session's widest gainer ahead of ${top1.entity} (${formatNum(top1.PSI, 1)}) and ${top2.entity} (${formatNum(top2.PSI, 1)}).`,
+      subSummary: `Daily delta telemetry for ${effectiveDataDate} flags ${mover.entity} (${formatDelta(mover.PSI_delta)} to ${formatNum(mover.PSI, 1)} PSI) as the session's widest gainer behind leader ${top1.entity} (${formatNum(top1.PSI, 1)}) and ${top2.entity} (${formatNum(top2.PSI, 1)}).`,
       subLead: `Tracking net daily shifts across all 37 jurisdictions on <a href="${GOV_SUBDOMAIN_URL}/">Diploman Governance Score</a> for ${effectiveDataDate}, ${mover.entity} (${execMover}) recorded the session's largest movement at ${formatDelta(mover.PSI_delta)} PSI (reaching ${formatNum(mover.PSI, 1)} PSI), while ${top1.entity} (${formatNum(top1.PSI, 1)} PSI) and ${top2.entity} (${formatNum(top2.PSI, 1)} PSI) anchored the top two spots.`
     };
   }
@@ -741,11 +760,15 @@ function buildWeekdayEditorialAngle({
   }
 
   const isPodiumVariant = [2, 12, 17, 22].includes(angleNum);
+  const defaultMainTitle = isPodiumVariant
+    ? `${top1.entity}, ${top2.entity} & ${top3.entity} Anchor ${effectiveDataDate} Governance Top Three (${formatNum(top1.PSI, 1)} PSI High)`
+    : moverIsTop1
+    ? `${top1.entity} Surges ${formatDelta(top1.PSI_delta)} to Lead ${effectiveDataDate} Executive Standings (${formatNum(top1.PSI, 1)} PSI)`
+    : `${top1.entity} Leads ${effectiveDataDate} Executive Standings (${formatNum(top1.PSI, 1)} PSI) as ${mover.entity} Moves ${formatDelta(mover.PSI_delta)}`;
+
   return {
     spotlight: top1,
-    mainTitle: isPodiumVariant
-      ? `${top1.entity}, ${top2.entity} & ${top3.entity} Anchor ${effectiveDataDate} Governance Top Three (${formatNum(top1.PSI, 1)} PSI High)`
-      : `${top1.entity} Leads ${effectiveDataDate} Executive Standings (${formatNum(top1.PSI, 1)} PSI) as ${mover.entity} Moves ${formatDelta(mover.PSI_delta)}`,
+    mainTitle: defaultMainTitle,
     mainSummary: `${execTop1} paces ${top1.entity} to first place on ${effectiveDataDate} ahead of ${top2.entity} (${formatNum(top2.PSI, 1)} PSI) and ${top3.entity} (${formatNum(top3.PSI, 1)} PSI).`,
     mainLead: `In the ${effectiveDataDate} <a href="${GOV_SUBDOMAIN_URL}/">Diploman Governance Score</a> index, ${top1.entity} (${execTop1}) leads the 37-jurisdiction table at ${formatNum(top1.PSI, 1)} PSI (${formatDelta(top1.PSI_delta)}), ahead of ${top2.entity} (${execTop2}, ${formatNum(top2.PSI, 1)} PSI) and ${top3.entity} (${execTop3}, ${formatNum(top3.PSI, 1)} PSI).`,
     subTitle: isPodiumVariant
@@ -780,11 +803,16 @@ function buildGovernanceDraft({ metrics, selection, runDateStr, effectiveDataDat
     const featuredImage = buildFeaturedImage(spotlightEntity, govImagesMap, MAIN_DOMAIN_URL);
 
     if (isWeekly) {
+      const climberIsFirst = sameEntity(climber?.entity, first?.entity);
       const mainTitle = `${first.entity} Clinches ${weekend.isoWeek} Governance Crown (${formatNum(first.weeklyMean)} Avg PSI) on Weekly Chart-Toppers Table`;
-      const mainSummary = `${getExecutiveTitle(first.entity, govImagesMap)} anchors ${first.entity}'s five-session average lead (${formatNum(first.weeklyMean)} avg PSI, ${formatDelta(first.weeklyNetDelta)} weekly net) ahead of ${second.entity} and ${third.entity}, while ${climber.entity} posts the sharpest weekly shift (${formatDelta(climber.weeklyNetDelta)} PSI).`;
+      const mainSummary = climberIsFirst
+        ? `${getExecutiveTitle(first.entity, govImagesMap)} anchors ${first.entity}'s five-session average lead (${formatNum(first.weeklyMean)} avg PSI) and top weekly shift (${formatDelta(first.weeklyNetDelta)} PSI) ahead of ${second.entity} and ${third.entity}.`
+        : `${getExecutiveTitle(first.entity, govImagesMap)} anchors ${first.entity}'s five-session average lead (${formatNum(first.weeklyMean)} avg PSI, ${formatDelta(first.weeklyNetDelta)} weekly net) ahead of ${second.entity} and ${third.entity}, while ${climber.entity} posts the sharpest weekly shift (${formatDelta(climber.weeklyNetDelta)} PSI).`;
       const mainLead = `Across the five-session ${weekend.isoWeek} cycle (${weekend.startDate} to ${weekend.endDate}), ${first.entity} (${getExecutiveTitle(first.entity, govImagesMap)}) finished at the top of the 37-jurisdiction Governance Score table with an ${formatNum(first.weeklyMean)} weekly PSI average (${formatDelta(first.weeklyNetDelta)} weekly net shift), edging ${second.entity} (${getExecutiveTitle(second.entity, govImagesMap)}, ${formatNum(second.weeklyMean)} avg PSI) and ${third.entity} (${getExecutiveTitle(third.entity, govImagesMap)}, ${formatNum(third.weeklyMean)} avg PSI).`;
       const mainBody = [
-        `On the Monday-through-Friday chart-toppers leaderboard, ${first.entity} held first place on the back of ${first.headline || "sustained executive execution"}, while ${second.entity} (${formatNum(second.weeklyMean)} avg PSI, ${formatDelta(second.weeklyNetDelta)} weekly net) and ${third.entity} (${formatNum(third.weeklyMean)} avg PSI, ${formatDelta(third.weeklyNetDelta)} weekly net) completed the top three. ${climber.entity} (${getExecutiveTitle(climber.entity, govImagesMap)}) posted the sharpest net weekly shift at ${formatDelta(climber.weeklyNetDelta)} PSI across the five sessions to close Friday at ${formatNum(climber.fridayScore, 1)} PSI (${formatNum(climber.weeklyMean)} weekly average).`,
+        climberIsFirst
+          ? `On the Monday-through-Friday chart-toppers leaderboard, ${first.entity} held first place on the back of ${first.headline || "sustained executive execution"} while also posting the sharpest net weekly shift at ${formatDelta(first.weeklyNetDelta)} PSI to close Friday at ${formatNum(first.fridayScore, 1)} PSI, ahead of ${second.entity} (${formatNum(second.weeklyMean)} avg PSI, ${formatDelta(second.weeklyNetDelta)} weekly net) and ${third.entity} (${formatNum(third.weeklyMean)} avg PSI, ${formatDelta(third.weeklyNetDelta)} weekly net).`
+          : `On the Monday-through-Friday chart-toppers leaderboard, ${first.entity} held first place on the back of ${first.headline || "sustained executive execution"}, while ${second.entity} (${formatNum(second.weeklyMean)} avg PSI, ${formatDelta(second.weeklyNetDelta)} weekly net) and ${third.entity} (${formatNum(third.weeklyMean)} avg PSI, ${formatDelta(third.weeklyNetDelta)} weekly net) completed the top three. ${climber.entity} (${getExecutiveTitle(climber.entity, govImagesMap)}) posted the sharpest net weekly shift at ${formatDelta(climber.weeklyNetDelta)} PSI across the five sessions to close Friday at ${formatNum(climber.fridayScore, 1)} PSI (${formatNum(climber.weeklyMean)} weekly average).`,
         `Across the weekly State Instability Score watch, average instability readings stood at ${formatNum(sisTop.secondaryMean)} SIS in ${sisTop.entity} and ${formatNum(sisLow.secondaryMean)} SIS in ${sisLow.entity}, indicating contained security-and-disruption pressure across the federation during ${weekend.isoWeek}.`,
         `Lower-ranked administrations on the ${weekend.isoWeek} five-session average table include ${low1.entity} (${formatNum(low1.weeklyMean)} avg PSI, ${formatDelta(low1.weeklyNetDelta)} weekly net), ${low2.entity} (${formatNum(low2.weeklyMean)} avg PSI, ${formatDelta(low2.weeklyNetDelta)} weekly net), and ${low3.entity} (${formatNum(low3.weeklyMean)} avg PSI, ${formatDelta(low3.weeklyNetDelta)} weekly net), highlighting the weekly gap between active project delivery and baseline continuity.`,
         `Geopolitical zone weekly averages rank ${zSummary} across all 37 jurisdictions. Inspect the full Monday–Friday chart-toppers ledger on <a href="${GOV_SUBDOMAIN_URL}/">Diploman Governance Score</a>.`
@@ -825,19 +853,26 @@ function buildGovernanceDraft({ metrics, selection, runDateStr, effectiveDataDat
       };
     }
 
+    const climberIsFirst = sameEntity(climber?.entity, first?.entity);
     const isPreMondayBenchmark = angleId === "31";
     const mainTitle = isPreMondayBenchmark
       ? `Pre-Monday Benchmark: ${first.entity} (${formatNum(first.mtdMean)} Avg PSI) Sets ${weekend.monthKey} Threshold Across 37 Jurisdictions`
+      : climberIsFirst
+      ? `${first.entity} Leads ${weekend.monthKey} Governance Standings (${formatNum(first.mtdMean)} Avg PSI, ${formatDelta(first.mtdNetDelta)} Shift)`
       : `${first.entity} Leads ${weekend.monthKey} Governance Standings (${formatNum(first.mtdMean)} Avg PSI) as ${climber.entity} Shifts ${formatDelta(climber.mtdNetDelta)}`;
 
     const mainSummary = `${getExecutiveTitle(first.entity, govImagesMap)} paces ${first.entity} across ${weekend.daysTracked} active ${weekend.monthKey} sessions (${formatNum(first.mtdMean)} avg PSI, ${formatDelta(first.mtdNetDelta)} MTD shift) ahead of ${second.entity} (${formatNum(second.mtdMean)}) and ${third.entity} (${formatNum(third.mtdMean)}).`;
 
     const mainLead = isPreMondayBenchmark
-      ? `Heading into the next active data cycle from baseline ${effectiveDataDate}, ${first.entity} anchors the ${weekend.monthKey} 37-jurisdiction average benchmark at ${formatNum(first.mtdMean)} average PSI across ${weekend.daysTracked} sessions (${formatDelta(first.mtdNetDelta)} MTD net shift) while ${climber.entity} logs the widest MTD shift at ${formatDelta(climber.mtdNetDelta)}. Across ${weekend.daysTracked} active ${weekend.monthKey} sessions, ${first.entity} (${formatNum(first.mtdMean)} avg PSI), ${second.entity} (${formatNum(second.mtdMean)} avg PSI), and ${third.entity} (${formatNum(third.mtdMean)} avg PSI) form the top three.`
+      ? climberIsFirst
+        ? `Heading into the next active data cycle from baseline ${effectiveDataDate}, ${first.entity} anchors the ${weekend.monthKey} 37-jurisdiction average benchmark at ${formatNum(first.mtdMean)} average PSI across ${weekend.daysTracked} sessions while posting the widest MTD shift at ${formatDelta(first.mtdNetDelta)}, ahead of ${second.entity} (${formatNum(second.mtdMean)} avg PSI) and ${third.entity} (${formatNum(third.mtdMean)} avg PSI).`
+        : `Heading into the next active data cycle from baseline ${effectiveDataDate}, ${first.entity} anchors the ${weekend.monthKey} 37-jurisdiction average benchmark at ${formatNum(first.mtdMean)} average PSI across ${weekend.daysTracked} sessions (${formatDelta(first.mtdNetDelta)} MTD net shift) while ${climber.entity} logs the widest MTD shift at ${formatDelta(climber.mtdNetDelta)}. Across ${weekend.daysTracked} active ${weekend.monthKey} sessions, ${first.entity} (${formatNum(first.mtdMean)} avg PSI), ${second.entity} (${formatNum(second.mtdMean)} avg PSI), and ${third.entity} (${formatNum(third.mtdMean)} avg PSI) form the top three.`
       : `Across ${weekend.daysTracked} active governance sessions in ${weekend.monthKey} (through ${weekend.endDate}), ${first.entity} (${getExecutiveTitle(first.entity, govImagesMap)}) leads the 37-jurisdiction Governance Score table at ${formatNum(first.mtdMean)} average PSI (${formatDelta(first.mtdNetDelta)} MTD net shift), ahead of ${second.entity} (${getExecutiveTitle(second.entity, govImagesMap)}, ${formatNum(second.mtdMean)} avg PSI) and ${third.entity} (${getExecutiveTitle(third.entity, govImagesMap)}, ${formatNum(third.mtdMean)} avg PSI).`;
 
     const mainBody = [
-      `On the ${weekend.monthKey} average-and-shift leaderboard (${weekend.daysTracked} tracked sessions, carryover baseline ${effectiveDataDate}), ${first.entity} held first place at ${formatNum(first.mtdMean)} average PSI (${formatDelta(first.mtdNetDelta)} MTD net shift), ahead of ${second.entity} (${formatNum(second.mtdMean)} avg PSI, ${formatDelta(second.mtdNetDelta)} MTD shift) and ${third.entity} (${formatNum(third.mtdMean)} avg PSI, ${formatDelta(third.mtdNetDelta)} MTD shift). ${climber.entity} (${getExecutiveTitle(climber.entity, govImagesMap)}) registered the sharpest month-to-date net shift at ${formatDelta(climber.mtdNetDelta)} PSI across the ${weekend.daysTracked} sessions, averaging ${formatNum(climber.mtdMean)} PSI and closing at ${formatNum(climber.fridayScore, 1)} PSI.`,
+      climberIsFirst
+        ? `On the ${weekend.monthKey} average-and-shift leaderboard (${weekend.daysTracked} tracked sessions, carryover baseline ${effectiveDataDate}), ${first.entity} held first place at ${formatNum(first.mtdMean)} average PSI while also posting the sharpest month-to-date net shift at ${formatDelta(first.mtdNetDelta)} PSI (closing at ${formatNum(first.fridayScore, 1)} PSI), ahead of ${second.entity} (${formatNum(second.mtdMean)} avg PSI, ${formatDelta(second.mtdNetDelta)} MTD shift) and ${third.entity} (${formatNum(third.mtdMean)} avg PSI, ${formatDelta(third.mtdNetDelta)} MTD shift).`
+        : `On the ${weekend.monthKey} average-and-shift leaderboard (${weekend.daysTracked} tracked sessions, carryover baseline ${effectiveDataDate}), ${first.entity} held first place at ${formatNum(first.mtdMean)} average PSI (${formatDelta(first.mtdNetDelta)} MTD net shift), ahead of ${second.entity} (${formatNum(second.mtdMean)} avg PSI, ${formatDelta(second.mtdNetDelta)} MTD shift) and ${third.entity} (${formatNum(third.mtdMean)} avg PSI, ${formatDelta(third.mtdNetDelta)} MTD shift). ${climber.entity} (${getExecutiveTitle(climber.entity, govImagesMap)}) registered the sharpest month-to-date net shift at ${formatDelta(climber.mtdNetDelta)} PSI across the ${weekend.daysTracked} sessions, averaging ${formatNum(climber.mtdMean)} PSI and closing at ${formatNum(climber.fridayScore, 1)} PSI.`,
       `On the month-to-date State Instability Score watch, average instability readings stood at ${formatNum(sisTop.mtdSecondaryMean)} SIS in ${sisTop.entity} versus ${formatNum(sisLow.mtdSecondaryMean)} SIS in ${sisLow.entity}.`,
       `Lower-bound jurisdictions on the ${weekend.monthKey} mean-score table include ${low1.entity} (${formatNum(low1.mtdMean)} avg PSI, ${formatDelta(low1.mtdNetDelta)} MTD shift), ${low2.entity} (${formatNum(low2.mtdMean)} avg PSI, ${formatDelta(low2.mtdNetDelta)} MTD shift), and ${low3.entity} (${formatNum(low3.mtdMean)} avg PSI, ${formatDelta(low3.mtdNetDelta)} MTD shift).`,
       `Geopolitical zone month-to-date averages rank ${zSummary} across all 37 jurisdictions. Full period ledgers are archived on <a href="${GOV_SUBDOMAIN_URL}/">Diploman Governance Score</a>.`
@@ -922,15 +957,20 @@ function buildGovernanceDraft({ metrics, selection, runDateStr, effectiveDataDat
 
   const spotlight = angleCopy.spotlight;
   const featuredImage = buildFeaturedImage(spotlight.entity, govImagesMap, MAIN_DOMAIN_URL);
+  const moverIsTop1 = sameEntity(mover.entity, top1.entity);
 
   const mainBody = [
-    `${top1.entity} anchored the session as ${top1.headline || "policy implementation sustained top-tier momentum"}, while ${mover.entity} (${getExecutiveTitle(mover.entity, govImagesMap)}) recorded the day's sharpest net movement at ${formatDelta(mover.PSI_delta)} PSI.`,
+    moverIsTop1
+      ? `${top1.entity} (${getExecutiveTitle(top1.entity, govImagesMap)}) anchored the session at rank #1 as ${top1.headline || "policy implementation sustained top-tier momentum"}, posting the day's sharpest net movement at ${formatDelta(top1.PSI_delta)} PSI ahead of ${top2.entity} (${formatNum(top2.PSI, 1)} PSI).`
+      : `${top1.entity} anchored the session as ${top1.headline || "policy implementation sustained top-tier momentum"}, while ${mover.entity} (${getExecutiveTitle(mover.entity, govImagesMap)}) recorded the day's sharpest net movement at ${formatDelta(mover.PSI_delta)} PSI.`,
     `Across geopolitical zones, mean Policy Strength Index readings ranked ${zSummary}, while State Instability Score levels held between ${formatNum(sisLow.SIS, 1)} SIS (${sisLow.entity}) and ${formatNum(sisTop.SIS, 1)} SIS (${sisTop.entity}).`,
     `Full 37-jurisdiction daily metrics and institutional trackers are archived on <a href="${GOV_SUBDOMAIN_URL}/">Diploman Governance Score</a>.`
   ];
 
   const subBody = [
-    `Session delta tracking in the <a href="${TERMINAL_URL}">Daily Macro Intelligence Terminal</a> flags ${mover.entity} (${getExecutiveTitle(mover.entity, govImagesMap)}) with the largest daily net shift at ${formatDelta(mover.PSI_delta)} PSI, while ${top1.entity} recorded ${top1.headline || "sustained policy delivery"}.`,
+    moverIsTop1
+      ? `Session delta tracking in the <a href="${TERMINAL_URL}">Daily Macro Intelligence Terminal</a> flags ${top1.entity} (${getExecutiveTitle(top1.entity, govImagesMap)}) with the largest daily net shift at ${formatDelta(top1.PSI_delta)} PSI as ${top1.headline || "sustained policy delivery"} propelled the command to first place ahead of ${top2.entity} (${formatNum(top2.PSI, 1)} PSI).`
+      : `Session delta tracking in the <a href="${TERMINAL_URL}">Daily Macro Intelligence Terminal</a> flags ${mover.entity} (${getExecutiveTitle(mover.entity, govImagesMap)}) with the largest daily net shift at ${formatDelta(mover.PSI_delta)} PSI, while ${top1.entity} recorded ${top1.headline || "sustained policy delivery"}.`,
     `Review the complete 37-jurisdiction PSI, daily delta, and State Instability Score (SIS) ledger for ${effectiveDataDate} below.`
   ];
 
