@@ -168,6 +168,23 @@ function getAngleRole(angle) {
   return "standard";
 }
 
+function isWeekendOnlyAngle(angle) {
+  const numId = parseInt(String(angle.id || ""), 10);
+  const role = getAngleRole(angle);
+  const family = String(angle.family || "").toLowerCase();
+  const hasWeekendDays = Array.isArray(angle.weekend_days) && angle.weekend_days.length > 0;
+  return (
+    (numId >= 26 && numId <= 31) ||
+    role === "saturday_weekly_summary" ||
+    role === "sunday_monthly_cumulative" ||
+    role === "saturday_deep_dive" ||
+    role === "sunday_synthesis" ||
+    family === "weekend_and_quiet_cycle_synthesis" ||
+    Boolean(angle.weekend_slot) ||
+    hasWeekendDays
+  );
+}
+
 function isAngleEligibleForContext(angle, vertical, cadence) {
   const numId = parseInt(String(angle.id || ""), 10);
   const role = getAngleRole(angle);
@@ -190,8 +207,8 @@ function isAngleEligibleForContext(angle, vertical, cadence) {
   if (cadence.is_sunday) {
     return (numId >= 29 && numId <= 31) || angle.weekend_slot === "sunday";
   }
-  // Keep weekend-only angles (26-31) reserved for Saturday & Sunday
-  if (numId >= 26 && numId <= 31) {
+  // Keep weekend-only angles (26-31 and weekend_and_quiet_cycle_synthesis) reserved for Saturday & Sunday
+  if (isWeekendOnlyAngle(angle)) {
     return false;
   }
   return true;
@@ -244,7 +261,9 @@ function selectDailyAngle({ vertical, runDateUtc, anglesPath, metricsPath, histo
   if (eligibleForVertical.length === 0) {
     eligibleForVertical = baseVerticalAngles.filter((a) => {
       const numId = parseInt(String(a.id || ""), 10);
-      return !(numId === 23 && !cadence.is_friday_rollover);
+      if (numId === 23 && !cadence.is_friday_rollover) return false;
+      if (vertical !== "footballtally" && !cadence.is_weekend && isWeekendOnlyAngle(a)) return false;
+      return true;
     });
   }
   if (eligibleForVertical.length === 0) {
