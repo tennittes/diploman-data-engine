@@ -7,6 +7,11 @@ on:
     - cron: "5 10 * * *"
   workflow_dispatch:
     inputs:
+      target_date:
+        description: "Specific UTC date to publish (YYYY-MM-DD, leave blank for normal schedule)"
+        type: string
+        required: false
+        default: ""
       draft:
         description: "Publish as Blogger draft instead of live post"
         type: boolean
@@ -66,6 +71,9 @@ jobs:
             ARGS+=(--ignore-publish-after)
           else
             ARGS+=(--respect-publish-after)
+          fi
+          if [ -n "${{ inputs.target_date }}" ]; then
+            ARGS+=(--target-date "${{ inputs.target_date }}")
           fi
 
           python central/scripts/publish_diploman_times.py "${ARGS[@]}"
