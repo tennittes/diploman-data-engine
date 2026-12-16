@@ -101,6 +101,7 @@ LEAGUE_THEME_PALETTE = {
     "DED": {"name": "Eredivisie", "accent": "#f97316", "badge_bg": "#7c2d12"},
     "PPL": {"name": "Primeira Liga", "accent": "#10b981", "badge_bg": "#065f46"},
     "BSA": {"name": "Brasileirão Série A", "accent": "#facc15", "badge_bg": "#713f12"},
+    "8-LEAGUE": {"name": "8-League Telemetry", "accent": "#38bdf8", "badge_bg": "#0c4a6e"},
 }
 
 ALLOWED_VERTICALS = set(VERTICAL_CONFIG.keys())
@@ -260,7 +261,7 @@ def _load_font(size, bold=False):
     return ImageFont.load_default()
 
 
-def _compact_chart_label(text, max_len=20):
+def _compact_chart_label(text, max_len=22):
     clean = re.sub(
         r"campeonato brasileiro s[ée]rie a",
         "Brasileirão",
@@ -279,71 +280,141 @@ def _compact_chart_label(text, max_len=20):
 
 
 def _extract_chart_rows_from_item(item):
+    img_meta = item.get("featured_image") if isinstance(item.get("featured_image"), dict) else {}
+    chart_mode = str(img_meta.get("chart_mode") or "").strip().lower()
+    angle_id = str(item.get("angle_id") or img_meta.get("angle_id") or "").strip()
+    angle_family = str(item.get("angle_family") or "").strip().lower()
+    league_code = str(item.get("league_code") or img_meta.get("league_code") or "").strip().upper()
+
+    is_cross_league = (
+        chart_mode == "cross_league"
+        or league_code == "8-LEAGUE"
+        or angle_id in ("11", "28")
+        or "cross_league" in angle_family
+    )
+
+    # 1. Primary source: structured chart_bars emitted by queue_scored_brief.js
+    structured_bars = img_meta.get("chart_bars")
+    if isinstance(structured_bars, list) and structured_bars:
+        parsed_bars = []
+        for bar in structured_bars:
+            if not isinstance(bar, dict):
+                continue
+            raw_lbl = str(bar.get("label") or bar.get("club") or "").strip()
+            dft_val = bar.get("dft_pts")
+            std_val = bar.get("std_pts")
+            if raw_lbl and dft_val is not None and std_val is not None:
+                parsed_bars.append(
+                    (_compact_chart_label(raw_lbl), float(std_val), float(dft_val))
+                )
+            if len(parsed_bars) >= 6:
+                break
+        if parsed_bars:
+            return parsed_bars
+
     rows = []
     table_html = str(item.get("table_html") or "")
     known_leagues = {
         "premier league", "la liga", "serie a", "bundesliga", "ligue 1",
         "eredivisie", "primeira liga", "brasileirão", "brasileirao",
+        "campeonato brasileiro serie a", "campeonato brasileiro série a",
         "pl", "pd", "sa", "bl1", "fl1", "ded", "ppl", "bsa",
     }
 
+    # 2. Secondary source: parse individual HTML <table> blocks cleanly
+    #    - For single-league articles, target the Active League Spotlight club table (Tier | Club | DFT Pts | STD Pts | Weak Points)
+    #    - For cross-league articles, parse the 8-League overview table and extract the DFT Leader club name
     if table_html:
-        header_cells = re.findall(r"<th[^>]*>(.*?)</th>", table_html, flags=re.IGNORECASE | re.DOTALL)
-        clean_headers = [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", h)).strip().lower() for h in header_cells]
-        std_col_idx = next((i for i, h in enumerate(clean_headers) if "std" in h or "standard" in h), None)
-        dft_col_idx = next((i for i, h in enumerate(clean_headers) if "dft" in h or "index" in h), None)
+        tables = re.findall(r"<table[^>]*>(.*?)</table>", table_html, flags=re.IGNORECASE | re.DOTALL)
+        for tbl in tables:
+            header_cells = re.findall(r"<th[^>]*>(.*?)</th>", tbl, flags=re.IGNORECASE | re.DOTALL)
+            clean_headers = [
+                re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", h)).strip().lower()
+                for h in header_cells
+            ]
+            is_overview_tbl = any("competition" in h for h in clean_headers) and any(
+                "dft leader" in h for h in clean_headers
+            )
+            is_club_tbl = any(h in ("club", "team") for h in clean_headers) and any(
+                "dft" in h for h in clean_headers
+            )
 
-        tr_blocks = re.findall(r"<tr[^>]*>(.*?)</tr>", table_html, flags=re.IGNORECASE | re.DOTALL)
-        for tr in tr_blocks:
-            cells = re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", tr, flags=re.IGNORECASE | re.DOTALL)
-            if len(cells) < 3:
+            if not is_cross_league and is_overview_tbl:
+                # Skip the 8-league summary table so we plot the spotlight league's clubs!
                 continue
-            clean_cells = [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", c)).strip() for c in cells]
-            if any(h in clean_cells[0].lower() for h in ("rank", "pos", "club", "team", "#")):
-                if not re.fullmatch(r"#?\d+", clean_cells[0]):
+            if is_cross_league and not is_overview_tbl and len(tables) > 1:
+                continue
+
+            std_col_idx = next((i for i, h in enumerate(clean_headers) if "std" in h or "standard" in h), None)
+            dft_col_idx = next((i for i, h in enumerate(clean_headers) if "dft" in h or "index" in h), None)
+            club_col_idx = next((i for i, h in enumerate(clean_headers) if h in ("club", "team")), None)
+
+            tr_blocks = re.findall(r"<tr[^>]*>(.*?)</tr>", tbl, flags=re.IGNORECASE | re.DOTALL)
+            seen_clubs = set()
+            for tr in tr_blocks:
+                cells = re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", tr, flags=re.IGNORECASE | re.DOTALL)
+                if len(cells) < 3:
+                    continue
+                clean_cells = [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", c)).strip() for c in cells]
+                if any(h in clean_cells[0].lower() for h in ("rank", "pos", "club", "team", "code", "tier", "#")):
+                    if not re.fullmatch(r"#?\d+", clean_cells[0]):
+                        continue
+
+                if is_overview_tbl and is_cross_league:
+                    # Format: Code | Competition | DFT Leader ("Flamengo (53 pts)") | STD Leader ("...")
+                    lg_code = re.sub(r"[^A-Z0-9]", "", clean_cells[0].upper())
+                    dft_cell = clean_cells[dft_col_idx] if dft_col_idx is not None and dft_col_idx < len(clean_cells) else clean_cells[2]
+                    std_cell = clean_cells[std_col_idx] if std_col_idx is not None and std_col_idx < len(clean_cells) else clean_cells[3]
+                    dft_m = re.match(r"^(.+?)\s*\((\d+(?:\.\d+)?)\s*pts?\)", dft_cell, flags=re.IGNORECASE)
+                    std_m = re.search(r"\((\d+(?:\.\d+)?)\s*pts?\)", std_cell, flags=re.IGNORECASE)
+                    if dft_m:
+                        c_name = dft_m.group(1).strip()
+                        dft_val = float(dft_m.group(2))
+                        std_val = float(std_m.group(1)) if std_m else dft_val
+                        lbl = f"{c_name} ({int(round(dft_val))} pts)" if lg_code else c_name
+                        rows.append((_compact_chart_label(lbl), std_val, dft_val))
+                    if len(rows) >= 6:
+                        break
                     continue
 
-            club_name = ""
-            for idx, val in enumerate(clean_cells):
-                if idx == 0 and re.fullmatch(r"#?\d+\.?", val):
-                    continue
-                cleaned_text = re.sub(r"^\d+\.\s*", "", val).strip()
-                if re.search(r"[A-Za-z]{2,}", cleaned_text) and cleaned_text.lower() not in known_leagues:
-                    club_name = cleaned_text
+                # Active League Spotlight club table (Tier | Club | DFT Pts | STD Pts | Weak Points)
+                club_name = ""
+                if is_club_tbl and club_col_idx is not None and club_col_idx < len(clean_cells):
+                    club_name = re.sub(r"\s*\([A-Z]{0,4}\)\s*$", "", clean_cells[club_col_idx]).strip()
+                else:
+                    for idx, val in enumerate(clean_cells):
+                        if idx == 0 and re.fullmatch(r"#?\d+\.?", val):
+                            continue
+                        cleaned_text = re.sub(r"\s*\([A-Z]{0,4}\)\s*$", "", re.sub(r"^\d+\.\s*", "", val)).strip()
+                        if (
+                            re.search(r"[A-Za-z]{2,}", cleaned_text)
+                            and cleaned_text.lower() not in known_leagues
+                            and not cleaned_text.lower().startswith(("dft ", "std "))
+                        ):
+                            club_name = cleaned_text
+                            break
+
+                std_pts, dft_pts = None, None
+                if std_col_idx is not None and dft_col_idx is not None and max(std_col_idx, dft_col_idx) < len(clean_cells):
+                    sm = re.search(r"(-?\d+(?:\.\d+)?)", clean_cells[std_col_idx])
+                    dm = re.search(r"(-?\d+(?:\.\d+)?)", clean_cells[dft_col_idx])
+                    if sm and dm:
+                        std_pts, dft_pts = float(sm.group(1)), float(dm.group(1))
+
+                if club_name and std_pts is not None and dft_pts is not None and club_name.lower() not in seen_clubs:
+                    seen_clubs.add(club_name.lower())
+                    rows.append((_compact_chart_label(f"{club_name} ({int(round(dft_pts))} pts)"), std_pts, dft_pts))
+                if len(rows) >= 6:
                     break
 
-            std_pts, dft_pts = None, None
-            if std_col_idx is not None and dft_col_idx is not None and max(std_col_idx, dft_col_idx) < len(clean_cells):
-                sm = re.search(r"(-?\d+(?:\.\d+)?)", clean_cells[std_col_idx])
-                dm = re.search(r"(-?\d+(?:\.\d+)?)", clean_cells[dft_col_idx])
-                if sm and dm:
-                    std_pts, dft_pts = float(sm.group(1)), float(dm.group(1))
-
-            if std_pts is None or dft_pts is None:
-                nums = []
-                for idx, val in enumerate(clean_cells):
-                    if idx == 0 and re.fullmatch(r"#?\d+\.?", val):
-                        continue
-                    if re.fullmatch(r"[A-Z]{2,3}\d?", val):
-                        continue
-                    num_m = re.search(r"(-?\d+(?:\.\d+)?)", val)
-                    if num_m:
-                        nums.append(float(num_m.group(1)))
-                if len(nums) >= 3 and nums[0] <= 46 and nums[1] >= nums[0]:
-                    std_pts, dft_pts = nums[1], nums[2]
-                elif len(nums) >= 2:
-                    std_pts, dft_pts = nums[0], nums[1]
-
-            if club_name and std_pts is not None and dft_pts is not None:
-                rows.append((_compact_chart_label(club_name), std_pts, dft_pts))
-            if len(rows) >= 6:
+            if rows:
                 break
 
     story_paras = item.get("story_body") if isinstance(item.get("story_body"), list) else []
     full_story = "\n".join(str(p) for p in story_paras if p)
-    angle_family = str(item.get("angle_family") or "").strip().lower()
 
-    if not rows and ("cross_league" in angle_family or "across all" in full_story.lower()):
+    # 3. Cross-league prose parser (only when explicitly in cross-league mode)
+    if not rows and is_cross_league:
         cross_matches = re.finditer(
             r"\b([A-Z]{2,3}\d?):\s*([^(,]+?)\s*\((\d+(?:\.\d+)?)\s*DFT\s*/\s*([^)]*?)\b(\d+(?:\.\d+)?)\s*STD\)",
             full_story,
@@ -358,35 +429,54 @@ def _extract_chart_rows_from_item(item):
             if len(rows) >= 6:
                 break
 
+    # 4. Single-league prose parser (extracts spotlight league clubs from podium, WP list, and bottom-3 paragraphs)
     if not rows and full_story:
+        seen = set()
+        # Match numbered podium entries: "1. SL Benfica (38 DFT, 36 STD, 0 WP)"
         podium_matches = re.finditer(
-            r"\b\d+\.\s*([A-Z][A-Za-z0-9\s\.\-&']+?)\s*\(([^)]*\b\d+\s*(?:DFT|STD)[^)]*)\)",
+            r"\b\d+\.\s*([A-Za-zÀ-ÖØ-öø-ÿ0-9\s\.\-&']+?)\s*\(([^)]*\b\d+\s*(?:DFT|STD)[^)]*)\)",
             full_story,
         )
-        seen = set()
         for m in podium_matches:
             c_name = m.group(1).strip(" -–—:,.")
             metrics = m.group(2)
             dft_m = re.search(r"(\d+(?:\.\d+)?)\s*DFT", metrics, flags=re.IGNORECASE)
             std_m = re.search(r"(\d+(?:\.\d+)?)\s*STD", metrics, flags=re.IGNORECASE)
-            if c_name.lower() not in seen and dft_m and std_m:
-                rows.append((_compact_chart_label(c_name), float(std_m.group(1)), float(dft_m.group(1))))
+            if c_name and c_name.lower() not in seen and dft_m and std_m:
+                dft_v, std_v = float(dft_m.group(1)), float(std_m.group(1))
+                rows.append((_compact_chart_label(f"{c_name} ({int(round(dft_v))} pts)"), std_v, dft_v))
                 seen.add(c_name.lower())
             if len(rows) >= 6:
                 break
 
+        # Match Weak Points & bottom-table club mentions: "Club Name (12 WP; 38 STD vs. 26 DFT)" or "Club Name (14 DFT, 18 STD)"
         if 0 < len(rows) < 6:
             extra_matches = re.finditer(
-                r"\b([A-Z][A-Za-z0-9\s\.\-&']{2,22}?)\s*\(([^)]*\b\d+\s*STD\s*vs\.?\s*\d+\s*DFT[^)]*)\)",
+                r"\b([A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ0-9\s\.\-&']{1,24}?)\s*\(([^)]*(?:\b\d+\s*STD\s*vs\.?\s*\d+\s*DFT|\b\d+\s*DFT,\s*\d+\s*STD)[^)]*)\)",
                 full_story,
             )
             for m in extra_matches:
                 c_name = m.group(1).strip(" -–—:,.")
+                # Strip leading prepositions/phrases captured before club name
+                c_name = re.sub(
+                    r"^(?:belong to|sit|led by|at|with|and|while|whereas)\s+",
+                    "",
+                    c_name,
+                    flags=re.IGNORECASE,
+                ).strip()
                 metrics = m.group(2)
                 std_m = re.search(r"(\d+(?:\.\d+)?)\s*STD", metrics, flags=re.IGNORECASE)
                 dft_m = re.search(r"(\d+(?:\.\d+)?)\s*DFT", metrics, flags=re.IGNORECASE)
-                if c_name.lower() not in seen and dft_m and std_m:
-                    rows.append((_compact_chart_label(c_name), float(std_m.group(1)), float(dft_m.group(1))))
+                if (
+                    c_name
+                    and len(c_name) >= 2
+                    and c_name.lower() not in seen
+                    and c_name.lower() not in known_leagues
+                    and dft_m
+                    and std_m
+                ):
+                    dft_v, std_v = float(dft_m.group(1)), float(std_m.group(1))
+                    rows.append((_compact_chart_label(f"{c_name} ({int(round(dft_v))} pts)"), std_v, dft_v))
                     seen.add(c_name.lower())
                 if len(rows) >= 6:
                     break
@@ -410,7 +500,7 @@ def _extract_chart_rows_from_item(item):
             std_m = re.search(r"\b(\d+)\s*STD\b", combined, flags=re.IGNORECASE)
             dft_val = float(dft_m.group(1)) if dft_m else 20.0
             std_val = float(std_m.group(1)) if std_m else dft_val
-        rows.append((_compact_chart_label(club), std_val, dft_val))
+        rows.append((_compact_chart_label(f"{club} ({int(round(dft_val))} pts)"), std_val, dft_val))
 
     return rows[:6]
 
