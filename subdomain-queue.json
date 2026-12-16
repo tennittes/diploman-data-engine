@@ -68,10 +68,10 @@
       "cadence_mode": "weekend_weekly_summary",
       "iso_week": "2026-W50",
       "month_key": "2026-12",
-      "status": "queued",
-      "published": false,
-      "published_at_utc": null,
-      "published_url": null,
+      "status": "published",
+      "published": true,
+      "published_at_utc": "2026-12-16T13:50:58Z",
+      "published_url": "https://governancescore.diplomantimes.com/2026/12/37-jurisdiction-monfri-psi-ledger-2026_01699267155.html",
       "publish_after_utc": "2026-12-12T07:00:00.000Z",
       "publish_window_utc": "07:00-07:59 UTC",
       "publish_window_wat": "08:00-08:59 WAT",
@@ -120,7 +120,12 @@
         "aria_label": "Lagos State Governor Babajide Sanwo Olu Governance Policy Intelligence",
         "target_url": "https://governancescore.diplomantimes.com/"
       },
-      "social_excerpt": "37-Jurisdiction Mon\u2013Fri PSI Ledger (2026-W50, 2026-12-07\u20132026-12-11): South-West Leads Zonal Weekly Chart-Toppers\n\nComplete 5-session dataset for 2026-W50: South-West leads geopolitical zones (6.20 avg PSI) while Lagos (8.84) and Katsina (8.10) pace the 37-jurisdiction table.\n\nRead the full 37-jurisdiction brief: https://governancescore.diplomantimes.com"
+      "social_excerpt": "37-Jurisdiction Mon\u2013Fri PSI Ledger (2026-W50, 2026-12-07\u20132026-12-11): South-West Leads Zonal Weekly Chart-Toppers\n\nComplete 5-session dataset for 2026-W50: South-West leads geopolitical zones (6.20 avg PSI) while Lagos (8.84) and Katsina (8.10) pace the 37-jurisdiction table.\n\nRead the full 37-jurisdiction brief: https://governancescore.diplomantimes.com/2026/12/37-jurisdiction-monfri-psi-ledger-2026_01699267155.html",
+      "published_utc_date": "2026-12-16",
+      "blogger_draft": false,
+      "blogger_post_id": "4487529748512939782",
+      "url": "https://governancescore.diplomantimes.com/2026/12/37-jurisdiction-monfri-psi-ledger-2026_01699267155.html",
+      "permalink": "https://governancescore.diplomantimes.com/2026/12/37-jurisdiction-monfri-psi-ledger-2026_01699267155.html"
     },
     {
       "type": "subdomain_dispatch",
