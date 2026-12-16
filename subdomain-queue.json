@@ -202,10 +202,10 @@
       "cadence_mode": "weekday_active",
       "iso_week": "2026-W51",
       "month_key": "2026-12",
-      "status": "queued",
-      "published": false,
-      "published_at_utc": null,
-      "published_url": null,
+      "status": "published",
+      "published": true,
+      "published_at_utc": "2026-12-16T13:55:59Z",
+      "published_url": "https://governancescore.diplomantimes.com/2026/12/37-state-zonal-executive-ledger-2026-12.html",
       "publish_after_utc": "2026-12-14T07:00:00.000Z",
       "publish_window_utc": "07:00-07:59 UTC",
       "publish_window_wat": "08:00-08:59 WAT",
@@ -245,7 +245,12 @@
         "aria_label": "Katsina State Governor Dikko Radda Governance Policy Intelligence",
         "target_url": "https://governancescore.diplomantimes.com/"
       },
-      "social_excerpt": "37-State Zonal & Executive Ledger (2026-12-14): North-West Leads Regional Mean at 6.21 PSI\n\nGeopolitical zone standings for 2026-12-14: North-West (6.21 avg PSI), South-South (5.35 avg PSI), North-Central (5.20 avg PSI), South-West (5.02 avg PSI), North-East (4.93 avg PSI), South-East (4.22 avg PSI), with Katsina (9.3 PSI) ranked #1 nationally.\n\nRead the full ledger: https://governancescore.diplomantimes.com"
+      "social_excerpt": "37-State Zonal & Executive Ledger (2026-12-14): North-West Leads Regional Mean at 6.21 PSI\n\nGeopolitical zone standings for 2026-12-14: North-West (6.21 avg PSI), South-South (5.35 avg PSI), North-Central (5.20 avg PSI), South-West (5.02 avg PSI), North-East (4.93 avg PSI), South-East (4.22 avg PSI), with Katsina (9.3 PSI) ranked #1 nationally.\n\nRead the full ledger: https://governancescore.diplomantimes.com/2026/12/37-state-zonal-executive-ledger-2026-12.html",
+      "published_utc_date": "2026-12-16",
+      "blogger_draft": false,
+      "blogger_post_id": "4332365143902739016",
+      "url": "https://governancescore.diplomantimes.com/2026/12/37-state-zonal-executive-ledger-2026-12.html",
+      "permalink": "https://governancescore.diplomantimes.com/2026/12/37-state-zonal-executive-ledger-2026-12.html"
     },
     {
       "type": "subdomain_dispatch",
