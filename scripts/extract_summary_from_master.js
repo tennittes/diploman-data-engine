@@ -169,13 +169,18 @@ function parseDisplayDateToIso(displayDate, fallbackIso) {
 function extractRecordsArray(master, vertical) {
   if (Array.isArray(master)) return master;
   if (vertical === "governancescore") {
-    return (
-      master.globalCodeData_B1 ||
-      (master.governance && (master.governance.jurisdictions || master.governance.states)) ||
-      master.jurisdictions ||
-      master.states ||
-      []
-    );
+    const b1 = Array.isArray(master.globalCodeData_B1)
+      ? master.globalCodeData_B1
+      : (master.governance && (master.governance.jurisdictions || master.governance.states)) ||
+        master.jurisdictions ||
+        master.states ||
+        [];
+    const b3 = Array.isArray(master.globalCodeData_B3) ? master.globalCodeData_B3 : [];
+
+    // Tag B1 (active overrides) vs B3 (37-jurisdiction baseline telemetry)
+    const taggedB3 = b3.map((row) => ({ ...row, _sourceBlock: "B3" }));
+    const taggedB1 = b1.map((row) => ({ ...row, _sourceBlock: "B1" }));
+    return [...taggedB3, ...taggedB1];
   }
   if (vertical === "policingintel") {
     return (
@@ -209,7 +214,7 @@ function buildDayMetadataMap(master, rawList, fridayCutoffDate) {
     }
   }
 
-  // Supplement from rawList items (works for both Governance B1 and Policing B4)
+  // Supplement from rawList items (works for Governance B1/B3 and Policing B4)
   for (const item of rawList) {
     const dn = toNum(item.dayNumber, 0);
     if (dn <= 0) continue;
@@ -248,30 +253,41 @@ function buildDayMetadataMap(master, rawList, fridayCutoffDate) {
 }
 
 function buildDailyGridForDay(dayRows, priorDayMap, isPolicing, expectedEntities) {
-  const defaultPrimary = isPolicing ? 5.8 : 6.0;
-  const defaultSecondary = isPolicing ? 3.2 : 2.2;
+  // True baselines: 4.0 SPS for Policing Intel (B4), 3.0 PSI for Governance Score (B3)
+  const defaultPrimary = isPolicing ? 4.0 : 3.0;
+  const defaultSecondary = isPolicing ? 3.2 : 1.5;
   const primaryKey = isPolicing ? "SPS" : "PSI";
   const secondaryKey = isPolicing ? "JTI" : "SIS";
 
   const dedupMap = new Map();
 
-  for (const item of dayRows) {
+  // Ensure B3 baseline rows are processed first, followed by B1 active overrides
+  const orderedRows = dayRows.slice().sort((a, b) => {
+    const rankA = a && a._sourceBlock === "B1" ? 1 : 0;
+    const rankB = b && b._sourceBlock === "B1" ? 1 : 0;
+    return rankA - rankB;
+  });
+
+  for (const item of orderedRows) {
     const rawCandidate = item.stateName || item.state || item.stateKey || item.command;
     const entity = cleanEntityName(rawCandidate);
     if (!entity) continue;
 
-    const zone = item.zone || ZONE_MAP[entity] || ZONE_MAP[item.stateName] || "NC";
+    const isB1Override = item._sourceBlock === "B1";
+    const existing = dedupMap.get(entity);
+
+    const zone = item.zone || (existing && existing.zone) || ZONE_MAP[entity] || ZONE_MAP[item.stateName] || "NC";
     const m = item.metrics || {};
 
-    const PRI = toNum(m.pri ?? item.PRI, 5.8);
-    const CDI = toNum(m.cdi ?? item.CDI, 5.8);
-    const RPI = toNum(m.rpiScore ?? m.rpi ?? item.RPI, 5.8);
-    const CCI = toNum(m.cciScore ?? m.cci ?? item.CCI, 5.8);
+    const PRI = toNum(m.pri ?? item.PRI, defaultPrimary);
+    const CDI = toNum(m.cdi ?? item.CDI, defaultPrimary);
+    const RPI = toNum(m.rpiScore ?? m.rpi ?? item.RPI, defaultPrimary);
+    const CCI = toNum(m.cciScore ?? m.cci ?? item.CCI, defaultPrimary);
 
     const computedSps = round2(PRI * 0.35 + CDI * 0.40 + RPI * 0.25);
     const primaryScore = isPolicing
       ? toNum(m.sps ?? item.SPS, computedSps)
-      : toNum(item.psi ?? item.PSI ?? item.score, defaultPrimary);
+      : toNum(item.psi ?? item.PSI ?? item.score, existing ? existing.PSI : defaultPrimary);
 
     const prior = priorDayMap ? priorDayMap.get(entity) : null;
     const primaryDelta =
@@ -283,7 +299,7 @@ function buildDailyGridForDay(dayRows, priorDayMap, isPolicing, expectedEntities
 
     const secondaryScore = isPolicing
       ? toNum(m.jti ?? item.JTI, defaultSecondary)
-      : toNum(item.sis ?? item.SIS, defaultSecondary);
+      : toNum(item.sis ?? item.SIS, existing ? existing.SIS : defaultSecondary);
 
     const secondaryDelta =
       item[`${secondaryKey}_delta`] !== undefined
@@ -292,12 +308,20 @@ function buildDailyGridForDay(dayRows, priorDayMap, isPolicing, expectedEntities
         ? round2(secondaryScore - prior.secondary)
         : 0;
 
+    const resolvedHeadline =
+      item.headline ||
+      (isB1Override ? item.dailyBrief : "") ||
+      (existing && existing.headline) ||
+      item.dailyBrief ||
+      item.focus ||
+      "";
+
     const row = isPolicing
       ? {
           entity,
           zone,
           command: item.command || `${entity} State Police Command`,
-          headline: item.headline || "",
+          headline: resolvedHeadline,
           PRI,
           CDI,
           RPI,
@@ -310,14 +334,17 @@ function buildDailyGridForDay(dayRows, priorDayMap, isPolicing, expectedEntities
       : {
           entity,
           zone,
-          headline: item.headline || "",
+          headline: resolvedHeadline,
+          focus: item.focus || (existing && existing.focus) || "",
+          psiSignalLevel: item.psiSignalLevel || (existing && existing.psiSignalLevel) || "",
           PSI: primaryScore,
           PSI_delta: primaryDelta,
           SIS: secondaryScore,
           SIS_delta: secondaryDelta
         };
 
-    if (!dedupMap.has(entity) || row[primaryKey] > dedupMap.get(entity)[primaryKey]) {
+    // B1 active rows always override B3 baseline rows; within the same source block keep higher score
+    if (!existing || isB1Override || row[primaryKey] > existing[primaryKey]) {
       dedupMap.set(entity, row);
     }
   }
@@ -334,10 +361,10 @@ function buildDailyGridForDay(dayRows, priorDayMap, isPolicing, expectedEntities
               zone: ZONE_MAP[ent] || "NC",
               command: `${ent} State Police Command`,
               headline: "",
-              PRI: 5.8,
-              CDI: 5.8,
-              RPI: 5.8,
-              CCI: 5.8,
+              PRI: defaultPrimary,
+              CDI: defaultPrimary,
+              RPI: defaultPrimary,
+              CCI: defaultPrimary,
               SPS: defaultPrimary,
               SPS_delta: prior ? round2(defaultPrimary - prior.primary) : 0,
               JTI: defaultSecondary,
@@ -347,6 +374,8 @@ function buildDailyGridForDay(dayRows, priorDayMap, isPolicing, expectedEntities
               entity: ent,
               zone: ZONE_MAP[ent] || "NC",
               headline: "",
+              focus: "",
+              psiSignalLevel: "BASELINE SIGNAL",
               PSI: defaultPrimary,
               PSI_delta: prior ? round2(defaultPrimary - prior.primary) : 0,
               SIS: defaultSecondary,
@@ -358,6 +387,39 @@ function buildDailyGridForDay(dayRows, priorDayMap, isPolicing, expectedEntities
 
   const canonicalSet = new Set(expectedEntities.map((e) => cleanEntityName(e) || e));
   return Array.from(dedupMap.values()).filter((r) => canonicalSet.has(r.entity));
+}
+
+function getRowsForDayWithB3Fallback(rawList, targetDayNum, isPolicing) {
+  const exactRows = rawList.filter((item) => toNum(item.dayNumber, 0) === targetDayNum);
+  if (isPolicing) return exactRows;
+
+  // For Governance Score, ensure all 37 B3 baseline rows are present for targetDayNum;
+  // if B3 only holds the latest dayNumber or an earlier dayNumber <= targetDayNum, inherit that B3 snapshot.
+  const exactB3 = exactRows.filter((r) => r._sourceBlock === "B3");
+  if (exactB3.length >= 37) return exactRows;
+
+  const allB3Days = Array.from(
+    new Set(
+      rawList
+        .filter((r) => r._sourceBlock === "B3")
+        .map((r) => toNum(r.dayNumber, 0))
+        .filter((dn) => dn > 0)
+    )
+  ).sort((a, b) => a - b);
+
+  if (allB3Days.length === 0) return exactRows;
+
+  const boundedB3Days = allB3Days.filter((dn) => dn <= targetDayNum);
+  const fallbackB3Day =
+    boundedB3Days.length > 0 ? boundedB3Days[boundedB3Days.length - 1] : allB3Days[0];
+
+  if (fallbackB3Day === targetDayNum) return exactRows;
+
+  const fallbackB3Rows = rawList.filter(
+    (r) => r._sourceBlock === "B3" && toNum(r.dayNumber, 0) === fallbackB3Day
+  );
+  const exactB1Rows = exactRows.filter((r) => r._sourceBlock !== "B3");
+  return [...fallbackB3Rows, ...exactB1Rows];
 }
 
 function buildWeekendRollups({
@@ -372,21 +434,20 @@ function buildWeekendRollups({
   const primaryKey = isPolicing ? "SPS" : "PSI";
   const secondaryKey = isPolicing ? "JTI" : "SIS";
 
-  // Group raw rows by dayNumber up to cutoffDayNum
-  const rowsByDay = new Map();
+  // Collect all distinct dayNumbers up to cutoffDayNum
+  const dayNumSet = new Set();
   for (const item of rawList) {
     const dn = toNum(item.dayNumber, 0);
-    if (dn <= 0 || dn > cutoffDayNum) continue;
-    if (!rowsByDay.has(dn)) rowsByDay.set(dn, []);
-    rowsByDay.get(dn).push(item);
+    if (dn > 0 && dn <= cutoffDayNum) dayNumSet.add(dn);
   }
 
-  const sortedDays = Array.from(rowsByDay.keys()).sort((a, b) => a - b);
+  const sortedDays = Array.from(dayNumSet).sort((a, b) => a - b);
   const dailyGrids = new Map();
   let priorScoreMap = null;
 
   for (const dn of sortedDays) {
-    const grid = buildDailyGridForDay(rowsByDay.get(dn), priorScoreMap, isPolicing, expectedEntities);
+    const dayRows = getRowsForDayWithB3Fallback(rawList, dn, isPolicing);
+    const grid = buildDailyGridForDay(dayRows, priorScoreMap, isPolicing, expectedEntities);
     dailyGrids.set(dn, grid);
     priorScoreMap = new Map(
       grid.map((r) => [r.entity, { primary: r[primaryKey], secondary: r[secondaryKey] }])
@@ -585,6 +646,7 @@ function buildJurisdictionSummary(vertical, runDateUtc, master, contract) {
   const isPolicing = vertical === "policingintel";
   const primaryKey = isPolicing ? "SPS" : "PSI";
   const secondaryKey = isPolicing ? "JTI" : "SIS";
+  const defaultFallbackPrimary = isPolicing ? 4.0 : 3.0;
   const breakoutThresh =
     (contract.metrics && contract.metrics.primary && contract.metrics.primary.breakout_delta_threshold) || 1.5;
   const deficitThresh =
@@ -599,8 +661,8 @@ function buildJurisdictionSummary(vertical, runDateUtc, master, contract) {
     ? cutoffDayNum
     : rawList.reduce((acc, item) => Math.max(acc, toNum(item.dayNumber, 0)), 0);
 
-  const latestRows = maxDayNum > 0 ? rawList.filter((item) => toNum(item.dayNumber, 0) === maxDayNum) : rawList;
-  const priorRows = maxDayNum > 1 ? rawList.filter((item) => toNum(item.dayNumber, 0) === maxDayNum - 1) : [];
+  const latestRows = maxDayNum > 0 ? getRowsForDayWithB3Fallback(rawList, maxDayNum, isPolicing) : rawList;
+  const priorRows = maxDayNum > 1 ? getRowsForDayWithB3Fallback(rawList, maxDayNum - 1, isPolicing) : [];
 
   const expectedEntities =
     (contract.coverage && Array.isArray(contract.coverage.entities) && contract.coverage.entities.length === 37)
@@ -625,7 +687,7 @@ function buildJurisdictionSummary(vertical, runDateUtc, master, contract) {
   const maxPositiveDelta = deltas.length ? Math.max(...deltas) : 0;
   const maxNegativeDelta = deltas.length ? Math.min(...deltas) : 0;
 
-  const topPrimary = byPrimary[0] || { entity: "Lagos", [primaryKey]: 6.0 };
+  const topPrimary = byPrimary[0] || { entity: "Lagos", [primaryKey]: defaultFallbackPrimary };
   const thirdPrimary = byPrimary[2] || topPrimary;
   const topMargin = round2(topPrimary[primaryKey] - thirdPrimary[primaryKey]);
 
@@ -695,7 +757,7 @@ function buildJurisdictionSummary(vertical, runDateUtc, master, contract) {
     isTopMarginTight: byPrimary.length >= 3 && topMargin <= 0.3,
     hasBottomTierDrag:
       byPrimary.length >= 3 &&
-      byPrimary[byPrimary.length - 1][primaryKey] <= (isPolicing ? 5.5 : 5.4),
+      byPrimary[byPrimary.length - 1][primaryKey] <= (isPolicing ? 4.0 : 3.0),
     hasTierCrossover: maxPositiveDelta >= breakoutThresh,
     hasFiscalOrFundingTrigger: !isPolicing,
     hasLeadershipOrTacticalShift: false,
