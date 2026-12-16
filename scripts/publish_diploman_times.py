@@ -293,7 +293,6 @@ def _extract_chart_rows_from_item(item):
         or "cross_league" in angle_family
     )
 
-    # 1. Primary source: structured chart_bars emitted by queue_scored_brief.js
     structured_bars = img_meta.get("chart_bars")
     if isinstance(structured_bars, list) and structured_bars:
         parsed_bars = []
@@ -321,9 +320,6 @@ def _extract_chart_rows_from_item(item):
         "pl", "pd", "sa", "bl1", "fl1", "ded", "ppl", "bsa",
     }
 
-    # 2. Secondary source: parse individual HTML <table> blocks cleanly
-    #    - For single-league articles, target the Active League Spotlight club table (Tier | Club | DFT Pts | STD Pts | Weak Points)
-    #    - For cross-league articles, parse the 8-League overview table and extract the DFT Leader club name
     if table_html:
         tables = re.findall(r"<table[^>]*>(.*?)</table>", table_html, flags=re.IGNORECASE | re.DOTALL)
         for tbl in tables:
@@ -340,7 +336,6 @@ def _extract_chart_rows_from_item(item):
             )
 
             if not is_cross_league and is_overview_tbl:
-                # Skip the 8-league summary table so we plot the spotlight league's clubs!
                 continue
             if is_cross_league and not is_overview_tbl and len(tables) > 1:
                 continue
@@ -361,7 +356,6 @@ def _extract_chart_rows_from_item(item):
                         continue
 
                 if is_overview_tbl and is_cross_league:
-                    # Format: Code | Competition | DFT Leader ("Flamengo (53 pts)") | STD Leader ("...")
                     lg_code = re.sub(r"[^A-Z0-9]", "", clean_cells[0].upper())
                     dft_cell = clean_cells[dft_col_idx] if dft_col_idx is not None and dft_col_idx < len(clean_cells) else clean_cells[2]
                     std_cell = clean_cells[std_col_idx] if std_col_idx is not None and std_col_idx < len(clean_cells) else clean_cells[3]
@@ -377,7 +371,6 @@ def _extract_chart_rows_from_item(item):
                         break
                     continue
 
-                # Active League Spotlight club table (Tier | Club | DFT Pts | STD Pts | Weak Points)
                 club_name = ""
                 if is_club_tbl and club_col_idx is not None and club_col_idx < len(clean_cells):
                     club_name = re.sub(r"\s*\([A-Z]{0,4}\)\s*$", "", clean_cells[club_col_idx]).strip()
@@ -413,7 +406,6 @@ def _extract_chart_rows_from_item(item):
     story_paras = item.get("story_body") if isinstance(item.get("story_body"), list) else []
     full_story = "\n".join(str(p) for p in story_paras if p)
 
-    # 3. Cross-league prose parser (only when explicitly in cross-league mode)
     if not rows and is_cross_league:
         cross_matches = re.finditer(
             r"\b([A-Z]{2,3}\d?):\s*([^(,]+?)\s*\((\d+(?:\.\d+)?)\s*DFT\s*/\s*([^)]*?)\b(\d+(?:\.\d+)?)\s*STD\)",
@@ -429,10 +421,8 @@ def _extract_chart_rows_from_item(item):
             if len(rows) >= 6:
                 break
 
-    # 4. Single-league prose parser (extracts spotlight league clubs from podium, WP list, and bottom-3 paragraphs)
     if not rows and full_story:
         seen = set()
-        # Match numbered podium entries: "1. SL Benfica (38 DFT, 36 STD, 0 WP)"
         podium_matches = re.finditer(
             r"\b\d+\.\s*([A-Za-zÀ-ÖØ-öø-ÿ0-9\s\.\-&']+?)\s*\(([^)]*\b\d+\s*(?:DFT|STD)[^)]*)\)",
             full_story,
@@ -449,7 +439,6 @@ def _extract_chart_rows_from_item(item):
             if len(rows) >= 6:
                 break
 
-        # Match Weak Points & bottom-table club mentions: "Club Name (12 WP; 38 STD vs. 26 DFT)" or "Club Name (14 DFT, 18 STD)"
         if 0 < len(rows) < 6:
             extra_matches = re.finditer(
                 r"\b([A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ0-9\s\.\-&']{1,24}?)\s*\(([^)]*(?:\b\d+\s*STD\s*vs\.?\s*\d+\s*DFT|\b\d+\s*DFT,\s*\d+\s*STD)[^)]*)\)",
@@ -457,7 +446,6 @@ def _extract_chart_rows_from_item(item):
             )
             for m in extra_matches:
                 c_name = m.group(1).strip(" -–—:,.")
-                # Strip leading prepositions/phrases captured before club name
                 c_name = re.sub(
                     r"^(?:belong to|sit|led by|at|with|and|while|whereas)\s+",
                     "",
@@ -1169,24 +1157,48 @@ def _resolve_effective_publish_after(item, sched_date, is_subdomain=False):
     return floor_dt or item_dt
 
 
-def _is_item_due(item, today_utc, now_utc=None, respect_publish_after=False, is_subdomain=False):
+def _is_item_due(
+    item,
+    today_utc,
+    now_utc=None,
+    respect_publish_after=False,
+    is_subdomain=False,
+    target_date=None,
+):
     """
-    Any unpublished item whose schedule date (<= today_utc) and publish_after_utc
-    timestamp (<= now_utc) have elapsed is eligible to publish immediately.
+    When target_date (YYYY-MM-DD) is provided, strictly matches ONLY unpublished
+    items scheduled for that exact date so backlog days can be cleared one by one.
+    Otherwise, any unpublished item whose schedule date (<= today_utc) and
+    publish_after_utc timestamp (<= now_utc) have elapsed is eligible.
     """
     if not is_allowed_vertical(item) or item.get("published", False):
         return False
+
     sched_date = _get_item_schedule_date(item)
-    if sched_date and sched_date > today_utc:
-        return False
-    status = str(item.get("status") or "").strip().lower()
-    if status == "scheduled_future" and not sched_date:
-        return False
+
+    if target_date:
+        if sched_date != target_date:
+            return False
+    else:
+        if sched_date and sched_date > today_utc:
+            return False
+        status = str(item.get("status") or "").strip().lower()
+        if status == "scheduled_future" and not sched_date:
+            return False
+
     if respect_publish_after and now_utc is not None:
         effective_after_dt = _resolve_effective_publish_after(item, sched_date, is_subdomain=is_subdomain)
         if effective_after_dt and now_utc < effective_after_dt:
             return False
     return True
+
+
+def _derive_month_folder_from_date(date_str):
+    try:
+        dt = datetime.datetime.strptime(str(date_str).strip()[:10], "%Y-%m-%d")
+        return f"{dt.strftime('%b').lower()}{dt.year}"
+    except Exception:
+        return None
 
 
 def find_queue_file_in_repo(
@@ -1197,12 +1209,16 @@ def find_queue_file_in_repo(
     respect_publish_after=True,
     queue_filename="news-queue.json",
     is_subdomain=False,
+    target_date=None,
 ):
     """Locates the active queue file inside a given repository directory."""
     now = now_utc or datetime.datetime.now(datetime.timezone.utc)
     today_str = today_utc or now.strftime("%Y-%m-%d")
+
+    derived_folder = _derive_month_folder_from_date(target_date) if target_date else None
     month_key = now.strftime("%b").lower()
-    current_month_folder = override_folder or f"{month_key}{now.year}"
+    current_month_folder = override_folder or derived_folder or f"{month_key}{now.year}"
+
     dynamic_target = os.path.join(repo_dir, current_month_folder, queue_filename)
     root_target = os.path.join(repo_dir, queue_filename)
 
@@ -1218,6 +1234,7 @@ def find_queue_file_in_repo(
                         now_utc=now,
                         respect_publish_after=respect_publish_after,
                         is_subdomain=is_subdomain,
+                        target_date=target_date,
                     )
                     for item in items
                 )
@@ -1341,14 +1358,15 @@ def save_and_push_repo_queue(repo_dir, queue_file_path, data, is_subdomain=False
 def _global_candidate_sort_key(candidate):
     """
     Orders candidates strictly by:
-      1. Vertical priority: footballtally (1) -> policingintel (2) -> governancescore (3)
-      2. Oldest elapsed schedule date first (so carryover posts drain in chronological order), then list_index
+      1. Oldest elapsed schedule date first (so backlog clears chronologically across days)
+      2. Vertical priority within each day: footballtally (1) -> policingintel (2) -> governancescore (3)
+      3. list_index
     """
     item = candidate["item"]
     v_key = str(item.get("vertical") or "").strip().lower()
     priority = VERTICAL_PUBLISH_ORDER.get(v_key, 99)
     run_date = _get_item_schedule_date(item)
-    return (priority, _parse_sort_num(run_date), candidate.get("list_index", 0))
+    return (_parse_sort_num(run_date), priority, candidate.get("list_index", 0))
 
 
 def _sleep_with_heartbeat(seconds_to_wait, reason_label):
@@ -1377,12 +1395,21 @@ def publish_across_repos(
     respect_publish_after=True,
     blog_id_env="BLOGGER_BLOG_ID",
     queue_filename="news-queue.json",
+    target_date=None,
 ):
     requested_vertical = str(vertical or "all").strip().lower()
     if requested_vertical != "all" and requested_vertical not in ALLOWED_VERTICALS:
         raise ValueError(
             f"Unsupported vertical '{vertical}'. Allowed: governancescore, policingintel, footballtally, all"
         )
+
+    clean_target_date = None
+    if target_date and str(target_date).strip():
+        clean_target_date = str(target_date).strip()[:10]
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", clean_target_date):
+            raise ValueError(
+                f"Invalid --target-date '{target_date}'. Expected YYYY-MM-DD (e.g. 2026-12-14)."
+            )
 
     is_subdomain = (
         str(blog_id_env or "BLOGGER_BLOG_ID").strip() != "BLOGGER_BLOG_ID"
@@ -1398,6 +1425,10 @@ def publish_across_repos(
 
     now_utc = datetime.datetime.now(datetime.timezone.utc)
     today_utc = now_utc.strftime("%Y-%m-%d")
+    effective_check_date = clean_target_date or today_utc
+
+    if clean_target_date:
+        print(f"[backlog-mode] Filtering strictly to scheduled date: {clean_target_date} UTC")
 
     governors_registry = load_governors_registry(search_roots=repo_dirs)
     commissioners_registry = load_commissioners_registry(search_roots=repo_dirs)
@@ -1406,8 +1437,6 @@ def publish_across_repos(
         f"commissioners={len(commissioners_registry)} keys (target={blog_id_env}, queue={queue_filename})"
     )
 
-    # Track counts per (vertical, run_date_utc) so an elapsed carryover from yesterday
-    # never blocks today's own scheduled post!
     vertical_slot_counts = {}
     live_post_titles_today = set()
     last_live_post_dt = None
@@ -1415,9 +1444,8 @@ def publish_across_repos(
     if not is_draft:
         state_service = get_blogger_service()
         already_live, last_live_post_dt = get_live_post_state_for_utc_date(
-            state_service, today_utc, blog_id_env=blog_id_env
+            state_service, effective_check_date, blog_id_env=blog_id_env
         )
-        # Only lock today's slot on THIS specific blog_id_env if a post for today is already live on THIS blog
         try:
             b_id = _env(blog_id_env)
             if b_id:
@@ -1431,11 +1459,14 @@ def publish_across_repos(
 
         for v_key in already_live:
             print(
-                f"[info] {VERTICAL_CONFIG[v_key]['label']} already has a live post published on {today_utc} UTC "
+                f"[info] {VERTICAL_CONFIG[v_key]['label']} already has a live post published on {effective_check_date} UTC "
                 f"in {blog_id_env}."
             )
         if last_live_post_dt:
-            print(f"[stagger] Most recent live post today ({blog_id_env}) was at {last_live_post_dt.isoformat()}.")
+            print(
+                f"[stagger] Most recent live post on {effective_check_date} ({blog_id_env}) "
+                f"was at {last_live_post_dt.isoformat()}."
+            )
 
     repo_contexts = {}
     unified_candidates = []
@@ -1453,6 +1484,7 @@ def publish_across_repos(
             respect_publish_after=respect_publish_after,
             queue_filename=queue_filename,
             is_subdomain=is_subdomain,
+            target_date=clean_target_date,
         )
         if not queue_path:
             print(f"No {queue_filename} found in {repo_dir}")
@@ -1479,7 +1511,6 @@ def publish_across_repos(
             "data": data,
         }
 
-        # Seed already-published slots by (vertical, run_date_utc) from the queue itself
         for entry in items:
             if (
                 is_allowed_vertical(entry)
@@ -1505,6 +1536,7 @@ def publish_across_repos(
                 now_utc=now_utc,
                 respect_publish_after=respect_publish_after,
                 is_subdomain=is_subdomain,
+                target_date=clean_target_date,
             ):
                 held_future_count += 1
                 sched_date = _get_item_schedule_date(entry) or "unspecified"
@@ -1514,9 +1546,14 @@ def publish_across_repos(
                     if eff_dt
                     else (entry.get("publish_after_utc") or "none")
                 )
+                reason = (
+                    f"target_date={clean_target_date}"
+                    if clean_target_date and sched_date != clean_target_date
+                    else f"effective_publish_after={publish_after_str}, now={now_utc.strftime('%Y-%m-%dT%H:%M:%SZ')}"
+                )
                 print(
                     f"[hold] Holding {entry.get('vertical')} brief '{entry.get('title')}' "
-                    f"(run_date={sched_date} UTC, effective_publish_after={publish_after_str}, now={now_utc.strftime('%Y-%m-%dT%H:%M:%SZ')})."
+                    f"(run_date={sched_date} UTC, {reason})."
                 )
                 continue
 
@@ -1532,7 +1569,8 @@ def publish_across_repos(
             print(f"[queue] {held_future_count} brief(s) held in {queue_path}.")
 
     if not unified_candidates:
-        print(f"[queue] No due unpublished items found in {queue_filename} across checked repos for {today_utc} UTC.")
+        scope_label = f"target_date={clean_target_date}" if clean_target_date else f"{today_utc} UTC"
+        print(f"[queue] No due unpublished items found in {queue_filename} across checked repos for {scope_label}.")
         return
 
     unified_candidates.sort(key=_global_candidate_sort_key)
@@ -1540,7 +1578,8 @@ def publish_across_repos(
     print(
         "[plan] Ordered publication queue: "
         + " -> ".join(
-            f"{VERTICAL_CONFIG[str(c['item'].get('vertical')).strip().lower()]['label']} ('{c['item'].get('title')}')"
+            f"{VERTICAL_CONFIG[str(c['item'].get('vertical')).strip().lower()]['label']} "
+            f"[{_get_item_schedule_date(c['item']) or today_utc}] ('{c['item'].get('title')}')"
             for c in unified_candidates
         )
     )
@@ -1674,6 +1713,12 @@ if __name__ == "__main__":
     parser.add_argument("--limit", type=int, default=3, help="Max total posts per run across all 3 verticals (default: 3)")
     parser.add_argument("--month-folder", type=str, default=None, help="Optional month folder override (e.g. dec2026)")
     parser.add_argument(
+        "--target-date",
+        type=str,
+        default=None,
+        help="Optional specific UTC schedule date (YYYY-MM-DD) to publish exclusively for orderly backlog clearing",
+    )
+    parser.add_argument(
         "--vertical",
         type=str,
         default="all",
@@ -1723,4 +1768,5 @@ if __name__ == "__main__":
         respect_publish_after=not args.ignore_publish_after,
         blog_id_env=args.blog_id_env,
         queue_filename=args.queue_filename,
+        target_date=args.target_date,
     )
