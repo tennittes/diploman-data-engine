@@ -1,35 +1,35 @@
 {
   "schema_version": "2.1.0",
   "angle_bank_size": 31,
-  "run_date_utc": "2026-12-12",
+  "run_date_utc": "2026-12-13",
   "effective_data_date": "2026-12-11",
   "iso_week": "2026-W50",
   "month_key": "2026-12",
-  "cadence_mode": "weekend_weekly_summary",
+  "cadence_mode": "weekend_monthly_cumulative",
   "vertical": "governancescore",
   "domain": "https://governancescore.diplomantimes.com/",
   "is_friday_rollover": false,
   "weekend_carryover_from_friday": true,
   "is_weekend": true,
-  "is_saturday": true,
-  "is_sunday": false,
+  "is_saturday": false,
+  "is_sunday": true,
   "has_new_match_outcomes": false,
   "is_quiet_weekday_rotation": false,
   "weekend_summary_context": {
-    "summary_type": "weekly_ending_friday",
+    "summary_type": "monthly_cumulative_mtd",
     "iso_week": "2026-W50",
     "week_ending_friday": "2026-12-11",
     "days_tracked_in_week": 5,
     "month_key": "2026-12",
     "days_tracked_in_month": 9
   },
-  "selected_angle_id": "26",
-  "angle_name": "structural_asymmetry_deep_dive",
+  "selected_angle_id": "31",
+  "angle_name": "pre_cycle_threshold_benchmark",
   "family": "weekend_and_quiet_cycle_synthesis",
-  "role": "saturday_deep_dive",
-  "opening_class": "contrast_first",
-  "headline_skeleton": "Weekend Deep-Dive: [State] ([Score] PSI) vs. [State B] ([Score] SIS) Structural Split",
-  "lede_rule": "Sentence 1 examines structural divergence between primary leaders and secondary pressure or Weak Points without repeating Friday's headline; Sentence 2 cites exact comparative readings.",
+  "role": "sunday_synthesis",
+  "opening_class": "metric_first",
+  "headline_skeleton": "Pre-Monday Benchmark: [State] ([Score] PSI) Sets Threshold Across 37 Jurisdictions",
+  "lede_rule": "Sentence 1 establishes the threshold scores and point margins heading into the next active data cycle; Sentence 2 lists the top three pacesetters.",
   "weak_points_context": {
     "has_divergence": false,
     "top_club": null,
@@ -46,13 +46,13 @@
     "13",
     "24",
     "17",
-    "31",
     "18",
     "01",
-    "08"
+    "08",
+    "26"
   ],
   "excluded_recent_families": [
-    "paired_metric_tension",
-    "temporal_rollover_trajectory"
+    "temporal_rollover_trajectory",
+    "weekend_and_quiet_cycle_synthesis"
   ]
 }

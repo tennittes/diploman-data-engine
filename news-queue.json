@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at_utc": "2026-12-16T13:34:25.608Z",
+  "updated_at_utc": "2026-12-16T13:35:58.177Z",
   "newsReports": [
     {
       "type": "scored_brief",
@@ -117,6 +117,68 @@
       "blogger_post_id": "7650374873146003091",
       "url": "https://www.diplomantimes.com/2026/12/lagos-clinches-2026-w50-governance.html",
       "permalink": "https://www.diplomantimes.com/2026/12/lagos-clinches-2026-w50-governance.html"
+    },
+    {
+      "type": "scored_brief",
+      "id": "scored-gov-2026-12-13",
+      "run_date_utc": "2026-12-13",
+      "effective_data_date": "2026-12-11",
+      "cadence_mode": "weekend_monthly_average",
+      "iso_week": "2026-W50",
+      "month_key": "2026-12",
+      "status": "queued",
+      "published": false,
+      "published_at_utc": null,
+      "published_url": null,
+      "publish_after_utc": "2026-12-13T10:00:00.000Z",
+      "publish_window_utc": "10:00-10:59 UTC",
+      "publish_window_wat": "11:00-11:59 WAT",
+      "prepared_at_utc": "2026-12-16T13:35:58.177Z",
+      "queued_at_utc": "2026-12-16T13:35:58.177Z",
+      "target_url": "https://www.diplomantimes.com",
+      "vertical": "governancescore",
+      "source_domain": "https://governancescore.diplomantimes.com/",
+      "weekend_summary_context": {
+        "summary_type": "monthly_average_shift_mtd",
+        "iso_week": "2026-W50",
+        "week_start_date": "2026-12-07",
+        "week_ending_friday": "2026-12-11",
+        "days_tracked_in_week": 5,
+        "month_key": "2026-12",
+        "days_tracked_in_month": 9
+      },
+      "selected_angle_id": "31",
+      "selected_angle_name": "pre_cycle_threshold_benchmark",
+      "family": "weekend_and_quiet_cycle_synthesis",
+      "opening_class": "metric_first",
+      "headline_skeleton": "Pre-Monday Benchmark: [State] ([Score] PSI) Sets Threshold Across 37 Jurisdictions",
+      "lede_rule": "Sentence 1 establishes the threshold scores and point margins heading into the next active data cycle; Sentence 2 lists the top three pacesetters.",
+      "state": "Lagos",
+      "executive": "Babajide Sanwo Olu",
+      "title": "Pre-Monday Benchmark: Lagos (8.52 Avg PSI) Sets 2026-12 Threshold Across 37 Jurisdictions",
+      "summary": "Babajide Sanwo Olu paces Lagos across 9 active 2026-12 sessions (8.52 avg PSI, +0.9 MTD shift) ahead of Edo (7.94) and Plateau (7.39).",
+      "lead_narrative": "Heading into the next active data cycle from baseline 2026-12-11, Lagos anchors the 2026-12 37-jurisdiction average benchmark at 8.52 average PSI across 9 sessions (+0.9 MTD net shift) while Ondo logs the widest MTD shift at +6.2. Across 9 active 2026-12 sessions, Lagos (8.52 avg PSI), Edo (7.94 avg PSI), and Plateau (7.39 avg PSI) form the top three.",
+      "story_body": [
+        "On the 2026-12 average-and-shift leaderboard (9 tracked sessions, carryover baseline 2026-12-11), Lagos held first place at 8.52 average PSI (+0.9 MTD net shift), ahead of Edo (7.94 avg PSI, -2.5 MTD shift) and Plateau (7.39 avg PSI, -0.4 MTD shift). Ondo (Lucky Aiyedatiwa) registered the sharpest month-to-date net shift at +6.2 PSI across the 9 sessions, averaging 4.67 PSI and closing at 9.2 PSI.",
+        "On the month-to-date State Instability Score watch, average instability readings stood at 5.20 SIS in Borno versus 1.16 SIS in Lagos.",
+        "Lower-bound jurisdictions on the 2026-12 mean-score table include Anambra (3.00 avg PSI, +0.0 MTD shift), Bauchi (3.00 avg PSI, +0.0 MTD shift), and Borno (3.00 avg PSI, +0.0 MTD shift).",
+        "Geopolitical zone month-to-date averages rank South-South (5.81 avg PSI), South-West (5.57 avg PSI), North-West (5.23 avg PSI), North-Central (5.21 avg PSI), South-East (5.11 avg PSI), North-East (4.75 avg PSI) across all 37 jurisdictions. Full period ledgers are archived on <a href=\"https://governancescore.diplomantimes.com/\">Diploman Governance Score</a>."
+      ],
+      "labels": [
+        "News Report",
+        "Diploman Times",
+        "Governance Score",
+        "Monthly Chart Toppers",
+        "2026-12",
+        "Lagos"
+      ],
+      "featured_image": {
+        "src": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjgzwOe8R8Ri1Ytj0gjjcId86U5mspgOT5Tm0049oXbgXscatcaWmvIMgd0KAk8TiysoiF616VHnrZqr_tJhOTbhjCZLIXZkmOOvUTLXJwTWQuIN8DbK1COLgyQMgIbOhkHgBcXvhlefK_oXen8TEyexTXhig9UDAZ1NZBk8th2KE2emAKl4v4VbZUt7LM/s600-rw/Lagos%20Governor%20Babajide%20Sanwo%20Olu.png",
+        "alt": "Lagos State Governor Babajide Sanwo Olu",
+        "aria_label": "Lagos State Governor Babajide Sanwo Olu Governance Policy Intelligence",
+        "target_url": "https://www.diplomantimes.com"
+      },
+      "social_excerpt": "Pre-Monday Benchmark: Lagos (8.52 Avg PSI) Sets 2026-12 Threshold Across 37 Jurisdictions\n\nBabajide Sanwo Olu paces Lagos across 9 active 2026-12 sessions (8.52 avg PSI, +0.9 MTD shift) ahead of Edo (7.94) and Plateau (7.39).\n\nRead the full 37-jurisdiction brief: https://www.diplomantimes.com"
     },
     {
       "type": "scored_brief",
