@@ -135,10 +135,10 @@
       "cadence_mode": "weekend_monthly_average",
       "iso_week": "2026-W50",
       "month_key": "2026-12",
-      "status": "queued",
-      "published": false,
-      "published_at_utc": null,
-      "published_url": null,
+      "status": "published",
+      "published": true,
+      "published_at_utc": "2026-12-16T13:52:58Z",
+      "published_url": "https://governancescore.diplomantimes.com/2026/12/37-state-2026-12-governance-matrix-9.html",
       "publish_after_utc": "2026-12-13T07:00:00.000Z",
       "publish_window_utc": "07:00-07:59 UTC",
       "publish_window_wat": "08:00-08:59 WAT",
@@ -187,7 +187,12 @@
         "aria_label": "Lagos State Governor Babajide Sanwo Olu Governance Policy Intelligence",
         "target_url": "https://governancescore.diplomantimes.com/"
       },
-      "social_excerpt": "37-State 2026-12 Governance Matrix (9 Sessions Through 2026-12-11): South-South Leads Zonal Mean PSI\n\nMonth-to-date average and delta audit across 9 sessions: South-South tops zonal averages (5.81 avg PSI), while Lagos (8.52) and Edo (7.94) pace the 37-state table.\n\nRead the full 37-jurisdiction brief: https://governancescore.diplomantimes.com"
+      "social_excerpt": "37-State 2026-12 Governance Matrix (9 Sessions Through 2026-12-11): South-South Leads Zonal Mean PSI\n\nMonth-to-date average and delta audit across 9 sessions: South-South tops zonal averages (5.81 avg PSI), while Lagos (8.52) and Edo (7.94) pace the 37-state table.\n\nRead the full 37-jurisdiction brief: https://governancescore.diplomantimes.com/2026/12/37-state-2026-12-governance-matrix-9.html",
+      "published_utc_date": "2026-12-16",
+      "blogger_draft": false,
+      "blogger_post_id": "3960929919306442997",
+      "url": "https://governancescore.diplomantimes.com/2026/12/37-state-2026-12-governance-matrix-9.html",
+      "permalink": "https://governancescore.diplomantimes.com/2026/12/37-state-2026-12-governance-matrix-9.html"
     },
     {
       "type": "subdomain_dispatch",
