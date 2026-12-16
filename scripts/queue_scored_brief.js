@@ -385,11 +385,11 @@ function getWeekendRollupBlock(metrics, selection, runDateStr) {
         entity: r.entity,
         zone: r.zone || "N/A",
         daysTracked: Number(r.days_tracked ?? rollups.days_tracked_in_week ?? ctx.days_tracked_in_week ?? 5),
-        weeklyMean: Number(r.weekly_mean ?? r.PSI ?? 0),
+        weeklyMean: Number(r.weekly_mean ?? r.PSI ?? 3.0),
         weeklyNetDelta: Number(r.weekly_net_delta ?? r.PSI_delta ?? 0),
-        fridayScore: Number(r.friday_score ?? r.PSI ?? 0),
+        fridayScore: Number(r.friday_score ?? r.PSI ?? 3.0),
         secondaryMean: Number(r.secondary_mean ?? r.SIS ?? 2.2),
-        headline: String(r.headline || "").trim()
+        headline: String(r.headline || r.dailyBrief || "").trim()
       }))
       .sort((a, b) => b.weeklyMean - a.weeklyMean || b.weeklyNetDelta - a.weeklyNetDelta);
 
@@ -418,7 +418,7 @@ function getWeekendRollupBlock(metrics, selection, runDateStr) {
             weeklyMean: Number(topMoverObj.weekly_mean ?? 0),
             weeklyNetDelta: Number(topMoverObj.weekly_net_delta ?? 0),
             fridayScore: Number(topMoverObj.friday_score ?? 0),
-            headline: String(topMoverObj.headline || "").trim()
+            headline: String(topMoverObj.headline || topMoverObj.dailyBrief || "").trim()
           }
         : [...rows].sort((a, b) => b.weeklyNetDelta - a.weeklyNetDelta)[0] || rows[0];
 
@@ -460,11 +460,11 @@ function getWeekendRollupBlock(metrics, selection, runDateStr) {
       entity: r.entity,
       zone: r.zone || "N/A",
       daysTracked: Number(r.days_tracked ?? rollups.days_tracked_in_month ?? ctx.days_tracked_in_month ?? 9),
-      mtdMean: Number(r.mtd_mean ?? r.PSI ?? 0),
+      mtdMean: Number(r.mtd_mean ?? r.PSI ?? 3.0),
       mtdNetDelta: Number(r.mtd_net_delta ?? r.PSI_delta ?? 0),
-      fridayScore: Number(r.friday_score ?? r.PSI ?? 0),
+      fridayScore: Number(r.friday_score ?? r.PSI ?? 3.0),
       mtdSecondaryMean: Number(r.mtd_secondary_mean ?? r.SIS ?? 2.2),
-      headline: String(r.headline || "").trim()
+      headline: String(r.headline || r.dailyBrief || "").trim()
     }))
     .sort((a, b) => b.mtdMean - a.mtdMean || b.mtdNetDelta - a.mtdNetDelta);
 
@@ -493,7 +493,7 @@ function getWeekendRollupBlock(metrics, selection, runDateStr) {
           mtdMean: Number(topMonthlyMoverObj.mtd_mean ?? 0),
           mtdNetDelta: Number(topMonthlyMoverObj.mtd_net_delta ?? 0),
           fridayScore: Number(topMonthlyMoverObj.friday_score ?? 0),
-          headline: String(topMonthlyMoverObj.headline || "").trim()
+          headline: String(topMonthlyMoverObj.headline || topMonthlyMoverObj.dailyBrief || "").trim()
         }
       : [...rows].sort((a, b) => b.mtdNetDelta - a.mtdNetDelta)[0] || rows[0];
 
@@ -539,7 +539,9 @@ function buildGovernanceWeekendTableHtml(rollup) {
       const bg = idx % 2 === 0 ? "#ffffff" : "#f8fafc";
       const netVal = isWeekly ? r.weeklyNetDelta : r.mtdNetDelta;
       const deltaColor = netVal > 0 ? "#15803d" : netVal < 0 ? "#b91c1c" : "#475569";
-      const headlineText = escapeXml(r.headline || "Baseline institutional continuity maintained");
+      const headlineText = escapeXml(
+        r.headline || r.dailyBrief || "Sustained routine administrative governance across state ministries and public agencies."
+      );
       const stickyCellStyle = `padding:7px 10px;font-weight:700;color:#0f172a;white-space:nowrap;position:sticky;left:0;z-index:2;background:${bg};box-shadow:2px 0 4px rgba(15,23,42,0.06);`;
       const numCellStyle = "padding:7px 10px;white-space:nowrap;";
       const actionCellStyle = "padding:7px 10px;font-size:12px;line-height:1.35;min-width:220px;color:#334155;";
@@ -605,6 +607,9 @@ function buildGovernanceWeekdayTableHtml(sortedPsi, effectiveDataDate) {
       const bg = idx % 2 === 0 ? "#ffffff" : "#f8fafc";
       const deltaVal = Number(r.PSI_delta || 0);
       const deltaColor = deltaVal > 0 ? "#15803d" : deltaVal < 0 ? "#b91c1c" : "#475569";
+      const actionText = escapeXml(
+        r.headline || r.dailyBrief || "Sustained routine administrative governance across state ministries and public agencies."
+      );
       return `<tr style="background:${bg};border-bottom:1px solid #e2e8f0;">
   <td style="padding:7px 10px;font-weight:700;color:#0f172a;white-space:nowrap;">#${idx + 1}</td>
   <td style="padding:7px 10px;font-weight:700;color:#0f172a;white-space:nowrap;position:sticky;left:0;z-index:2;background:${bg};box-shadow:2px 0 4px rgba(15,23,42,0.06);">${escapeXml(r.entity)}</td>
@@ -612,7 +617,7 @@ function buildGovernanceWeekdayTableHtml(sortedPsi, effectiveDataDate) {
   <td style="padding:7px 10px;font-weight:700;color:#0f172a;white-space:nowrap;">${formatNum(r.PSI, 1)}</td>
   <td style="padding:7px 10px;font-weight:600;color:${deltaColor};white-space:nowrap;">${formatDelta(r.PSI_delta)}</td>
   <td style="padding:7px 10px;color:#334155;white-space:nowrap;">${formatNum(r.SIS, 1)}</td>
-  <td style="padding:7px 10px;font-size:12px;line-height:1.35;min-width:240px;color:#334155;">${escapeXml(r.headline || "Baseline continuity")}</td>
+  <td style="padding:7px 10px;font-size:12px;line-height:1.35;min-width:240px;color:#334155;">${actionText}</td>
 </tr>`;
     })
     .join("\n");
@@ -925,7 +930,7 @@ function buildGovernanceDraft({ metrics, selection, runDateStr, effectiveDataDat
   const top1 = sortedPsi[0] || {
     entity: metrics?.top_primary_entity || "Lagos",
     zone: "SW",
-    PSI: metrics?.top_primary_score ?? 6.0,
+    PSI: metrics?.top_primary_score ?? 3.0,
     PSI_delta: 0,
     SIS: 2.2,
     headline: ""
@@ -1028,7 +1033,6 @@ function sortAndDedupeQueueChronologically(items) {
       continue;
     }
 
-    // Prefer already-published items; otherwise keep the most recently prepared/queued item
     if (item.published === true && existing.published !== true) {
       deduped.set(key, item);
     } else if (existing.published === true && item.published !== true) {
