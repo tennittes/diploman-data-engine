@@ -318,10 +318,10 @@
       "cadence_mode": "weekday_active",
       "iso_week": "2026-W51",
       "month_key": "2026-12",
-      "status": "queued",
-      "published": false,
-      "published_at_utc": null,
-      "published_url": null,
+      "status": "published",
+      "published": true,
+      "published_at_utc": "2026-12-16T14:00:01Z",
+      "published_url": "https://governancescore.diplomantimes.com/2026/12/37-jurisdiction-delivery-baseline.html",
       "publish_after_utc": "2026-12-16T07:00:00.000Z",
       "publish_window_utc": "07:00-07:59 UTC",
       "publish_window_wat": "08:00-08:59 WAT",
@@ -361,7 +361,12 @@
         "aria_label": "Abia State Governor Alex Otti Governance Policy Intelligence",
         "target_url": "https://governancescore.diplomantimes.com/"
       },
-      "social_excerpt": "37-Jurisdiction Delivery & Baseline Spread (2026-12-16): Abia (9.3) vs. Lower-Bound Cohort\n\nFull-table dispersion audit for 2026-12-16: top-ranked Abia (9.3 PSI) leads Ondo (9.0), while Katsina (3.0) anchors the lower bound.\n\nRead the full ledger: https://governancescore.diplomantimes.com"
+      "social_excerpt": "37-Jurisdiction Delivery & Baseline Spread (2026-12-16): Abia (9.3) vs. Lower-Bound Cohort\n\nFull-table dispersion audit for 2026-12-16: top-ranked Abia (9.3 PSI) leads Ondo (9.0), while Katsina (3.0) anchors the lower bound.\n\nRead the full ledger: https://governancescore.diplomantimes.com/2026/12/37-jurisdiction-delivery-baseline.html",
+      "published_utc_date": "2026-12-16",
+      "blogger_draft": false,
+      "blogger_post_id": "2742972673446435956",
+      "url": "https://governancescore.diplomantimes.com/2026/12/37-jurisdiction-delivery-baseline.html",
+      "permalink": "https://governancescore.diplomantimes.com/2026/12/37-jurisdiction-delivery-baseline.html"
     }
   ]
 }
