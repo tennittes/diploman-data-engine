@@ -10,10 +10,10 @@
       "cadence_mode": "friday_rollover_anchor",
       "iso_week": "2026-W50",
       "month_key": "2026-12",
-      "status": "queued",
-      "published": false,
-      "published_at_utc": null,
-      "published_url": null,
+      "status": "published",
+      "published": true,
+      "published_at_utc": "2026-12-16T19:48:41Z",
+      "published_url": "https://www.diplomantimes.com/2026/12/akwa-ibom-posts-58-psi-surge-on-2026-12.html",
       "publish_after_utc": "2026-12-11T10:00:00.000Z",
       "publish_window_utc": "10:00-10:59 UTC",
       "publish_window_wat": "11:00-11:59 WAT",
@@ -52,7 +52,12 @@
         "aria_label": "Akwa Ibom State Governor Umo Eno Governance Policy Intelligence",
         "target_url": "https://www.diplomantimes.com"
       },
-      "social_excerpt": "Akwa Ibom Posts +5.8 PSI Surge on 2026-12-11 as Ondo Holds #1 (9.2)\n\nUmo Eno drives Akwa Ibom's session-leading +5.8 PSI movement to 8.8, while Ondo (9.2 PSI) retains the national top rank.\n\nRead the full brief: https://www.diplomantimes.com"
+      "social_excerpt": "Akwa Ibom Posts +5.8 PSI Surge on 2026-12-11 as Ondo Holds #1 (9.2)\n\nUmo Eno drives Akwa Ibom's session-leading +5.8 PSI movement to 8.8, while Ondo (9.2 PSI) retains the national top rank.\n\nRead the full brief: https://www.diplomantimes.com/2026/12/akwa-ibom-posts-58-psi-surge-on-2026-12.html",
+      "published_utc_date": "2026-12-16",
+      "blogger_draft": false,
+      "blogger_post_id": "6363061900268363423",
+      "url": "https://www.diplomantimes.com/2026/12/akwa-ibom-posts-58-psi-surge-on-2026-12.html",
+      "permalink": "https://www.diplomantimes.com/2026/12/akwa-ibom-posts-58-psi-surge-on-2026-12.html"
     },
     {
       "type": "scored_brief",
