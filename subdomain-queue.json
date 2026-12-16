@@ -260,10 +260,10 @@
       "cadence_mode": "weekday_active",
       "iso_week": "2026-W51",
       "month_key": "2026-12",
-      "status": "queued",
-      "published": false,
-      "published_at_utc": null,
-      "published_url": null,
+      "status": "published",
+      "published": true,
+      "published_at_utc": "2026-12-16T13:57:32Z",
+      "published_url": "https://governancescore.diplomantimes.com/2026/12/session-momentum-delta-audit-2026-12-15.html",
       "publish_after_utc": "2026-12-15T07:00:00.000Z",
       "publish_window_utc": "07:00-07:59 UTC",
       "publish_window_wat": "08:00-08:59 WAT",
@@ -303,7 +303,12 @@
         "aria_label": "Borno State Governor Baba Gana Zulum Governance Policy Intelligence",
         "target_url": "https://governancescore.diplomantimes.com/"
       },
-      "social_excerpt": "Session Momentum & Delta Audit (2026-12-15): Borno (+5.2 PSI) Leads Daily Movers\n\nDaily delta telemetry for 2026-12-15 flags Borno (+5.2 to 8.2 PSI) as the session's widest gainer behind leader Katsina (9.1) and Niger (8.7).\n\nRead the full ledger: https://governancescore.diplomantimes.com"
+      "social_excerpt": "Session Momentum & Delta Audit (2026-12-15): Borno (+5.2 PSI) Leads Daily Movers\n\nDaily delta telemetry for 2026-12-15 flags Borno (+5.2 to 8.2 PSI) as the session's widest gainer behind leader Katsina (9.1) and Niger (8.7).\n\nRead the full ledger: https://governancescore.diplomantimes.com/2026/12/session-momentum-delta-audit-2026-12-15.html",
+      "published_utc_date": "2026-12-16",
+      "blogger_draft": false,
+      "blogger_post_id": "7159348722822455757",
+      "url": "https://governancescore.diplomantimes.com/2026/12/session-momentum-delta-audit-2026-12-15.html",
+      "permalink": "https://governancescore.diplomantimes.com/2026/12/session-momentum-delta-audit-2026-12-15.html"
     },
     {
       "type": "subdomain_dispatch",
