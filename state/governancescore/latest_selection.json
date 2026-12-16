@@ -1,8 +1,8 @@
 {
   "schema_version": "2.1.0",
   "angle_bank_size": 31,
-  "run_date_utc": "2026-12-15",
-  "effective_data_date": "2026-12-15",
+  "run_date_utc": "2026-12-16",
+  "effective_data_date": "2026-12-16",
   "iso_week": "2026-W51",
   "month_key": "2026-12",
   "cadence_mode": "weekday_active",
@@ -19,17 +19,17 @@
     "summary_type": "none",
     "iso_week": "2026-W51",
     "week_ending_friday": null,
-    "days_tracked_in_week": 2,
+    "days_tracked_in_week": 3,
     "month_key": "2026-12",
-    "days_tracked_in_month": 11
+    "days_tracked_in_month": 12
   },
-  "selected_angle_id": "03",
-  "angle_name": "chronic_baseline_stagnation",
-  "family": "baseline_deviations",
+  "selected_angle_id": "19",
+  "angle_name": "execution_rescue_or_sweep_milestone",
+  "family": "operational_event_triggers",
   "role": "standard",
-  "opening_class": "metric_first",
-  "headline_skeleton": "Policy Output Holds Flat at +0.0 Across [State A], [State B], and [State C]",
-  "lede_rule": "Sentence 1 highlights the unchanged baseline or zero-delta persistence across named jurisdictions or clubs; Sentence 2 notes where active movement occurred elsewhere in the table.",
+  "opening_class": "entity_first",
+  "headline_skeleton": "Project Commissioning Lifts [State] Execution Score by [Δ] to [Score] PSI",
+  "lede_rule": "Sentence 1 leads with the concrete commissioning, rescue/recovery count, or two-half sweep result; Sentence 2 cites the resulting score or table standing.",
   "weak_points_context": {
     "has_divergence": false,
     "top_club": null,
@@ -52,13 +52,13 @@
     "13",
     "24",
     "17",
-    "08",
     "26",
     "31",
-    "07"
+    "07",
+    "03"
   ],
   "excluded_recent_families": [
-    "weekend_and_quiet_cycle_synthesis",
-    "paired_metric_tension"
+    "paired_metric_tension",
+    "baseline_deviations"
   ]
 }

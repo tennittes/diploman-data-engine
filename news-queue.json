@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at_utc": "2026-12-16T13:40:55.896Z",
+  "updated_at_utc": "2026-12-16T13:44:14.267Z",
   "newsReports": [
     {
       "type": "scored_brief",
@@ -323,26 +323,26 @@
       "publish_after_utc": "2026-12-16T10:00:00.000Z",
       "publish_window_utc": "10:00-10:59 UTC",
       "publish_window_wat": "11:00-11:59 WAT",
-      "prepared_at_utc": "2026-12-16T06:04:38.663Z",
-      "queued_at_utc": "2026-12-16T06:04:38.663Z",
+      "prepared_at_utc": "2026-12-16T13:44:14.267Z",
+      "queued_at_utc": "2026-12-16T13:44:14.267Z",
       "target_url": "https://www.diplomantimes.com",
       "vertical": "governancescore",
       "source_domain": "https://governancescore.diplomantimes.com/",
       "weekend_summary_context": null,
-      "selected_angle_id": "08",
-      "selected_angle_name": "enforcement_to_justice_throughput_gap",
-      "family": "paired_metric_tension",
-      "opening_class": "process_first",
-      "headline_skeleton": "Executive Policy Filings Outpace Legislative Action in [State] ([Score] PSI vs. [Score] SIS)",
-      "lede_rule": "Sentence 1 details the operational or executive output count; Sentence 2 contrasts the follow-through or secondary index standing.",
+      "selected_angle_id": "19",
+      "selected_angle_name": "execution_rescue_or_sweep_milestone",
+      "family": "operational_event_triggers",
+      "opening_class": "entity_first",
+      "headline_skeleton": "Project Commissioning Lifts [State] Execution Score by [Δ] to [Score] PSI",
+      "lede_rule": "Sentence 1 leads with the concrete commissioning, rescue/recovery count, or two-half sweep result; Sentence 2 cites the resulting score or table standing.",
       "state": "Abia",
       "executive": "Alex Otti",
-      "title": "Abia Posts +3.3 PSI Surge on 2026-12-16 to Claim #1 National Rank (9.3)",
-      "summary": "Alex Otti drives Abia's session-leading +3.3 PSI surge to 9.3 PSI, taking first place ahead of Ondo (9.0) and Lagos (8.9).",
-      "lead_narrative": "Session momentum centered on Abia (Alex Otti) on 2026-12-16, where a +3.3 PSI surge propelled the jurisdiction to #1 overall at 9.3 PSI in the <a href=\"https://governancescore.diplomantimes.com/\">Diploman Governance Score</a> index, ahead of Ondo (Lucky Aiyedatiwa, 9.0 PSI) and Lagos (Babajide Sanwo Olu, 8.9 PSI).",
+      "title": "Governance Execution Gap (2026-12-16): Abia (9.3) Outpaces Baseline Tier by 6.3 Points",
+      "summary": "Abia (Alex Otti, 9.3 PSI) and Ondo (9.0 PSI) widen the delivery margin over lower-tier baselines Katsina (3.0) and Niger (3.0).",
+      "lead_narrative": "A 6.3-point execution gap separated #1 Abia (Alex Otti, 9.3 PSI) from baseline-tier Katsina (3.0 PSI) in the 2026-12-16 <a href=\"https://governancescore.diplomantimes.com/\">Diploman Governance Score</a> dataset.",
       "story_body": [
-        "Abia (Alex Otti) anchored the session at rank #1 as Abia Governor Otti Signs 6,005 Certificates of Occupancy, Completes State GIS Mapping and Roads, posting the day's sharpest net movement at +3.3 PSI ahead of Ondo (9.0 PSI).",
-        "Across geopolitical zones, mean Policy Strength Index readings ranked SW (7.42 avg PSI), SS (7.18 avg PSI), SE (7.08 avg PSI), NC (6.84 avg PSI), NW (6.60 avg PSI), NE (6.28 avg PSI), while State Instability Score levels held between 2.2 SIS (Yobe) and 2.2 SIS (Abia).",
+        "Abia (Alex Otti) anchored the session at rank #1 as Abia Governor Otti Signs 6,005 Certificates of Occupancy, Completes State GIS Mapping and Roads, posting the day's sharpest net movement at +6.3 PSI ahead of Ondo (9.0 PSI).",
+        "Across geopolitical zones, mean Policy Strength Index readings ranked South-West (5.92 avg PSI), South-South (5.68 avg PSI), South-East (5.28 avg PSI), North-Central (5.13 avg PSI), North-West (4.46 avg PSI), North-East (3.78 avg PSI), while State Instability Score levels held between 1.2 SIS (Lagos) and 5.2 SIS (Borno).",
         "Full 37-jurisdiction daily metrics and institutional trackers are archived on <a href=\"https://governancescore.diplomantimes.com/\">Diploman Governance Score</a>."
       ],
       "labels": [
@@ -358,7 +358,7 @@
         "aria_label": "Abia State Governor Alex Otti Governance Policy Intelligence",
         "target_url": "https://www.diplomantimes.com"
       },
-      "social_excerpt": "Abia Posts +3.3 PSI Surge on 2026-12-16 to Claim #1 National Rank (9.3)\n\nAlex Otti drives Abia's session-leading +3.3 PSI surge to 9.3 PSI, taking first place ahead of Ondo (9.0) and Lagos (8.9).\n\nRead the full brief: https://www.diplomantimes.com"
+      "social_excerpt": "Governance Execution Gap (2026-12-16): Abia (9.3) Outpaces Baseline Tier by 6.3 Points\n\nAbia (Alex Otti, 9.3 PSI) and Ondo (9.0 PSI) widen the delivery margin over lower-tier baselines Katsina (3.0) and Niger (3.0).\n\nRead the full brief: https://www.diplomantimes.com"
     }
   ]
 }
