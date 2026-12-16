@@ -157,7 +157,9 @@ function cleanEntityName(raw) {
 
 function parseDisplayDateToIso(displayDate, fallbackIso) {
   if (!displayDate || typeof displayDate !== "string") return fallbackIso;
-  const parsed = new Date(`${displayDate} UTC`);
+  const clean = displayDate.trim();
+  if (/^\d{4}-\d{2}-\d{2}/.test(clean)) return clean.slice(0, 10);
+  const parsed = new Date(`${clean} UTC`);
   if (!Number.isNaN(parsed.getTime())) {
     return parsed.toISOString().slice(0, 10);
   }
@@ -189,6 +191,9 @@ function extractRecordsArray(master, vertical) {
 
 function buildDayMetadataMap(master, rawList, fridayCutoffDate) {
   const dayMeta = new Map();
+  const cutoffIso = String(fridayCutoffDate || "").slice(0, 10);
+  const cutoffDateObj = parseUtcDate(cutoffIso);
+  const fallbackDayNum = cutoffDateObj ? cutoffDateObj.getUTCDate() : 0;
 
   // Read globalCodeData_B2 (Governance) or globalCodeData_B5 / day metadata if present
   const b2 = master && typeof master.globalCodeData_B2 === "object" ? master.globalCodeData_B2 : null;
@@ -211,6 +216,7 @@ function buildDayMetadataMap(master, rawList, fridayCutoffDate) {
     const existing = dayMeta.get(dn) || { dayNumber: dn, date: null, isoWeek: null };
     const dateIso =
       existing.date ||
+      (item.run_date_utc ? String(item.run_date_utc).slice(0, 10) : null) ||
       (item.date ? String(item.date).slice(0, 10) : parseDisplayDateToIso(item.displayDate, null));
     const isoWeek =
       existing.isoWeek ||
@@ -225,11 +231,17 @@ function buildDayMetadataMap(master, rawList, fridayCutoffDate) {
   let cutoffDayNum = allDays.length ? allDays[allDays.length - 1] : 0;
 
   const datedDays = Array.from(dayMeta.values())
-    .filter((d) => d.date && d.date <= fridayCutoffDate)
+    .filter((d) => d.date && d.date <= cutoffIso)
     .sort((a, b) => a.dayNumber - b.dayNumber);
 
   if (datedDays.length > 0) {
     cutoffDayNum = datedDays[datedDays.length - 1].dayNumber;
+  } else if (fallbackDayNum > 0 && allDays.length > 0) {
+    // Fallback to dayNumber <= UTC day-of-month (e.g., "2026-12-14" -> dayNumber 14)
+    const bounded = allDays.filter((d) => d <= fallbackDayNum);
+    if (bounded.length > 0) {
+      cutoffDayNum = bounded[bounded.length - 1];
+    }
   }
 
   return { dayMeta, cutoffDayNum };
@@ -636,11 +648,9 @@ function buildJurisdictionSummary(vertical, runDateUtc, master, contract) {
 
   const latestDayMeta = dayMeta.get(maxDayNum) || {};
   const latestDisplayDate = latestRows[0] && latestRows[0].displayDate;
-  const masterDate =
+  const effectiveDataDate =
     latestDayMeta.date ||
-    master.run_date_utc ||
     parseDisplayDateToIso(latestDisplayDate, fridayCutoffDate);
-  const effectiveDataDate = isWeekendCarryover ? fridayCutoffDate : masterDate;
   const targetIsoWeek =
     latestDayMeta.isoWeek ||
     (latestRows[0] && (latestRows[0].isoWeek || latestRows[0].iso_week)) ||
@@ -714,7 +724,7 @@ function buildJurisdictionSummary(vertical, runDateUtc, master, contract) {
   };
 }
 
-function computeLeagueStandingsFromMatches(matches) {
+function computeLeagueStandingsFromMatches(matches, cutoffDateUtc = "") {
   const clubStats = new Map();
 
   const ensureClub = (club) => {
@@ -731,6 +741,11 @@ function computeLeagueStandingsFromMatches(matches) {
   };
 
   for (const m of matches) {
+    if (cutoffDateUtc && m && m.utcDate) {
+      const mDate = String(m.utcDate).slice(0, 10);
+      if (mDate > cutoffDateUtc) continue;
+    }
+
     const home = m.home || "Home";
     const away = m.away || "Away";
     const hStat = ensureClub(home);
@@ -776,7 +791,10 @@ function buildFootballSummary(runDateUtc, dataDir) {
   for (const lg of LEAGUE_FILE_MAP) {
     const matchFile = path.join(dataDir, lg.file);
     const matches = loadJson(matchFile, []);
-    const validMatches = Array.isArray(matches) ? matches : [];
+    const validMatches = (Array.isArray(matches) ? matches : []).filter((m) => {
+      const mDate = m && m.utcDate ? String(m.utcDate).slice(0, 10) : "";
+      return !mDate || !runDateUtc || mDate <= runDateUtc;
+    });
 
     for (const m of validMatches) {
       const mDate = m && m.utcDate ? String(m.utcDate).slice(0, 10) : "";
@@ -790,7 +808,7 @@ function buildFootballSummary(runDateUtc, dataDir) {
       }
     }
 
-    const clubs = computeLeagueStandingsFromMatches(validMatches);
+    const clubs = computeLeagueStandingsFromMatches(validMatches, runDateUtc);
     const byDft = clubs.slice().sort((a, b) => b.dft_pts - a.dft_pts || b.std_pts - a.std_pts);
     const byStd = clubs.slice().sort((a, b) => b.std_pts - a.std_pts || b.dft_pts - a.dft_pts);
     const byWpDesc = clubs.slice().sort((a, b) => b.weak_points - a.weak_points || b.std_pts - a.std_pts);
