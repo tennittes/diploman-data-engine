@@ -1012,6 +1012,49 @@ function isSameVerticalAndDate(item, slotId, runDate, vertical) {
   return sameVertical && sameDate;
 }
 
+function sortAndDedupeQueueChronologically(items) {
+  const list = Array.isArray(items) ? items : [];
+  const deduped = new Map();
+
+  for (const item of list) {
+    if (!item || typeof item !== "object") continue;
+    const v = String(item.vertical || "unknown").toLowerCase();
+    const d = normalizeUtcDate(item.run_date_utc, "");
+    const key = d ? `${v}|${d}` : String(item.id || Math.random());
+
+    const existing = deduped.get(key);
+    if (!existing) {
+      deduped.set(key, item);
+      continue;
+    }
+
+    // Prefer already-published items; otherwise keep the most recently prepared/queued item
+    if (item.published === true && existing.published !== true) {
+      deduped.set(key, item);
+    } else if (existing.published === true && item.published !== true) {
+      // keep existing
+    } else {
+      const itemTs = String(item.prepared_at_utc || item.queued_at_utc || "");
+      const existTs = String(existing.prepared_at_utc || existing.queued_at_utc || "");
+      if (itemTs >= existTs) {
+        deduped.set(key, item);
+      }
+    }
+  }
+
+  return Array.from(deduped.values()).sort((a, b) => {
+    const da = normalizeUtcDate(a.run_date_utc, "9999-12-31");
+    const db = normalizeUtcDate(b.run_date_utc, "9999-12-31");
+    if (da !== db) return da.localeCompare(db);
+
+    const va = String(a.vertical || "");
+    const vb = String(b.vertical || "");
+    if (va !== vb) return va.localeCompare(vb);
+
+    return String(a.id || "").localeCompare(String(b.id || ""));
+  });
+}
+
 function upsertQueueItemSafe(queuePath, newItem, { slotId, runDate, vertical, nowIso, isSubdomain }) {
   const existing = readJson(queuePath, {
     schema_version: "1.0.0",
@@ -1033,19 +1076,21 @@ function upsertQueueItemSafe(queuePath, newItem, { slotId, runDate, vertical, no
   );
 
   const writeContainer = (reports) => {
+    const sortedReports = sortAndDedupeQueueChronologically(reports);
     if (existing && typeof existing === "object" && !Array.isArray(existing)) {
       writeJson(queuePath, {
         ...existing,
         updated_at_utc: nowIso,
-        newsReports: reports
+        newsReports: sortedReports
       });
     } else {
       writeJson(queuePath, {
         schema_version: "1.0.0",
         updated_at_utc: nowIso,
-        newsReports: reports
+        newsReports: sortedReports
       });
     }
+    return sortedReports;
   };
 
   if (alreadyPublished) {
@@ -1059,8 +1104,7 @@ function upsertQueueItemSafe(queuePath, newItem, { slotId, runDate, vertical, no
   const remaining = promotedList.filter(
     (item) => !(isSameVerticalAndDate(item, slotId, runDate, vertical) && !item.published)
   );
-  const updatedReports = [newItem, ...remaining];
-  writeContainer(updatedReports);
+  const updatedReports = writeContainer([newItem, ...remaining]);
 
   return {
     skippedPublished: false,
@@ -1301,6 +1345,7 @@ module.exports = {
   getWeekendRollupBlock,
   resolveScheduleFields,
   promoteDueScheduledItems,
+  sortAndDedupeQueueChronologically,
   getExecutiveTitle,
   buildFeaturedImage
 };
