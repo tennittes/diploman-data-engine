@@ -7,6 +7,11 @@ on:
     - cron: "5 8 * * *"
   workflow_dispatch:
     inputs:
+      target_date:
+        description: "Specific UTC date to publish (YYYY-MM-DD, leave blank for normal schedule)"
+        type: string
+        required: false
+        default: ""
       draft:
         description: "Publish as Blogger draft instead of live post"
         type: boolean
@@ -71,6 +76,9 @@ jobs:
             if [ "${{ inputs.draft }}" = "true" ]; then
               EXTRA_ARGS="$EXTRA_ARGS --draft"
             fi
+          fi
+          if [ -n "${{ inputs.target_date }}" ]; then
+            EXTRA_ARGS="$EXTRA_ARGS --target-date ${{ inputs.target_date }}"
           fi
 
           python central/scripts/publish_diploman_times.py \
