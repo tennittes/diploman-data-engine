@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at_utc": "2026-12-17T00:06:08.634Z",
+  "updated_at_utc": "2026-12-17T10:19:28.162Z",
   "newsReports": [
     {
       "type": "scored_brief",
@@ -35,7 +35,7 @@
       "summary": "Umo Eno drives Akwa Ibom's session-leading +5.8 PSI movement to 8.8, while Ondo (9.2 PSI) retains the national top rank.",
       "lead_narrative": "Session momentum centered on Akwa Ibom (Umo Eno) on 2026-12-11, where a +5.8 PSI shift lifted the jurisdiction to 8.8 PSI in the <a href=\"https://governancescore.diplomantimes.com/\">Diploman Governance Score</a> index, even as Ondo (Lucky Aiyedatiwa) held first place overall at 9.2 PSI.",
       "story_body": [
-        "Ondo anchored the session as Governor Aiyedatiwa Presents \u20a6937.24 Billion 2027 Budget With 67.31 Percent Capital Allocation, while Akwa Ibom (Umo Eno) recorded the day's sharpest net movement at +5.8 PSI.",
+        "Ondo anchored the session as Governor Aiyedatiwa Presents ₦937.24 Billion 2027 Budget With 67.31 Percent Capital Allocation, while Akwa Ibom (Umo Eno) recorded the day's sharpest net movement at +5.8 PSI.",
         "Across geopolitical zones, mean Policy Strength Index readings ranked South-West (6.80 avg PSI), South-South (5.78 avg PSI), North-Central (5.46 avg PSI), North-East (4.93 avg PSI), North-West (4.23 avg PSI), South-East (3.00 avg PSI), while State Instability Score levels held between 1.0 SIS (Lagos) and 5.2 SIS (Borno).",
         "Full 37-jurisdiction daily metrics and institutional trackers are archived on <a href=\"https://governancescore.diplomantimes.com/\">Diploman Governance Score</a>."
       ],
@@ -100,7 +100,7 @@
         "On the Monday-through-Friday chart-toppers leaderboard, Lagos held first place on the back of Governor Sanwo-Olu Commissions 24 Red Line Coaches, Hosts EIFO Denmark and Trains Lab Staff, while Katsina (40.5 weekly cumulative, -0.8 weekly net) and Oyo (40.1 weekly cumulative, +2.0 weekly net) completed the top three. Akwa Ibom (Governor Umo Eno) posted the sharpest net weekly climb at +2.7 PSI across the five sessions to close Friday at 8.8 PSI (6.92 weekly average).",
         "Across the weekly State Instability Score watch, average instability readings stood at 2.20 SIS in Lagos and 2.20 SIS in Sokoto, indicating contained security-and-disruption pressure across the federation during 2026-W50.",
         "Lower-ranked administrations on the 2026-W50 five-session average table include Sokoto (6.00 avg PSI, -2.9 weekly net), FCT (6.00 avg PSI, -1.8 weekly net), and Anambra (6.00 avg PSI, +0.0 weekly net), highlighting the weekly gap between active project delivery and baseline continuity.",
-        "Geopolitical zone weekly averages rank SW (7.29 avg PSI), NW (6.99 avg PSI), SS (6.90 avg PSI), SE (6.67 avg PSI), NE (6.65 avg PSI), NC (6.60 avg PSI) across all 37 jurisdictions. Inspect the full Monday\u2013Friday chart-toppers ledger on <a href=\"https://governancescore.diplomantimes.com/\">Diploman Governance Score</a>."
+        "Geopolitical zone weekly averages rank SW (7.29 avg PSI), NW (6.99 avg PSI), SS (6.90 avg PSI), SE (6.67 avg PSI), NE (6.65 avg PSI), NC (6.60 avg PSI) across all 37 jurisdictions. Inspect the full Monday–Friday chart-toppers ledger on <a href=\"https://governancescore.diplomantimes.com/\">Diploman Governance Score</a>."
       ],
       "labels": [
         "News Report",
@@ -282,7 +282,7 @@
       "selected_angle_name": "single_day_breakout_surge",
       "family": "baseline_deviations",
       "opening_class": "entity_first",
-      "headline_skeleton": "[State] Posts +[\u0394] Policy Surge to [Score] PSI Following [Fiscal/Policy Event]",
+      "headline_skeleton": "[State] Posts +[Δ] Policy Surge to [Score] PSI Following [Fiscal/Policy Event]",
       "lede_rule": "Sentence 1 states the exact breakout score and positive delta alongside the concrete real-world trigger; Sentence 2 provides the secondary contrast metric or runner-up context.",
       "state": "Katsina",
       "executive": "Dikko Radda",
@@ -338,7 +338,7 @@
       "selected_angle_name": "execution_rescue_or_sweep_milestone",
       "family": "operational_event_triggers",
       "opening_class": "entity_first",
-      "headline_skeleton": "Project Commissioning Lifts [State] Execution Score by [\u0394] to [Score] PSI",
+      "headline_skeleton": "Project Commissioning Lifts [State] Execution Score by [Δ] to [Score] PSI",
       "lede_rule": "Sentence 1 leads with the concrete commissioning, rescue/recovery count, or two-half sweep result; Sentence 2 cites the resulting score or table standing.",
       "state": "Abia",
       "executive": "Alex Otti",
