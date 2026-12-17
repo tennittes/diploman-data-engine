@@ -9,8 +9,8 @@ const path = require("path");
 
 const MAIN_DOMAIN_URL = "https://www.diplomantimes.com";
 const GOV_SUBDOMAIN_URL = "https://governancescore.diplomantimes.com";
-const TERMINAL_URL = `${GOV_SUBDOMAIN_URL}/p/daily-macro-intelligence-terminal.html`;
-const TRACKER_URL = `${GOV_SUBDOMAIN_URL}/p/daily-policy-tracker.html`;
+const TERMINAL_URL = "https://governancescore.diplomantimes.com/p/daily-macro-intelligence-terminal.html";
+const TRACKER_URL = "https://governancescore.diplomantimes.com/p/daily-policy-tracker.html";
 
 const GOV_SCHEDULE = {
   vertical: "governancescore",
