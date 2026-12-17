@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-16",
+  "lastUpdated": "2026-12-17",
   "activeMonth": "December 2026",
   "globalCodeData_B1": [
     {
@@ -3469,7 +3469,636 @@
         "whyItMatters": "This 7.5 PSI High Signal road delivery improves intra-state transit between Akwanga and the state capital Lafia, supporting agricultural trade and mobility within Nasarawa's Secure corridor (2.6 SIS)."
       },
       "intent": "Expanding intra-state road connectivity between Akwanga Local Government Area and the state capital Lafia."
-    }
+    },
+    {
+        "dayNumber": 17,
+        "isoWeek": "2026-W51",
+        "stateKey": "BAYELSA",
+        "stateName": "Bayelsa State",
+        "displayDate": "Thursday, December 17, 2026",
+        "headline": "Bayelsa Governor Diri Signs N1.24 Trillion 2027 Appropriation Bill with 68 Percent Capital Ratio",
+        "psi": 9.4,
+        "intensity": "OPTIMUM",
+        "momentum": "Accelerating",
+        "impactMatrix": {
+          "headline": "Bayelsa Governor Diri Signs N1.24 Trillion 2027 Appropriation Bill with 68 Percent Capital Ratio",
+          "whatHappened": "Bayelsa State Governor Douye Diri signed the N1,243,254,470,520.22 2027 Appropriation Law in Yenagoa, allocating N841.16 billion (68%) to capital projects including the 30,000-capacity stadium and civil service secretariat.",
+          "whyItMatters": "This 9.4 PSI Optimum Signal locks in Bayelsa's largest capital-heavy fiscal blueprint, driving riverine-upland connectivity, electricity, and healthcare within a Secure operating environment (2.7 SIS)."
+        },
+        "intent": "Enacting a N1.24 trillion capital-led 2027 fiscal framework to accelerate upland-riverine infrastructure and public services."
+      },
+      {
+        "dayNumber": 17,
+        "isoWeek": "2026-W51",
+        "stateKey": "EKITI",
+        "stateName": "Ekiti State",
+        "displayDate": "Thursday, December 17, 2026",
+        "headline": "Ekiti Executive Council Approves Over N50.9 Billion in Roads, Power, Schools, and Water Projects",
+        "psi": 9.2,
+        "intensity": "OPTIMUM",
+        "momentum": "Accelerating",
+        "impactMatrix": {
+          "headline": "Ekiti Executive Council Approves Over N50.9 Billion in Roads, Power, Schools, and Water Projects",
+          "whatHappened": "Ekiti State Executive Council approved over N50.9 billion in capital projects including two major road reconstructions, 33kV power upgrades, school repairs, SEMA warehouses, and commenced interviews for 380 specialist civil servants.",
+          "whyItMatters": "This 9.2 PSI Optimum Signal deploys substantial capital into statewide road corridors, grid stability, and innovation ecosystem validation while preserving Ekiti's Secure business environment (1.5 SIS)."
+        },
+        "intent": "Accelerating statewide road reconstruction, electricity network expansion, school safety repairs, and innovation policy delivery."
+      },
+      {
+        "dayNumber": 17,
+        "isoWeek": "2026-W51",
+        "stateKey": "EDO",
+        "stateName": "Edo State",
+        "displayDate": "Thursday, December 17, 2026",
+        "headline": "Edo Breaks Into Top 10 Ease of Doing Business, Commissions 72 LG Machines and 518 Housing Units",
+        "psi": 9.0,
+        "intensity": "OPTIMUM",
+        "momentum": "Accelerating",
+        "impactMatrix": {
+          "headline": "Edo Breaks Into Top 10 Ease of Doing Business, Commissions 72 LG Machines and 518 Housing Units",
+          "whatHappened": "Edo State rose 26 places to 9th in Nigeria's Ease of Doing Business ranking, commissioned 72 debt-free construction machines across 18 LGAs, and flagged off 518 Renewed Hope housing units on 13.1 hectares in Benin City.",
+          "whyItMatters": "This 9.0 PSI Optimum Signal validates institutional business reforms while equipping all 18 local councils for rural road maintenance and expanding affordable housing within a Secure environment (2.4 SIS)."
+        },
+        "intent": "Advancing business-environment competitiveness, equipping all 18 local government councils, and scaling PPP affordable housing."
+      },
+      {
+        "dayNumber": 17,
+        "isoWeek": "2026-W51",
+        "stateKey": "IMO",
+        "stateName": "Imo State",
+        "displayDate": "Thursday, December 17, 2026",
+        "headline": "Imo Governor Uzodimma Receives Inaugural Direct London-Owerri Flight at Sam Mbakwe Airport",
+        "psi": 8.8,
+        "intensity": "HIGH",
+        "momentum": "Advancing",
+        "impactMatrix": {
+          "headline": "Imo Governor Uzodimma Receives Inaugural Direct London-Owerri Flight at Sam Mbakwe Airport",
+          "whatHappened": "Imo State Governor Hope Uzodimma welcomed the inaugural direct London Gatwick to Owerri Air Peace Boeing 777 flight arriving at Sam Mbakwe International Cargo Airport with full immigration clearance.",
+          "whyItMatters": "This 8.8 PSI High Signal aviation milestone establishes direct international air connectivity for the South-East corridor, catalyzing diaspora trade, tourism, and investment under Monitored oversight (3.4 SIS)."
+        },
+        "intent": "Opening direct international aviation connectivity between Owerri and London to stimulate trade, tourism, and investment."
+      },
+      {
+        "dayNumber": 17,
+        "isoWeek": "2026-W51",
+        "stateKey": "GOMBE",
+        "stateName": "Gombe State",
+        "displayDate": "Thursday, December 17, 2026",
+        "headline": "Gombe Commissions Dukku North Secretariat, 16km Road, and N35m PHC Drugs in Kaltungo",
+        "psi": 8.6,
+        "intensity": "HIGH",
+        "momentum": "Advancing",
+        "impactMatrix": {
+          "headline": "Gombe Commissions Dukku North Secretariat, 16km Road, and N35m PHC Drugs in Kaltungo",
+          "whatHappened": "Gombe Governor Inuwa Yahaya commissioned the 12th LCDA secretariat and 16km Malala-Zaune-Dukkuyel road, Kaltungo councils donated N35m in drugs to seven PHCs, and ACReSAL launched erosion sustainability groups.",
+          "whyItMatters": "This 8.6 PSI High Signal rural package deepens local administrative access, agricultural road links, Drug Revolving Fund medicines, and erosion-site maintenance within a Secure environment (2.1 SIS)."
+        },
+        "intent": "Expanding grassroots LCDA administrative capacity, rural road connectivity, essential medicine supply, and erosion resilience."
+      },
+      {
+        "dayNumber": 17,
+        "isoWeek": "2026-W51",
+        "stateKey": "ZAMFARA",
+        "stateName": "Zamfara State",
+        "displayDate": "Thursday, December 17, 2026",
+        "headline": "Zamfara IGR Reaches N37.2 Billion in 11 Months Alongside Education Infrastructure Gains",
+        "psi": 8.5,
+        "intensity": "HIGH",
+        "momentum": "Advancing",
+        "impactMatrix": {
+          "headline": "Zamfara IGR Reaches N37.2 Billion in 11 Months Alongside Education Infrastructure Gains",
+          "whatHappened": "Zamfara Internal Revenue Service reported over N37.2 billion in IGR from January to November 2026 targeting N40 billion by year-end, while Education Commissioner Gajam reported 222 new and 538 renovated classrooms.",
+          "whyItMatters": "This 8.5 PSI High Signal fiscal expansion funds large-scale public school rehabilitation and borehole installations, strengthening human capital resilience in a Monitored operating environment (4.6 SIS)."
+        },
+        "intent": "Accelerating domestic revenue mobilization toward N40 billion to sustain statewide school construction and rehabilitation."
+      },
+      {
+        "dayNumber": 17,
+        "isoWeek": "2026-W51",
+        "stateKey": "ADAMAWA",
+        "stateName": "Adamawa State",
+        "displayDate": "Thursday, December 17, 2026",
+        "headline": "Adamawa Governor Fintiri Bans Indiscriminate Sirens and Opens Bids for Two Key Road Projects",
+        "psi": 8.3,
+        "intensity": "HIGH",
+        "momentum": "Advancing",
+        "impactMatrix": {
+          "headline": "Adamawa Governor Fintiri Bans Indiscriminate Sirens and Opens Bids for Two Key Road Projects",
+          "whatHappened": "Adamawa Governor Ahmadu Fintiri banned indiscriminate sirens, covered plates, and unauthorized security escorts, while the Ministry of Works conducted open BPP-compliant bidding for two major road projects.",
+          "whyItMatters": "This 8.3 PSI High Signal dual measure curtails criminal cover on state highways and reinforces transparent road procurement, moderating Monitored operational risk from 3.2 to 3.1 SIS."
+        },
+        "intent": "Enforcing strict highway identification and escort clearance rules alongside transparent competitive road procurement."
+      },
+      {
+        "dayNumber": 17,
+        "isoWeek": "2026-W51",
+        "stateKey": "FCT ABUJA",
+        "stateName": "FCT Abuja",
+        "displayDate": "Thursday, December 17, 2026",
+        "headline": "FCTA Clears Promotion Backlog with 7,714 Promotions in 2026 and Hosts Pre-Retirement Workshop",
+        "psi": 8.1,
+        "intensity": "HIGH",
+        "momentum": "Advancing",
+        "impactMatrix": {
+          "headline": "FCTA Clears Promotion Backlog with 7,714 Promotions in 2026 and Hosts Pre-Retirement Workshop",
+          "whatHappened": "FCT Minister Nyesom Wike pledged timely retirement benefits and 2027 promotions at a Civil Service Commission workshop, where Chairman Emeka Ezeh confirmed 7,714 promotions completed in 2026 via CBT exams.",
+          "whyItMatters": "This 8.1 PSI High Signal civil service reform eliminates multi-year promotion backlogs and institutes merit-based CBT assessments, reinforcing administrative efficiency across FCT's Secure environment (1.5 SIS)."
+        },
+        "intent": "Institutionalizing merit-based civil service promotions, CBT assessments, and timely retirement benefit administration."
+      },
+      {
+        "dayNumber": 17,
+        "isoWeek": "2026-W51",
+        "stateKey": "DELTA",
+        "stateName": "Delta State",
+        "displayDate": "Thursday, December 17, 2026",
+        "headline": "Delta Governor Oborevwori Highlights High Court Complex and 42 Court Renovations at Conference",
+        "psi": 7.9,
+        "intensity": "HIGH",
+        "momentum": "Advancing",
+        "impactMatrix": {
+          "headline": "Delta Governor Oborevwori Highlights High Court Complex and 42 Court Renovations at Conference",
+          "whatHappened": "Delta State Governor Sheriff Oborevwori addressed the Network of Justice Sector Reform Teams Conference in Asaba, detailing the six-storey High Court Complex and renovations of 26 Magistrate and 16 Customary Courts.",
+          "whyItMatters": "This 7.9 PSI High Signal judicial modernization strengthens commercial dispute resolution and rule-of-law institutions, sustaining Delta's Prime Alpha investment attractiveness within Secure conditions (2.6 SIS)."
+        },
+        "intent": "Modernizing High, Magistrate, and Customary Court infrastructure to improve judicial efficiency and access to justice."
+      },
+      {
+        "dayNumber": 17,
+        "isoWeek": "2026-W51",
+        "stateKey": "OYO",
+        "stateName": "Oyo State",
+        "displayDate": "Thursday, December 17, 2026",
+        "headline": "Oyo Expands Market Cluster Structure and Inaugurates Aare-Alasa RAAMP Market Committee",
+        "psi": 7.7,
+        "intensity": "HIGH",
+        "momentum": "Advancing",
+        "impactMatrix": {
+          "headline": "Oyo Expands Market Cluster Structure and Inaugurates Aare-Alasa RAAMP Market Committee",
+          "whatHappened": "Oyo State created three additional market clusters during a pre-inaugural trade briefing and inaugurated a Market Management Association under RAAMP for Aare-Alasa Agbejoda Market in Ona-Ara LGA.",
+          "whyItMatters": "This 7.7 PSI High Signal trade governance action strengthens inclusive market representation and sustainable rural agricultural market maintenance under Oyo's Secure commercial environment (1.7 SIS)."
+        },
+        "intent": "Institutionalizing inclusive urban market representation and sustainable rural agricultural market management."
+      },
+      {
+        "dayNumber": 17,
+        "isoWeek": "2026-W51",
+        "stateKey": "ABIA",
+        "stateName": "Abia State",
+        "displayDate": "Thursday, December 17, 2026",
+        "headline": "Abia Governor Otti Commissions 2km Umualo-Umuosoko Road Executed via Direct Labour in Ikwuano",
+        "psi": 7.6,
+        "intensity": "HIGH",
+        "momentum": "Advancing",
+        "impactMatrix": {
+          "headline": "Abia Governor Otti Commissions 2km Umualo-Umuosoko Road Executed via Direct Labour in Ikwuano",
+          "whatHappened": "Abia State Governor Alex Otti commissioned the newly constructed 2-kilometre Umualo-Umuosoko Road in Awomukwu, Ikwuano LGA, executed by the Ministry of Works Direct Labour Unit with asphalt and streetlights.",
+          "whyItMatters": "This 7.6 PSI High Signal direct-labour delivery reinforces durable rural road standards and public lighting in Ikwuano LGA, supporting grassroots commercial mobility under Secure conditions (2.6 SIS)."
+        },
+        "intent": "Delivering durable direct-labour asphalt roads equipped with street lighting to expand rural community connectivity."
+      },
+      {
+        "dayNumber": 17,
+        "isoWeek": "2026-W51",
+        "stateKey": "TARABA",
+        "stateName": "Taraba State",
+        "displayDate": "Thursday, December 17, 2026",
+        "headline": "Taraba Governor Kefas Pledges Security Cooperation with CDS and Academic Support in Wukari",
+        "psi": 7.5,
+        "intensity": "HIGH",
+        "momentum": "Advancing",
+        "impactMatrix": {
+          "headline": "Taraba Governor Kefas Pledges Security Cooperation with CDS and Academic Support in Wukari",
+          "whatHappened": "Taraba Governor Agbu Kefas hosted Chief of Defence Staff Gen. Olufemi Oluyede in Jalingo to strengthen security collaboration across Karim Lamido, and pledged international partnerships at Kwararafa University.",
+          "whyItMatters": "This 7.5 PSI High Signal engagement aligns federal military command with state leadership on Karim Lamido security while advancing private university partnerships under Monitored conditions (3.5 SIS)."
+        },
+        "intent": "Deepening civil-military security coordination across Karim Lamido and supporting higher-education partnerships in Wukari."
+      },
+      {
+        "dayNumber": 17,
+        "isoWeek": "2026-W51",
+        "stateKey": "ENUGU",
+        "stateName": "Enugu State",
+        "displayDate": "Thursday, December 17, 2026",
+        "headline": "Enugu Governor Mbah Hosts Ghana High Commissioner on Bilateral Economic and Institutional Ties",
+        "psi": 7.2,
+        "intensity": "HIGH",
+        "momentum": "Advancing",
+        "impactMatrix": {
+          "headline": "Enugu Governor Mbah Hosts Ghana High Commissioner on Bilateral Economic and Institutional Ties",
+          "whatHappened": "Enugu State Governor Peter Mbah received Ghana's High Commissioner to Nigeria, Baba Sadiq Abdulai Abu, at the Lion Building to advance institutional exchange and bilateral economic partnerships.",
+          "whyItMatters": "This 7.2 PSI High Signal regional diplomacy expands West African trade and institutional links for Enugu enterprises, leveraging the state's Secure commercial environment (2.2 SIS) for growth."
+        },
+        "intent": "Advancing bilateral West African trade and institutional exchange partnerships between Enugu State and Ghana."
+      },
+      {
+        "dayNumber": 17,
+        "isoWeek": "2026-W51",
+        "stateKey": "LAGOS",
+        "stateName": "Lagos State",
+        "displayDate": "Thursday, December 17, 2026",
+        "headline": "Lagos Health District III Donates Ultrasound Equipment to General Hospital Lagos Island",
+        "psi": 6.8,
+        "intensity": "MODERATE",
+        "momentum": "Consolidating",
+        "impactMatrix": {
+          "headline": "Lagos Health District III Donates Ultrasound Equipment to General Hospital Lagos Island",
+          "whatHappened": "Lagos State Health District III donated modern ultrasound machines to General Hospital, Lagos Island, strengthening imaging-supported clinical diagnostics and referral services across District PHCs.",
+          "whyItMatters": "This 6.8 PSI Moderate Signal clinical investment upgrades diagnostic turnaround times for primary healthcare referrals, reinforcing Lagos's Prime Alpha social service infrastructure (1.2 SIS)."
+        },
+        "intent": "Strengthening secondary hospital imaging diagnostics and primary healthcare referral capacity on Lagos Island."
+      },
+      {
+        "dayNumber": 17,
+        "isoWeek": "2026-W51",
+        "stateKey": "AKWA IBOM",
+        "stateName": "Akwa Ibom State",
+        "displayDate": "Thursday, December 17, 2026",
+        "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+        "psi": 3.0,
+        "intensity": "BASELINE",
+        "momentum": "Stable",
+        "impactMatrix": {
+          "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+          "whatHappened": "No verified executive-government action meeting Diploman Times editorial criteria was recorded for the jurisdiction during the active reporting window.",
+          "whyItMatters": "Routine administrative continuity provides institutional stability even when no major executive policy intervention or strategic programme is announced."
+        },
+        "intent": "Maintenance of routine civil service cycles and baseline executive bureaucracy."
+      },
+      {
+        "dayNumber": 17,
+        "isoWeek": "2026-W51",
+        "stateKey": "ANAMBRA",
+        "stateName": "Anambra State",
+        "displayDate": "Thursday, December 17, 2026",
+        "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+        "psi": 3.0,
+        "intensity": "BASELINE",
+        "momentum": "Stable",
+        "impactMatrix": {
+          "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+          "whatHappened": "No verified executive-government action meeting Diploman Times editorial criteria was recorded for the jurisdiction during the active reporting window.",
+          "whyItMatters": "Routine administrative continuity provides institutional stability even when no major executive policy intervention or strategic programme is announced."
+        },
+        "intent": "Maintenance of routine civil service cycles and baseline executive bureaucracy."
+      },
+      {
+        "dayNumber": 17,
+        "isoWeek": "2026-W51",
+        "stateKey": "BAUCHI",
+        "stateName": "Bauchi State",
+        "displayDate": "Thursday, December 17, 2026",
+        "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+        "psi": 3.0,
+        "intensity": "BASELINE",
+        "momentum": "Stable",
+        "impactMatrix": {
+          "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+          "whatHappened": "No verified executive-government action meeting Diploman Times editorial criteria was recorded for the jurisdiction during the active reporting window.",
+          "whyItMatters": "Routine administrative continuity provides institutional stability even when no major executive policy intervention or strategic programme is announced."
+        },
+        "intent": "Maintenance of routine civil service cycles and baseline executive bureaucracy."
+      },
+      {
+        "dayNumber": 17,
+        "isoWeek": "2026-W51",
+        "stateKey": "BENUE",
+        "stateName": "Benue State",
+        "displayDate": "Thursday, December 17, 2026",
+        "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+        "psi": 3.0,
+        "intensity": "BASELINE",
+        "momentum": "Stable",
+        "impactMatrix": {
+          "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+          "whatHappened": "No verified executive-government action meeting Diploman Times editorial criteria was recorded for the jurisdiction during the active reporting window.",
+          "whyItMatters": "Routine administrative continuity provides institutional stability even when no major executive policy intervention or strategic programme is announced."
+        },
+        "intent": "Maintenance of routine civil service cycles and baseline executive bureaucracy."
+      },
+      {
+        "dayNumber": 17,
+        "isoWeek": "2026-W51",
+        "stateKey": "BORNO",
+        "stateName": "Borno State",
+        "displayDate": "Thursday, December 17, 2026",
+        "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+        "psi": 3.0,
+        "intensity": "BASELINE",
+        "momentum": "Stable",
+        "impactMatrix": {
+          "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+          "whatHappened": "No verified executive-government action meeting Diploman Times editorial criteria was recorded for the jurisdiction during the active reporting window.",
+          "whyItMatters": "Routine administrative continuity provides institutional stability even when no major executive policy intervention or strategic programme is announced."
+        },
+        "intent": "Maintenance of routine civil service cycles and baseline executive bureaucracy."
+      },
+      {
+        "dayNumber": 17,
+        "isoWeek": "2026-W51",
+        "stateKey": "CROSS RIVER",
+        "stateName": "Cross River State",
+        "displayDate": "Thursday, December 17, 2026",
+        "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+        "psi": 3.0,
+        "intensity": "BASELINE",
+        "momentum": "Stable",
+        "impactMatrix": {
+          "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+          "whatHappened": "No verified executive-government action meeting Diploman Times editorial criteria was recorded for the jurisdiction during the active reporting window.",
+          "whyItMatters": "Routine administrative continuity provides institutional stability even when no major executive policy intervention or strategic programme is announced."
+        },
+        "intent": "Maintenance of routine civil service cycles and baseline executive bureaucracy."
+      },
+      {
+        "dayNumber": 17,
+        "isoWeek": "2026-W51",
+        "stateKey": "EBONYI",
+        "stateName": "Ebonyi State",
+        "displayDate": "Thursday, December 17, 2026",
+        "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+        "psi": 3.0,
+        "intensity": "BASELINE",
+        "momentum": "Stable",
+        "impactMatrix": {
+          "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+          "whatHappened": "No verified executive-government action meeting Diploman Times editorial criteria was recorded for the jurisdiction during the active reporting window.",
+          "whyItMatters": "Routine administrative continuity provides institutional stability even when no major executive policy intervention or strategic programme is announced."
+        },
+        "intent": "Maintenance of routine civil service cycles and baseline executive bureaucracy."
+      },
+      {
+        "dayNumber": 17,
+        "isoWeek": "2026-W51",
+        "stateKey": "JIGAWA",
+        "stateName": "Jigawa State",
+        "displayDate": "Thursday, December 17, 2026",
+        "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+        "psi": 3.0,
+        "intensity": "BASELINE",
+        "momentum": "Stable",
+        "impactMatrix": {
+          "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+          "whatHappened": "No verified executive-government action meeting Diploman Times editorial criteria was recorded for the jurisdiction during the active reporting window.",
+          "whyItMatters": "Routine administrative continuity provides institutional stability even when no major executive policy intervention or strategic programme is announced."
+        },
+        "intent": "Maintenance of routine civil service cycles and baseline executive bureaucracy."
+      },
+      {
+        "dayNumber": 17,
+        "isoWeek": "2026-W51",
+        "stateKey": "KADUNA",
+        "stateName": "Kaduna State",
+        "displayDate": "Thursday, December 17, 2026",
+        "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+        "psi": 3.0,
+        "intensity": "BASELINE",
+        "momentum": "Stable",
+        "impactMatrix": {
+          "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+          "whatHappened": "No verified executive-government action meeting Diploman Times editorial criteria was recorded for the jurisdiction during the active reporting window.",
+          "whyItMatters": "Routine administrative continuity provides institutional stability even when no major executive policy intervention or strategic programme is announced."
+        },
+        "intent": "Maintenance of routine civil service cycles and baseline executive bureaucracy."
+      },
+      {
+        "dayNumber": 17,
+        "isoWeek": "2026-W51",
+        "stateKey": "KANO",
+        "stateName": "Kano State",
+        "displayDate": "Thursday, December 17, 2026",
+        "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+        "psi": 3.0,
+        "intensity": "BASELINE",
+        "momentum": "Stable",
+        "impactMatrix": {
+          "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+          "whatHappened": "No verified executive-government action meeting Diploman Times editorial criteria was recorded for the jurisdiction during the active reporting window.",
+          "whyItMatters": "Routine administrative continuity provides institutional stability even when no major executive policy intervention or strategic programme is announced."
+        },
+        "intent": "Maintenance of routine civil service cycles and baseline executive bureaucracy."
+      },
+      {
+        "dayNumber": 17,
+        "isoWeek": "2026-W51",
+        "stateKey": "KATSINA",
+        "stateName": "Katsina State",
+        "displayDate": "Thursday, December 17, 2026",
+        "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+        "psi": 3.0,
+        "intensity": "BASELINE",
+        "momentum": "Stable",
+        "impactMatrix": {
+          "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+          "whatHappened": "No verified executive-government action meeting Diploman Times editorial criteria was recorded for the jurisdiction during the active reporting window.",
+          "whyItMatters": "Routine administrative continuity provides institutional stability even when no major executive policy intervention or strategic programme is announced."
+        },
+        "intent": "Maintenance of routine civil service cycles and baseline executive bureaucracy."
+      },
+      {
+        "dayNumber": 17,
+        "isoWeek": "2026-W51",
+        "stateKey": "KEBBI",
+        "stateName": "Kebbi State",
+        "displayDate": "Thursday, December 17, 2026",
+        "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+        "psi": 3.0,
+        "intensity": "BASELINE",
+        "momentum": "Stable",
+        "impactMatrix": {
+          "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+          "whatHappened": "No verified executive-government action meeting Diploman Times editorial criteria was recorded for the jurisdiction during the active reporting window.",
+          "whyItMatters": "Routine administrative continuity provides institutional stability even when no major executive policy intervention or strategic programme is announced."
+        },
+        "intent": "Maintenance of routine civil service cycles and baseline executive bureaucracy."
+      },
+      {
+        "dayNumber": 17,
+        "isoWeek": "2026-W51",
+        "stateKey": "KOGI",
+        "stateName": "Kogi State",
+        "displayDate": "Thursday, December 17, 2026",
+        "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+        "psi": 3.0,
+        "intensity": "BASELINE",
+        "momentum": "Stable",
+        "impactMatrix": {
+          "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+          "whatHappened": "No verified executive-government action meeting Diploman Times editorial criteria was recorded for the jurisdiction during the active reporting window.",
+          "whyItMatters": "Routine administrative continuity provides institutional stability even when no major executive policy intervention or strategic programme is announced."
+        },
+        "intent": "Maintenance of routine civil service cycles and baseline executive bureaucracy."
+      },
+      {
+        "dayNumber": 17,
+        "isoWeek": "2026-W51",
+        "stateKey": "KWARA",
+        "stateName": "Kwara State",
+        "displayDate": "Thursday, December 17, 2026",
+        "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+        "psi": 3.0,
+        "intensity": "BASELINE",
+        "momentum": "Stable",
+        "impactMatrix": {
+          "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+          "whatHappened": "No verified executive-government action meeting Diploman Times editorial criteria was recorded for the jurisdiction during the active reporting window.",
+          "whyItMatters": "Routine administrative continuity provides institutional stability even when no major executive policy intervention or strategic programme is announced."
+        },
+        "intent": "Maintenance of routine civil service cycles and baseline executive bureaucracy."
+      },
+      {
+        "dayNumber": 17,
+        "isoWeek": "2026-W51",
+        "stateKey": "NASARAWA",
+        "stateName": "Nasarawa State",
+        "displayDate": "Thursday, December 17, 2026",
+        "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+        "psi": 3.0,
+        "intensity": "BASELINE",
+        "momentum": "Stable",
+        "impactMatrix": {
+          "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+          "whatHappened": "No verified executive-government action meeting Diploman Times editorial criteria was recorded for the jurisdiction during the active reporting window.",
+          "whyItMatters": "Routine administrative continuity provides institutional stability even when no major executive policy intervention or strategic programme is announced."
+        },
+        "intent": "Maintenance of routine civil service cycles and baseline executive bureaucracy."
+      },
+      {
+        "dayNumber": 17,
+        "isoWeek": "2026-W51",
+        "stateKey": "NIGER",
+        "stateName": "Niger State",
+        "displayDate": "Thursday, December 17, 2026",
+        "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+        "psi": 3.0,
+        "intensity": "BASELINE",
+        "momentum": "Stable",
+        "impactMatrix": {
+          "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+          "whatHappened": "No verified executive-government action meeting Diploman Times editorial criteria was recorded for the jurisdiction during the active reporting window.",
+          "whyItMatters": "Routine administrative continuity provides institutional stability even when no major executive policy intervention or strategic programme is announced."
+        },
+        "intent": "Maintenance of routine civil service cycles and baseline executive bureaucracy."
+      },
+      {
+        "dayNumber": 17,
+        "isoWeek": "2026-W51",
+        "stateKey": "OGUN",
+        "stateName": "Ogun State",
+        "displayDate": "Thursday, December 17, 2026",
+        "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+        "psi": 3.0,
+        "intensity": "BASELINE",
+        "momentum": "Stable",
+        "impactMatrix": {
+          "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+          "whatHappened": "No verified executive-government action meeting Diploman Times editorial criteria was recorded for the jurisdiction during the active reporting window.",
+          "whyItMatters": "Routine administrative continuity provides institutional stability even when no major executive policy intervention or strategic programme is announced."
+        },
+        "intent": "Maintenance of routine civil service cycles and baseline executive bureaucracy."
+      },
+      {
+        "dayNumber": 17,
+        "isoWeek": "2026-W51",
+        "stateKey": "ONDO",
+        "stateName": "Ondo State",
+        "displayDate": "Thursday, December 17, 2026",
+        "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+        "psi": 3.0,
+        "intensity": "BASELINE",
+        "momentum": "Stable",
+        "impactMatrix": {
+          "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+          "whatHappened": "No verified executive-government action meeting Diploman Times editorial criteria was recorded for the jurisdiction during the active reporting window.",
+          "whyItMatters": "Routine administrative continuity provides institutional stability even when no major executive policy intervention or strategic programme is announced."
+        },
+        "intent": "Maintenance of routine civil service cycles and baseline executive bureaucracy."
+      },
+      {
+        "dayNumber": 17,
+        "isoWeek": "2026-W51",
+        "stateKey": "OSUN",
+        "stateName": "Osun State",
+        "displayDate": "Thursday, December 17, 2026",
+        "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+        "psi": 3.0,
+        "intensity": "BASELINE",
+        "momentum": "Stable",
+        "impactMatrix": {
+          "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+          "whatHappened": "No verified executive-government action meeting Diploman Times editorial criteria was recorded for the jurisdiction during the active reporting window.",
+          "whyItMatters": "Routine administrative continuity provides institutional stability even when no major executive policy intervention or strategic programme is announced."
+        },
+        "intent": "Maintenance of routine civil service cycles and baseline executive bureaucracy."
+      },
+      {
+        "dayNumber": 17,
+        "isoWeek": "2026-W51",
+        "stateKey": "PLATEAU",
+        "stateName": "Plateau State",
+        "displayDate": "Thursday, December 17, 2026",
+        "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+        "psi": 3.0,
+        "intensity": "BASELINE",
+        "momentum": "Stable",
+        "impactMatrix": {
+          "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+          "whatHappened": "No verified executive-government action meeting Diploman Times editorial criteria was recorded for the jurisdiction during the active reporting window.",
+          "whyItMatters": "Routine administrative continuity provides institutional stability even when no major executive policy intervention or strategic programme is announced."
+        },
+        "intent": "Maintenance of routine civil service cycles and baseline executive bureaucracy."
+      },
+      {
+        "dayNumber": 17,
+        "isoWeek": "2026-W51",
+        "stateKey": "RIVERS",
+        "stateName": "Rivers State",
+        "displayDate": "Thursday, December 17, 2026",
+        "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+        "psi": 3.0,
+        "intensity": "BASELINE",
+        "momentum": "Stable",
+        "impactMatrix": {
+          "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+          "whatHappened": "No verified executive-government action meeting Diploman Times editorial criteria was recorded for the jurisdiction during the active reporting window.",
+          "whyItMatters": "Routine administrative continuity provides institutional stability even when no major executive policy intervention or strategic programme is announced."
+        },
+        "intent": "Maintenance of routine civil service cycles and baseline executive bureaucracy."
+      },
+      {
+        "dayNumber": 17,
+        "isoWeek": "2026-W51",
+        "stateKey": "SOKOTO",
+        "stateName": "Sokoto State",
+        "displayDate": "Thursday, December 17, 2026",
+        "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+        "psi": 3.0,
+        "intensity": "BASELINE",
+        "momentum": "Stable",
+        "impactMatrix": {
+          "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+          "whatHappened": "No verified executive-government action meeting Diploman Times editorial criteria was recorded for the jurisdiction during the active reporting window.",
+          "whyItMatters": "Routine administrative continuity provides institutional stability even when no major executive policy intervention or strategic programme is announced."
+        },
+        "intent": "Maintenance of routine civil service cycles and baseline executive bureaucracy."
+      },
+      {
+        "dayNumber": 17,
+        "isoWeek": "2026-W51",
+        "stateKey": "YOBE",
+        "stateName": "Yobe State",
+        "displayDate": "Thursday, December 17, 2026",
+        "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+        "psi": 3.0,
+        "intensity": "BASELINE",
+        "momentum": "Stable",
+        "impactMatrix": {
+          "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+          "whatHappened": "No verified executive-government action meeting Diploman Times editorial criteria was recorded for the jurisdiction during the active reporting window.",
+          "whyItMatters": "Routine administrative continuity provides institutional stability even when no major executive policy intervention or strategic programme is announced."
+        },
+        "intent": "Maintenance of routine civil service cycles and baseline executive bureaucracy."
+      }
   ],
   "globalCodeData_B2": {
     "1": {
@@ -8399,6 +9028,344 @@
           "policyBreakdown": {
             "category": "Intra-State Road Connectivity and Rural-Urban Transport",
             "body": "Nasarawa State Governor Abdullahi Sule commissioned the Ungwar Kpandu linking Lafia road in Akwanga Local Government Area, expanding physical road connectivity between Akwanga communities and the state capital. Rated at a HIGH SIGNAL (7.5 PSI / Advancing Momentum), the project supports commercial transit and agricultural logistics."
+          },
+          "securityAnalysis": null
+        }
+        ]
+    },
+    "17": {
+      "date": "2026-12-17",
+      "isoWeek": "2026-W51",
+      "formattedDate": "December 17, 2026",
+      "metadata": {
+        "compositePsi": 5.0,
+        "activeJurisdictionsCount": 14,
+        "unlistedJurisdictionsCount": 23,
+        "unlistedNote": "The 23 unlisted jurisdictions remained monitored under baseline administrative maintenance during this active reporting cycle.",
+        "methodologyNote": "Scores are calculated based on direct executive action, fiscal allocation, structural reform scope, and grassroots public impact. Inspect full interactive scorecards and B3 advisory datasets at diplomantimes.com."
+      },
+      "reportTitles": {
+        "headlines": {
+          "title": "Diploman Times • Today’s Governance Intelligence Headlines Editorial for 14 Active Jurisdictions Across Nigeria",
+          "subtitle": "Consolidated Policy Signal Index (PSI) & State Instability Score (SIS) Daily Briefing.",
+          "summary": "Subnational executive momentum on December 17, 2026, recorded a 5.0 composite PSI average across all 37 jurisdictions (8.2 active average), anchored by Bayelsa's N1.24 trillion 2027 budget assent, Ekiti's N50.9 billion Executive Council capital approvals, Edo's top-10 Ease of Doing Business surge, and Imo's inaugural direct London-Owerri flight."
+        },
+        "security": {
+          "title": "Subnational Advisory Highlights Secure Commercial Corridors Alongside Highway Siren Bans and Civil-Military Alignment",
+          "summary": "Comprehensive subnational risk analysis for December 17, 2026, evaluating State Instability Scores (SIS), Investment Decision Profiles, and physical corridor resilience across Nigeria's 14 active states."
+        },
+        "policy": {
+          "title": "Subnational Executive Momentum Accelerates Across Capital Budgeting, Business Reforms, Aviation Links, and Rural Utilities",
+          "summary": "Fourteen active jurisdictions recorded an average 8.2 PSI on December 17, 2026, driven by major fiscal enactments,Ease of Doing Business gains, international flight connectivity, and direct-labour infrastructure delivery."
+        }
+      },
+      "macroAnalysis": {
+        "policy": {
+          "introduction": "Subnational executive governance across Nigeria’s 36 States and the Federal Capital Territory demonstrated exceptional fiscal and infrastructural execution during the active reporting cycle ending December 17, 2026. Across all 37 tracked jurisdictions, the composite Policy Signal Index (PSI) averaged 5.0, while the 14 active jurisdictions registered an 8.2 PSI average fueled by trillion-naira 2027 budget enactments, multi-billion-naira road and power approvals, and international air connectivity milestones.\n\nState executives translated domestic revenue mobilization and business-environment reforms into visible economic assets—spanning Bayelsa’s 68% capital-ratio budget, Edo’s 26-place jump into Nigeria’s Ease of Doing Business top 10, Imo’s direct London-Owerri air link, and Ekiti’s sweeping Executive Council approvals.",
+          "emergingPatterns": "Three clear strategic currents shaped the cycle: capital-heavy fiscal enactment and revenue growth (Bayelsa, Ekiti, and Zamfara), trade connectivity and business-environment competitiveness (Edo, Imo, Enugu, and Oyo), and institutional modernization across justice, civil service, and grassroots healthcare (FCT Abuja, Delta, Gombe, Abia, and Lagos).",
+          "strategicOutlook": "Entering the 2027 fiscal year, subnational execution will hinge on sustaining domestic IGR momentum, enforcing transparent procurement across newly awarded road contracts, and converting international diplomatic and aviation links into private-sector capital inflows.",
+          "conclusion": "The subnational governance record for December 17, 2026, highlights disciplined capital allocation, measurable regulatory reform, and broadening global connectivity across Nigeria's active states."
+        },
+        "security": {
+          "introduction": "The subnational operational risk landscape on December 17, 2026, continues to show broad physical stability across southern and north-central commercial hubs alongside proactive executive regulatory and military coordination in monitored northern zones. Ten of the fourteen active jurisdictions maintained SECURE ratings (SIS < 3.0), led by Lagos (1.2), Ekiti (1.5), FCT Abuja (1.5), and Oyo (1.7), supporting uninterrupted enterprise and infrastructure delivery.\n\nIn monitored jurisdictions—specifically Zamfara (4.6), Taraba (3.5), Imo (3.4), and Adamawa (3.1)—state executives reinforced public safety through strict highway escort regulations, federal military coordination, and revenue-backed social investments.",
+          "emergingPatterns": "Governors increasingly targeted illicit anonymity and logistical gaps through regulatory directives—exemplified by Adamawa's ban on indiscriminate sirens and concealed number plates, Taraba's high-level engagement with the Chief of Defence Staff on Karim Lamido, and Edo's fully paid grassroots construction fleet.",
+          "strategicOutlook": "Institutional capital can continue targeting Prime Alpha and Growth Beta jurisdictions with Secure transit corridors while utilizing structured stabilization financing in monitored agricultural and aviation corridors.",
+          "conclusion": "Combining dynamic Policy Signal Index performance with State Instability Score monitoring gives investors and policy stakeholders an empirical lens on subnational resilience."
+        }
+      },
+      "corridorGroups": [
+        {
+          "groupTitle": "Fiscal Enactment, Capital Works, and Revenue Expansion",
+          "states": ["Bayelsa", "Ekiti", "Zamfara"]
+        },
+        {
+          "groupTitle": "Business Competitiveness, Aviation Connectivity, and Trade Diplomacy",
+          "states": ["Edo", "Imo", "Enugu", "Oyo"]
+        },
+        {
+          "groupTitle": "Judicial, Civil Service, Healthcare, and Grassroots Infrastructure",
+          "states": ["FCT Abuja", "Delta", "Gombe", "Abia", "Lagos"]
+        },
+        {
+          "groupTitle": "Highway Security Directives and Civil-Military Coordination",
+          "states": ["Adamawa", "Taraba"]
+        }
+      ],
+      "jurisdictions": [
+        {
+          "state": "Bayelsa",
+          "governor": "Douye Diri",
+          "metrics": {
+            "psiScore": 9.4,
+            "psiSignalLevel": "OPTIMUM SIGNAL",
+            "psiMomentum": "Accelerating",
+            "sisScore": 2.7,
+            "sisStatus": "SECURE",
+            "alphaProfile": "Growth-Oriented",
+            "investmentDecision": "Growth Beta Opportunity"
+          },
+          "headline": "Bayelsa Governor Diri Signs N1.24 Trillion 2027 Appropriation Bill with 68 Percent Capital Ratio",
+          "impactVector": "Governor Diri signed the N1,243,254,470,520.22 2027 Appropriation Law in Yenagoa, allocating N841.16 billion (68%) to capital projects including the 30,000-capacity stadium and civil service secretariat.",
+          "policyBreakdown": {
+            "category": "2027 Fiscal Appropriation Enactment and Capital Infrastructure Funding",
+            "body": "Bayelsa State Governor Douye Diri assented to the N1,243,254,470,520.22 2027 Appropriation Bill—christened the Budget of Assured Prosperity—at Government House, Yenagoa, allocating N841.16 billion (approximately 68%) to capital expenditure and N402.10 billion to recurrent spending. Earning an OPTIMUM SIGNAL (9.4 PSI / Accelerating Momentum), the budget funds riverine-upland connectivity, electricity, the 30,000-capacity stadium, and the nine-storey civil service secretariat."
+          },
+          "securityAnalysis": null
+        },
+        {
+          "state": "Ekiti",
+          "governor": "Biodun Oyebanji",
+          "metrics": {
+            "psiScore": 9.2,
+            "psiSignalLevel": "OPTIMUM SIGNAL",
+            "psiMomentum": "Accelerating",
+            "sisScore": 1.5,
+            "sisStatus": "SECURE",
+            "alphaProfile": "Defensive-Growth",
+            "investmentDecision": "Emerging Gamma Opportunity"
+          },
+          "headline": "Ekiti Executive Council Approves Over N50.9 Billion in Roads, Power, Schools, and Water Projects",
+          "impactVector": "Ekiti State Executive Council approved over N50.9 billion in capital projects including two major road reconstructions, 33kV power upgrades, school repairs, SEMA warehouses, and commenced interviews for 380 specialist civil servants.",
+          "policyBreakdown": {
+            "category": "Statewide Road Reconstruction, Electricity Grid, School Repairs, and Innovation Policy",
+            "body": "The Ekiti State Executive Council approved over N50.9 billion in infrastructure contracts, led by N22.85 billion for the 14.8km Awo-Ara-Ijero Road, N19.11 billion for the Ijan-Ise-Orun Road, N6.83 billion in Oke-Ayedun road works, electricity and transformer installations, water booster upgrades, and structural school repairs, while validating the State Innovation Policy and interviewing 380 specialized civil service candidates. Achieving an OPTIMUM SIGNAL (9.2 PSI / Accelerating Momentum), Ekiti accelerates holistic capital delivery."
+          },
+          "securityAnalysis": null
+        },
+        {
+          "state": "Edo",
+          "governor": "Monday Okpebholo",
+          "metrics": {
+            "psiScore": 9.0,
+            "psiSignalLevel": "OPTIMUM SIGNAL",
+            "psiMomentum": "Accelerating",
+            "sisScore": 2.4,
+            "sisStatus": "SECURE",
+            "alphaProfile": "Growth-Oriented",
+            "investmentDecision": "Growth Beta Opportunity"
+          },
+          "headline": "Edo Breaks Into Top 10 Ease of Doing Business, Commissions 72 LG Machines and 518 Housing Units",
+          "impactVector": "Edo State rose 26 places to 9th in Nigeria's Ease of Doing Business ranking, commissioned 72 debt-free construction machines across 18 LGAs, and flagged off 518 Renewed Hope housing units on 13.1 hectares in Benin City.",
+          "policyBreakdown": {
+            "category": "Ease of Doing Business Reforms, Local Council Equipment, and PPP Housing",
+            "body": "Edo State climbed from 34th to 9th in Nigeria's Ease of Doing Business assessment, commissioned 72 fully paid construction machines (four per LGA) for grassroots road opening alongside a monitoring bill, and provided 13.1 hectares in Benin City to flag off 518 housing units under the federal Renewed Hope Cities PPP programme. Earning an OPTIMUM SIGNAL (9.0 PSI / Accelerating Momentum), Edo pairs regulatory competitiveness with physical grassroots and housing expansion."
+          },
+          "securityAnalysis": null
+        },
+        {
+          "state": "Imo",
+          "governor": "Hope Uzodimma",
+          "metrics": {
+            "psiScore": 8.8,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 3.4,
+            "sisStatus": "MONITORED",
+            "alphaProfile": "Growth-Oriented",
+            "investmentDecision": "Expansion with Optimization"
+          },
+          "headline": "Imo Governor Uzodimma Receives Inaugural Direct London-Owerri Flight at Sam Mbakwe Airport",
+          "impactVector": "Governor Uzodimma welcomed the inaugural direct London Gatwick to Owerri Air Peace Boeing 777 flight arriving at Sam Mbakwe International Cargo Airport with full immigration clearance.",
+          "policyBreakdown": {
+            "category": "International Aviation Connectivity and Trade Corridor Expansion",
+            "body": "Imo State Governor Hope Uzodimma marked the arrival of the inaugural direct London Gatwick to Owerri flight operated by Air Peace's Boeing 777 at Sam Mbakwe International Cargo Airport (SMICA), complete with full immigration clearance. Registered at a HIGH SIGNAL (8.8 PSI / Advancing Momentum), the route connects Imo and the South-East directly to global trade, diaspora investment, and tourism markets."
+          },
+          "securityAnalysis": null
+        },
+        {
+          "state": "Gombe",
+          "governor": "Muhammadu Inuwa Yahaya",
+          "metrics": {
+            "psiScore": 8.6,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 2.1,
+            "sisStatus": "SECURE",
+            "alphaProfile": "Defensive-Growth",
+            "investmentDecision": "Emerging Gamma Opportunity"
+          },
+          "headline": "Gombe Commissions Dukku North Secretariat, 16km Road, and N35m PHC Drugs in Kaltungo",
+          "impactVector": "Governor Inuwa Yahaya commissioned the 12th LCDA secretariat and 16km Malala-Zaune-Dukkuyel road, Kaltungo councils donated N35m in drugs to seven PHCs, and ACReSAL launched erosion sustainability groups.",
+          "policyBreakdown": {
+            "category": "Local Council Infrastructure, Rural Roads, PHC Drugs, and Climate Resilience",
+            "body": "Gombe State Governor Muhammadu Inuwa Yahaya commissioned the 12th newly built LCDA Secretariat at Dukku North and the 16-kilometre Malala-Zaune-Dukkuyel Road, while Kaltungo LGA and Kaltungo East LCDA donated over N35 million in essential drugs to seven rehabilitated PHCs under the Drug Revolving Fund and ACReSAL inaugurated erosion-control community groups. Rated at a HIGH SIGNAL (8.6 PSI / Advancing Momentum), the interventions deepen grassroots governance and service delivery."
+          },
+          "securityAnalysis": null
+        },
+        {
+          "state": "Zamfara",
+          "governor": "Dauda Lawal",
+          "metrics": {
+            "psiScore": 8.5,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 4.6,
+            "sisStatus": "MONITORED",
+            "alphaProfile": "Defensive-Growth",
+            "investmentDecision": "Value with Stabilization"
+          },
+          "headline": "Zamfara IGR Reaches N37.2 Billion in 11 Months Alongside Education Infrastructure Gains",
+          "impactVector": "Zamfara Internal Revenue Service reported over N37.2 billion in IGR from January to November 2026 targeting N40 billion by year-end, while Education Commissioner Gajam reported 222 new and 538 renovated classrooms.",
+          "policyBreakdown": {
+            "category": "Domestic Revenue Mobilization and Basic Education Rehabilitation",
+            "body": "The Zamfara State Internal Revenue Service disclosed over N37.2 billion in Internally Generated Revenue generated between January and November 2026, targeting N40 billion by year-end during its 2027 budget defence, while Education Commissioner Abdulmalik Gajam reported 222 completed classrooms, 538 renovated classrooms, and 441 school boreholes across 281 public schools. Earning a HIGH SIGNAL (8.5 PSI / Advancing Momentum), fiscal growth directly underpins school revitalization."
+          },
+          "securityAnalysis": null
+        },
+        {
+          "state": "Adamawa",
+          "governor": "Ahmadu Umaru Fintiri",
+          "metrics": {
+            "psiScore": 8.3,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 3.1,
+            "sisStatus": "MONITORED",
+            "alphaProfile": "Defensive-Growth",
+            "investmentDecision": "Value with Stabilization"
+          },
+          "headline": "Adamawa Governor Fintiri Bans Indiscriminate Sirens and Opens Bids for Two Key Road Projects",
+          "impactVector": "Governor Fintiri banned indiscriminate sirens, covered plates, and unauthorized security escorts, while the Ministry of Works conducted open BPP-compliant bidding for two major road projects.",
+          "policyBreakdown": {
+            "category": "Public Safety Enforcement and Competitive Road Procurement",
+            "body": "Adamawa State Governor Ahmadu Umaru Fintiri prohibited indiscriminate sirens, covered vehicle number plates, and unapproved security escorts, requiring firearms registration for incoming escorts, while the Ministry of Works conducted transparent BPP-compliant open bidding for the Gyawana-Lamurde and Mararaban Dong-Vulpi-Gamadeo road projects. Registered at a HIGH SIGNAL (8.3 PSI / Advancing Momentum), the state strengthens public safety alongside procurement integrity."
+          },
+          "securityAnalysis": "Adamawa State (8.3 PSI / High Signal / SIS 3.1 / MONITORED / Defensive-Growth / Value with Stabilization) enforced strict prohibitions on covered vehicle number plates, unauthorized security escorts, and indiscriminate sirens to eliminate criminal cover on highways, easing SIS from 3.2 to 3.1."
+        },
+        {
+          "state": "FCT Abuja",
+          "governor": "Nyesom Wike (Minister)",
+          "metrics": {
+            "psiScore": 8.1,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 1.5,
+            "sisStatus": "SECURE",
+            "alphaProfile": "High-Alpha",
+            "investmentDecision": "Prime Alpha Opportunity"
+          },
+          "headline": "FCTA Clears Promotion Backlog with 7,714 Promotions in 2026 and Hosts Pre-Retirement Workshop",
+          "impactVector": "FCT Minister Nyesom Wike pledged timely retirement benefits and 2027 promotions at a Civil Service Commission workshop, where Chairman Emeka Ezeh confirmed 7,714 promotions completed in 2026 via CBT exams.",
+          "policyBreakdown": {
+            "category": "Civil Service Merit Reform, Promotions, and Retirement Welfare",
+            "body": "FCT Minister Nyesom Wike directed timely 2027 promotions and prompt retirement benefit payouts at a pre-retirement workshop for Q1 2027 retirees, where FCT Civil Service Commission Chairman Emeka Ezeh confirmed 7,714 promotions completed in 2026—clearing accumulated backlogs via Computer-Based Testing and standardized operating procedures. Rated at a HIGH SIGNAL (8.1 PSI / Advancing Momentum), the reforms institutionalize meritocracy in the capital's bureaucracy."
+          },
+          "securityAnalysis": null
+        },
+        {
+          "state": "Delta",
+          "governor": "Sheriff Oborevwori",
+          "metrics": {
+            "psiScore": 7.9,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 2.6,
+            "sisStatus": "SECURE",
+            "alphaProfile": "High-Alpha",
+            "investmentDecision": "Prime Alpha Opportunity"
+          },
+          "headline": "Delta Governor Oborevwori Highlights High Court Complex and 42 Court Renovations at Conference",
+          "impactVector": "Governor Oborevwori addressed the Network of Justice Sector Reform Teams Conference in Asaba, detailing the six-storey High Court Complex and renovations of 26 Magistrate and 16 Customary Courts.",
+          "policyBreakdown": {
+            "category": "Judicial Infrastructure and Justice Sector Institutional Reform",
+            "body": "Delta State Governor Sheriff Oborevwori addressed the 2026 Network of Justice Sector Reform Teams Conference in Asaba alongside the Attorney-General of the Federation, detailing construction of the six-storey High Court Complex in Asaba, renovations of 26 Magistrate Courts and 16 Customary Courts, and expanded judicial appointments. Achieving a HIGH SIGNAL (7.9 PSI / Advancing Momentum), the investments strengthen Delta's rule-of-law ecosystem."
+          },
+          "securityAnalysis": null
+        },
+        {
+          "state": "Oyo",
+          "governor": "Seyi Makinde",
+          "metrics": {
+            "psiScore": 7.7,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 1.7,
+            "sisStatus": "SECURE",
+            "alphaProfile": "Growth-Oriented",
+            "investmentDecision": "Growth Beta Opportunity"
+          },
+          "headline": "Oyo Expands Market Cluster Structure and Inaugurates Aare-Alasa RAAMP Market Committee",
+          "impactVector": "Oyo State created three additional market clusters during a pre-inaugural trade briefing and inaugurated a Market Management Association under RAAMP for Aare-Alasa Agbejoda Market in Ona-Ara LGA.",
+          "policyBreakdown": {
+            "category": "Urban Trade Cluster Expansion and Rural Agricultural Market Governance",
+            "body": "Oyo State Ministry of Investments, Trade, Cooperatives and Industry expanded the state's market cluster structure by three clusters to broaden trader representation while dismissing New Gbagi demolition payment rumours, and RAAMP inaugurated a Market Management Association for Aare-Alasa Agbejoda Market in Ona-Ara LGA. Registered at a HIGH SIGNAL (7.7 PSI / Advancing Momentum), the measures formalize commercial market administration."
+          },
+          "securityAnalysis": null
+        },
+        {
+          "state": "Abia",
+          "governor": "Alex Chioma Otti",
+          "metrics": {
+            "psiScore": 7.6,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 2.6,
+            "sisStatus": "SECURE",
+            "alphaProfile": "Growth-Oriented",
+            "investmentDecision": "Growth Beta Opportunity"
+          },
+          "headline": "Abia Governor Otti Commissions 2km Umualo-Umuosoko Road Executed via Direct Labour in Ikwuano",
+          "impactVector": "Governor Otti commissioned the newly constructed 2-kilometre Umualo-Umuosoko Road in Awomukwu, Ikwuano LGA, executed by the Ministry of Works Direct Labour Unit with asphalt and streetlights.",
+          "policyBreakdown": {
+            "category": "Direct Labour Rural Road Construction and Street Lighting",
+            "body": "Abia State Governor Alex Otti commissioned the completed 2-kilometre Umualo-Umuosoko Road in Awomukwu, Ikwuano LGA, constructed by the Ministry of Works Direct Labour Unit with asphaltic concrete, stone base, road markings, and streetlights. Earning a HIGH SIGNAL (7.6 PSI / Advancing Momentum), the road improves local mobility and infrastructure durability in Ikwuano."
+          },
+          "securityAnalysis": null
+        },
+        {
+          "state": "Taraba",
+          "governor": "Agbu Kefas",
+          "metrics": {
+            "psiScore": 7.5,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 3.5,
+            "sisStatus": "MONITORED",
+            "alphaProfile": "Defensive-Growth",
+            "investmentDecision": "Value with Stabilization"
+          },
+          "headline": "Taraba Governor Kefas Pledges Security Cooperation with CDS and Academic Support in Wukari",
+          "impactVector": "Governor Kefas hosted Chief of Defence Staff Gen. Olufemi Oluyede in Jalingo to strengthen security collaboration across Karim Lamido, and pledged international partnerships at Kwararafa University.",
+          "policyBreakdown": null,
+          "securityAnalysis": "Taraba State (7.5 PSI / High Signal / SIS 3.5 / MONITORED / Defensive-Growth / Value with Stabilization) reinforced federal-state security coordination as Governor Agbu Kefas hosted Chief of Defence Staff Gen. Olufemi Oluyede in Jalingo to align military operations targeting Karim Lamido and border corridors, while pledging academic exchange support at Kwararafa University, Wukari."
+        },
+        {
+          "state": "Enugu",
+          "governor": "Peter Mbah",
+          "metrics": {
+            "psiScore": 7.2,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 2.2,
+            "sisStatus": "SECURE",
+            "alphaProfile": "Growth-Oriented",
+            "investmentDecision": "Growth Beta Opportunity"
+          },
+          "headline": "Enugu Governor Mbah Hosts Ghana High Commissioner on Bilateral Economic and Institutional Ties",
+          "impactVector": "Governor Mbah received Ghana's High Commissioner to Nigeria, Baba Sadiq Abdulai Abu, at the Lion Building to advance institutional exchange and bilateral economic partnerships.",
+          "policyBreakdown": {
+            "category": "West African Bilateral Diplomacy and Economic Cooperation",
+            "body": "Enugu State Governor Peter Mbah received Ghana's High Commissioner to Nigeria, Baba Sadiq Abdulai Abu, at the Lion Building in Enugu to explore strengthened institutional exchange and economic partnerships. Rated at a HIGH SIGNAL (7.2 PSI / Advancing Momentum), the diplomatic engagement expands regional trade linkages for Enugu's commercial sector."
+          },
+          "securityAnalysis": null
+        },
+        {
+          "state": "Lagos",
+          "governor": "Babajide Sanwo-Olu",
+          "metrics": {
+            "psiScore": 6.8,
+            "psiSignalLevel": "MODERATE SIGNAL",
+            "psiMomentum": "Consolidating",
+            "sisScore": 1.2,
+            "sisStatus": "SECURE",
+            "alphaProfile": "High-Alpha",
+            "investmentDecision": "Prime Alpha Opportunity"
+          },
+          "headline": "Lagos Health District III Donates Ultrasound Equipment to General Hospital Lagos Island",
+          "impactVector": "Lagos State Health District III donated modern ultrasound machines to General Hospital, Lagos Island, strengthening imaging-supported clinical diagnostics and referral services across District PHCs.",
+          "policyBreakdown": {
+            "category": "Secondary Hospital Diagnostic Equipment and PHC Referral Support",
+            "body": "Lagos State Health District III donated ultrasound diagnostic machines to General Hospital, Lagos Island, enhancing imaging-supported clinical decision-making and strengthening patient referral coordination with District primary healthcare centres. Registered at a MODERATE SIGNAL (6.8 PSI / Consolidating Momentum), the equipment upgrade boosts urban diagnostic capacity."
           },
           "securityAnalysis": null
         }
@@ -15050,6 +16017,561 @@
       "sisStatus": "SECURE",
       "alphaProfile": "High-Alpha",
       "investmentDecision": "Prime Alpha Opportunity"
-    }
+    },
+    {
+    "dayNumber": 17,
+    "isoWeek": "2026-W51",
+    "stateName": "Bayelsa",
+    "zone": "South-South",
+    "psi": 9.4,
+    "sis": 2.7,
+    "focus": "N1.24 Trillion 2027 Appropriation Law (68% Capital Ratio)",
+    "dailyBrief": "Signed the N1,243,254,470,520.22 2027 Appropriation Bill into law in Yenagoa, allocating N841.16 billion (68%) to capital projects across riverine and upland corridors.",
+    "psiSignalLevel": "OPTIMUM SIGNAL",
+    "psiMomentum": "Accelerating",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Growth-Oriented",
+    "investmentDecision": "Growth Beta Opportunity"
+  },
+  {
+    "dayNumber": 17,
+    "isoWeek": "2026-W51",
+    "stateName": "Ekiti",
+    "zone": "South-West",
+    "psi": 9.2,
+    "sis": 1.5,
+    "focus": "N50.9bn+ Executive Council Capital Approvals & Innovation Policy",
+    "dailyBrief": "Approved over N50.9 billion in roads, 33kV electricity, water, SEMA warehouses, and school repairs; validated State Innovation Policy and interviewed 380 specialized civil service candidates.",
+    "psiSignalLevel": "OPTIMUM SIGNAL",
+    "psiMomentum": "Accelerating",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Defensive-Growth",
+    "investmentDecision": "Emerging Gamma Opportunity"
+  },
+  {
+    "dayNumber": 17,
+    "isoWeek": "2026-W51",
+    "stateName": "Edo",
+    "zone": "South-South",
+    "psi": 9.0,
+    "sis": 2.4,
+    "focus": "Top-10 Ease of Doing Business, 72 LG Machines & 518 Housing Units",
+    "dailyBrief": "Rose 26 places to 9th in Ease of Doing Business, commissioned 72 debt-free construction machines across 18 LGAs, and flagged off 518 Renewed Hope housing units in Benin City.",
+    "psiSignalLevel": "OPTIMUM SIGNAL",
+    "psiMomentum": "Accelerating",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Growth-Oriented",
+    "investmentDecision": "Growth Beta Opportunity"
+  },
+  {
+    "dayNumber": 17,
+    "isoWeek": "2026-W51",
+    "stateName": "Imo",
+    "zone": "South-East",
+    "psi": 8.8,
+    "sis": 3.4,
+    "focus": "Inaugural Direct London-Owerri Flight at SMICA",
+    "dailyBrief": "Welcomed the inaugural direct London Gatwick to Owerri Air Peace Boeing 777 flight arriving at Sam Mbakwe International Cargo Airport with full immigration clearance.",
+    "psiSignalLevel": "HIGH SIGNAL",
+    "psiMomentum": "Advancing",
+    "sisStatus": "MONITORED",
+    "alphaProfile": "Growth-Oriented",
+    "investmentDecision": "Expansion with Optimization"
+  },
+  {
+    "dayNumber": 17,
+    "isoWeek": "2026-W51",
+    "stateName": "Gombe",
+    "zone": "North-East",
+    "psi": 8.6,
+    "sis": 2.1,
+    "focus": "LCDA Secretariat, 16km Road, N35m PHC Drugs & Erosion Control",
+    "dailyBrief": "Commissioned Dukku North LCDA Secretariat and 16km Malala-Zaune-Dukkuyel road; Kaltungo councils donated N35m in drugs to 7 PHCs; ACReSAL launched erosion sustainability groups.",
+    "psiSignalLevel": "HIGH SIGNAL",
+    "psiMomentum": "Advancing",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Defensive-Growth",
+    "investmentDecision": "Emerging Gamma Opportunity"
+  },
+  {
+    "dayNumber": 17,
+    "isoWeek": "2026-W51",
+    "stateName": "Zamfara",
+    "zone": "North-West",
+    "psi": 8.5,
+    "sis": 4.6,
+    "focus": "N37.2bn 11-Month IGR Performance & School Infrastructure Gains",
+    "dailyBrief": "Reported over N37.2 billion in IGR (Jan–Nov 2026) targeting N40 billion by year-end, alongside 222 newly built classrooms, 538 renovated classrooms, and 441 school boreholes.",
+    "psiSignalLevel": "HIGH SIGNAL",
+    "psiMomentum": "Advancing",
+    "sisStatus": "MONITORED",
+    "alphaProfile": "Defensive-Growth",
+    "investmentDecision": "Value with Stabilization"
+  },
+  {
+    "dayNumber": 17,
+    "isoWeek": "2026-W51",
+    "stateName": "Adamawa",
+    "zone": "North-East",
+    "psi": 8.3,
+    "sis": 3.1,
+    "focus": "Siren/Covered Plate Ban & Transparent Road Procurement Bidding",
+    "dailyBrief": "Banned indiscriminate sirens, covered number plates, and unapproved security escorts while conducting BPP-compliant open bidding for two major road projects.",
+    "psiSignalLevel": "HIGH SIGNAL",
+    "psiMomentum": "Advancing",
+    "sisStatus": "MONITORED",
+    "alphaProfile": "Defensive-Growth",
+    "investmentDecision": "Value with Stabilization"
+  },
+  {
+    "dayNumber": 17,
+    "isoWeek": "2026-W51",
+    "stateName": "FCT Abuja",
+    "zone": "North-Central",
+    "psi": 8.1,
+    "sis": 1.5,
+    "focus": "7,714 Civil Service Promotions in 2026 & Retirement Benefit Reforms",
+    "dailyBrief": "Completed 7,714 CBT-based promotions in 2026 clearing backlog, pledged timely retirement benefits, and directed Q1/H1 2027 promotions during pre-retirement workshop.",
+    "psiSignalLevel": "HIGH SIGNAL",
+    "psiMomentum": "Advancing",
+    "sisStatus": "SECURE",
+    "alphaProfile": "High-Alpha",
+    "investmentDecision": "Prime Alpha Opportunity"
+  },
+  {
+    "dayNumber": 17,
+    "isoWeek": "2026-W51",
+    "stateName": "Delta",
+    "zone": "South-South",
+    "psi": 7.9,
+    "sis": 2.6,
+    "focus": "Six-Storey High Court Complex & 42 Court Renovations",
+    "dailyBrief": "Detailed the six-storey High Court Complex in Asaba alongside renovations of 26 Magistrate and 16 Customary Courts at the Network of Justice Sector Reform Teams Conference.",
+    "psiSignalLevel": "HIGH SIGNAL",
+    "psiMomentum": "Advancing",
+    "sisStatus": "SECURE",
+    "alphaProfile": "High-Alpha",
+    "investmentDecision": "Prime Alpha Opportunity"
+  },
+  {
+    "dayNumber": 17,
+    "isoWeek": "2026-W51",
+    "stateName": "Oyo",
+    "zone": "South-West",
+    "psi": 7.7,
+    "sis": 1.7,
+    "focus": "Market Cluster Expansion & RAAMP Market Management Committee",
+    "dailyBrief": "Expanded the state's market cluster structure by three clusters during a trade briefing and inaugurated a Market Management Association for Aare-Alasa Agbejoda Market.",
+    "psiSignalLevel": "HIGH SIGNAL",
+    "psiMomentum": "Advancing",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Growth-Oriented",
+    "investmentDecision": "Growth Beta Opportunity"
+  },
+  {
+    "dayNumber": 17,
+    "isoWeek": "2026-W51",
+    "stateName": "Abia",
+    "zone": "South-East",
+    "psi": 7.6,
+    "sis": 2.6,
+    "focus": "2km Umualo-Umuosoko Direct Labour Road in Ikwuano LGA",
+    "dailyBrief": "Commissioned the completed 2-kilometre Umualo-Umuosoko Road in Awomukwu, Ikwuano LGA, delivered by the Ministry of Works Direct Labour Unit with streetlights.",
+    "psiSignalLevel": "HIGH SIGNAL",
+    "psiMomentum": "Advancing",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Growth-Oriented",
+    "investmentDecision": "Growth Beta Opportunity"
+  },
+  {
+    "dayNumber": 17,
+    "isoWeek": "2026-W51",
+    "stateName": "Taraba",
+    "zone": "North-East",
+    "psi": 7.5,
+    "sis": 3.5,
+    "focus": "CDS Security Collaboration & Higher-Education Partnerships",
+    "dailyBrief": "Hosted Chief of Defence Staff Gen. Olufemi Oluyede in Jalingo on Karim Lamido security operations and pledged international partnerships at Kwararafa University, Wukari.",
+    "psiSignalLevel": "HIGH SIGNAL",
+    "psiMomentum": "Advancing",
+    "sisStatus": "MONITORED",
+    "alphaProfile": "Defensive-Growth",
+    "investmentDecision": "Value with Stabilization"
+  },
+  {
+    "dayNumber": 17,
+    "isoWeek": "2026-W51",
+    "stateName": "Enugu",
+    "zone": "South-East",
+    "psi": 7.2,
+    "sis": 2.2,
+    "focus": "Bilateral Ghana-Enugu Economic & Institutional Diplomacy",
+    "dailyBrief": "Received Ghana's High Commissioner to Nigeria, Baba Sadiq Abdulai Abu, at the Lion Building to advance institutional exchange and bilateral economic partnerships.",
+    "psiSignalLevel": "HIGH SIGNAL",
+    "psiMomentum": "Advancing",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Growth-Oriented",
+    "investmentDecision": "Growth Beta Opportunity"
+  },
+  {
+    "dayNumber": 17,
+    "isoWeek": "2026-W51",
+    "stateName": "Lagos",
+    "zone": "South-West",
+    "psi": 6.8,
+    "sis": 1.2,
+    "focus": "Hospital Ultrasound Diagnostic Equipment Support on Lagos Island",
+    "dailyBrief": "Lagos State Health District III donated ultrasound diagnostic machines to General Hospital, Lagos Island, strengthening imaging capacity and PHC referral workflows.",
+    "psiSignalLevel": "MODERATE SIGNAL",
+    "psiMomentum": "Consolidating",
+    "sisStatus": "SECURE",
+    "alphaProfile": "High-Alpha",
+    "investmentDecision": "Prime Alpha Opportunity"
+  },
+  {
+    "dayNumber": 17,
+    "isoWeek": "2026-W51",
+    "stateName": "Akwa Ibom",
+    "zone": "South-South",
+    "psi": 3.0,
+    "sis": 1.8,
+    "focus": "Routine Civil Service Continuity & Baseline Bureaucracy",
+    "dailyBrief": "Routine administrative cycle maintained across state ministries and agencies with no verified strategic executive interventions recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Growth-Oriented",
+    "investmentDecision": "Growth Beta Opportunity"
+  },
+  {
+    "dayNumber": 17,
+    "isoWeek": "2026-W51",
+    "stateName": "Anambra",
+    "zone": "South-East",
+    "psi": 3.0,
+    "sis": 3.1,
+    "focus": "Routine Civil Service Continuity & Baseline Bureaucracy",
+    "dailyBrief": "Routine administrative cycle maintained across state ministries and agencies with no verified strategic executive interventions recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "MONITORED",
+    "alphaProfile": "Growth-Oriented",
+    "investmentDecision": "Expansion with Optimization"
+  },
+  {
+    "dayNumber": 17,
+    "isoWeek": "2026-W51",
+    "stateName": "Bauchi",
+    "zone": "North-East",
+    "psi": 3.0,
+    "sis": 2.3,
+    "focus": "Routine Civil Service Continuity & Baseline Bureaucracy",
+    "dailyBrief": "Routine administrative cycle maintained across state ministries and agencies with no verified strategic executive interventions recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Defensive-Growth",
+    "investmentDecision": "Emerging Gamma Opportunity"
+  },
+  {
+    "dayNumber": 17,
+    "isoWeek": "2026-W51",
+    "stateName": "Benue",
+    "zone": "North-Central",
+    "psi": 3.0,
+    "sis": 3.9,
+    "focus": "Routine Civil Service Continuity & Baseline Bureaucracy",
+    "dailyBrief": "Routine administrative cycle maintained across state ministries and agencies with no verified strategic executive interventions recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "MONITORED",
+    "alphaProfile": "Defensive-Growth",
+    "investmentDecision": "Value with Stabilization"
+  },
+  {
+    "dayNumber": 17,
+    "isoWeek": "2026-W51",
+    "stateName": "Borno",
+    "zone": "North-East",
+    "psi": 3.0,
+    "sis": 5.2,
+    "focus": "Routine Civil Service Continuity & Baseline Bureaucracy",
+    "dailyBrief": "Routine administrative cycle maintained across state ministries and agencies with no verified strategic executive interventions recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "MONITORED",
+    "alphaProfile": "Defensive-Growth",
+    "investmentDecision": "Value with Stabilization"
+  },
+  {
+    "dayNumber": 17,
+    "isoWeek": "2026-W51",
+    "stateName": "Cross River",
+    "zone": "South-South",
+    "psi": 3.0,
+    "sis": 1.9,
+    "focus": "Routine Civil Service Continuity & Baseline Bureaucracy",
+    "dailyBrief": "Routine administrative cycle maintained across state ministries and agencies with no verified strategic executive interventions recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Growth-Oriented",
+    "investmentDecision": "Growth Beta Opportunity"
+  },
+  {
+    "dayNumber": 17,
+    "isoWeek": "2026-W51",
+    "stateName": "Ebonyi",
+    "zone": "South-East",
+    "psi": 3.0,
+    "sis": 2.5,
+    "focus": "Routine Civil Service Continuity & Baseline Bureaucracy",
+    "dailyBrief": "Routine administrative cycle maintained across state ministries and agencies with no verified strategic executive interventions recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Defensive-Growth",
+    "investmentDecision": "Emerging Gamma Opportunity"
+  },
+  {
+    "dayNumber": 17,
+    "isoWeek": "2026-W51",
+    "stateName": "Jigawa",
+    "zone": "North-West",
+    "psi": 3.0,
+    "sis": 1.8,
+    "focus": "Routine Civil Service Continuity & Baseline Bureaucracy",
+    "dailyBrief": "Routine administrative cycle maintained across state ministries and agencies with no verified strategic executive interventions recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Growth-Oriented",
+    "investmentDecision": "Growth Beta Opportunity"
+  },
+  {
+    "dayNumber": 17,
+    "isoWeek": "2026-W51",
+    "stateName": "Kaduna",
+    "zone": "North-West",
+    "psi": 3.0,
+    "sis": 3.8,
+    "focus": "Routine Civil Service Continuity & Baseline Bureaucracy",
+    "dailyBrief": "Routine administrative cycle maintained across state ministries and agencies with no verified strategic executive interventions recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "MONITORED",
+    "alphaProfile": "Growth-Oriented",
+    "investmentDecision": "Expansion with Optimization"
+  },
+  {
+    "dayNumber": 17,
+    "isoWeek": "2026-W51",
+    "stateName": "Kano",
+    "zone": "North-West",
+    "psi": 3.0,
+    "sis": 2.1,
+    "focus": "Routine Civil Service Continuity & Baseline Bureaucracy",
+    "dailyBrief": "Routine administrative cycle maintained across state ministries and agencies with no verified strategic executive interventions recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Growth-Oriented",
+    "investmentDecision": "Growth Beta Opportunity"
+  },
+  {
+    "dayNumber": 17,
+    "isoWeek": "2026-W51",
+    "stateName": "Katsina",
+    "zone": "North-West",
+    "psi": 3.0,
+    "sis": 4.1,
+    "focus": "Routine Civil Service Continuity & Baseline Bureaucracy",
+    "dailyBrief": "Routine administrative cycle maintained across state ministries and agencies with no verified strategic executive interventions recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "MONITORED",
+    "alphaProfile": "Growth-Oriented",
+    "investmentDecision": "Expansion with Optimization"
+  },
+  {
+    "dayNumber": 17,
+    "isoWeek": "2026-W51",
+    "stateName": "Kebbi",
+    "zone": "North-West",
+    "psi": 3.0,
+    "sis": 2.7,
+    "focus": "Routine Civil Service Continuity & Baseline Bureaucracy",
+    "dailyBrief": "Routine administrative cycle maintained across state ministries and agencies with no verified strategic executive interventions recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Defensive-Growth",
+    "investmentDecision": "Emerging Gamma Opportunity"
+  },
+  {
+    "dayNumber": 17,
+    "isoWeek": "2026-W51",
+    "stateName": "Kogi",
+    "zone": "North-Central",
+    "psi": 3.0,
+    "sis": 2.8,
+    "focus": "Routine Civil Service Continuity & Baseline Bureaucracy",
+    "dailyBrief": "Routine administrative cycle maintained across state ministries and agencies with no verified strategic executive interventions recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Defensive-Growth",
+    "investmentDecision": "Emerging Gamma Opportunity"
+  },
+  {
+    "dayNumber": 17,
+    "isoWeek": "2026-W51",
+    "stateName": "Kwara",
+    "zone": "North-Central",
+    "psi": 3.0,
+    "sis": 1.7,
+    "focus": "Routine Civil Service Continuity & Baseline Bureaucracy",
+    "dailyBrief": "Routine administrative cycle maintained across state ministries and agencies with no verified strategic executive interventions recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Growth-Oriented",
+    "investmentDecision": "Growth Beta Opportunity"
+  },
+  {
+    "dayNumber": 17,
+    "isoWeek": "2026-W51",
+    "stateName": "Nasarawa",
+    "zone": "North-Central",
+    "psi": 3.0,
+    "sis": 2.6,
+    "focus": "Routine Civil Service Continuity & Baseline Bureaucracy",
+    "dailyBrief": "Routine administrative cycle maintained across state ministries and agencies with no verified strategic executive interventions recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Defensive-Growth",
+    "investmentDecision": "Emerging Gamma Opportunity"
+  },
+  {
+    "dayNumber": 17,
+    "isoWeek": "2026-W51",
+    "stateName": "Niger",
+    "zone": "North-Central",
+    "psi": 3.0,
+    "sis": 3.9,
+    "focus": "Routine Civil Service Continuity & Baseline Bureaucracy",
+    "dailyBrief": "Routine administrative cycle maintained across state ministries and agencies with no verified strategic executive interventions recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "MONITORED",
+    "alphaProfile": "Defensive-Growth",
+    "investmentDecision": "Value with Stabilization"
+  },
+  {
+    "dayNumber": 17,
+    "isoWeek": "2026-W51",
+    "stateName": "Ogun",
+    "zone": "South-West",
+    "psi": 3.0,
+    "sis": 1.4,
+    "focus": "Routine Civil Service Continuity & Baseline Bureaucracy",
+    "dailyBrief": "Routine administrative cycle maintained across state ministries and agencies with no verified strategic executive interventions recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "SECURE",
+    "alphaProfile": "High-Alpha",
+    "investmentDecision": "Prime Alpha Opportunity"
+  },
+  {
+    "dayNumber": 17,
+    "isoWeek": "2026-W51",
+    "stateName": "Ondo",
+    "zone": "South-West",
+    "psi": 3.0,
+    "sis": 1.6,
+    "focus": "Routine Civil Service Continuity & Baseline Bureaucracy",
+    "dailyBrief": "Routine administrative cycle maintained across state ministries and agencies with no verified strategic executive interventions recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Growth-Oriented",
+    "investmentDecision": "Growth Beta Opportunity"
+  },
+  {
+    "dayNumber": 17,
+    "isoWeek": "2026-W51",
+    "stateName": "Osun",
+    "zone": "South-West",
+    "psi": 3.0,
+    "sis": 2.1,
+    "focus": "Routine Civil Service Continuity & Baseline Bureaucracy",
+    "dailyBrief": "Routine administrative cycle maintained across state ministries and agencies with no verified strategic executive interventions recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Growth-Oriented",
+    "investmentDecision": "Growth Beta Opportunity"
+  },
+  {
+    "dayNumber": 17,
+    "isoWeek": "2026-W51",
+    "stateName": "Plateau",
+    "zone": "North-Central",
+    "psi": 3.0,
+    "sis": 3.6,
+    "focus": "Routine Civil Service Continuity & Baseline Bureaucracy",
+    "dailyBrief": "Routine administrative cycle maintained across state ministries and agencies with no verified strategic executive interventions recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "MONITORED",
+    "alphaProfile": "Defensive-Growth",
+    "investmentDecision": "Value with Stabilization"
+  },
+  {
+    "dayNumber": 17,
+    "isoWeek": "2026-W51",
+    "stateName": "Rivers",
+    "zone": "South-South",
+    "psi": 3.0,
+    "sis": 2.8,
+    "focus": "Routine Civil Service Continuity & Baseline Bureaucracy",
+    "dailyBrief": "Routine administrative cycle maintained across state ministries and agencies with no verified strategic executive interventions recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "SECURE",
+    "alphaProfile": "High-Alpha",
+    "investmentDecision": "Prime Alpha Opportunity"
+  },
+  {
+    "dayNumber": 17,
+    "isoWeek": "2026-W51",
+    "stateName": "Sokoto",
+    "zone": "North-West",
+    "psi": 3.0,
+    "sis": 4.2,
+    "focus": "Routine Civil Service Continuity & Baseline Bureaucracy",
+    "dailyBrief": "Routine administrative cycle maintained across state ministries and agencies with no verified strategic executive interventions recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "MONITORED",
+    "alphaProfile": "Defensive-Growth",
+    "investmentDecision": "Value with Stabilization"
+  },
+  {
+    "dayNumber": 17,
+    "isoWeek": "2026-W51",
+    "stateName": "Yobe",
+    "zone": "North-East",
+    "psi": 3.0,
+    "sis": 4.5,
+    "focus": "Routine Civil Service Continuity & Baseline Bureaucracy",
+    "dailyBrief": "Routine administrative cycle maintained across state ministries and agencies with no verified strategic executive interventions recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "MONITORED",
+    "alphaProfile": "Defensive-Growth",
+    "investmentDecision": "Value with Stabilization"
+  }
   ]
 }
