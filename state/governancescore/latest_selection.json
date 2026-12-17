@@ -1,8 +1,8 @@
 {
   "schema_version": "2.1.0",
   "angle_bank_size": 31,
-  "run_date_utc": "2026-12-16",
-  "effective_data_date": "2026-12-16",
+  "run_date_utc": "2026-12-17",
+  "effective_data_date": "2026-12-17",
   "iso_week": "2026-W51",
   "month_key": "2026-12",
   "cadence_mode": "weekday_active",
@@ -19,17 +19,17 @@
     "summary_type": "none",
     "iso_week": "2026-W51",
     "week_ending_friday": null,
-    "days_tracked_in_week": 3,
+    "days_tracked_in_week": 4,
     "month_key": "2026-12",
-    "days_tracked_in_month": 12
+    "days_tracked_in_month": 13
   },
-  "selected_angle_id": "19",
-  "angle_name": "execution_rescue_or_sweep_milestone",
-  "family": "operational_event_triggers",
+  "selected_angle_id": "08",
+  "angle_name": "enforcement_to_justice_throughput_gap",
+  "family": "paired_metric_tension",
   "role": "standard",
-  "opening_class": "entity_first",
-  "headline_skeleton": "Project Commissioning Lifts [State] Execution Score by [Δ] to [Score] PSI",
-  "lede_rule": "Sentence 1 leads with the concrete commissioning, rescue/recovery count, or two-half sweep result; Sentence 2 cites the resulting score or table standing.",
+  "opening_class": "process_first",
+  "headline_skeleton": "Executive Policy Filings Outpace Legislative Action in [State] ([Score] PSI vs. [Score] SIS)",
+  "lede_rule": "Sentence 1 details the operational or executive output count; Sentence 2 contrasts the follow-through or secondary index standing.",
   "weak_points_context": {
     "has_divergence": false,
     "top_club": null,
@@ -55,10 +55,11 @@
     "26",
     "31",
     "07",
-    "03"
+    "03",
+    "19"
   ],
   "excluded_recent_families": [
-    "paired_metric_tension",
-    "baseline_deviations"
+    "baseline_deviations",
+    "operational_event_triggers"
   ]
 }
