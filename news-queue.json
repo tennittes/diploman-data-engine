@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at_utc": "2026-12-18T09:57:01.396Z",
+  "updated_at_utc": "2026-12-18T11:25:14.431Z",
   "newsReports": [
     {
       "type": "scored_brief",
@@ -442,8 +442,8 @@
       "publish_after_utc": "2026-12-18T10:00:00.000Z",
       "publish_window_utc": "10:00-10:59 UTC",
       "publish_window_wat": "11:00-11:59 WAT",
-      "prepared_at_utc": "2026-12-18T09:57:01.396Z",
-      "queued_at_utc": "2026-12-18T09:57:01.396Z",
+      "prepared_at_utc": "2026-12-18T11:25:14.431Z",
+      "queued_at_utc": "2026-12-18T11:25:14.431Z",
       "target_url": "https://www.diplomantimes.com",
       "vertical": "governancescore",
       "source_domain": "https://governancescore.diplomantimes.com/",
@@ -454,30 +454,31 @@
       "opening_class": "rollover_first",
       "headline_skeleton": "Weekly Governance Rollover: [State] Closes Window at [Score] PSI as [State B] Leads Stability",
       "lede_rule": "Sentence 1 summarizes the 7-day window close or Friday rollover headline result; Sentence 2 highlights the top performer and key metric divergence.",
-      "state": "Cross River",
-      "executive": "Bassey Otu",
-      "title": "Cross River Posts +4.8 PSI Surge on 2026-12-18 as Edo Holds #1 (9.3)",
-      "summary": "Bassey Otu drives Cross River's session-leading +4.8 PSI movement to 7.8, while Edo (9.3 PSI) retains the national top rank.",
-      "lead_narrative": "Session momentum centered on Cross River (Bassey Otu) on 2026-12-18, where a +4.8 PSI shift lifted the jurisdiction to 7.8 PSI in the <a href=\"https://governancescore.diplomantimes.com/\">Diploman Governance Score</a> index, even as Edo (Monday Okpebholo) held first place overall at 9.3 PSI.",
+      "state": "Edo",
+      "executive": "Monday Okpebholo",
+      "title": "South-South Zone Posts +0.70 Avg PSI Shift as South-South Leads 6-Zone Governance Matrix (6.58)",
+      "summary": "3 of 6 geopolitical zones record net positive PSI movement on 2026-12-18; South-South posts the widest collective gain (+0.70 avg PSI) while South-South retains the regional lead (6.58 avg PSI).",
+      "lead_narrative": "Collective regional momentum on 2026-12-18 centered on the South-South geopolitical zone, which averaged a +0.70 net PSI shift across its 6 jurisdictions in the <a href=\"https://governancescore.diplomantimes.com/\">Diploman Governance Score</a> index, even as South-South (6.58 avg PSI) held the top zonal ranking ahead of South-East (5.12 avg PSI).",
       "story_body": [
-        "Edo anchored the session as Edo Commissions 100 Security Patrol Vehicles, Reports Zero Cult Killings and Inspects 146km Roads, while Cross River (Bassey Otu) recorded the day's sharpest net movement at +4.8 PSI.",
-        "Across geopolitical zones, mean Policy Strength Index readings ranked South-South (6.58 avg PSI), South-East (5.12 avg PSI), North-East (4.23 avg PSI), North-Central (4.20 avg PSI), North-West (4.03 avg PSI), South-West (3.98 avg PSI), while State Instability Score levels held between 1.2 SIS (Lagos) and 5.2 SIS (Borno).",
-        "Full 37-jurisdiction daily metrics and institutional trackers are archived on <a href=\"https://governancescore.diplomantimes.com/\">Diploman Governance Score</a>."
+        "Across Nigeria's six geopolitical zones on 2026-12-18, mean Policy Strength Index standings ranked South-South (6.58 avg PSI, +0.70 Δ), South-East (5.12 avg PSI, -0.80 Δ), North-East (4.23 avg PSI, -1.33 Δ), North-Central (4.20 avg PSI, +0.47 Δ), North-West (4.03 avg PSI, +0.24 Δ), South-West (3.98 avg PSI, -1.47 Δ), creating a 2.60-point spread between South-South and South-West.",
+        "In collective daily momentum, South-South recorded the widest average regional shift at +0.70 PSI across its 6 jurisdictions, while zonal State Instability Score averages held between 1.58 SIS (South-West) and 3.45 SIS (North-East).",
+        "Individual state leaders anchoring the top of the table include Edo (9.3 PSI) and Cross River (+4.8 daily shift). Inspect the full 37-jurisdiction individual ledger on <a href=\"https://governancescore.diplomantimes.com/\">Diploman Governance Score</a>."
       ],
       "labels": [
         "News Report",
         "Diploman Times",
         "Governance Score",
+        "Zonal Assessment",
         "2026-12-18",
-        "Cross River"
+        "Edo"
       ],
       "featured_image": {
-        "src": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEir7FLPcG_9wgXy8L16EBeqefYFZfRHVwtGcZ2GXflPLHrxd7rPk0ZzRjjhR_lhUknzjHLwFgwd8WCfcEGQr_tnwlAZDUaGzp2Vbea1xllCw0O9RI-ojlqFTNZg5gvlIWiCVR419wwsivUXHNq-tC7dclpappSKo2sPPz0CKBuLPVoDon-hDZIkFDOd9-E/s720-rw/Cross%20River%20Governor%20Bassey%20Otu.png",
-        "alt": "Cross River State Governor Bassey Otu",
-        "aria_label": "Cross River State Governor Bassey Otu Governance Policy Intelligence",
+        "src": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiMsrlznhhYXvck8rLEAURZpDORLZnV-q_zcMm0FzkS2LdN8IZs-kn9rNrMgkzcMPT9ndZWM9VQZY80Wi2zlkmkgrHWYHwkJs26k93uV3o8WxOEqe4NUfMRCQMSiEVyHXvTUHiNFxJ56cC5ealP4QwMJ3GuZ96I1vQIcSoUH62stZzB92lrBqHta74vCeE/s720-rw/Edo%20Governor%20Monday%20Okpebholo.png",
+        "alt": "Edo State Governor Monday Okpebholo",
+        "aria_label": "Edo State Governor Monday Okpebholo Governance Policy Intelligence",
         "target_url": "https://www.diplomantimes.com"
       },
-      "social_excerpt": "Cross River Posts +4.8 PSI Surge on 2026-12-18 as Edo Holds #1 (9.3)\n\nBassey Otu drives Cross River's session-leading +4.8 PSI movement to 7.8, while Edo (9.3 PSI) retains the national top rank.\n\nRead the full brief: https://www.diplomantimes.com"
+      "social_excerpt": "South-South Zone Posts +0.70 Avg PSI Shift as South-South Leads 6-Zone Governance Matrix (6.58)\n\n3 of 6 geopolitical zones record net positive PSI movement on 2026-12-18; South-South posts the widest collective gain (+0.70 avg PSI) while South-South retains the regional lead (6.58 avg PSI).\n\nRead the full brief: https://www.diplomantimes.com"
     }
   ]
 }
