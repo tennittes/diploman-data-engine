@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at_utc": "2026-12-17T10:19:28.162Z",
+  "updated_at_utc": "2026-12-18T08:43:21.115Z",
   "newsReports": [
     {
       "type": "scored_brief",
@@ -426,6 +426,58 @@
       "blogger_post_id": "7804082843024173378",
       "url": "https://www.diplomantimes.com/2026/12/bayelsa-posts-64-psi-surge-on-2026-12.html",
       "permalink": "https://www.diplomantimes.com/2026/12/bayelsa-posts-64-psi-surge-on-2026-12.html"
+    },
+    {
+      "type": "scored_brief",
+      "id": "scored-gov-2026-12-18",
+      "run_date_utc": "2026-12-18",
+      "effective_data_date": "2026-12-18",
+      "cadence_mode": "friday_rollover_anchor",
+      "iso_week": "2026-W51",
+      "month_key": "2026-12",
+      "status": "queued",
+      "published": false,
+      "published_at_utc": null,
+      "published_url": null,
+      "publish_after_utc": "2026-12-18T10:00:00.000Z",
+      "publish_window_utc": "10:00-10:59 UTC",
+      "publish_window_wat": "11:00-11:59 WAT",
+      "prepared_at_utc": "2026-12-18T08:43:21.115Z",
+      "queued_at_utc": "2026-12-18T08:43:21.115Z",
+      "target_url": "https://www.diplomantimes.com",
+      "vertical": "governancescore",
+      "source_domain": "https://governancescore.diplomantimes.com/",
+      "weekend_summary_context": null,
+      "selected_angle_id": "23",
+      "selected_angle_name": "friday_weekly_rollover_anchor",
+      "family": "temporal_rollover_trajectory",
+      "opening_class": "rollover_first",
+      "headline_skeleton": "Weekly Governance Rollover: [State] Closes Window at [Score] PSI as [State B] Leads Stability",
+      "lede_rule": "Sentence 1 summarizes the 7-day window close or Friday rollover headline result; Sentence 2 highlights the top performer and key metric divergence.",
+      "state": "Cross River",
+      "executive": "Bassey Otu",
+      "title": "Cross River Posts +4.8 PSI Surge on 2026-12-18 as Edo Holds #1 (9.3)",
+      "summary": "Bassey Otu drives Cross River's session-leading +4.8 PSI movement to 7.8, while Edo (9.3 PSI) retains the national top rank.",
+      "lead_narrative": "Session momentum centered on Cross River (Bassey Otu) on 2026-12-18, where a +4.8 PSI shift lifted the jurisdiction to 7.8 PSI in the <a href=\"https://governancescore.diplomantimes.com/\">Diploman Governance Score</a> index, even as Edo (Monday Okpebholo) held first place overall at 9.3 PSI.",
+      "story_body": [
+        "Edo anchored the session as Edo Commissions 100 Security Patrol Vehicles, Reports Zero Cult Killings and Inspects 146km Roads, while Cross River (Bassey Otu) recorded the day's sharpest net movement at +4.8 PSI.",
+        "Across geopolitical zones, mean Policy Strength Index readings ranked South-South (6.58 avg PSI), South-East (5.12 avg PSI), North-East (4.23 avg PSI), North-Central (4.20 avg PSI), North-West (4.03 avg PSI), South-West (3.98 avg PSI), while State Instability Score levels held between 1.2 SIS (Lagos) and 5.2 SIS (Borno).",
+        "Full 37-jurisdiction daily metrics and institutional trackers are archived on <a href=\"https://governancescore.diplomantimes.com/\">Diploman Governance Score</a>."
+      ],
+      "labels": [
+        "News Report",
+        "Diploman Times",
+        "Governance Score",
+        "2026-12-18",
+        "Cross River"
+      ],
+      "featured_image": {
+        "src": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEir7FLPcG_9wgXy8L16EBeqefYFZfRHVwtGcZ2GXflPLHrxd7rPk0ZzRjjhR_lhUknzjHLwFgwd8WCfcEGQr_tnwlAZDUaGzp2Vbea1xllCw0O9RI-ojlqFTNZg5gvlIWiCVR419wwsivUXHNq-tC7dclpappSKo2sPPz0CKBuLPVoDon-hDZIkFDOd9-E/s720-rw/Cross%20River%20Governor%20Bassey%20Otu.png",
+        "alt": "Cross River State Governor Bassey Otu",
+        "aria_label": "Cross River State Governor Bassey Otu Governance Policy Intelligence",
+        "target_url": "https://www.diplomantimes.com"
+      },
+      "social_excerpt": "Cross River Posts +4.8 PSI Surge on 2026-12-18 as Edo Holds #1 (9.3)\n\nBassey Otu drives Cross River's session-leading +4.8 PSI movement to 7.8, while Edo (9.3 PSI) retains the national top rank.\n\nRead the full brief: https://www.diplomantimes.com"
     }
   ]
 }
