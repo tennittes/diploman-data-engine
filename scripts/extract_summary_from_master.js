@@ -60,6 +60,10 @@ function toNum(val, fallback = 0) {
   return Number.isFinite(n) ? n : fallback;
 }
 
+function round1(n) {
+  return Math.round((Number(n) + Number.EPSILON) * 10) / 10;
+}
+
 function round2(n) {
   return Math.round(n * 100) / 100;
 }
@@ -252,12 +256,13 @@ function buildDayMetadataMap(master, rawList, fridayCutoffDate) {
   return { dayMeta, cutoffDayNum };
 }
 
-function buildDailyGridForDay(dayRows, priorDayMap, isPolicing, expectedEntities) {
+function buildDailyGridForDay(dayRows, priorDayMap, isPolicing, expectedEntities, keepRaw = false) {
   // True baselines: 4.0 SPS for Policing Intel (B4), 3.0 PSI for Governance Score (B3)
   const defaultPrimary = isPolicing ? 4.0 : 3.0;
   const defaultSecondary = isPolicing ? 3.2 : 1.5;
   const primaryKey = isPolicing ? "SPS" : "PSI";
   const secondaryKey = isPolicing ? "JTI" : "SIS";
+  const fmt = keepRaw ? (n) => n : round1;
 
   const dedupMap = new Map();
 
@@ -284,28 +289,32 @@ function buildDailyGridForDay(dayRows, priorDayMap, isPolicing, expectedEntities
     const RPI = toNum(m.rpiScore ?? m.rpi ?? item.RPI, defaultPrimary);
     const CCI = toNum(m.cciScore ?? m.cci ?? item.CCI, defaultPrimary);
 
-    const computedSps = round2(PRI * 0.35 + CDI * 0.40 + RPI * 0.25);
-    const primaryScore = isPolicing
-      ? toNum(m.sps ?? item.SPS, computedSps)
-      : toNum(item.psi ?? item.PSI ?? item.score, existing ? existing.PSI : defaultPrimary);
+    const computedSps = PRI * 0.35 + CDI * 0.40 + RPI * 0.25;
+    const primaryScore = fmt(
+      isPolicing
+        ? toNum(m.sps ?? m.spsScore ?? item.SPS ?? item.sps, computedSps)
+        : toNum(item.psi ?? item.PSI ?? item.score, existing ? existing.PSI : defaultPrimary)
+    );
 
     const prior = priorDayMap ? priorDayMap.get(entity) : null;
     const primaryDelta =
       item[`${primaryKey}_delta`] !== undefined
-        ? toNum(item[`${primaryKey}_delta`], 0)
+        ? round1(toNum(item[`${primaryKey}_delta`], 0))
         : prior
-        ? round2(primaryScore - prior.primary)
+        ? round1(primaryScore - prior.primary)
         : 0;
 
-    const secondaryScore = isPolicing
-      ? toNum(m.jti ?? item.JTI, defaultSecondary)
-      : toNum(item.sis ?? item.SIS, existing ? existing.SIS : defaultSecondary);
+    const secondaryScore = fmt(
+      isPolicing
+        ? toNum(m.jti ?? m.jtiScore ?? item.JTI ?? item.jti, defaultSecondary)
+        : toNum(item.sis ?? item.SIS, existing ? existing.SIS : defaultSecondary)
+    );
 
     const secondaryDelta =
       item[`${secondaryKey}_delta`] !== undefined
-        ? toNum(item[`${secondaryKey}_delta`], 0)
+        ? round1(toNum(item[`${secondaryKey}_delta`], 0))
         : prior
-        ? round2(secondaryScore - prior.secondary)
+        ? round1(secondaryScore - prior.secondary)
         : 0;
 
     const resolvedHeadline =
@@ -366,9 +375,9 @@ function buildDailyGridForDay(dayRows, priorDayMap, isPolicing, expectedEntities
               RPI: defaultPrimary,
               CCI: defaultPrimary,
               SPS: defaultPrimary,
-              SPS_delta: prior ? round2(defaultPrimary - prior.primary) : 0,
+              SPS_delta: prior ? round1(defaultPrimary - prior.primary) : 0,
               JTI: defaultSecondary,
-              JTI_delta: prior ? round2(defaultSecondary - prior.secondary) : 0
+              JTI_delta: prior ? round1(defaultSecondary - prior.secondary) : 0
             }
           : {
               entity: ent,
@@ -377,9 +386,9 @@ function buildDailyGridForDay(dayRows, priorDayMap, isPolicing, expectedEntities
               focus: "",
               psiSignalLevel: "BASELINE SIGNAL",
               PSI: defaultPrimary,
-              PSI_delta: prior ? round2(defaultPrimary - prior.primary) : 0,
+              PSI_delta: prior ? round1(defaultPrimary - prior.primary) : 0,
               SIS: defaultSecondary,
-              SIS_delta: prior ? round2(defaultSecondary - prior.secondary) : 0
+              SIS_delta: prior ? round1(defaultSecondary - prior.secondary) : 0
             }
       );
     }
@@ -447,7 +456,8 @@ function buildWeekendRollups({
 
   for (const dn of sortedDays) {
     const dayRows = getRowsForDayWithB3Fallback(rawList, dn, isPolicing);
-    const grid = buildDailyGridForDay(dayRows, priorScoreMap, isPolicing, expectedEntities);
+    // Keep raw unrounded daily floats for rollup averaging, matching dtWeeklyComputeAverages
+    const grid = buildDailyGridForDay(dayRows, priorScoreMap, isPolicing, expectedEntities, true);
     dailyGrids.set(dn, grid);
     priorScoreMap = new Map(
       grid.map((r) => [r.entity, { primary: r[primaryKey], secondary: r[secondaryKey] }])
@@ -505,10 +515,10 @@ function buildWeekendRollups({
       const baseline = preWeekGridMap && preWeekGridMap.get(acc.entity)
         ? preWeekGridMap.get(acc.entity)[primaryKey]
         : acc.first_primary;
-      const weeklyMean = round2(acc.sum_primary / Math.max(1, acc.days_count));
-      const weeklyCum = round2(acc.sum_primary);
-      const weeklyNetDelta = round2(acc.last_primary - baseline);
-      const secondaryMean = round2(acc.sum_secondary / Math.max(1, acc.days_count));
+      const weeklyMean = round1(acc.sum_primary / Math.max(1, acc.days_count));
+      const weeklyCum = round1(acc.sum_primary);
+      const weeklyNetDelta = round1(acc.last_primary - baseline);
+      const secondaryMean = round1(acc.sum_secondary / Math.max(1, acc.days_count));
       return {
         entity: acc.entity,
         zone: acc.zone,
@@ -516,7 +526,7 @@ function buildWeekendRollups({
         weekly_mean: weeklyMean,
         weekly_cumulative: weeklyCum,
         weekly_net_delta: weeklyNetDelta,
-        friday_score: acc.last_primary,
+        friday_score: round1(acc.last_primary),
         secondary_mean: secondaryMean,
         headline: acc.latest_headline
       };
@@ -534,7 +544,7 @@ function buildWeekendRollups({
     weeklyZoneAcc[r.zone].count += 1;
   }
   const weeklyZoneRankings = Object.values(weeklyZoneAcc)
-    .map((z) => ({ zone: z.zone, mean_score: round2(z.sum / Math.max(1, z.count)), entity_count: z.count }))
+    .map((z) => ({ zone: z.zone, mean_score: round1(z.sum / Math.max(1, z.count)), entity_count: z.count }))
     .sort((a, b) => b.mean_score - a.mean_score);
 
   // --- 2. Monthly Cumulative Rollup (All tracked days in active month up to Friday) ---
@@ -577,11 +587,11 @@ function buildWeekendRollups({
 
   const monthlyRanked = Array.from(monthlyAcc.values())
     .map((acc) => {
-      const mtdCumulative = round2(acc.sum_primary);
-      const mtdMean = round2(acc.sum_primary / Math.max(1, acc.days_count));
-      const mtdNetDelta = round2(acc.last_primary - acc.first_primary);
-      const mtdSecondaryCumulative = round2(acc.sum_secondary);
-      const mtdSecondaryMean = round2(acc.sum_secondary / Math.max(1, acc.days_count));
+      const mtdCumulative = round1(acc.sum_primary);
+      const mtdMean = round1(acc.sum_primary / Math.max(1, acc.days_count));
+      const mtdNetDelta = round1(acc.last_primary - acc.first_primary);
+      const mtdSecondaryCumulative = round1(acc.sum_secondary);
+      const mtdSecondaryMean = round1(acc.sum_secondary / Math.max(1, acc.days_count));
       return {
         entity: acc.entity,
         zone: acc.zone,
@@ -589,7 +599,7 @@ function buildWeekendRollups({
         mtd_cumulative: mtdCumulative,
         mtd_mean: mtdMean,
         mtd_net_delta: mtdNetDelta,
-        friday_score: acc.last_primary,
+        friday_score: round1(acc.last_primary),
         mtd_secondary_cumulative: mtdSecondaryCumulative,
         mtd_secondary_mean: mtdSecondaryMean,
         headline: acc.latest_headline
@@ -611,8 +621,8 @@ function buildWeekendRollups({
   const monthlyZoneRankings = Object.values(monthlyZoneAcc)
     .map((z) => ({
       zone: z.zone,
-      mean_cumulative: round2(z.sumCum / Math.max(1, z.count)),
-      mean_score: round2(z.sumMean / Math.max(1, z.count)),
+      mean_cumulative: round1(z.sumCum / Math.max(1, z.count)),
+      mean_score: round1(z.sumMean / Math.max(1, z.count)),
       entity_count: z.count
     }))
     .sort((a, b) => b.mean_cumulative - a.mean_cumulative);
@@ -689,7 +699,7 @@ function buildJurisdictionSummary(vertical, runDateUtc, master, contract) {
 
   const topPrimary = byPrimary[0] || { entity: "Lagos", [primaryKey]: defaultFallbackPrimary };
   const thirdPrimary = byPrimary[2] || topPrimary;
-  const topMargin = round2(topPrimary[primaryKey] - thirdPrimary[primaryKey]);
+  const topMargin = round1(topPrimary[primaryKey] - thirdPrimary[primaryKey]);
 
   const zoneCounts = {};
   for (const r of normalized) {
