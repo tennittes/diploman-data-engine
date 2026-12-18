@@ -86,18 +86,18 @@
         "entity": "Edo",
         "zone": "South-South",
         "days_tracked": 5,
-        "weekly_mean": 8.42,
+        "weekly_mean": 8.4,
         "weekly_cumulative": 42.1,
         "weekly_net_delta": 2.9,
         "friday_score": 9.3,
-        "secondary_mean": 2.38,
+        "secondary_mean": 2.4,
         "headline": "Edo Commissions 100 Security Patrol Vehicles, Reports Zero Cult Killings and Inspects 146km Roads"
       },
       {
         "entity": "Lagos",
         "zone": "South-West",
         "days_tracked": 5,
-        "weekly_mean": 8.22,
+        "weekly_mean": 8.2,
         "weekly_cumulative": 41.1,
         "weekly_net_delta": -0.1,
         "friday_score": 8.9,
@@ -125,7 +125,7 @@
         "weekly_cumulative": 15,
         "weekly_net_delta": -5.8,
         "friday_score": 3,
-        "secondary_mean": 1.82,
+        "secondary_mean": 1.8,
         "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded"
       },
       {
@@ -136,7 +136,7 @@
         "weekly_cumulative": 15,
         "weekly_net_delta": -4.4,
         "friday_score": 3,
-        "secondary_mean": 3.96,
+        "secondary_mean": 4,
         "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded"
       },
       {
@@ -147,7 +147,7 @@
         "weekly_cumulative": 15,
         "weekly_net_delta": -4.2,
         "friday_score": 3,
-        "secondary_mean": 2.88,
+        "secondary_mean": 2.9,
         "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded"
       }
     ],
@@ -165,12 +165,12 @@
     "weekly_zone_rankings": [
       {
         "zone": "South-South",
-        "mean_score": 5.66,
+        "mean_score": 5.7,
         "entity_count": 6
       },
       {
         "zone": "South-West",
-        "mean_score": 5.14,
+        "mean_score": 5.1,
         "entity_count": 6
       },
       {
@@ -180,18 +180,18 @@
       },
       {
         "zone": "North-Central",
-        "mean_score": 4.55,
+        "mean_score": 4.5,
+        "entity_count": 7
+      },
+      {
+        "zone": "North-West",
+        "mean_score": 4.5,
         "entity_count": 7
       },
       {
         "zone": "North-East",
-        "mean_score": 4.48,
+        "mean_score": 4.5,
         "entity_count": 6
-      },
-      {
-        "zone": "North-West",
-        "mean_score": 4.47,
-        "entity_count": 7
       }
     ],
     "weekly_rankings": [
@@ -199,18 +199,18 @@
         "entity": "Edo",
         "zone": "South-South",
         "days_tracked": 5,
-        "weekly_mean": 8.42,
+        "weekly_mean": 8.4,
         "weekly_cumulative": 42.1,
         "weekly_net_delta": 2.9,
         "friday_score": 9.3,
-        "secondary_mean": 2.38,
+        "secondary_mean": 2.4,
         "headline": "Edo Commissions 100 Security Patrol Vehicles, Reports Zero Cult Killings and Inspects 146km Roads"
       },
       {
         "entity": "Lagos",
         "zone": "South-West",
         "days_tracked": 5,
-        "weekly_mean": 8.22,
+        "weekly_mean": 8.2,
         "weekly_cumulative": 41.1,
         "weekly_net_delta": -0.1,
         "friday_score": 8.9,
@@ -232,7 +232,7 @@
         "entity": "Cross River",
         "zone": "South-South",
         "days_tracked": 5,
-        "weekly_mean": 7.26,
+        "weekly_mean": 7.3,
         "weekly_cumulative": 36.3,
         "weekly_net_delta": 4.8,
         "friday_score": 7.8,
@@ -254,7 +254,7 @@
         "entity": "Bayelsa",
         "zone": "South-South",
         "days_tracked": 5,
-        "weekly_mean": 6.32,
+        "weekly_mean": 6.3,
         "weekly_cumulative": 31.6,
         "weekly_net_delta": 2.6,
         "friday_score": 8.4,
@@ -265,18 +265,18 @@
         "entity": "Zamfara",
         "zone": "North-West",
         "days_tracked": 5,
-        "weekly_mean": 6.06,
+        "weekly_mean": 6.1,
         "weekly_cumulative": 30.3,
         "weekly_net_delta": -3.8,
         "friday_score": 3,
-        "secondary_mean": 4.62,
+        "secondary_mean": 4.6,
         "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded"
       },
       {
         "entity": "Gombe",
         "zone": "North-East",
         "days_tracked": 5,
-        "weekly_mean": 6.02,
+        "weekly_mean": 6,
         "weekly_cumulative": 30.1,
         "weekly_net_delta": 0.3,
         "friday_score": 6.8,
@@ -287,11 +287,11 @@
         "entity": "Delta",
         "zone": "South-South",
         "days_tracked": 5,
-        "weekly_mean": 5.98,
+        "weekly_mean": 6,
         "weekly_cumulative": 29.9,
         "weekly_net_delta": 0.3,
         "friday_score": 8,
-        "secondary_mean": 2.54,
+        "secondary_mean": 2.5,
         "headline": "Delta State Lifts Curfew in Ughelli North LGA Following Security Review and Restored Peace"
       },
       {
@@ -309,11 +309,11 @@
         "entity": "Plateau",
         "zone": "North-Central",
         "days_tracked": 5,
-        "weekly_mean": 5.84,
+        "weekly_mean": 5.8,
         "weekly_cumulative": 29.2,
         "weekly_net_delta": -0.5,
         "friday_score": 7,
-        "secondary_mean": 3.66,
+        "secondary_mean": 3.7,
         "headline": "Plateau PLAMWASSA Completes Five-Day Open Defecation Free Verification Visit in Langtang North"
       },
       {
@@ -331,18 +331,18 @@
         "entity": "Taraba",
         "zone": "North-East",
         "days_tracked": 5,
-        "weekly_mean": 5.56,
+        "weekly_mean": 5.6,
         "weekly_cumulative": 27.8,
         "weekly_net_delta": -1.3,
         "friday_score": 6.6,
-        "secondary_mean": 3.56,
+        "secondary_mean": 3.6,
         "headline": "Taraba Governor Hosts Military Veterans in Jalingo and Directs Release of Medical Checkup Funds"
       },
       {
         "entity": "Katsina",
         "zone": "North-West",
         "days_tracked": 5,
-        "weekly_mean": 5.48,
+        "weekly_mean": 5.5,
         "weekly_cumulative": 27.4,
         "weekly_net_delta": -4.8,
         "friday_score": 3,
@@ -353,7 +353,7 @@
         "entity": "Ekiti",
         "zone": "South-West",
         "days_tracked": 5,
-        "weekly_mean": 5.44,
+        "weekly_mean": 5.4,
         "weekly_cumulative": 27.2,
         "weekly_net_delta": 0,
         "friday_score": 3,
@@ -364,7 +364,7 @@
         "entity": "Niger",
         "zone": "North-Central",
         "days_tracked": 5,
-        "weekly_mean": 5.16,
+        "weekly_mean": 5.2,
         "weekly_cumulative": 25.8,
         "weekly_net_delta": 0,
         "friday_score": 3,
@@ -375,7 +375,7 @@
         "entity": "Kano",
         "zone": "North-West",
         "days_tracked": 5,
-        "weekly_mean": 5.12,
+        "weekly_mean": 5.1,
         "weekly_cumulative": 25.6,
         "weekly_net_delta": 0,
         "friday_score": 3,
@@ -390,14 +390,14 @@
         "weekly_cumulative": 25,
         "weekly_net_delta": -3.2,
         "friday_score": 3,
-        "secondary_mean": 3.24,
+        "secondary_mean": 3.2,
         "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded"
       },
       {
         "entity": "Enugu",
         "zone": "South-East",
         "days_tracked": 5,
-        "weekly_mean": 4.78,
+        "weekly_mean": 4.8,
         "weekly_cumulative": 23.9,
         "weekly_net_delta": 0,
         "friday_score": 3,
@@ -434,58 +434,58 @@
         "weekly_cumulative": 20.5,
         "weekly_net_delta": 0,
         "friday_score": 3,
-        "secondary_mean": 1.82,
-        "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded"
-      },
-      {
-        "entity": "Borno",
-        "zone": "North-East",
-        "days_tracked": 5,
-        "weekly_mean": 4.04,
-        "weekly_cumulative": 20.2,
-        "weekly_net_delta": 0,
-        "friday_score": 3,
-        "secondary_mean": 5.08,
+        "secondary_mean": 1.8,
         "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded"
       },
       {
         "entity": "Anambra",
         "zone": "South-East",
         "days_tracked": 5,
-        "weekly_mean": 4.02,
+        "weekly_mean": 4,
         "weekly_cumulative": 20.1,
         "weekly_net_delta": 0,
         "friday_score": 3,
-        "secondary_mean": 3.04,
+        "secondary_mean": 3,
+        "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded"
+      },
+      {
+        "entity": "Borno",
+        "zone": "North-East",
+        "days_tracked": 5,
+        "weekly_mean": 4,
+        "weekly_cumulative": 20.2,
+        "weekly_net_delta": 0,
+        "friday_score": 3,
+        "secondary_mean": 5.1,
         "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded"
       },
       {
         "entity": "FCT",
         "zone": "North-Central",
         "days_tracked": 5,
-        "weekly_mean": 4.02,
+        "weekly_mean": 4,
         "weekly_cumulative": 20.1,
         "weekly_net_delta": 0,
         "friday_score": 3,
-        "secondary_mean": 1.54,
+        "secondary_mean": 1.5,
         "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded"
       },
       {
         "entity": "Oyo",
         "zone": "South-West",
         "days_tracked": 5,
-        "weekly_mean": 3.94,
+        "weekly_mean": 3.9,
         "weekly_cumulative": 19.7,
         "weekly_net_delta": -5.6,
         "friday_score": 3,
-        "secondary_mean": 1.74,
+        "secondary_mean": 1.7,
         "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded"
       },
       {
         "entity": "Kaduna",
         "zone": "North-West",
         "days_tracked": 5,
-        "weekly_mean": 3.84,
+        "weekly_mean": 3.8,
         "weekly_cumulative": 19.2,
         "weekly_net_delta": 4.2,
         "friday_score": 7.2,
@@ -507,7 +507,7 @@
         "entity": "Yobe",
         "zone": "North-East",
         "days_tracked": 5,
-        "weekly_mean": 3.24,
+        "weekly_mean": 3.2,
         "weekly_cumulative": 16.2,
         "weekly_net_delta": 0,
         "friday_score": 3,
@@ -518,7 +518,7 @@
         "entity": "Ogun",
         "zone": "South-West",
         "days_tracked": 5,
-        "weekly_mean": 3.16,
+        "weekly_mean": 3.2,
         "weekly_cumulative": 15.8,
         "weekly_net_delta": -5,
         "friday_score": 3,
@@ -533,7 +533,7 @@
         "weekly_cumulative": 15,
         "weekly_net_delta": 0,
         "friday_score": 3,
-        "secondary_mean": 2.46,
+        "secondary_mean": 2.5,
         "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded"
       },
       {
@@ -544,7 +544,7 @@
         "weekly_cumulative": 15,
         "weekly_net_delta": 0,
         "friday_score": 3,
-        "secondary_mean": 2.52,
+        "secondary_mean": 2.5,
         "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded"
       },
       {
@@ -555,7 +555,7 @@
         "weekly_cumulative": 15,
         "weekly_net_delta": 0,
         "friday_score": 3,
-        "secondary_mean": 2.86,
+        "secondary_mean": 2.9,
         "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded"
       },
       {
@@ -566,7 +566,7 @@
         "weekly_cumulative": 15,
         "weekly_net_delta": 0,
         "friday_score": 3,
-        "secondary_mean": 2.74,
+        "secondary_mean": 2.7,
         "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded"
       },
       {
@@ -577,7 +577,7 @@
         "weekly_cumulative": 15,
         "weekly_net_delta": -4.2,
         "friday_score": 3,
-        "secondary_mean": 2.88,
+        "secondary_mean": 2.9,
         "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded"
       },
       {
@@ -588,7 +588,7 @@
         "weekly_cumulative": 15,
         "weekly_net_delta": -4.4,
         "friday_score": 3,
-        "secondary_mean": 3.96,
+        "secondary_mean": 4,
         "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded"
       },
       {
@@ -599,7 +599,7 @@
         "weekly_cumulative": 15,
         "weekly_net_delta": -5.8,
         "friday_score": 3,
-        "secondary_mean": 1.82,
+        "secondary_mean": 1.8,
         "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded"
       }
     ],
@@ -611,11 +611,11 @@
         "zone": "South-West",
         "days_tracked": 14,
         "mtd_cumulative": 117.8,
-        "mtd_mean": 8.41,
+        "mtd_mean": 8.4,
         "mtd_net_delta": 0.8,
         "friday_score": 8.9,
         "mtd_secondary_cumulative": 16.4,
-        "mtd_secondary_mean": 1.17,
+        "mtd_secondary_mean": 1.2,
         "headline": "Lagos OEQA Expands Private Schools Register to 13,000 Alongside CPR, AI PWD Training and Swim Title"
       },
       {
@@ -623,11 +623,11 @@
         "zone": "South-South",
         "days_tracked": 14,
         "mtd_cumulative": 113.6,
-        "mtd_mean": 8.11,
+        "mtd_mean": 8.1,
         "mtd_net_delta": 0.4,
         "friday_score": 9.3,
         "mtd_secondary_cumulative": 32.5,
-        "mtd_secondary_mean": 2.32,
+        "mtd_secondary_mean": 2.3,
         "headline": "Edo Commissions 100 Security Patrol Vehicles, Reports Zero Cult Killings and Inspects 146km Roads"
       },
       {
@@ -635,11 +635,11 @@
         "zone": "South-East",
         "days_tracked": 14,
         "mtd_cumulative": 103.1,
-        "mtd_mean": 7.36,
+        "mtd_mean": 7.4,
         "mtd_net_delta": 1.6,
         "friday_score": 9.1,
         "mtd_secondary_cumulative": 32.4,
-        "mtd_secondary_mean": 2.31,
+        "mtd_secondary_mean": 2.3,
         "headline": "Abia Ranks 3rd Nationwide in 2026 PEBEC Ease of Doing Business Report with 73.7 Percent Score"
       }
     ],
@@ -653,7 +653,7 @@
         "mtd_net_delta": 0,
         "friday_score": 3,
         "mtd_secondary_cumulative": 33,
-        "mtd_secondary_mean": 2.36,
+        "mtd_secondary_mean": 2.4,
         "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded"
       },
       {
@@ -661,11 +661,11 @@
         "zone": "South-East",
         "days_tracked": 14,
         "mtd_cumulative": 46.9,
-        "mtd_mean": 3.35,
+        "mtd_mean": 3.4,
         "mtd_net_delta": 0,
         "friday_score": 3,
         "mtd_secondary_cumulative": 33,
-        "mtd_secondary_mean": 2.36,
+        "mtd_secondary_mean": 2.4,
         "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded"
       },
       {
@@ -673,11 +673,11 @@
         "zone": "South-East",
         "days_tracked": 14,
         "mtd_cumulative": 47.1,
-        "mtd_mean": 3.36,
+        "mtd_mean": 3.4,
         "mtd_net_delta": 0,
         "friday_score": 3,
         "mtd_secondary_cumulative": 34.7,
-        "mtd_secondary_mean": 2.48,
+        "mtd_secondary_mean": 2.5,
         "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded"
       }
     ],
@@ -686,48 +686,48 @@
       "zone": "South-South",
       "days_tracked": 14,
       "mtd_cumulative": 78.8,
-      "mtd_mean": 5.63,
+      "mtd_mean": 5.6,
       "mtd_net_delta": 5.4,
       "friday_score": 8.4,
       "mtd_secondary_cumulative": 38.5,
-      "mtd_secondary_mean": 2.75,
+      "mtd_secondary_mean": 2.8,
       "headline": "Bayelsa Directs Ministry of Trade to Establish Special ECOWAS Trade Liberalization Scheme Desk"
     },
     "monthly_zone_rankings": [
       {
         "zone": "South-South",
-        "mean_cumulative": 80.57,
-        "mean_score": 5.76,
+        "mean_cumulative": 80.6,
+        "mean_score": 5.8,
         "entity_count": 6
       },
       {
         "zone": "South-West",
         "mean_cumulative": 75.1,
-        "mean_score": 5.36,
+        "mean_score": 5.4,
         "entity_count": 7
       },
       {
         "zone": "South-East",
-        "mean_cumulative": 70.96,
-        "mean_score": 5.07,
+        "mean_cumulative": 71,
+        "mean_score": 5.1,
         "entity_count": 5
       },
       {
         "zone": "North-Central",
-        "mean_cumulative": 69.98,
+        "mean_cumulative": 70,
         "mean_score": 5,
         "entity_count": 6
       },
       {
         "zone": "North-West",
-        "mean_cumulative": 69.46,
-        "mean_score": 4.96,
+        "mean_cumulative": 69.5,
+        "mean_score": 5,
         "entity_count": 7
       },
       {
         "zone": "North-East",
-        "mean_cumulative": 65.08,
-        "mean_score": 4.65,
+        "mean_cumulative": 65.1,
+        "mean_score": 4.7,
         "entity_count": 6
       }
     ],
@@ -737,11 +737,11 @@
         "zone": "South-West",
         "days_tracked": 14,
         "mtd_cumulative": 117.8,
-        "mtd_mean": 8.41,
+        "mtd_mean": 8.4,
         "mtd_net_delta": 0.8,
         "friday_score": 8.9,
         "mtd_secondary_cumulative": 16.4,
-        "mtd_secondary_mean": 1.17,
+        "mtd_secondary_mean": 1.2,
         "headline": "Lagos OEQA Expands Private Schools Register to 13,000 Alongside CPR, AI PWD Training and Swim Title"
       },
       {
@@ -749,11 +749,11 @@
         "zone": "South-South",
         "days_tracked": 14,
         "mtd_cumulative": 113.6,
-        "mtd_mean": 8.11,
+        "mtd_mean": 8.1,
         "mtd_net_delta": 0.4,
         "friday_score": 9.3,
         "mtd_secondary_cumulative": 32.5,
-        "mtd_secondary_mean": 2.32,
+        "mtd_secondary_mean": 2.3,
         "headline": "Edo Commissions 100 Security Patrol Vehicles, Reports Zero Cult Killings and Inspects 146km Roads"
       },
       {
@@ -761,11 +761,11 @@
         "zone": "South-East",
         "days_tracked": 14,
         "mtd_cumulative": 103.1,
-        "mtd_mean": 7.36,
+        "mtd_mean": 7.4,
         "mtd_net_delta": 1.6,
         "friday_score": 9.1,
         "mtd_secondary_cumulative": 32.4,
-        "mtd_secondary_mean": 2.31,
+        "mtd_secondary_mean": 2.3,
         "headline": "Abia Ranks 3rd Nationwide in 2026 PEBEC Ease of Doing Business Report with 73.7 Percent Score"
       },
       {
@@ -773,11 +773,11 @@
         "zone": "North-Central",
         "days_tracked": 14,
         "mtd_cumulative": 95.7,
-        "mtd_mean": 6.84,
+        "mtd_mean": 6.8,
         "mtd_net_delta": -0.9,
         "friday_score": 7,
         "mtd_secondary_cumulative": 48.5,
-        "mtd_secondary_mean": 3.46,
+        "mtd_secondary_mean": 3.5,
         "headline": "Plateau PLAMWASSA Completes Five-Day Open Defecation Free Verification Visit in Langtang North"
       },
       {
@@ -789,7 +789,7 @@
         "mtd_net_delta": -5.5,
         "friday_score": 3,
         "mtd_secondary_cumulative": 56.8,
-        "mtd_secondary_mean": 4.06,
+        "mtd_secondary_mean": 4.1,
         "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded"
       },
       {
@@ -797,11 +797,11 @@
         "zone": "North-East",
         "days_tracked": 14,
         "mtd_cumulative": 90.3,
-        "mtd_mean": 6.45,
+        "mtd_mean": 6.5,
         "mtd_net_delta": -5.8,
         "friday_score": 3,
         "mtd_secondary_cumulative": 46.5,
-        "mtd_secondary_mean": 3.32,
+        "mtd_secondary_mean": 3.3,
         "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded"
       },
       {
@@ -809,11 +809,11 @@
         "zone": "South-East",
         "days_tracked": 14,
         "mtd_cumulative": 89,
-        "mtd_mean": 6.36,
+        "mtd_mean": 6.4,
         "mtd_net_delta": -5.6,
         "friday_score": 3,
         "mtd_secondary_cumulative": 25.9,
-        "mtd_secondary_mean": 1.85,
+        "mtd_secondary_mean": 1.9,
         "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded"
       },
       {
@@ -821,11 +821,11 @@
         "zone": "South-South",
         "days_tracked": 14,
         "mtd_cumulative": 88.8,
-        "mtd_mean": 6.34,
+        "mtd_mean": 6.3,
         "mtd_net_delta": 4.8,
         "friday_score": 7.8,
         "mtd_secondary_cumulative": 25.7,
-        "mtd_secondary_mean": 1.84,
+        "mtd_secondary_mean": 1.8,
         "headline": "Cross River Ranks First in South-South Basic Education and Rehomes 12 Flood-Displaced Families"
       },
       {
@@ -837,7 +837,7 @@
         "mtd_net_delta": 4.4,
         "friday_score": 7.4,
         "mtd_secondary_cumulative": 34.3,
-        "mtd_secondary_mean": 2.45,
+        "mtd_secondary_mean": 2.5,
         "headline": "Nasarawa Governor Sule Flags Off N200,000 Elderly Empowerment Grants for 250 Citizens in Akwanga"
       },
       {
@@ -845,11 +845,11 @@
         "zone": "South-West",
         "days_tracked": 14,
         "mtd_cumulative": 83.5,
-        "mtd_mean": 5.96,
+        "mtd_mean": 6,
         "mtd_net_delta": -3.8,
         "friday_score": 3,
         "mtd_secondary_cumulative": 23.3,
-        "mtd_secondary_mean": 1.66,
+        "mtd_secondary_mean": 1.7,
         "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded"
       },
       {
@@ -861,7 +861,7 @@
         "mtd_net_delta": 3.6,
         "friday_score": 6.6,
         "mtd_secondary_cumulative": 45.8,
-        "mtd_secondary_mean": 3.27,
+        "mtd_secondary_mean": 3.3,
         "headline": "Taraba Governor Hosts Military Veterans in Jalingo and Directs Release of Medical Checkup Funds"
       },
       {
@@ -869,11 +869,11 @@
         "zone": "North-West",
         "days_tracked": 14,
         "mtd_cumulative": 81.1,
-        "mtd_mean": 5.79,
+        "mtd_mean": 5.8,
         "mtd_net_delta": 0,
         "friday_score": 3,
         "mtd_secondary_cumulative": 62.1,
-        "mtd_secondary_mean": 4.44,
+        "mtd_secondary_mean": 4.4,
         "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded"
       },
       {
@@ -881,11 +881,11 @@
         "zone": "South-South",
         "days_tracked": 14,
         "mtd_cumulative": 78.8,
-        "mtd_mean": 5.63,
+        "mtd_mean": 5.6,
         "mtd_net_delta": 5.4,
         "friday_score": 8.4,
         "mtd_secondary_cumulative": 38.5,
-        "mtd_secondary_mean": 2.75,
+        "mtd_secondary_mean": 2.8,
         "headline": "Bayelsa Directs Ministry of Trade to Establish Special ECOWAS Trade Liberalization Scheme Desk"
       },
       {
@@ -893,7 +893,7 @@
         "zone": "North-East",
         "days_tracked": 14,
         "mtd_cumulative": 77.8,
-        "mtd_mean": 5.56,
+        "mtd_mean": 5.6,
         "mtd_net_delta": -0.2,
         "friday_score": 6.8,
         "mtd_secondary_cumulative": 30.8,
@@ -905,11 +905,11 @@
         "zone": "South-South",
         "days_tracked": 14,
         "mtd_cumulative": 76.4,
-        "mtd_mean": 5.46,
+        "mtd_mean": 5.5,
         "mtd_net_delta": -0.2,
         "friday_score": 8,
         "mtd_secondary_cumulative": 38.6,
-        "mtd_secondary_mean": 2.76,
+        "mtd_secondary_mean": 2.8,
         "headline": "Delta State Lifts Curfew in Ughelli North LGA Following Security Review and Restored Peace"
       },
       {
@@ -917,11 +917,11 @@
         "zone": "North-West",
         "days_tracked": 14,
         "mtd_cumulative": 76.1,
-        "mtd_mean": 5.44,
+        "mtd_mean": 5.4,
         "mtd_net_delta": 4.2,
         "friday_score": 7.2,
         "mtd_secondary_cumulative": 52.5,
-        "mtd_secondary_mean": 3.75,
+        "mtd_secondary_mean": 3.7,
         "headline": "Kaduna State College of Education Gidan Waya Ranks 5th Nationwide in Maiden NiTERAC Rating"
       },
       {
@@ -929,11 +929,11 @@
         "zone": "South-West",
         "days_tracked": 14,
         "mtd_cumulative": 68.8,
-        "mtd_mean": 4.91,
+        "mtd_mean": 4.9,
         "mtd_net_delta": -4.1,
         "friday_score": 3,
         "mtd_secondary_cumulative": 27.2,
-        "mtd_secondary_mean": 1.94,
+        "mtd_secondary_mean": 1.9,
         "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded"
       },
       {
@@ -941,7 +941,7 @@
         "zone": "South-East",
         "days_tracked": 14,
         "mtd_cumulative": 68.7,
-        "mtd_mean": 4.91,
+        "mtd_mean": 4.9,
         "mtd_net_delta": -1.2,
         "friday_score": 7.5,
         "mtd_secondary_cumulative": 47.6,
@@ -953,11 +953,11 @@
         "zone": "South-West",
         "days_tracked": 14,
         "mtd_cumulative": 64.8,
-        "mtd_mean": 4.63,
+        "mtd_mean": 4.6,
         "mtd_net_delta": 0,
         "friday_score": 3,
         "mtd_secondary_cumulative": 18.9,
-        "mtd_secondary_mean": 1.35,
+        "mtd_secondary_mean": 1.4,
         "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded"
       },
       {
@@ -969,7 +969,7 @@
         "mtd_net_delta": -4.6,
         "friday_score": 3,
         "mtd_secondary_cumulative": 24.6,
-        "mtd_secondary_mean": 1.76,
+        "mtd_secondary_mean": 1.8,
         "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded"
       },
       {
@@ -977,7 +977,7 @@
         "zone": "South-West",
         "days_tracked": 14,
         "mtd_cumulative": 64.3,
-        "mtd_mean": 4.59,
+        "mtd_mean": 4.6,
         "mtd_net_delta": 0,
         "friday_score": 3,
         "mtd_secondary_cumulative": 21,
@@ -989,11 +989,11 @@
         "zone": "North-Central",
         "days_tracked": 14,
         "mtd_cumulative": 64.2,
-        "mtd_mean": 4.59,
+        "mtd_mean": 4.6,
         "mtd_net_delta": 0,
         "friday_score": 3,
         "mtd_secondary_cumulative": 51.9,
-        "mtd_secondary_mean": 3.71,
+        "mtd_secondary_mean": 3.7,
         "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded"
       },
       {
@@ -1001,7 +1001,7 @@
         "zone": "North-West",
         "days_tracked": 14,
         "mtd_cumulative": 63.8,
-        "mtd_mean": 4.56,
+        "mtd_mean": 4.6,
         "mtd_net_delta": 0,
         "friday_score": 3,
         "mtd_secondary_cumulative": 25.2,
@@ -1013,11 +1013,11 @@
         "zone": "South-West",
         "days_tracked": 14,
         "mtd_cumulative": 63.5,
-        "mtd_mean": 4.54,
+        "mtd_mean": 4.5,
         "mtd_net_delta": 0,
         "friday_score": 3,
         "mtd_secondary_cumulative": 26.9,
-        "mtd_secondary_mean": 1.92,
+        "mtd_secondary_mean": 1.9,
         "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded"
       },
       {
@@ -1025,11 +1025,11 @@
         "zone": "North-West",
         "days_tracked": 14,
         "mtd_cumulative": 63.1,
-        "mtd_mean": 4.51,
+        "mtd_mean": 4.5,
         "mtd_net_delta": -5.4,
         "friday_score": 3,
         "mtd_secondary_cumulative": 28.7,
-        "mtd_secondary_mean": 2.05,
+        "mtd_secondary_mean": 2.1,
         "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded"
       },
       {
@@ -1049,11 +1049,11 @@
         "zone": "North-Central",
         "days_tracked": 14,
         "mtd_cumulative": 62.6,
-        "mtd_mean": 4.47,
+        "mtd_mean": 4.5,
         "mtd_net_delta": 0,
         "friday_score": 3,
         "mtd_secondary_cumulative": 20.5,
-        "mtd_secondary_mean": 1.46,
+        "mtd_secondary_mean": 1.5,
         "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded"
       },
       {
@@ -1061,7 +1061,7 @@
         "zone": "North-Central",
         "days_tracked": 14,
         "mtd_cumulative": 61.7,
-        "mtd_mean": 4.41,
+        "mtd_mean": 4.4,
         "mtd_net_delta": 0,
         "friday_score": 3,
         "mtd_secondary_cumulative": 49,
@@ -1073,11 +1073,11 @@
         "zone": "South-South",
         "days_tracked": 14,
         "mtd_cumulative": 61.4,
-        "mtd_mean": 4.39,
+        "mtd_mean": 4.4,
         "mtd_net_delta": 0,
         "friday_score": 3,
         "mtd_secondary_cumulative": 35.4,
-        "mtd_secondary_mean": 2.53,
+        "mtd_secondary_mean": 2.5,
         "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded"
       },
       {
@@ -1089,7 +1089,7 @@
         "mtd_net_delta": 0,
         "friday_score": 3,
         "mtd_secondary_cumulative": 38.4,
-        "mtd_secondary_mean": 2.74,
+        "mtd_secondary_mean": 2.7,
         "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded"
       },
       {
@@ -1097,11 +1097,11 @@
         "zone": "North-East",
         "days_tracked": 14,
         "mtd_cumulative": 52,
-        "mtd_mean": 3.71,
+        "mtd_mean": 3.7,
         "mtd_net_delta": -3.5,
         "friday_score": 3,
         "mtd_secondary_cumulative": 62.6,
-        "mtd_secondary_mean": 4.47,
+        "mtd_secondary_mean": 4.5,
         "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded"
       },
       {
@@ -1109,7 +1109,7 @@
         "zone": "North-West",
         "days_tracked": 14,
         "mtd_cumulative": 50.9,
-        "mtd_mean": 3.64,
+        "mtd_mean": 3.6,
         "mtd_net_delta": 3,
         "friday_score": 6,
         "mtd_secondary_cumulative": 58.8,
@@ -1121,11 +1121,11 @@
         "zone": "North-Central",
         "days_tracked": 14,
         "mtd_cumulative": 50.3,
-        "mtd_mean": 3.59,
+        "mtd_mean": 3.6,
         "mtd_net_delta": 0,
         "friday_score": 3,
         "mtd_secondary_cumulative": 35.2,
-        "mtd_secondary_mean": 2.51,
+        "mtd_secondary_mean": 2.5,
         "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded"
       },
       {
@@ -1133,11 +1133,11 @@
         "zone": "North-East",
         "days_tracked": 14,
         "mtd_cumulative": 47.2,
-        "mtd_mean": 3.37,
+        "mtd_mean": 3.4,
         "mtd_net_delta": 0,
         "friday_score": 3,
         "mtd_secondary_cumulative": 72.2,
-        "mtd_secondary_mean": 5.16,
+        "mtd_secondary_mean": 5.2,
         "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded"
       },
       {
@@ -1145,11 +1145,11 @@
         "zone": "South-East",
         "days_tracked": 14,
         "mtd_cumulative": 47.1,
-        "mtd_mean": 3.36,
+        "mtd_mean": 3.4,
         "mtd_net_delta": 0,
         "friday_score": 3,
         "mtd_secondary_cumulative": 34.7,
-        "mtd_secondary_mean": 2.48,
+        "mtd_secondary_mean": 2.5,
         "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded"
       },
       {
@@ -1157,11 +1157,11 @@
         "zone": "South-East",
         "days_tracked": 14,
         "mtd_cumulative": 46.9,
-        "mtd_mean": 3.35,
+        "mtd_mean": 3.4,
         "mtd_net_delta": 0,
         "friday_score": 3,
         "mtd_secondary_cumulative": 33,
-        "mtd_secondary_mean": 2.36,
+        "mtd_secondary_mean": 2.4,
         "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded"
       },
       {
@@ -1173,7 +1173,7 @@
         "mtd_net_delta": 0,
         "friday_score": 3,
         "mtd_secondary_cumulative": 33,
-        "mtd_secondary_mean": 2.36,
+        "mtd_secondary_mean": 2.4,
         "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded"
       }
     ]
