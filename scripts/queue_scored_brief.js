@@ -347,6 +347,33 @@ function computeZoneAveragesFromRows(rows, primaryField, secondaryField) {
     .sort((a, b) => b.primaryMean - a.primaryMean);
 }
 
+function computeZoneTelemetry(rows) {
+  const grouped = {};
+  for (const r of rows) {
+    const z = r.zone || "N/A";
+    if (!grouped[z]) {
+      grouped[z] = { zone: z, pSum: 0, sSum: 0, dSum: 0, count: 0, topState: r };
+    }
+    grouped[z].pSum += Number(r.PSI) || 0;
+    grouped[z].sSum += Number(r.SIS) || 0;
+    grouped[z].dSum += Number(r.PSI_delta) || 0;
+    grouped[z].count += 1;
+    if (Number(r.PSI || 0) > Number(grouped[z].topState?.PSI || -Infinity)) {
+      grouped[z].topState = r;
+    }
+  }
+  return Object.values(grouped)
+    .map((g) => ({
+      zone: g.zone,
+      primaryMean: Number((g.pSum / Math.max(1, g.count)).toFixed(2)),
+      secondaryMean: Number((g.sSum / Math.max(1, g.count)).toFixed(2)),
+      deltaMean: Number((g.dSum / Math.max(1, g.count)).toFixed(2)),
+      entityCount: g.count,
+      topState: g.topState
+    }))
+    .sort((a, b) => b.primaryMean - a.primaryMean || b.deltaMean - a.deltaMean);
+}
+
 function getWeekendRollupBlock(metrics, selection, runDateStr) {
   const dow = getUtcDow(runDateStr);
   const role = String(selection?.role || "").toLowerCase();
@@ -655,8 +682,7 @@ function buildWeekdayEditorialAngle({
   low2,
   sisTop,
   sisLow,
-  topZone,
-  zSummary,
+  zoneTelemetry,
   govImagesMap
 }) {
   const angleNum = Number(angleId || 0);
@@ -667,8 +693,24 @@ function buildWeekdayEditorialAngle({
   const execTop2 = getExecutiveTitle(top2.entity, govImagesMap);
   const execTop3 = getExecutiveTitle(top3.entity, govImagesMap);
   const execMover = getExecutiveTitle(mover.entity, govImagesMap);
-  const spreadTop12 = formatNum(Number(top1.PSI || 0) - Number(top2.PSI || 0), 1);
   const moverIsTop1 = sameEntity(mover.entity, top1.entity);
+
+  const zonesByPsi = [...zoneTelemetry].sort((a, b) => b.primaryMean - a.primaryMean);
+  const zonesByDelta = [...zoneTelemetry].sort((a, b) => b.deltaMean - a.deltaMean);
+  const zonesBySis = [...zoneTelemetry].sort((a, b) => b.secondaryMean - a.secondaryMean);
+
+  const topZone = zonesByPsi[0] || { zone: "SW", primaryMean: 0, secondaryMean: 2.2, deltaMean: 0, entityCount: 0, topState: top1 };
+  const secondZone = zonesByPsi[1] || topZone;
+  const lowZone = zonesByPsi[zonesByPsi.length - 1] || topZone;
+  const moverZone = zonesByDelta[0] || topZone;
+  const sisTopZone = zonesBySis[0] || topZone;
+  const sisLowZone = zonesBySis[zonesBySis.length - 1] || topZone;
+
+  const risingZoneCount = zoneTelemetry.filter((z) => z.deltaMean > 0).length;
+  const zoneSpread = formatNum(topZone.primaryMean - lowZone.primaryMean, 2);
+  const zoneTopTwoGap = formatNum(topZone.primaryMean - secondZone.primaryMean, 2);
+  const mainSpotlight = topZone.topState || top1;
+  const moverSpotlight = moverZone.topState || top1;
 
   const isMoverAngle =
     [3, 4, 8, 13, 18, 23].includes(angleNum) ||
@@ -680,26 +722,25 @@ function buildWeekdayEditorialAngle({
     angleName.includes("shift");
 
   if (isMoverAngle) {
-    if (moverIsTop1) {
-      return {
-        spotlight: top1,
-        mainTitle: `${top1.entity} Posts ${formatDelta(top1.PSI_delta)} PSI Surge on ${effectiveDataDate} to Claim #1 National Rank (${formatNum(top1.PSI, 1)})`,
-        mainSummary: `${execTop1} drives ${top1.entity}'s session-leading ${formatDelta(top1.PSI_delta)} PSI surge to ${formatNum(top1.PSI, 1)} PSI, taking first place ahead of ${top2.entity} (${formatNum(top2.PSI, 1)}) and ${top3.entity} (${formatNum(top3.PSI, 1)}).`,
-        mainLead: `Session momentum centered on ${top1.entity} (${execTop1}) on ${effectiveDataDate}, where a ${formatDelta(top1.PSI_delta)} PSI surge propelled the jurisdiction to #1 overall at ${formatNum(top1.PSI, 1)} PSI in the <a href="${GOV_SUBDOMAIN_URL}/">Diploman Governance Score</a> index, ahead of ${top2.entity} (${execTop2}, ${formatNum(top2.PSI, 1)} PSI) and ${top3.entity} (${execTop3}, ${formatNum(top3.PSI, 1)} PSI).`,
-        subTitle: `${top1.entity} (${formatDelta(top1.PSI_delta)} PSI) Leads Daily Movers & #1 Rank (${effectiveDataDate})`,
-        subSummary: `Daily delta telemetry for ${effectiveDataDate} flags ${top1.entity} (${formatDelta(top1.PSI_delta)} to ${formatNum(top1.PSI, 1)} PSI) as the session's widest gainer ahead of ${top2.entity} (${formatNum(top2.PSI, 1)}) and ${top3.entity} (${formatNum(top3.PSI, 1)}).`,
-        subLead: `Tracking net daily shifts across all 37 jurisdictions on <a href="${GOV_SUBDOMAIN_URL}/">Diploman Governance Score</a> for ${effectiveDataDate}, ${top1.entity} (${execTop1}) recorded the session's largest movement at ${formatDelta(top1.PSI_delta)} PSI to secure rank #1 at ${formatNum(top1.PSI, 1)} PSI, ahead of ${top2.entity} (${formatNum(top2.PSI, 1)} PSI) and ${top3.entity} (${formatNum(top3.PSI, 1)} PSI).`
-      };
-    }
-
     return {
-      spotlight: mover,
-      mainTitle: `${mover.entity} Posts ${formatDelta(mover.PSI_delta)} PSI Surge on ${effectiveDataDate} as ${top1.entity} Holds #1 (${formatNum(top1.PSI, 1)})`,
-      mainSummary: `${execMover} drives ${mover.entity}'s session-leading ${formatDelta(mover.PSI_delta)} PSI movement to ${formatNum(mover.PSI, 1)}, while ${top1.entity} (${formatNum(top1.PSI, 1)} PSI) retains the national top rank.`,
-      mainLead: `Session momentum centered on ${mover.entity} (${execMover}) on ${effectiveDataDate}, where a ${formatDelta(mover.PSI_delta)} PSI shift lifted the jurisdiction to ${formatNum(mover.PSI, 1)} PSI in the <a href="${GOV_SUBDOMAIN_URL}/">Diploman Governance Score</a> index, even as ${top1.entity} (${execTop1}) held first place overall at ${formatNum(top1.PSI, 1)} PSI.`,
-      subTitle: `${mover.entity} (${formatDelta(mover.PSI_delta)} PSI) Daily Mover & Momentum Audit (${effectiveDataDate})`,
-      subSummary: `Daily delta telemetry for ${effectiveDataDate} flags ${mover.entity} (${formatDelta(mover.PSI_delta)} to ${formatNum(mover.PSI, 1)} PSI) as the session's widest gainer behind leader ${top1.entity} (${formatNum(top1.PSI, 1)}) and ${top2.entity} (${formatNum(top2.PSI, 1)}).`,
-      subLead: `Tracking net daily shifts across all 37 jurisdictions on <a href="${GOV_SUBDOMAIN_URL}/">Diploman Governance Score</a> for ${effectiveDataDate}, ${mover.entity} (${execMover}) recorded the session's largest movement at ${formatDelta(mover.PSI_delta)} PSI (reaching ${formatNum(mover.PSI, 1)} PSI), while ${top1.entity} (${formatNum(top1.PSI, 1)} PSI) and ${top2.entity} (${formatNum(top2.PSI, 1)} PSI) anchored the top two spots.`
+      mainSpotlight: moverSpotlight,
+      subSpotlight: moverIsTop1 ? top1 : mover,
+
+      // MAIN DOMAIN: Collective / Zonal Movement
+      mainTitle: `${moverZone.zone} Zone Posts ${formatDelta(moverZone.deltaMean, 2)} Avg PSI Shift as ${topZone.zone} Leads 6-Zone Governance Matrix (${formatNum(topZone.primaryMean, 2)})`,
+      mainSummary: `${risingZoneCount} of 6 geopolitical zones record net positive PSI movement on ${effectiveDataDate}; ${moverZone.zone} posts the widest collective gain (${formatDelta(moverZone.deltaMean, 2)} avg PSI) while ${topZone.zone} retains the regional lead (${formatNum(topZone.primaryMean, 2)} avg PSI).`,
+      mainLead: `Collective regional momentum on ${effectiveDataDate} centered on the ${moverZone.zone} geopolitical zone, which averaged a ${formatDelta(moverZone.deltaMean, 2)} net PSI shift across its ${moverZone.entityCount} jurisdictions in the <a href="${GOV_SUBDOMAIN_URL}/">Diploman Governance Score</a> index, even as ${topZone.zone} (${formatNum(topZone.primaryMean, 2)} avg PSI) held the top zonal ranking ahead of ${secondZone.zone} (${formatNum(secondZone.primaryMean, 2)} avg PSI).`,
+
+      // SUBDOMAIN: Individual State Mover
+      subTitle: moverIsTop1
+        ? `${top1.entity} (${formatDelta(top1.PSI_delta)} PSI) Leads Daily Movers & #1 Rank (${effectiveDataDate})`
+        : `${mover.entity} (${formatDelta(mover.PSI_delta)} PSI) Daily Mover & Momentum Audit (${effectiveDataDate})`,
+      subSummary: moverIsTop1
+        ? `Daily delta telemetry for ${effectiveDataDate} flags ${top1.entity} (${formatDelta(top1.PSI_delta)} to ${formatNum(top1.PSI, 1)} PSI) as the session's widest gainer ahead of ${top2.entity} (${formatNum(top2.PSI, 1)}) and ${top3.entity} (${formatNum(top3.PSI, 1)}).`
+        : `Daily delta telemetry for ${effectiveDataDate} flags ${mover.entity} (${formatDelta(mover.PSI_delta)} to ${formatNum(mover.PSI, 1)} PSI) as the session's widest gainer behind leader ${top1.entity} (${formatNum(top1.PSI, 1)}) and ${top2.entity} (${formatNum(top2.PSI, 1)}).`,
+      subLead: moverIsTop1
+        ? `Tracking net daily shifts across all 37 jurisdictions on <a href="${GOV_SUBDOMAIN_URL}/">Diploman Governance Score</a> for ${effectiveDataDate}, ${top1.entity} (${execTop1}) recorded the session's largest movement at ${formatDelta(top1.PSI_delta)} PSI to secure rank #1 at ${formatNum(top1.PSI, 1)} PSI, ahead of ${top2.entity} (${formatNum(top2.PSI, 1)} PSI) and ${top3.entity} (${formatNum(top3.PSI, 1)} PSI).`
+        : `Tracking net daily shifts across all 37 jurisdictions on <a href="${GOV_SUBDOMAIN_URL}/">Diploman Governance Score</a> for ${effectiveDataDate}, ${mover.entity} (${execMover}) recorded the session's largest movement at ${formatDelta(mover.PSI_delta)} PSI (reaching ${formatNum(mover.PSI, 1)} PSI), while ${top1.entity} (${formatNum(top1.PSI, 1)} PSI) and ${top2.entity} (${formatNum(top2.PSI, 1)} PSI) anchored the top two spots.`
     };
   }
 
@@ -715,32 +756,18 @@ function buildWeekdayEditorialAngle({
 
   if (isTrackerSpreadAngle) {
     return {
-      spotlight: top1,
-      mainTitle: `Policy Tracker Watch (${effectiveDataDate}): ${top1.entity} (${formatNum(top1.PSI, 1)} PSI) vs. ${top2.entity} (${formatNum(top2.PSI, 1)} PSI) Governance Spread`,
-      mainSummary: `A ${spreadTop12}-point PSI spread separates ${top1.entity} (${execTop1}) and ${top2.entity} (${execTop2}) on ${effectiveDataDate}, while State Instability Score readings hold between ${formatNum(sisLow.SIS, 1)} and ${formatNum(sisTop.SIS, 1)} SIS.`,
-      mainLead: `A ${spreadTop12}-point Policy Strength Index spread separated frontrunner ${top1.entity} (${execTop1}, ${formatNum(top1.PSI, 1)} PSI) from runner-up ${top2.entity} (${execTop2}, ${formatNum(top2.PSI, 1)} PSI) in the ${effectiveDataDate} <a href="${GOV_SUBDOMAIN_URL}/">Diploman Governance Score</a> audit, with ${top3.entity} (${formatNum(top3.PSI, 1)} PSI) trailing in third.`,
+      mainSpotlight,
+      subSpotlight: top1,
+
+      // MAIN DOMAIN: Inter-Zone PSI/SIS Spread
+      mainTitle: `Regional Governance Spread (${effectiveDataDate}): ${topZone.zone} (${formatNum(topZone.primaryMean, 2)}) vs. ${secondZone.zone} (${formatNum(secondZone.primaryMean, 2)}) Avg PSI`,
+      mainSummary: `A ${zoneTopTwoGap}-point gap separates leading zone ${topZone.zone} from runner-up ${secondZone.zone} on ${effectiveDataDate}, while zonal State Instability Score means span ${formatNum(sisLowZone.secondaryMean, 2)} (${sisLowZone.zone}) to ${formatNum(sisTopZone.secondaryMean, 2)} (${sisTopZone.zone}).`,
+      mainLead: `A ${zoneTopTwoGap}-point average Policy Strength Index margin separated ${topZone.zone} (${formatNum(topZone.primaryMean, 2)} avg PSI) from ${secondZone.zone} (${formatNum(secondZone.primaryMean, 2)} avg PSI) in the ${effectiveDataDate} <a href="${GOV_SUBDOMAIN_URL}/">Diploman Governance Score</a> regional audit, framing a ${zoneSpread}-point band across all six geopolitical zones.`,
+
+      // SUBDOMAIN: Individual State Tracker Spread
       subTitle: `${top1.entity} (${formatNum(top1.SIS, 1)} SIS) vs. ${top2.entity} (${formatNum(top2.SIS, 1)} SIS) Policy Tracker Spread (${effectiveDataDate})`,
       subSummary: `Cross-referencing PSI execution against SIS stability on ${effectiveDataDate}: ${top1.entity} (${formatNum(top1.PSI, 1)} PSI, ${formatNum(top1.SIS, 1)} SIS) and ${top2.entity} (${formatNum(top2.PSI, 1)} PSI, ${formatNum(top2.SIS, 1)} SIS) pace the 37-jurisdiction matrix.`,
       subLead: `Cross-referenced against the <a href="${TRACKER_URL}">Daily Policy Tracker</a> for ${effectiveDataDate}, ${top1.entity} (${formatNum(top1.PSI, 1)} PSI, ${formatNum(top1.SIS, 1)} SIS) and ${top2.entity} (${formatNum(top2.PSI, 1)} PSI, ${formatNum(top2.SIS, 1)} SIS) set the upper stability benchmark, while federation-wide SIS readings spanned ${formatNum(sisLow.SIS, 1)} (${sisLow.entity}) to ${formatNum(sisTop.SIS, 1)} (${sisTop.entity}).`
-    };
-  }
-
-  const isZonalAngle =
-    [6, 7, 11, 16, 21].includes(angleNum) ||
-    family.includes("zone") ||
-    family.includes("regional") ||
-    angleName.includes("zone") ||
-    angleName.includes("regional");
-
-  if (isZonalAngle) {
-    return {
-      spotlight: top1,
-      mainTitle: `${topZone.zone} Zone Paces ${effectiveDataDate} Regional Governance (${formatNum(topZone.primaryMean)} Avg PSI) as ${top1.entity} Tops Table`,
-      mainSummary: `${topZone.zone} leads all six geopolitical zones at ${formatNum(topZone.primaryMean)} average PSI on ${effectiveDataDate}, anchored at the top by ${top1.entity} (${execTop1}, ${formatNum(top1.PSI, 1)} PSI).`,
-      mainLead: `Regional aggregation on ${effectiveDataDate} places ${topZone.zone} at the top of Nigeria's six geopolitical zones with a ${formatNum(topZone.primaryMean)} average PSI in the <a href="${GOV_SUBDOMAIN_URL}/">Diploman Governance Score</a> index, while ${top1.entity} (${execTop1}, ${formatNum(top1.PSI, 1)} PSI) and ${top2.entity} (${execTop2}, ${formatNum(top2.PSI, 1)} PSI) lead individual state rankings.`,
-      subTitle: `37-State Zonal & Executive Ledger (${effectiveDataDate}): ${topZone.zone} Leads Regional Mean at ${formatNum(topZone.primaryMean)} PSI`,
-      subSummary: `Geopolitical zone standings for ${effectiveDataDate}: ${zSummary}, with ${top1.entity} (${formatNum(top1.PSI, 1)} PSI) ranked #1 nationally.`,
-      subLead: `Zonal telemetry compiled on <a href="${GOV_SUBDOMAIN_URL}/">Diploman Governance Score</a> for ${effectiveDataDate} ranks geopolitical averages as ${zSummary}, led individually by ${top1.entity} (${formatNum(top1.PSI, 1)} PSI), ${top2.entity} (${formatNum(top2.PSI, 1)} PSI), and ${top3.entity} (${formatNum(top3.PSI, 1)} PSI).`
     };
   }
 
@@ -756,33 +783,40 @@ function buildWeekdayEditorialAngle({
 
   if (isFloorAuditAngle) {
     return {
-      spotlight: top1,
-      mainTitle: `Governance Execution Gap (${effectiveDataDate}): ${top1.entity} (${formatNum(top1.PSI, 1)}) Outpaces Baseline Tier by ${formatNum(Number(top1.PSI || 0) - Number(low1.PSI || 0), 1)} Points`,
-      mainSummary: `${top1.entity} (${execTop1}, ${formatNum(top1.PSI, 1)} PSI) and ${top2.entity} (${formatNum(top2.PSI, 1)} PSI) widen the delivery margin over lower-tier baselines ${low1.entity} (${formatNum(low1.PSI, 1)}) and ${low2.entity} (${formatNum(low2.PSI, 1)}).`,
-      mainLead: `A ${formatNum(Number(top1.PSI || 0) - Number(low1.PSI || 0), 1)}-point execution gap separated #1 ${top1.entity} (${execTop1}, ${formatNum(top1.PSI, 1)} PSI) from baseline-tier ${low1.entity} (${formatNum(low1.PSI, 1)} PSI) in the ${effectiveDataDate} <a href="${GOV_SUBDOMAIN_URL}/">Diploman Governance Score</a> dataset.`,
+      mainSpotlight,
+      subSpotlight: top1,
+
+      // MAIN DOMAIN: Inter-Zone Execution Gap
+      mainTitle: `6-Zone Execution Gap (${effectiveDataDate}): ${topZone.zone} (${formatNum(topZone.primaryMean, 2)}) Outpaces ${lowZone.zone} (${formatNum(lowZone.primaryMean, 2)}) by ${zoneSpread} Avg PSI`,
+      mainSummary: `A ${zoneSpread}-point average PSI gap separates top geopolitical zone ${topZone.zone} (${formatNum(topZone.primaryMean, 2)}) from lower-tier ${lowZone.zone} (${formatNum(lowZone.primaryMean, 2)}) across Nigeria's 37 jurisdictions on ${effectiveDataDate}.`,
+      mainLead: `Collective scoring on ${effectiveDataDate} shows a ${zoneSpread}-point execution divide between Nigeria's top geopolitical zone, ${topZone.zone} (${formatNum(topZone.primaryMean, 2)} avg PSI), and baseline zone ${lowZone.zone} (${formatNum(lowZone.primaryMean, 2)} avg PSI) in the <a href="${GOV_SUBDOMAIN_URL}/">Diploman Governance Score</a> matrix.`,
+
+      // SUBDOMAIN: Individual State Lower-Bound Cohort
       subTitle: `37-Jurisdiction Delivery & Baseline Spread (${effectiveDataDate}): ${top1.entity} (${formatNum(top1.PSI, 1)}) vs. Lower-Bound Cohort`,
       subSummary: `Full-table dispersion audit for ${effectiveDataDate}: top-ranked ${top1.entity} (${formatNum(top1.PSI, 1)} PSI) leads ${top2.entity} (${formatNum(top2.PSI, 1)}), while ${low1.entity} (${formatNum(low1.PSI, 1)}) anchors the lower bound.`,
       subLead: `Full-spectrum telemetry on <a href="${GOV_SUBDOMAIN_URL}/">Diploman Governance Score</a> for ${effectiveDataDate} contrasts frontrunners ${top1.entity} (${formatNum(top1.PSI, 1)} PSI), ${top2.entity} (${formatNum(top2.PSI, 1)} PSI), and ${top3.entity} (${formatNum(top3.PSI, 1)} PSI) against lower-tier baselines ${low1.entity} (${formatNum(low1.PSI, 1)} PSI) and ${low2.entity} (${formatNum(low2.PSI, 1)} PSI).`
     };
   }
 
+  // Default / Podium / Zonal Angle
   const isPodiumVariant = [2, 12, 17, 22].includes(angleNum);
-  const defaultMainTitle = isPodiumVariant
-    ? `${top1.entity}, ${top2.entity} & ${top3.entity} Anchor ${effectiveDataDate} Governance Top Three (${formatNum(top1.PSI, 1)} PSI High)`
-    : moverIsTop1
-    ? `${top1.entity} Surges ${formatDelta(top1.PSI_delta)} to Lead ${effectiveDataDate} Executive Standings (${formatNum(top1.PSI, 1)} PSI)`
-    : `${top1.entity} Leads ${effectiveDataDate} Executive Standings (${formatNum(top1.PSI, 1)} PSI) as ${mover.entity} Moves ${formatDelta(mover.PSI_delta)}`;
-
   return {
-    spotlight: top1,
-    mainTitle: defaultMainTitle,
-    mainSummary: `${execTop1} paces ${top1.entity} to first place on ${effectiveDataDate} ahead of ${top2.entity} (${formatNum(top2.PSI, 1)} PSI) and ${top3.entity} (${formatNum(top3.PSI, 1)} PSI).`,
-    mainLead: `In the ${effectiveDataDate} <a href="${GOV_SUBDOMAIN_URL}/">Diploman Governance Score</a> index, ${top1.entity} (${execTop1}) leads the 37-jurisdiction table at ${formatNum(top1.PSI, 1)} PSI (${formatDelta(top1.PSI_delta)}), ahead of ${top2.entity} (${execTop2}, ${formatNum(top2.PSI, 1)} PSI) and ${top3.entity} (${execTop3}, ${formatNum(top3.PSI, 1)} PSI).`,
+    mainSpotlight,
+    subSpotlight: top1,
+
+    // MAIN DOMAIN: Collective 6-Zone Assessment
+    mainTitle: isPodiumVariant
+      ? `${topZone.zone}, ${secondZone.zone} Lead 6-Zone Governance Standings (${effectiveDataDate}) as ${risingZoneCount}/6 Zones Advance`
+      : `6-Zone Governance Assessment (${effectiveDataDate}): ${topZone.zone} Leads at ${formatNum(topZone.primaryMean, 2)} Avg PSI`,
+    mainSummary: `${topZone.zone} (${formatNum(topZone.primaryMean, 2)} avg PSI) tops all six geopolitical zones on ${effectiveDataDate} ahead of ${secondZone.zone} (${formatNum(secondZone.primaryMean, 2)}), with ${risingZoneCount} of 6 zones posting positive net daily shifts.`,
+    mainLead: `Regional aggregation on ${effectiveDataDate} places ${topZone.zone} at the top of Nigeria's six geopolitical zones with a ${formatNum(topZone.primaryMean, 2)} average PSI (${formatDelta(topZone.deltaMean, 2)} zonal shift) in the <a href="${GOV_SUBDOMAIN_URL}/">Diploman Governance Score</a> index, followed by ${secondZone.zone} (${formatNum(secondZone.primaryMean, 2)} avg PSI) across all 37 tracked jurisdictions.`,
+
+    // SUBDOMAIN: Individual State Standings
     subTitle: isPodiumVariant
       ? `37-State Governance Podium (${effectiveDataDate}): ${top1.entity} (${formatNum(top1.PSI, 1)}), ${top2.entity} (${formatNum(top2.PSI, 1)}) & ${top3.entity} (${formatNum(top3.PSI, 1)})`
       : `37-Jurisdiction Daily PSI & SIS Telemetry (${effectiveDataDate}): ${top1.entity} (${formatNum(top1.PSI, 1)}) Tops Governance Ledger`,
     subSummary: `Daily 37-state index readout for ${effectiveDataDate}: ${top1.entity} (${formatNum(top1.PSI, 1)} PSI), ${top2.entity} (${formatNum(top2.PSI, 1)} PSI), and ${top3.entity} (${formatNum(top3.PSI, 1)} PSI) lead session standings.`,
-    subLead: `Daily session telemetry on <a href="${GOV_SUBDOMAIN_URL}/">Diploman Governance Score</a> for ${effectiveDataDate} logs ${top1.entity} (${formatNum(top1.PSI, 1)} PSI, ${formatDelta(top1.PSI_delta)}) at rank #1 across 37 tracked jurisdictions, followed by ${top2.entity} (${formatNum(top2.PSI, 1)} PSI) and ${top3.entity} (${formatNum(top3.PSI, 1)} PSI).`
+    subLead: `Daily session telemetry on <a href="${GOV_SUBDOMAIN_URL}/">Diploman Governance Score</a> for ${effectiveDataDate} logs ${top1.entity} (${execTop1}, ${formatNum(top1.PSI, 1)} PSI, ${formatDelta(top1.PSI_delta)}) at rank #1 across 37 tracked jurisdictions, followed by ${top2.entity} (${execTop2}, ${formatNum(top2.PSI, 1)} PSI) and ${top3.entity} (${execTop3}, ${formatNum(top3.PSI, 1)} PSI).`
   };
 }
 
@@ -838,6 +872,7 @@ function buildGovernanceDraft({ metrics, selection, runDateStr, effectiveDataDat
         isoWeek: weekend.isoWeek,
         monthKey: metrics?.month_key || String(runDateStr).slice(0, 7),
         spotlightEntity,
+        subSpotlightEntity: spotlightEntity,
         mainPost: {
           title: mainTitle,
           summary: mainSummary,
@@ -898,6 +933,7 @@ function buildGovernanceDraft({ metrics, selection, runDateStr, effectiveDataDat
       isoWeek: metrics?.iso_week || getIsoWeekInfo(effectiveDataDate).isoWeekStr,
       monthKey: weekend.monthKey,
       spotlightEntity,
+      subSpotlightEntity: spotlightEntity,
       mainPost: {
         title: mainTitle,
         summary: mainSummary,
@@ -920,14 +956,28 @@ function buildGovernanceDraft({ metrics, selection, runDateStr, effectiveDataDat
     };
   }
 
-  // Weekday Editorial & Subdomain Generation (Angle-Driven)
+  // Weekday Editorial & Subdomain Generation (Main = Collective Zonal / Subdomain = Individual States)
   const jurisdictions = Array.isArray(metrics?.jurisdictions) ? metrics.jurisdictions : [];
-  const sortedPsi = [...jurisdictions].sort((a, b) => Number(b.PSI || 0) - Number(a.PSI || 0) || Number(b.PSI_delta || 0) - Number(a.PSI_delta || 0));
-  const sortedDelta = [...jurisdictions].sort((a, b) => Number(b.PSI_delta || 0) - Number(a.PSI_delta || 0) || Number(b.PSI || 0) - Number(a.PSI || 0));
+  const sortedPsi = [...jurisdictions].sort(
+    (a, b) => Number(b.PSI || 0) - Number(a.PSI || 0) || Number(b.PSI_delta || 0) - Number(a.PSI_delta || 0)
+  );
+  const sortedDelta = [...jurisdictions].sort(
+    (a, b) => Number(b.PSI_delta || 0) - Number(a.PSI_delta || 0) || Number(b.PSI || 0) - Number(a.PSI || 0)
+  );
   const sortedSis = [...jurisdictions].sort((a, b) => Number(b.SIS || 0) - Number(a.SIS || 0));
-  const zoneRows = computeZoneAveragesFromRows(sortedPsi, "PSI", "SIS");
-  const topZone = zoneRows[0] || { zone: "SW", primaryMean: 0, secondaryMean: 2.2, entityCount: 0 };
-  const zSummary = zoneRows.map((z) => `${z.zone} (${formatNum(z.primaryMean)} avg PSI)`).join(", ");
+
+  const zoneTelemetry = computeZoneTelemetry(sortedPsi);
+  const topZone = zoneTelemetry[0] || { zone: "SW", primaryMean: 0, secondaryMean: 2.2, deltaMean: 0, entityCount: 0 };
+  const lowZone = zoneTelemetry[zoneTelemetry.length - 1] || topZone;
+  const zonesByDelta = [...zoneTelemetry].sort((a, b) => b.deltaMean - a.deltaMean);
+  const moverZone = zonesByDelta[0] || topZone;
+  const zonesBySis = [...zoneTelemetry].sort((a, b) => b.secondaryMean - a.secondaryMean);
+  const sisTopZone = zonesBySis[0] || topZone;
+  const sisLowZone = zonesBySis[zonesBySis.length - 1] || topZone;
+
+  const zSummary = zoneTelemetry
+    .map((z) => `${z.zone} (${formatNum(z.primaryMean, 2)} avg PSI, ${formatDelta(z.deltaMean, 2)} Δ)`)
+    .join(", ");
 
   const top1 = sortedPsi[0] || {
     entity: metrics?.top_primary_entity || "Lagos",
@@ -957,26 +1007,27 @@ function buildGovernanceDraft({ metrics, selection, runDateStr, effectiveDataDat
     low2,
     sisTop,
     sisLow,
-    topZone,
-    zSummary,
+    zoneTelemetry,
     govImagesMap
   });
 
-  const spotlight = angleCopy.spotlight;
-  const featuredImage = buildFeaturedImage(spotlight.entity, govImagesMap, MAIN_DOMAIN_URL);
+  const mainSpotlight = angleCopy.mainSpotlight;
+  const subSpotlight = angleCopy.subSpotlight;
+  const mainFeaturedImage = buildFeaturedImage(mainSpotlight.entity, govImagesMap, MAIN_DOMAIN_URL);
+  const subFeaturedImage = buildFeaturedImage(subSpotlight.entity, govImagesMap, `${GOV_SUBDOMAIN_URL}/`);
   const moverIsTop1 = sameEntity(mover.entity, top1.entity);
 
+  // Main Domain body: Collective zonal synthesis FIRST, states strictly as supporting anchors
   const mainBody = [
-    moverIsTop1
-      ? `${top1.entity} (${getExecutiveTitle(top1.entity, govImagesMap)}) anchored the session at rank #1 as ${top1.headline || "policy implementation sustained top-tier momentum"}, posting the day's sharpest net movement at ${formatDelta(top1.PSI_delta)} PSI ahead of ${top2.entity} (${formatNum(top2.PSI, 1)} PSI).`
-      : `${top1.entity} anchored the session as ${top1.headline || "policy implementation sustained top-tier momentum"}, while ${mover.entity} (${getExecutiveTitle(mover.entity, govImagesMap)}) recorded the day's sharpest net movement at ${formatDelta(mover.PSI_delta)} PSI.`,
-    `Across geopolitical zones, mean Policy Strength Index readings ranked ${zSummary}, while State Instability Score levels held between ${formatNum(sisLow.SIS, 1)} SIS (${sisLow.entity}) and ${formatNum(sisTop.SIS, 1)} SIS (${sisTop.entity}).`,
-    `Full 37-jurisdiction daily metrics and institutional trackers are archived on <a href="${GOV_SUBDOMAIN_URL}/">Diploman Governance Score</a>.`
+    `Across Nigeria's six geopolitical zones on ${effectiveDataDate}, mean Policy Strength Index standings ranked ${zSummary}, creating a ${formatNum(topZone.primaryMean - lowZone.primaryMean, 2)}-point spread between ${topZone.zone} and ${lowZone.zone}.`,
+    `In collective daily momentum, ${moverZone.zone} recorded the widest average regional shift at ${formatDelta(moverZone.deltaMean, 2)} PSI across its ${moverZone.entityCount} jurisdictions, while zonal State Instability Score averages held between ${formatNum(sisLowZone.secondaryMean, 2)} SIS (${sisLowZone.zone}) and ${formatNum(sisTopZone.secondaryMean, 2)} SIS (${sisTopZone.zone}).`,
+    `Individual state leaders anchoring the top of the table include ${top1.entity} (${formatNum(top1.PSI, 1)} PSI) and ${mover.entity} (${formatDelta(mover.PSI_delta)} daily shift). Inspect the full 37-jurisdiction individual ledger on <a href="${GOV_SUBDOMAIN_URL}/">Diploman Governance Score</a>.`
   ];
 
+  // Subdomain body: Individual state & executive ledger
   const subBody = [
     moverIsTop1
-      ? `Session delta tracking in the <a href="${TERMINAL_URL}">Daily Macro Intelligence Terminal</a> flags ${top1.entity} (${getExecutiveTitle(top1.entity, govImagesMap)}) with the largest daily net shift at ${formatDelta(top1.PSI_delta)} PSI as ${top1.headline || "sustained policy delivery"} propelled the command to first place ahead of ${top2.entity} (${formatNum(top2.PSI, 1)} PSI).`
+      ? `Session delta tracking in the <a href="${TERMINAL_URL}">Daily Macro Intelligence Terminal</a> flags ${top1.entity} (${getExecutiveTitle(top1.entity, govImagesMap)}) with the largest daily net shift at ${formatDelta(top1.PSI_delta)} PSI as ${top1.headline || "sustained policy delivery"} propelled the state to first place ahead of ${top2.entity} (${formatNum(top2.PSI, 1)} PSI).`
       : `Session delta tracking in the <a href="${TERMINAL_URL}">Daily Macro Intelligence Terminal</a> flags ${mover.entity} (${getExecutiveTitle(mover.entity, govImagesMap)}) with the largest daily net shift at ${formatDelta(mover.PSI_delta)} PSI, while ${top1.entity} recorded ${top1.headline || "sustained policy delivery"}.`,
     `Review the complete 37-jurisdiction PSI, daily delta, and State Instability Score (SIS) ledger for ${effectiveDataDate} below.`
   ];
@@ -985,15 +1036,16 @@ function buildGovernanceDraft({ metrics, selection, runDateStr, effectiveDataDat
     cadenceMode: selection?.cadence_mode || metrics?.cadence_mode || "daily_weekday",
     isoWeek: metrics?.iso_week || getIsoWeekInfo(effectiveDataDate).isoWeekStr,
     monthKey: metrics?.month_key || String(effectiveDataDate).slice(0, 7),
-    spotlightEntity: spotlight.entity,
+    spotlightEntity: mainSpotlight.entity,
+    subSpotlightEntity: subSpotlight.entity,
     isWeekend: false,
     mainPost: {
       title: angleCopy.mainTitle,
       summary: angleCopy.mainSummary,
       lead_narrative: angleCopy.mainLead,
       story_body: mainBody,
-      labels: ["News Report", "Diploman Times", "Governance Score", effectiveDataDate, spotlight.entity],
-      featured_image: featuredImage,
+      labels: ["News Report", "Diploman Times", "Governance Score", "Zonal Assessment", effectiveDataDate, mainSpotlight.entity],
+      featured_image: mainFeaturedImage,
       social_excerpt: `${angleCopy.mainTitle}\n\n${angleCopy.mainSummary}\n\nRead the full brief: ${MAIN_DOMAIN_URL}`
     },
     subdomainPost: {
@@ -1002,8 +1054,8 @@ function buildGovernanceDraft({ metrics, selection, runDateStr, effectiveDataDat
       lead_narrative: angleCopy.subLead,
       story_body: subBody,
       table_html: buildGovernanceWeekdayTableHtml(sortedPsi, effectiveDataDate),
-      labels: ["Governance Score", "Diploman Governance Score", effectiveDataDate, spotlight.entity],
-      featured_image: { ...featuredImage, target_url: `${GOV_SUBDOMAIN_URL}/` },
+      labels: ["Governance Score", "Diploman Governance Score", effectiveDataDate, subSpotlight.entity],
+      featured_image: subFeaturedImage,
       social_excerpt: `${angleCopy.subTitle}\n\n${angleCopy.subSummary}\n\nRead the full ledger: ${GOV_SUBDOMAIN_URL}`
     }
   };
@@ -1202,6 +1254,7 @@ function queueScoredBrief({
       }
     : null;
 
+  const subSpotlightEntity = draft.subSpotlightEntity || draft.spotlightEntity;
   const subSchedule = resolveScheduleFields(runDateStr, nowIso, true);
   const subItem = {
     type: "subdomain_dispatch",
@@ -1232,8 +1285,8 @@ function queueScoredBrief({
     opening_class: openingClass,
     headline_skeleton: headlineSkeleton,
     lede_rule: ledeRule,
-    state: draft.spotlightEntity,
-    executive: getExecutiveTitle(draft.spotlightEntity, govImagesMap),
+    state: subSpotlightEntity,
+    executive: getExecutiveTitle(subSpotlightEntity, govImagesMap),
     title: draft.subdomainPost.title,
     summary: draft.subdomainPost.summary,
     lead_narrative: draft.subdomainPost.lead_narrative,
@@ -1348,6 +1401,7 @@ module.exports = {
   queueScoredBrief,
   buildGovernanceDraft,
   buildWeekdayEditorialAngle,
+  computeZoneTelemetry,
   getWeekendRollupBlock,
   resolveScheduleFields,
   promoteDueScheduledItems,
