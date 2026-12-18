@@ -160,7 +160,7 @@ function escapeXml(str) {
     .split(apos).join(`${amp}apos;`);
 }
 
-function formatNum(val, decimals = 2) {
+function formatNum(val, decimals = 1) {
   const n = Number(val);
   if (!Number.isFinite(n)) return (0).toFixed(decimals);
   return n.toFixed(decimals);
@@ -169,7 +169,9 @@ function formatNum(val, decimals = 2) {
 function formatDelta(val, decimals = 1) {
   const n = Number(val);
   if (!Number.isFinite(n)) return (0).toFixed(decimals);
-  return n >= 0 ? `+${n.toFixed(decimals)}` : n.toFixed(decimals);
+  const rounded = Math.abs(Number(n.toFixed(decimals))) === 0 ? 0 : Number(n.toFixed(decimals));
+  if (rounded > 0) return `+${rounded.toFixed(decimals)}`;
+  return rounded.toFixed(decimals);
 }
 
 function getExecutiveTitle(entity, registryMap = {}) {
@@ -338,8 +340,8 @@ function computeZoneAveragesFromRows(rows, primaryField, secondaryField) {
   return Object.values(grouped)
     .map((g) => ({
       zone: g.zone,
-      primaryMean: Number((g.pSum / Math.max(1, g.count)).toFixed(2)),
-      secondaryMean: Number((g.sSum / Math.max(1, g.count)).toFixed(2)),
+      primaryMean: Number((g.pSum / Math.max(1, g.count)).toFixed(1)),
+      secondaryMean: Number((g.sSum / Math.max(1, g.count)).toFixed(1)),
       entityCount: g.count
     }))
     .sort((a, b) => b.primaryMean - a.primaryMean);
