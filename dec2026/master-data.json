@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-17",
+  "lastUpdated": "2026-12-18",
   "activeMonth": "December 2026",
   "globalCodeData_B1": [
     {
@@ -4098,7 +4098,636 @@
         "whyItMatters": "Routine administrative continuity provides institutional stability even when no major executive policy intervention or strategic programme is announced."
       },
       "intent": "Maintenance of routine civil service cycles and baseline executive bureaucracy."
-    }
+    },
+    {
+        "dayNumber": 18,
+        "isoWeek": "2026-W51",
+        "stateKey": "EDO",
+        "stateName": "Edo State",
+        "displayDate": "Friday, December 18, 2026",
+        "headline": "Edo Commissions 100 Security Patrol Vehicles, Reports Zero Cult Killings and Inspects 146km Roads",
+        "psi": 9.3,
+        "intensity": "OPTIMUM",
+        "momentum": "Accelerating",
+        "impactMatrix": {
+          "headline": "Edo Commissions 100 Security Patrol Vehicles, Reports Zero Cult Killings and Inspects 146km Roads",
+          "whatHappened": "Governor Monday Okpebholo commissioned 100 security patrol vehicles and reported zero cult-related killings in 2025 and 2026, while Works Commissioner Abraham Osezuah inspected 146km of ongoing road works across Esan and Uhunmwode LGAs.",
+          "whyItMatters": "This 9.3 PSI Optimum Signal pairs expanded police rapid-response capacity with strict road engineering quality control, reinforcing Edo's Secure operating environment (2.3 SIS) and investor confidence."
+        },
+        "intent": "Scaling rapid-response policing mobility while enforcing strict engineering standards across 146km of rural and inter-city roads."
+      },
+      {
+        "dayNumber": 18,
+        "isoWeek": "2026-W51",
+        "stateKey": "ABIA",
+        "stateName": "Abia State",
+        "displayDate": "Friday, December 18, 2026",
+        "headline": "Abia Ranks 3rd Nationwide in 2026 PEBEC Ease of Doing Business Report with 73.7 Percent Score",
+        "psi": 9.1,
+        "intensity": "OPTIMUM",
+        "momentum": "Accelerating",
+        "impactMatrix": {
+          "headline": "Abia Ranks 3rd Nationwide in 2026 PEBEC Ease of Doing Business Report with 73.7 Percent Score",
+          "whatHappened": "Abia State placed 3rd among Nigeria's 36 states with 73.7% in the 2026 PEBEC Subnational Ease of Doing Business Report, climbing from 33rd in 2023 on 6,005 C-of-Os, digital land mapping, and One-Stop-Shop investment centres.",
+          "whyItMatters": "This 9.1 PSI Optimum Signal validates sustained institutional reforms, land-title digitization, and road rehabilitation, positioning Aba and Umuahia as top South-East investment hubs under Secure conditions (2.5 SIS)."
+        },
+        "intent": "Consolidating business-environment reforms, digital land administration, and investment facilitation to sustain top-tier competitiveness."
+      },
+      {
+        "dayNumber": 18,
+        "isoWeek": "2026-W51",
+        "stateKey": "LAGOS",
+        "stateName": "Lagos State",
+        "displayDate": "Friday, December 18, 2026",
+        "headline": "Lagos OEQA Expands Private Schools Register to 13,000 Alongside CPR, AI PWD Training and Swim Title",
+        "psi": 8.9,
+        "intensity": "HIGH",
+        "momentum": "Advancing",
+        "impactMatrix": {
+          "headline": "Lagos OEQA Expands Private Schools Register to 13,000 Alongside CPR, AI PWD Training and Swim Title",
+          "whatHappened": "Lagos OEQA surpassed its 10,000 target to register over 13,000 private schools, trained Governor's aides in CPR/BLS, graduated 35 PWDs in AI skills via LASODA, and won the U-17 National Junior Swimming Championship.",
+          "whyItMatters": "This 8.9 PSI High Signal multi-sector delivery advances education regulation, public emergency readiness, inclusive tech empowerment, and youth sports within Lagos's Prime Alpha environment (1.2 SIS)."
+        },
+        "intent": "Strengthening private-school compliance, public emergency response readiness, disability digital inclusion, and youth aquatics."
+      },
+      {
+        "dayNumber": 18,
+        "isoWeek": "2026-W51",
+        "stateKey": "BAYELSA",
+        "stateName": "Bayelsa State",
+        "displayDate": "Friday, December 18, 2026",
+        "headline": "Bayelsa Directs Ministry of Trade to Establish Special ECOWAS Trade Liberalization Scheme Desk",
+        "psi": 8.4,
+        "intensity": "HIGH",
+        "momentum": "Advancing",
+        "impactMatrix": {
+          "headline": "Bayelsa Directs Ministry of Trade to Establish Special ECOWAS Trade Liberalization Scheme Desk",
+          "whatHappened": "Governor Douye Diri directed the Ministry of Trade to create a dedicated ETLS desk in Yenagoa to register local exporters across aquaculture, plantain, and cocoa clusters backed by the 60MW independent power plant.",
+          "whyItMatters": "This 8.4 PSI High Signal trade directive converts steady industrial power and agricultural output into duty-free West African exports under Bayelsa's Secure operating environment (2.7 SIS)."
+        },
+        "intent": "Facilitating ECOWAS duty-free export registration for indigenous agribusiness and aquaculture enterprises from Yenagoa."
+      },
+      {
+        "dayNumber": 18,
+        "isoWeek": "2026-W51",
+        "stateKey": "DELTA",
+        "stateName": "Delta State",
+        "displayDate": "Friday, December 18, 2026",
+        "headline": "Delta State Lifts Curfew in Ughelli North LGA Following Security Review and Restored Peace",
+        "psi": 8.0,
+        "intensity": "HIGH",
+        "momentum": "Advancing",
+        "impactMatrix": {
+          "headline": "Delta State Lifts Curfew in Ughelli North LGA Following Security Review and Restored Peace",
+          "whatHappened": "The Delta State Government lifted the curfew in Ughelli North LGA effective December 17, 2026, following consultations with security agencies, traditional rulers, and community stakeholders confirming restored peace.",
+          "whyItMatters": "This 8.0 PSI High Signal normalization restores full commercial activity and commuter movement across Ughelli North, moderating Delta's Secure operational risk score (2.5 SIS)."
+        },
+        "intent": "Restoring unrestricted commercial, social, and commuter movement following confirmed stabilization in Ughelli North LGA."
+      },
+      {
+        "dayNumber": 18,
+        "isoWeek": "2026-W51",
+        "stateKey": "CROSS RIVER",
+        "stateName": "Cross River State",
+        "displayDate": "Friday, December 18, 2026",
+        "headline": "Cross River Ranks First in South-South Basic Education and Rehomes 12 Flood-Displaced Families",
+        "psi": 7.8,
+        "intensity": "HIGH",
+        "momentum": "Advancing",
+        "impactMatrix": {
+          "headline": "Cross River Ranks First in South-South Basic Education and Rehomes 12 Flood-Displaced Families",
+          "whatHappened": "CR-SUBEB won 1st place in the South-South for basic education performance from NIPSS/LAPEC, while the First Lady's HWBEI and CR-SEMA handed over furnished apartments and stipends to 12 July 2026 flood-displaced families.",
+          "whyItMatters": "This 7.8 PSI High Signal outcome pairs regional leadership in foundational learning with permanent post-disaster resettlement, supporting Cross River's Secure environment (1.9 SIS)."
+        },
+        "intent": "Sustaining South-South leadership in basic education while providing permanent furnished housing to flood-displaced families."
+      },
+      {
+        "dayNumber": 18,
+        "isoWeek": "2026-W51",
+        "stateKey": "IMO",
+        "stateName": "Imo State",
+        "displayDate": "Friday, December 18, 2026",
+        "headline": "Imo Governor Uzodimma Disburses N200,000 Each to 500 Beneficiaries and 250 Senior Citizens in Orlu",
+        "psi": 7.5,
+        "intensity": "HIGH",
+        "momentum": "Advancing",
+        "impactMatrix": {
+          "headline": "Imo Governor Uzodimma Disburses N200,000 Each to 500 Beneficiaries and 250 Senior Citizens in Orlu",
+          "whatHappened": "Imo State Governor Hope Uzodimma disbursed N200,000 each to 500 beneficiaries in Orlu Zone alongside the Renewed Hope Initiative empowerment of 250 senior citizens.",
+          "whyItMatters": "This 7.5 PSI High Signal direct social transfer injects N100 million+ in household liquidity into Orlu Zone, supporting vulnerable and elderly residents under Monitored oversight (3.4 SIS)."
+        },
+        "intent": "Delivering direct N200,000 social-protection cash transfers to vulnerable citizens and senior residents in Orlu Zone."
+      },
+      {
+        "dayNumber": 18,
+        "isoWeek": "2026-W51",
+        "stateKey": "NASARAWA",
+        "stateName": "Nasarawa State",
+        "displayDate": "Friday, December 18, 2026",
+        "headline": "Nasarawa Governor Sule Flags Off N200,000 Elderly Empowerment Grants for 250 Citizens in Akwanga",
+        "psi": 7.4,
+        "intensity": "HIGH",
+        "momentum": "Advancing",
+        "impactMatrix": {
+          "headline": "Nasarawa Governor Sule Flags Off N200,000 Elderly Empowerment Grants for 250 Citizens in Akwanga",
+          "whatHappened": "Governor Abdullahi Sule flagged off the 4th Edition of the Renewed Hope Initiative Elderly Empowerment Programme in Akwanga, providing N200,000 each to 250 elderly citizens from Wamba, Akwanga, and Nasarawa Eggon.",
+          "whyItMatters": "This 7.4 PSI High Signal social welfare intervention delivers N50 million directly to indigent senior citizens, reinforcing household resilience within Nasarawa's Secure environment (2.6 SIS)."
+        },
+        "intent": "Providing direct financial relief to 250 indigent senior citizens across Wamba, Akwanga, and Nasarawa Eggon."
+      },
+      {
+        "dayNumber": 18,
+        "isoWeek": "2026-W51",
+        "stateKey": "KADUNA",
+        "stateName": "Kaduna State",
+        "displayDate": "Friday, December 18, 2026",
+        "headline": "Kaduna State College of Education Gidan Waya Ranks 5th Nationwide in Maiden NiTERAC Rating",
+        "psi": 7.2,
+        "intensity": "HIGH",
+        "momentum": "Advancing",
+        "impactMatrix": {
+          "headline": "Kaduna State College of Education Gidan Waya Ranks 5th Nationwide in Maiden NiTERAC Rating",
+          "whatHappened": "Kaduna State College of Education, Gidan Waya, ranked 5th best nationwide (71.19 points), 2nd among state-owned colleges, and 2nd in the North-West in the maiden NiTERAC tertiary education ranking.",
+          "whyItMatters": "This 7.2 PSI High Signal academic benchmark reflects sustained teacher-training investment and quality governance under Monitored conditions (3.8 SIS)."
+        },
+        "intent": "Benchmarking state teacher-training quality through national academic performance and sustained tertiary investment."
+      },
+      {
+        "dayNumber": 18,
+        "isoWeek": "2026-W51",
+        "stateKey": "PLATEAU",
+        "stateName": "Plateau State",
+        "displayDate": "Friday, December 18, 2026",
+        "headline": "Plateau PLAMWASSA Completes Five-Day Open Defecation Free Verification Visit in Langtang North",
+        "psi": 7.0,
+        "intensity": "HIGH",
+        "momentum": "Advancing",
+        "impactMatrix": {
+          "headline": "Plateau PLAMWASSA Completes Five-Day Open Defecation Free Verification Visit in Langtang North",
+          "whatHappened": "Plateau Municipal Water Supply and Sanitation Agency (PLAMWASSA) completed a five-day sanitation verification visit to Langtang North LGA under SURWASH to prepare triggered communities for ODF certification.",
+          "whyItMatters": "This 7.0 PSI High Signal public-health milestone advances rural sanitation coverage and household toilet adoption across Plateau communities under Monitored conditions (3.6 SIS)."
+        },
+        "intent": "Verifying community toilet ownership and sanitation compliance toward Open Defecation Free certification in Langtang North."
+      },
+      {
+        "dayNumber": 18,
+        "isoWeek": "2026-W51",
+        "stateKey": "GOMBE",
+        "stateName": "Gombe State",
+        "displayDate": "Friday, December 18, 2026",
+        "headline": "Gombe Governor Inuwa Yahaya Orders Thorough Investigation into Death of Retired NSCDC Official",
+        "psi": 6.8,
+        "intensity": "MODERATE",
+        "momentum": "Consolidating",
+        "impactMatrix": {
+          "headline": "Gombe Governor Inuwa Yahaya Orders Thorough Investigation into Death of Retired NSCDC Official",
+          "whatHappened": "Governor Muhammadu Inuwa Yahaya condemned the tragic death of retired NSCDC Assistant Commandant-General Rev. Prof. Iliya Sarki Dongs and directed security agencies to conduct an impartial, professional investigation.",
+          "whyItMatters": "This 6.8 PSI Moderate Signal executive directive affirms due process and accountability in handling high-profile domestic fatalities, supporting Gombe's Secure rule-of-law baseline (2.1 SIS)."
+        },
+        "intent": "Ensuring an impartial, thorough security investigation and due process following a tragic domestic fatality."
+      },
+      {
+        "dayNumber": 18,
+        "isoWeek": "2026-W51",
+        "stateKey": "TARABA",
+        "stateName": "Taraba State",
+        "displayDate": "Friday, December 18, 2026",
+        "headline": "Taraba Governor Hosts Military Veterans in Jalingo and Directs Release of Medical Checkup Funds",
+        "psi": 6.6,
+        "intensity": "MODERATE",
+        "momentum": "Consolidating",
+        "impactMatrix": {
+          "headline": "Taraba Governor Hosts Military Veterans in Jalingo and Directs Release of Medical Checkup Funds",
+          "whatHappened": "Taraba State Governor Agbu Kefas hosted military veterans of Taraba origin in Jalingo and directed the release of funds to cover their medical checkups and post-service welfare engagements.",
+          "whyItMatters": "This 6.6 PSI Moderate Signal welfare gesture sustains civil-military goodwill and veteran healthcare access in Taraba under Monitored conditions (3.5 SIS)."
+        },
+        "intent": "Supporting post-service healthcare and stakeholder dialogue for retired military veterans of Taraba origin."
+      },
+      {
+        "dayNumber": 18,
+        "isoWeek": "2026-W51",
+        "stateKey": "SOKOTO",
+        "stateName": "Sokoto State",
+        "displayDate": "Friday, December 18, 2026",
+        "headline": "NEMA and Sokoto Govt Assess Illela Market Fire That Destroyed 620 Shops and 200 Extensions",
+        "psi": 6.0,
+        "intensity": "MODERATE",
+        "momentum": "Stabilizing",
+        "impactMatrix": {
+          "headline": "NEMA and Sokoto Govt Assess Illela Market Fire That Destroyed 620 Shops and 200 Extensions",
+          "whatHappened": "NEMA and Sokoto State Government officials conducted an assessment of the Illela Market fire caused by solar panels, which destroyed 620 shops and over 200 obstructed extensions blocking firefighting access.",
+          "whyItMatters": "This 6.0 PSI Moderate Signal emergency response highlights urgent market-corridor clearance and electrical safety enforcement needs within Sokoto's Monitored environment (4.3 SIS)."
+        },
+        "intent": "Assessing commercial disaster losses and documenting emergency-access obstructions at Illela Market for relief planning."
+      },
+      {
+        "dayNumber": 18,
+        "isoWeek": "2026-W51",
+        "stateKey": "ADAMAWA",
+        "stateName": "Adamawa State",
+        "displayDate": "Friday, December 18, 2026",
+        "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+        "psi": 3.0,
+        "intensity": "BASELINE",
+        "momentum": "Stable",
+        "impactMatrix": {
+          "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+          "whatHappened": "No verified executive-government action meeting Diploman Times editorial criteria was recorded for the jurisdiction during the active reporting window.",
+          "whyItMatters": "Routine administrative continuity provides institutional stability even when no major executive policy intervention or strategic programme is announced."
+        },
+        "intent": "Maintenance of routine civil service cycles and baseline executive bureaucracy."
+      },
+      {
+        "dayNumber": 18,
+        "isoWeek": "2026-W51",
+        "stateKey": "AKWA IBOM",
+        "stateName": "Akwa Ibom State",
+        "displayDate": "Friday, December 18, 2026",
+        "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+        "psi": 3.0,
+        "intensity": "BASELINE",
+        "momentum": "Stable",
+        "impactMatrix": {
+          "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+          "whatHappened": "No verified executive-government action meeting Diploman Times editorial criteria was recorded for the jurisdiction during the active reporting window.",
+          "whyItMatters": "Routine administrative continuity provides institutional stability even when no major executive policy intervention or strategic programme is announced."
+        },
+        "intent": "Maintenance of routine civil service cycles and baseline executive bureaucracy."
+      },
+      {
+        "dayNumber": 18,
+        "isoWeek": "2026-W51",
+        "stateKey": "ANAMBRA",
+        "stateName": "Anambra State",
+        "displayDate": "Friday, December 18, 2026",
+        "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+        "psi": 3.0,
+        "intensity": "BASELINE",
+        "momentum": "Stable",
+        "impactMatrix": {
+          "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+          "whatHappened": "No verified executive-government action meeting Diploman Times editorial criteria was recorded for the jurisdiction during the active reporting window.",
+          "whyItMatters": "Routine administrative continuity provides institutional stability even when no major executive policy intervention or strategic programme is announced."
+        },
+        "intent": "Maintenance of routine civil service cycles and baseline executive bureaucracy."
+      },
+      {
+        "dayNumber": 18,
+        "isoWeek": "2026-W51",
+        "stateKey": "BAUCHI",
+        "stateName": "Bauchi State",
+        "displayDate": "Friday, December 18, 2026",
+        "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+        "psi": 3.0,
+        "intensity": "BASELINE",
+        "momentum": "Stable",
+        "impactMatrix": {
+          "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+          "whatHappened": "No verified executive-government action meeting Diploman Times editorial criteria was recorded for the jurisdiction during the active reporting window.",
+          "whyItMatters": "Routine administrative continuity provides institutional stability even when no major executive policy intervention or strategic programme is announced."
+        },
+        "intent": "Maintenance of routine civil service cycles and baseline executive bureaucracy."
+      },
+      {
+        "dayNumber": 18,
+        "isoWeek": "2026-W51",
+        "stateKey": "BENUE",
+        "stateName": "Benue State",
+        "displayDate": "Friday, December 18, 2026",
+        "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+        "psi": 3.0,
+        "intensity": "BASELINE",
+        "momentum": "Stable",
+        "impactMatrix": {
+          "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+          "whatHappened": "No verified executive-government action meeting Diploman Times editorial criteria was recorded for the jurisdiction during the active reporting window.",
+          "whyItMatters": "Routine administrative continuity provides institutional stability even when no major executive policy intervention or strategic programme is announced."
+        },
+        "intent": "Maintenance of routine civil service cycles and baseline executive bureaucracy."
+      },
+      {
+        "dayNumber": 18,
+        "isoWeek": "2026-W51",
+        "stateKey": "BORNO",
+        "stateName": "Borno State",
+        "displayDate": "Friday, December 18, 2026",
+        "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+        "psi": 3.0,
+        "intensity": "BASELINE",
+        "momentum": "Stable",
+        "impactMatrix": {
+          "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+          "whatHappened": "No verified executive-government action meeting Diploman Times editorial criteria was recorded for the jurisdiction during the active reporting window.",
+          "whyItMatters": "Routine administrative continuity provides institutional stability even when no major executive policy intervention or strategic programme is announced."
+        },
+        "intent": "Maintenance of routine civil service cycles and baseline executive bureaucracy."
+      },
+      {
+        "dayNumber": 18,
+        "isoWeek": "2026-W51",
+        "stateKey": "EBONYI",
+        "stateName": "Ebonyi State",
+        "displayDate": "Friday, December 18, 2026",
+        "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+        "psi": 3.0,
+        "intensity": "BASELINE",
+        "momentum": "Stable",
+        "impactMatrix": {
+          "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+          "whatHappened": "No verified executive-government action meeting Diploman Times editorial criteria was recorded for the jurisdiction during the active reporting window.",
+          "whyItMatters": "Routine administrative continuity provides institutional stability even when no major executive policy intervention or strategic programme is announced."
+        },
+        "intent": "Maintenance of routine civil service cycles and baseline executive bureaucracy."
+      },
+      {
+        "dayNumber": 18,
+        "isoWeek": "2026-W51",
+        "stateKey": "EKITI",
+        "stateName": "Ekiti State",
+        "displayDate": "Friday, December 18, 2026",
+        "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+        "psi": 3.0,
+        "intensity": "BASELINE",
+        "momentum": "Stable",
+        "impactMatrix": {
+          "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+          "whatHappened": "No verified executive-government action meeting Diploman Times editorial criteria was recorded for the jurisdiction during the active reporting window.",
+          "whyItMatters": "Routine administrative continuity provides institutional stability even when no major executive policy intervention or strategic programme is announced."
+        },
+        "intent": "Maintenance of routine civil service cycles and baseline executive bureaucracy."
+      },
+      {
+        "dayNumber": 18,
+        "isoWeek": "2026-W51",
+        "stateKey": "ENUGU",
+        "stateName": "Enugu State",
+        "displayDate": "Friday, December 18, 2026",
+        "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+        "psi": 3.0,
+        "intensity": "BASELINE",
+        "momentum": "Stable",
+        "impactMatrix": {
+          "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+          "whatHappened": "No verified executive-government action meeting Diploman Times editorial criteria was recorded for the jurisdiction during the active reporting window.",
+          "whyItMatters": "Routine administrative continuity provides institutional stability even when no major executive policy intervention or strategic programme is announced."
+        },
+        "intent": "Maintenance of routine civil service cycles and baseline executive bureaucracy."
+      },
+      {
+        "dayNumber": 18,
+        "isoWeek": "2026-W51",
+        "stateKey": "FCT ABUJA",
+        "stateName": "FCT Abuja",
+        "displayDate": "Friday, December 18, 2026",
+        "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+        "psi": 3.0,
+        "intensity": "BASELINE",
+        "momentum": "Stable",
+        "impactMatrix": {
+          "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+          "whatHappened": "No verified executive-government action meeting Diploman Times editorial criteria was recorded for the jurisdiction during the active reporting window.",
+          "whyItMatters": "Routine administrative continuity provides institutional stability even when no major executive policy intervention or strategic programme is announced."
+        },
+        "intent": "Maintenance of routine civil service cycles and baseline executive bureaucracy."
+      },
+      {
+        "dayNumber": 18,
+        "isoWeek": "2026-W51",
+        "stateKey": "JIGAWA",
+        "stateName": "Jigawa State",
+        "displayDate": "Friday, December 18, 2026",
+        "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+        "psi": 3.0,
+        "intensity": "BASELINE",
+        "momentum": "Stable",
+        "impactMatrix": {
+          "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+          "whatHappened": "No verified executive-government action meeting Diploman Times editorial criteria was recorded for the jurisdiction during the active reporting window.",
+          "whyItMatters": "Routine administrative continuity provides institutional stability even when no major executive policy intervention or strategic programme is announced."
+        },
+        "intent": "Maintenance of routine civil service cycles and baseline executive bureaucracy."
+      },
+      {
+        "dayNumber": 18,
+        "isoWeek": "2026-W51",
+        "stateKey": "KANO",
+        "stateName": "Kano State",
+        "displayDate": "Friday, December 18, 2026",
+        "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+        "psi": 3.0,
+        "intensity": "BASELINE",
+        "momentum": "Stable",
+        "impactMatrix": {
+          "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+          "whatHappened": "No verified executive-government action meeting Diploman Times editorial criteria was recorded for the jurisdiction during the active reporting window.",
+          "whyItMatters": "Routine administrative continuity provides institutional stability even when no major executive policy intervention or strategic programme is announced."
+        },
+        "intent": "Maintenance of routine civil service cycles and baseline executive bureaucracy."
+      },
+      {
+        "dayNumber": 18,
+        "isoWeek": "2026-W51",
+        "stateKey": "KATSINA",
+        "stateName": "Katsina State",
+        "displayDate": "Friday, December 18, 2026",
+        "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+        "psi": 3.0,
+        "intensity": "BASELINE",
+        "momentum": "Stable",
+        "impactMatrix": {
+          "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+          "whatHappened": "No verified executive-government action meeting Diploman Times editorial criteria was recorded for the jurisdiction during the active reporting window.",
+          "whyItMatters": "Routine administrative continuity provides institutional stability even when no major executive policy intervention or strategic programme is announced."
+        },
+        "intent": "Maintenance of routine civil service cycles and baseline executive bureaucracy."
+      },
+      {
+        "dayNumber": 18,
+        "isoWeek": "2026-W51",
+        "stateKey": "KEBBI",
+        "stateName": "Kebbi State",
+        "displayDate": "Friday, December 18, 2026",
+        "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+        "psi": 3.0,
+        "intensity": "BASELINE",
+        "momentum": "Stable",
+        "impactMatrix": {
+          "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+          "whatHappened": "No verified executive-government action meeting Diploman Times editorial criteria was recorded for the jurisdiction during the active reporting window.",
+          "whyItMatters": "Routine administrative continuity provides institutional stability even when no major executive policy intervention or strategic programme is announced."
+        },
+        "intent": "Maintenance of routine civil service cycles and baseline executive bureaucracy."
+      },
+      {
+        "dayNumber": 18,
+        "isoWeek": "2026-W51",
+        "stateKey": "KOGI",
+        "stateName": "Kogi State",
+        "displayDate": "Friday, December 18, 2026",
+        "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+        "psi": 3.0,
+        "intensity": "BASELINE",
+        "momentum": "Stable",
+        "impactMatrix": {
+          "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+          "whatHappened": "No verified executive-government action meeting Diploman Times editorial criteria was recorded for the jurisdiction during the active reporting window.",
+          "whyItMatters": "Routine administrative continuity provides institutional stability even when no major executive policy intervention or strategic programme is announced."
+        },
+        "intent": "Maintenance of routine civil service cycles and baseline executive bureaucracy."
+      },
+      {
+        "dayNumber": 18,
+        "isoWeek": "2026-W51",
+        "stateKey": "KWARA",
+        "stateName": "Kwara State",
+        "displayDate": "Friday, December 18, 2026",
+        "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+        "psi": 3.0,
+        "intensity": "BASELINE",
+        "momentum": "Stable",
+        "impactMatrix": {
+          "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+          "whatHappened": "No verified executive-government action meeting Diploman Times editorial criteria was recorded for the jurisdiction during the active reporting window.",
+          "whyItMatters": "Routine administrative continuity provides institutional stability even when no major executive policy intervention or strategic programme is announced."
+        },
+        "intent": "Maintenance of routine civil service cycles and baseline executive bureaucracy."
+      },
+      {
+        "dayNumber": 18,
+        "isoWeek": "2026-W51",
+        "stateKey": "NIGER",
+        "stateName": "Niger State",
+        "displayDate": "Friday, December 18, 2026",
+        "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+        "psi": 3.0,
+        "intensity": "BASELINE",
+        "momentum": "Stable",
+        "impactMatrix": {
+          "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+          "whatHappened": "No verified executive-government action meeting Diploman Times editorial criteria was recorded for the jurisdiction during the active reporting window.",
+          "whyItMatters": "Routine administrative continuity provides institutional stability even when no major executive policy intervention or strategic programme is announced."
+        },
+        "intent": "Maintenance of routine civil service cycles and baseline executive bureaucracy."
+      },
+      {
+        "dayNumber": 18,
+        "isoWeek": "2026-W51",
+        "stateKey": "OGUN",
+        "stateName": "Ogun State",
+        "displayDate": "Friday, December 18, 2026",
+        "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+        "psi": 3.0,
+        "intensity": "BASELINE",
+        "momentum": "Stable",
+        "impactMatrix": {
+          "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+          "whatHappened": "No verified executive-government action meeting Diploman Times editorial criteria was recorded for the jurisdiction during the active reporting window.",
+          "whyItMatters": "Routine administrative continuity provides institutional stability even when no major executive policy intervention or strategic programme is announced."
+        },
+        "intent": "Maintenance of routine civil service cycles and baseline executive bureaucracy."
+      },
+      {
+        "dayNumber": 18,
+        "isoWeek": "2026-W51",
+        "stateKey": "ONDO",
+        "stateName": "Ondo State",
+        "displayDate": "Friday, December 18, 2026",
+        "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+        "psi": 3.0,
+        "intensity": "BASELINE",
+        "momentum": "Stable",
+        "impactMatrix": {
+          "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+          "whatHappened": "No verified executive-government action meeting Diploman Times editorial criteria was recorded for the jurisdiction during the active reporting window.",
+          "whyItMatters": "Routine administrative continuity provides institutional stability even when no major executive policy intervention or strategic programme is announced."
+        },
+        "intent": "Maintenance of routine civil service cycles and baseline executive bureaucracy."
+      },
+      {
+        "dayNumber": 18,
+        "isoWeek": "2026-W51",
+        "stateKey": "OSUN",
+        "stateName": "Osun State",
+        "displayDate": "Friday, December 18, 2026",
+        "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+        "psi": 3.0,
+        "intensity": "BASELINE",
+        "momentum": "Stable",
+        "impactMatrix": {
+          "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+          "whatHappened": "No verified executive-government action meeting Diploman Times editorial criteria was recorded for the jurisdiction during the active reporting window.",
+          "whyItMatters": "Routine administrative continuity provides institutional stability even when no major executive policy intervention or strategic programme is announced."
+        },
+        "intent": "Maintenance of routine civil service cycles and baseline executive bureaucracy."
+      },
+      {
+        "dayNumber": 18,
+        "isoWeek": "2026-W51",
+        "stateKey": "OYO",
+        "stateName": "Oyo State",
+        "displayDate": "Friday, December 18, 2026",
+        "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+        "psi": 3.0,
+        "intensity": "BASELINE",
+        "momentum": "Stable",
+        "impactMatrix": {
+          "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+          "whatHappened": "No verified executive-government action meeting Diploman Times editorial criteria was recorded for the jurisdiction during the active reporting window.",
+          "whyItMatters": "Routine administrative continuity provides institutional stability even when no major executive policy intervention or strategic programme is announced."
+        },
+        "intent": "Maintenance of routine civil service cycles and baseline executive bureaucracy."
+      },
+      {
+        "dayNumber": 18,
+        "isoWeek": "2026-W51",
+        "stateKey": "RIVERS",
+        "stateName": "Rivers State",
+        "displayDate": "Friday, December 18, 2026",
+        "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+        "psi": 3.0,
+        "intensity": "BASELINE",
+        "momentum": "Stable",
+        "impactMatrix": {
+          "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+          "whatHappened": "No verified executive-government action meeting Diploman Times editorial criteria was recorded for the jurisdiction during the active reporting window.",
+          "whyItMatters": "Routine administrative continuity provides institutional stability even when no major executive policy intervention or strategic programme is announced."
+        },
+        "intent": "Maintenance of routine civil service cycles and baseline executive bureaucracy."
+      },
+      {
+        "dayNumber": 18,
+        "isoWeek": "2026-W51",
+        "stateKey": "YOBE",
+        "stateName": "Yobe State",
+        "displayDate": "Friday, December 18, 2026",
+        "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+        "psi": 3.0,
+        "intensity": "BASELINE",
+        "momentum": "Stable",
+        "impactMatrix": {
+          "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+          "whatHappened": "No verified executive-government action meeting Diploman Times editorial criteria was recorded for the jurisdiction during the active reporting window.",
+          "whyItMatters": "Routine administrative continuity provides institutional stability even when no major executive policy intervention or strategic programme is announced."
+        },
+        "intent": "Maintenance of routine civil service cycles and baseline executive bureaucracy."
+      },
+      {
+        "dayNumber": 18,
+        "isoWeek": "2026-W51",
+        "stateName": "Zamfara State",
+        "stateKey": "ZAMFARA",
+        "displayDate": "Friday, December 18, 2026",
+        "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+        "psi": 3.0,
+        "intensity": "BASELINE",
+        "momentum": "Stable",
+        "impactMatrix": {
+          "headline": "Routine Administrative Cycle: No Strategic Sub-National Executive Signals Recorded",
+          "whatHappened": "No verified executive-government action meeting Diploman Times editorial criteria was recorded for the jurisdiction during the active reporting window.",
+          "whyItMatters": "Routine administrative continuity provides institutional stability even when no major executive policy intervention or strategic programme is announced."
+        },
+        "intent": "Maintenance of routine civil service cycles and baseline executive bureaucracy."
+      }
   ],
   "globalCodeData_B2": {
     "1": {
@@ -9386,6 +10015,318 @@
             "body": "Lagos State Health District III donated ultrasound diagnostic machines to General Hospital, Lagos Island, enhancing imaging-supported clinical decision-making and strengthening patient referral coordination with District primary healthcare centres. Registered at a MODERATE SIGNAL (6.8 PSI / Consolidating Momentum), the equipment upgrade boosts urban diagnostic capacity."
           },
           "securityAnalysis": null
+        }
+        ]
+    },
+    "18": {
+      "date": "2026-12-18",
+      "isoWeek": "2026-W51",
+      "formattedDate": "December 18, 2026",
+      "metadata": {
+        "compositePsi": 4.7,
+        "activeJurisdictionsCount": 13,
+        "unlistedJurisdictionsCount": 24,
+        "unlistedNote": "The 24 unlisted jurisdictions remained monitored under baseline administrative maintenance during this active reporting cycle.",
+        "methodologyNote": "Scores are calculated based on direct executive action, fiscal allocation, structural reform scope, and grassroots public impact. Inspect full interactive scorecards and B3 advisory datasets at diplomantimes.com."
+      },
+      "reportTitles": {
+        "headlines": {
+          "title": "Diploman Times • Today’s Governance Intelligence Headlines Editorial for 13 Active Jurisdictions Across Nigeria",
+          "subtitle": "Consolidated Policy Signal Index (PSI) & State Instability Score (SIS) Daily Briefing.",
+          "summary": "Subnational executive momentum on December 18, 2026, recorded a 4.7 composite PSI average across all 37 jurisdictions (7.8 active average), led by Edo's 100 security patrol vehicles and 146km road inspection, Abia's 3rd-place PEBEC Ease of Doing Business surge, Lagos's multi-sector education and AI inclusion milestones, and Bayelsa's ECOWAS trade desk directive."
+        },
+        "security": {
+          "title": "Subnational Advisory Tracks Fleet-Backed Policing in Edo, Curfew Lifting in Delta, and Market Fire Risk in Sokoto",
+          "summary": "Comprehensive subnational risk analysis for December 18, 2026, evaluating State Instability Scores (SIS), Investment Decision Profiles, and physical corridor resilience across Nigeria's 13 active states."
+        },
+        "policy": {
+          "title": "Business Competitiveness, Regional Export Desks, Education Quality, and Targeted Social Transfers Lead December 18 Cycle",
+          "summary": "Thirteen active jurisdictions averaged 7.8 PSI on December 18, 2026, driven by PEBEC business-environment gains, ETLS export desks, OEQA school registration, and elderly empowerment grants."
+        }
+      },
+      "macroAnalysis": {
+        "policy": {
+          "introduction": "Subnational executive governance across Nigeria’s 36 States and the Federal Capital Territory demonstrated measurable regulatory competitiveness, export facilitation, and human-capital focus during the reporting cycle ending December 18, 2026. Across all 37 tracked jurisdictions, the composite Policy Signal Index (PSI) averaged 4.7, while the 13 active jurisdictions registered a 7.8 PSI average anchored by institutional reforms and service-delivery milestones.\n\nHighlights include Edo’s 100-vehicle policing fleet paired with 146km road quality inspections, Abia’s 3rd-place finish in the 2026 PEBEC Subnational Ease of Doing Business Report (73.7%), Lagos’s expansion of registered private schools past 13,000, and Bayelsa’s creation of a dedicated ECOWAS Trade Liberalization Scheme (ETLS) export desk.",
+          "emergingPatterns": "Three clear strategic currents defined the cycle: security-enabled infrastructure and business competitiveness (Edo, Abia, and Bayelsa), education quality, emergency training, and inclusive tech capacity (Lagos, Cross River, Kaduna, and Plateau), and targeted social-protection cash transfers and post-service welfare (Imo, Nasarawa, and Taraba).",
+          "strategicOutlook": "Entering 2027, subnational governments will focus on sustaining Ease of Doing Business scores through digital land titling and harmonized taxation, expanding intra-regional ECOWAS export registrations, and enforcing commercial market safety standards following major fire losses.",
+          "conclusion": "The subnational record for December 18, 2026, underscores tangible progress in regulatory competitiveness, education quality assurance, and social protection across active Nigerian states."
+        },
+        "security": {
+          "introduction": "The subnational operational risk landscape on December 18, 2026, reflects improving physical stability across key southern corridors alongside targeted disaster-response and investigative governance in northern states. Eight of the thirteen active jurisdictions maintained SECURE ratings (SIS < 3.0), led by Lagos (1.2), Cross River (1.9), Gombe (2.1), Edo (2.3), Abia (2.5), Delta (2.5), Nasarawa (2.6), and Bayelsa (2.7).\n\nNotable operational security developments included Edo's commissioning of 100 security patrol vehicles alongside zero reported cult-related killings in 2025–2026, Delta's lifting of the Ughelli North LGA curfew, Gombe's directive for an impartial probe into a retired NSCDC official's death, and NEMA/Sokoto assessments following the 620-shop Illela Market fire.",
+          "emergingPatterns": "Proactive policing investment and community-stakeholder peacebuilding continue reducing acute disruption risks in southern commercial corridors, while northern market fires underscore structural urban planning and fire-access vulnerabilities.",
+          "strategicOutlook": "Investors can retain high-conviction exposure in Prime Alpha and Growth Beta states while prioritizing fire-safety compliance and commercial corridor access audits in regional trading hubs.",
+          "conclusion": "Integrating dynamic Policy Signal Index performance with State Instability Score tracking gives stakeholders an empirical view of subnational stability and execution risk."
+        }
+      },
+      "corridorGroups": [
+        {
+          "groupTitle": "Security Logistics, Ease of Doing Business, and Regional Trade",
+          "states": ["Edo", "Abia", "Bayelsa", "Delta"]
+        },
+        {
+          "groupTitle": "Education Quality, Digital Inclusion, and Sanitation Governance",
+          "states": ["Lagos", "Cross River", "Kaduna", "Plateau"]
+        },
+        {
+          "groupTitle": "Social Protection Cash Transfers and Veteran Welfare",
+          "states": ["Imo", "Nasarawa", "Taraba"]
+        },
+        {
+          "groupTitle": "Investigative Directives and Market Disaster Assessment",
+          "states": ["Gombe", "Sokoto"]
+        }
+      ],
+      "jurisdictions": [
+        {
+          "state": "Edo",
+          "governor": "Monday Okpebholo",
+          "metrics": {
+            "psiScore": 9.3,
+            "psiSignalLevel": "OPTIMUM SIGNAL",
+            "psiMomentum": "Accelerating",
+            "sisScore": 2.3,
+            "sisStatus": "SECURE",
+            "alphaProfile": "Growth-Oriented",
+            "investmentDecision": "Growth Beta Opportunity"
+          },
+          "headline": "Edo Commissions 100 Security Patrol Vehicles, Reports Zero Cult Killings and Inspects 146km Roads",
+          "impactVector": "Governor Monday Okpebholo commissioned 100 security patrol vehicles and reported zero cult-related killings in 2025 and 2026, while Works Commissioner Abraham Osezuah inspected 146km of ongoing road works across Esan and Uhunmwode LGAs.",
+          "policyBreakdown": {
+            "category": "Policing Mobility Fleet and 146km Road Engineering Quality Control",
+            "body": "Edo State Governor Monday Okpebholo commissioned 100 security patrol vehicles for security agencies and announced zero cult-related killings across Edo in 2025 and 2026, while Commissioner for Works Abraham Osezuah inspected ~146km of ongoing road construction across Esan West, Esan Central, Esan North East, Esan South East, and Uhunmwode LGAs enforcing strict layer testing. Earning an OPTIMUM SIGNAL (9.3 PSI / Accelerating Momentum), Edo reinforces security and road durability."
+          },
+          "securityAnalysis": "Edo State (9.3 PSI / Optimum Signal / SIS 2.3 / SECURE / Growth-Oriented / Growth Beta Opportunity) improved operational policing reach by distributing 100 patrol vehicles to security agencies and confirming zero cult-related killings in 2025 and 2026, easing SIS from 2.4 to 2.3."
+        },
+        {
+          "state": "Abia",
+          "governor": "Alex Chioma Otti",
+          "metrics": {
+            "psiScore": 9.1,
+            "psiSignalLevel": "OPTIMUM SIGNAL",
+            "psiMomentum": "Accelerating",
+            "sisScore": 2.5,
+            "sisStatus": "SECURE",
+            "alphaProfile": "Growth-Oriented",
+            "investmentDecision": "Growth Beta Opportunity"
+          },
+          "headline": "Abia Ranks 3rd Nationwide in 2026 PEBEC Ease of Doing Business Report with 73.7 Percent Score",
+          "impactVector": "Abia State placed 3rd among Nigeria's 36 states with 73.7% in the 2026 PEBEC Subnational Ease of Doing Business Report, climbing from 33rd in 2023 on 6,005 C-of-Os, digital land mapping, and One-Stop-Shop investment centres.",
+          "policyBreakdown": {
+            "category": "Subnational Ease of Doing Business, Land Titling, and Tax Harmonization",
+            "body": "Abia State ranked 3rd nationwide (73.7%) in the 2026 PEBEC Subnational Ease of Doing Business Report—behind Lagos (81.1%) and Nasarawa (76.3%)—advancing from 33rd in 2023 on the back of 6,005 signed Certificates of Occupancy, digital land mapping across all 17 LGAs, One-Stop-Shop investment centres in Aba and Umuahia, and an Export Growth Lab. Earning an OPTIMUM SIGNAL (9.1 PSI / Accelerating Momentum), Abia solidifies its investor-ready transformation."
+          },
+          "securityAnalysis": null
+        },
+        {
+          "state": "Lagos",
+          "governor": "Babajide Sanwo-Olu",
+          "metrics": {
+            "psiScore": 8.9,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 1.2,
+            "sisStatus": "SECURE",
+            "alphaProfile": "High-Alpha",
+            "investmentDecision": "Prime Alpha Opportunity"
+          },
+          "headline": "Lagos OEQA Expands Private Schools Register to 13,000 Alongside CPR, AI PWD Training and Swim Title",
+          "impactVector": "Lagos OEQA surpassed its 10,000 target to register over 13,000 private schools, trained Governor's aides in CPR/BLS, graduated 35 PWDs in AI skills via LASODA, and won the U-17 National Junior Swimming Championship.",
+          "policyBreakdown": {
+            "category": "Education Regulation, Emergency Training, Disability AI Skills, and Youth Sports",
+            "body": "Lagos State Office of Education Quality Assurance (OEQA) expanded its private schools database from 5,700 to over 13,000 schools and evaluated 1,800 schools in Jan–Nov 2026; Lagos trained political aides in CPR, BLS, and AED usage; LASODA graduated 35 Persons with Disabilities in AI productivity and web development; and Team Lagos won the U-17 National Junior Swimming Championship with 18 gold medals. Registered at a HIGH SIGNAL (8.9 PSI / Advancing Momentum), Lagos expands institutional and inclusive human-capital standards."
+          },
+          "securityAnalysis": null
+        },
+        {
+          "state": "Bayelsa",
+          "governor": "Douye Diri",
+          "metrics": {
+            "psiScore": 8.4,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 2.7,
+            "sisStatus": "SECURE",
+            "alphaProfile": "Growth-Oriented",
+            "investmentDecision": "Growth Beta Opportunity"
+          },
+          "headline": "Bayelsa Directs Ministry of Trade to Establish Special ECOWAS Trade Liberalization Scheme Desk",
+          "impactVector": "Governor Douye Diri directed the Ministry of Trade to create a dedicated ETLS desk in Yenagoa to register local exporters across aquaculture, plantain, and cocoa clusters backed by the 60MW independent power plant.",
+          "policyBreakdown": {
+            "category": "ECOWAS Export Facilitation and Industrial Power Utilization",
+            "body": "Bayelsa State Governor Douye Diri, represented by Deputy Governor Dr. Peter Akpe, directed the Ministry of Trade, Industry and Investment to set up a dedicated ECOWAS Trade Liberalization Scheme (ETLS) desk in Yenagoa in partnership with NEPC and BYCCIMA to register indigenous aquaculture, plantain, seafood, and cocoa producers for duty-free regional export. Achieving a HIGH SIGNAL (8.4 PSI / Advancing Momentum), the directive leverages Bayelsa's 60MW IPP for export diversification."
+          },
+          "securityAnalysis": null
+        },
+        {
+          "state": "Delta",
+          "governor": "Sheriff Oborevwori",
+          "metrics": {
+            "psiScore": 8.0,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 2.5,
+            "sisStatus": "SECURE",
+            "alphaProfile": "High-Alpha",
+            "investmentDecision": "Prime Alpha Opportunity"
+          },
+          "headline": "Delta State Lifts Curfew in Ughelli North LGA Following Security Review and Restored Peace",
+          "impactVector": "The Delta State Government lifted the curfew in Ughelli North LGA effective December 17, 2026, following consultations with security agencies, traditional rulers, and community stakeholders confirming restored peace.",
+          "policyBreakdown": null,
+          "securityAnalysis": "Delta State (8.0 PSI / High Signal / SIS 2.5 / SECURE / High-Alpha / Prime Alpha Opportunity) lifted the curfew in Ughelli North LGA effective December 17, 2026, restoring normal commercial and commuter movement after stakeholder security reviews, easing SIS from 2.6 to 2.5."
+        },
+        {
+          "state": "Cross River",
+          "governor": "Bassey Otu",
+          "metrics": {
+            "psiScore": 7.8,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 1.9,
+            "sisStatus": "SECURE",
+            "alphaProfile": "Growth-Oriented",
+            "investmentDecision": "Growth Beta Opportunity"
+          },
+          "headline": "Cross River Ranks First in South-South Basic Education and Rehomes 12 Flood-Displaced Families",
+          "impactVector": "CR-SUBEB won 1st place in the South-South for basic education performance from NIPSS/LAPEC, while the First Lady's HWBEI and CR-SEMA handed over furnished apartments and stipends to 12 July 2026 flood-displaced families.",
+          "policyBreakdown": {
+            "category": "Basic Education Performance and Post-Flood Humanitarian Resettlement",
+            "body": "The Cross River State Universal Basic Education Board (CR-SUBEB) ranked 1st in the South-South Region in awards presented by NIPSS and LAPEC, while the Humanity Without Borders Empowerment Initiative and CR-SEMA rehomed 12 families displaced by the July 2026 flooding with furnished apartments and financial support. Registered at a HIGH SIGNAL (7.8 PSI / Advancing Momentum), the outcomes pair educational leadership with disaster recovery."
+          },
+          "securityAnalysis": null
+        },
+        {
+          "state": "Imo",
+          "governor": "Hope Uzodimma",
+          "metrics": {
+            "psiScore": 7.5,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 3.4,
+            "sisStatus": "MONITORED",
+            "alphaProfile": "Growth-Oriented",
+            "investmentDecision": "Expansion with Optimization"
+          },
+          "headline": "Imo Governor Uzodimma Disburses N200,000 Each to 500 Beneficiaries and 250 Senior Citizens in Orlu",
+          "impactVector": "Imo State Governor Hope Uzodimma disbursed N200,000 each to 500 beneficiaries in Orlu Zone alongside the Renewed Hope Initiative empowerment of 250 senior citizens.",
+          "policyBreakdown": {
+            "category": "Targeted Social-Protection Cash Transfers and Elderly Empowerment",
+            "body": "Imo State Governor Hope Uzodimma disbursed N200,000 each to 500 beneficiaries across Orlu Zone, complemented by the Renewed Hope Initiative empowering 250 senior citizens. Earning a HIGH SIGNAL (7.5 PSI / Advancing Momentum), the targeted transfers provide direct household relief across Orlu Zone."
+          },
+          "securityAnalysis": null
+        },
+        {
+          "state": "Nasarawa",
+          "governor": "Abdullahi Sule",
+          "metrics": {
+            "psiScore": 7.4,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 2.6,
+            "sisStatus": "SECURE",
+            "alphaProfile": "Defensive-Growth",
+            "investmentDecision": "Emerging Gamma Opportunity"
+          },
+          "headline": "Nasarawa Governor Sule Flags Off N200,000 Elderly Empowerment Grants for 250 Citizens in Akwanga",
+          "impactVector": "Governor Abdullahi Sule flagged off the 4th Edition of the Renewed Hope Initiative Elderly Empowerment Programme in Akwanga, providing N200,000 each to 250 elderly citizens from Wamba, Akwanga, and Nasarawa Eggon.",
+          "policyBreakdown": {
+            "category": "Elderly Social Investment and Household Support",
+            "body": "Nasarawa State Governor Abdullahi Sule flagged off the 4th Edition of the Renewed Hope Initiative Elderly Empowerment Programme in Akwanga, disbursing N200,000 each to 250 indigent elderly citizens drawn from Wamba, Akwanga, and Nasarawa Eggon LGAs. Registered at a HIGH SIGNAL (7.4 PSI / Advancing Momentum), the scheme delivers N50 million in targeted welfare relief."
+          },
+          "securityAnalysis": null
+        },
+        {
+          "state": "Kaduna",
+          "governor": "Uba Sani",
+          "metrics": {
+            "psiScore": 7.2,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 3.8,
+            "sisStatus": "MONITORED",
+            "alphaProfile": "Growth-Oriented",
+            "investmentDecision": "Expansion with Optimization"
+          },
+          "headline": "Kaduna State College of Education Gidan Waya Ranks 5th Nationwide in Maiden NiTERAC Rating",
+          "impactVector": "Kaduna State College of Education, Gidan Waya, ranked 5th best nationwide (71.19 points), 2nd among state-owned colleges, and 2nd in the North-West in the maiden NiTERAC tertiary education ranking.",
+          "policyBreakdown": {
+            "category": "Tertiary Education Quality and National Academic Benchmarking",
+            "body": "Kaduna State College of Education, Gidan Waya, scored 71.19 points to place 5th nationwide, 2nd among state-owned Colleges of Education, and 2nd in the North-West in the maiden NiTERAC national ranking released December 16, 2026. Achieving a HIGH SIGNAL (7.2 PSI / Advancing Momentum), the ranking validates Kaduna's teacher-education investments."
+          },
+          "securityAnalysis": null
+        },
+        {
+          "state": "Plateau",
+          "governor": "Caleb Mutfwang",
+          "metrics": {
+            "psiScore": 7.0,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 3.6,
+            "sisStatus": "MONITORED",
+            "alphaProfile": "Defensive-Growth",
+            "investmentDecision": "Value with Stabilization"
+          },
+          "headline": "Plateau PLAMWASSA Completes Five-Day Open Defecation Free Verification Visit in Langtang North",
+          "impactVector": "Plateau Municipal Water Supply and Sanitation Agency (PLAMWASSA) completed a five-day sanitation verification visit to Langtang North LGA under SURWASH to prepare triggered communities for ODF certification.",
+          "policyBreakdown": {
+            "category": "Rural Sanitation and Open Defecation Free Certification",
+            "body": "The Plateau Municipal Water Supply and Sanitation Agency (PLAMWASSA) completed a five-day Sanitation Technical Guidance and Support (STGS) verification visit to Langtang North LGA under the SURWASH programme, assessing household toilet ownership and usage ahead of Open Defecation Free (ODF) certification. Rated at a HIGH SIGNAL (7.0 PSI / Advancing Momentum), the exercise advances rural public health."
+          },
+          "securityAnalysis": null
+        },
+        {
+          "state": "Gombe",
+          "governor": "Muhammadu Inuwa Yahaya",
+          "metrics": {
+            "psiScore": 6.8,
+            "psiSignalLevel": "MODERATE SIGNAL",
+            "psiMomentum": "Consolidating",
+            "sisScore": 2.1,
+            "sisStatus": "SECURE",
+            "alphaProfile": "Defensive-Growth",
+            "investmentDecision": "Emerging Gamma Opportunity"
+          },
+          "headline": "Gombe Governor Inuwa Yahaya Orders Thorough Investigation into Death of Retired NSCDC Official",
+          "impactVector": "Governor Muhammadu Inuwa Yahaya condemned the tragic death of retired NSCDC Assistant Commandant-General Rev. Prof. Iliya Sarki Dongs and directed security agencies to conduct an impartial, professional investigation.",
+          "policyBreakdown": null,
+          "securityAnalysis": "Gombe State (6.8 PSI / Moderate Signal / SIS 2.1 / SECURE / Defensive-Growth / Emerging Gamma Opportunity) directed security agencies to conduct a thorough, impartial investigation into the death of retired NSCDC Assistant Commandant-General Rev. Prof. Iliya Sarki Dongs to uphold due process."
+        },
+        {
+          "state": "Taraba",
+          "governor": "Agbu Kefas",
+          "metrics": {
+            "psiScore": 6.6,
+            "psiSignalLevel": "MODERATE SIGNAL",
+            "psiMomentum": "Consolidating",
+            "sisScore": 3.5,
+            "sisStatus": "MONITORED",
+            "alphaProfile": "Defensive-Growth",
+            "investmentDecision": "Value with Stabilization"
+          },
+          "headline": "Taraba Governor Hosts Military Veterans in Jalingo and Directs Release of Medical Checkup Funds",
+          "impactVector": "Taraba State Governor Agbu Kefas hosted military veterans of Taraba origin in Jalingo and directed the release of funds to cover their medical checkups and post-service welfare engagements.",
+          "policyBreakdown": {
+            "category": "Veteran Healthcare Welfare and Civil-Military Relations",
+            "body": "Taraba State Governor Agbu Kefas hosted military veterans of Taraba origin in Jalingo and directed the release of funds for their medical checkups while reviewing post-service concerns. Registered at a MODERATE SIGNAL (6.6 PSI / Consolidating Momentum), the initiative strengthens veteran welfare and civil-military ties."
+          },
+          "securityAnalysis": null
+        },
+        {
+          "state": "Sokoto",
+          "governor": "Ahmad Aliyu",
+          "metrics": {
+            "psiScore": 6.0,
+            "psiSignalLevel": "MODERATE SIGNAL",
+            "psiMomentum": "Stabilizing",
+            "sisScore": 4.3,
+            "sisStatus": "MONITORED",
+            "alphaProfile": "Defensive-Growth",
+            "investmentDecision": "Value with Stabilization"
+          },
+          "headline": "NEMA and Sokoto Govt Assess Illela Market Fire That Destroyed 620 Shops and 200 Extensions",
+          "impactVector": "NEMA and Sokoto State Government officials conducted an assessment of the Illela Market fire caused by solar panels, which destroyed 620 shops and over 200 obstructed extensions blocking firefighting access.",
+          "policyBreakdown": null,
+          "securityAnalysis": "Sokoto State (6.0 PSI / Moderate Signal / SIS 4.3 / MONITORED / Defensive-Growth / Value with Stabilization) recorded a major commercial fire destroying 620 shops and 200 extensions at Illela Market, prompting joint NEMA-state damage assessments and theft probes, nudging SIS from 4.2 to 4.3."
         }
       ]
     }
@@ -16590,6 +17531,561 @@
       "sisStatus": "MONITORED",
       "alphaProfile": "Defensive-Growth",
       "investmentDecision": "Value with Stabilization"
-    }
+    },
+    {
+    "dayNumber": 18,
+    "isoWeek": "2026-W51",
+    "stateName": "Edo",
+    "zone": "South-South",
+    "psi": 9.3,
+    "sis": 2.3,
+    "focus": "100 Security Patrol Vehicles, Zero Cult Killings & 146km Road Inspection",
+    "dailyBrief": "Commissioned 100 security patrol vehicles reporting zero cult killings in 2025–2026, while Works Commissioner Osezuah inspected 146km of ongoing road works across Esan and Uhunmwode LGAs.",
+    "psiSignalLevel": "OPTIMUM SIGNAL",
+    "psiMomentum": "Accelerating",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Growth-Oriented",
+    "investmentDecision": "Growth Beta Opportunity"
+  },
+  {
+    "dayNumber": 18,
+    "isoWeek": "2026-W51",
+    "stateName": "Abia",
+    "zone": "South-East",
+    "psi": 9.1,
+    "sis": 2.5,
+    "focus": "3rd Nationwide in 2026 PEBEC Ease of Doing Business Report (73.7%)",
+    "dailyBrief": "Ranked 3rd among Nigeria's 36 states with 73.7% in the 2026 PEBEC Ease of Doing Business Report, rising from 33rd in 2023 on 6,005 C-of-Os and One-Stop-Shop investment centres.",
+    "psiSignalLevel": "OPTIMUM SIGNAL",
+    "psiMomentum": "Accelerating",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Growth-Oriented",
+    "investmentDecision": "Growth Beta Opportunity"
+  },
+  {
+    "dayNumber": 18,
+    "isoWeek": "2026-W51",
+    "stateName": "Lagos",
+    "zone": "South-West",
+    "psi": 8.9,
+    "sis": 1.2,
+    "focus": "13,000+ OEQA Schools, CPR Training, AI PWD Skills & Swim Title",
+    "dailyBrief": "OEQA expanded registered private schools past 13,000; aides trained in CPR/BLS; LASODA graduated 35 PWDs in AI skills; and Team Lagos won the U-17 National Junior Swimming Championship.",
+    "psiSignalLevel": "HIGH SIGNAL",
+    "psiMomentum": "Advancing",
+    "sisStatus": "SECURE",
+    "alphaProfile": "High-Alpha",
+    "investmentDecision": "Prime Alpha Opportunity"
+  },
+  {
+    "dayNumber": 18,
+    "isoWeek": "2026-W51",
+    "stateName": "Bayelsa",
+    "zone": "South-South",
+    "psi": 8.4,
+    "sis": 2.7,
+    "focus": "Dedicated ECOWAS Trade Liberalization Scheme (ETLS) Desk",
+    "dailyBrief": "Directed the Ministry of Trade to establish an ETLS desk in Yenagoa to register aquaculture, plantain, and cocoa exporters backed by the 60MW independent power plant.",
+    "psiSignalLevel": "HIGH SIGNAL",
+    "psiMomentum": "Advancing",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Growth-Oriented",
+    "investmentDecision": "Growth Beta Opportunity"
+  },
+  {
+    "dayNumber": 18,
+    "isoWeek": "2026-W51",
+    "stateName": "Delta",
+    "zone": "South-South",
+    "psi": 8.0,
+    "sis": 2.5,
+    "focus": "Ughelli North LGA Curfew Lifted After Restored Peace",
+    "dailyBrief": "Lifted the curfew in Ughelli North LGA effective December 17, 2026, restoring unrestricted commercial and commuter activity after stakeholder security reviews.",
+    "psiSignalLevel": "HIGH SIGNAL",
+    "psiMomentum": "Advancing",
+    "sisStatus": "SECURE",
+    "alphaProfile": "High-Alpha",
+    "investmentDecision": "Prime Alpha Opportunity"
+  },
+  {
+    "dayNumber": 18,
+    "isoWeek": "2026-W51",
+    "stateName": "Cross River",
+    "zone": "South-South",
+    "psi": 7.8,
+    "sis": 1.9,
+    "focus": "South-South No. 1 Basic Education & 12 Rehomed Flood Families",
+    "dailyBrief": "CR-SUBEB placed 1st in the South-South for basic education performance (NIPSS/LAPEC), while HWBEI and CR-SEMA handed over furnished apartments to 12 July 2026 flood-displaced families.",
+    "psiSignalLevel": "HIGH SIGNAL",
+    "psiMomentum": "Advancing",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Growth-Oriented",
+    "investmentDecision": "Growth Beta Opportunity"
+  },
+  {
+    "dayNumber": 18,
+    "isoWeek": "2026-W51",
+    "stateName": "Imo",
+    "zone": "South-East",
+    "psi": 7.5,
+    "sis": 3.4,
+    "focus": "N200,000 Social Transfers to 500 Orlu Beneficiaries & 250 Seniors",
+    "dailyBrief": "Disbursed N200,000 each to 500 beneficiaries in Orlu Zone alongside the Renewed Hope Initiative empowerment of 250 senior citizens.",
+    "psiSignalLevel": "HIGH SIGNAL",
+    "psiMomentum": "Advancing",
+    "sisStatus": "MONITORED",
+    "alphaProfile": "Growth-Oriented",
+    "investmentDecision": "Expansion with Optimization"
+  },
+  {
+    "dayNumber": 18,
+    "isoWeek": "2026-W51",
+    "stateName": "Nasarawa",
+    "zone": "North-Central",
+    "psi": 7.4,
+    "sis": 2.6,
+    "focus": "N200,000 Elderly Empowerment Grants for 250 Citizens in Akwanga",
+    "dailyBrief": "Flagged off the 4th Edition of the Renewed Hope Initiative Elderly Empowerment Programme in Akwanga, giving N200,000 each to 250 elderly residents across three LGAs.",
+    "psiSignalLevel": "HIGH SIGNAL",
+    "psiMomentum": "Advancing",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Defensive-Growth",
+    "investmentDecision": "Emerging Gamma Opportunity"
+  },
+  {
+    "dayNumber": 18,
+    "isoWeek": "2026-W51",
+    "stateName": "Kaduna",
+    "zone": "North-West",
+    "psi": 7.2,
+    "sis": 3.8,
+    "focus": "Gidan Waya College of Education Ranked 5th Nationwide (NiTERAC)",
+    "dailyBrief": "Kaduna State College of Education, Gidan Waya, scored 71.19 points to rank 5th nationwide and 2nd among state-owned colleges in the maiden NiTERAC rating.",
+    "psiSignalLevel": "HIGH SIGNAL",
+    "psiMomentum": "Advancing",
+    "sisStatus": "MONITORED",
+    "alphaProfile": "Growth-Oriented",
+    "investmentDecision": "Expansion with Optimization"
+  },
+  {
+    "dayNumber": 18,
+    "isoWeek": "2026-W51",
+    "stateName": "Plateau",
+    "zone": "North-Central",
+    "psi": 7.0,
+    "sis": 3.6,
+    "focus": "Five-Day ODF Verification Visit in Langtang North Under SURWASH",
+    "dailyBrief": "PLAMWASSA STGS team completed a five-day sanitation verification exercise in Langtang North LGA to prepare communities for Open Defecation Free certification.",
+    "psiSignalLevel": "HIGH SIGNAL",
+    "psiMomentum": "Advancing",
+    "sisStatus": "MONITORED",
+    "alphaProfile": "Defensive-Growth",
+    "investmentDecision": "Value with Stabilization"
+  },
+  {
+    "dayNumber": 18,
+    "isoWeek": "2026-W51",
+    "stateName": "Gombe",
+    "zone": "North-East",
+    "psi": 6.8,
+    "sis": 2.1,
+    "focus": "Directive for Impartial Probe into Retired NSCDC Official's Death",
+    "dailyBrief": "Condemned the tragic death of retired NSCDC Assistant Commandant-General Rev. Prof. Iliya Sarki Dongs and directed security agencies to conduct an impartial, professional investigation.",
+    "psiSignalLevel": "MODERATE SIGNAL",
+    "psiMomentum": "Consolidating",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Defensive-Growth",
+    "investmentDecision": "Emerging Gamma Opportunity"
+  },
+  {
+    "dayNumber": 18,
+    "isoWeek": "2026-W51",
+    "stateName": "Taraba",
+    "zone": "North-East",
+    "psi": 6.6,
+    "sis": 3.5,
+    "focus": "Medical Checkup Funds Released for Taraba Military Veterans",
+    "dailyBrief": "Hosted military veterans of Taraba origin in Jalingo and directed the release of funds to cover their medical checkups and post-service welfare engagements.",
+    "psiSignalLevel": "MODERATE SIGNAL",
+    "psiMomentum": "Consolidating",
+    "sisStatus": "MONITORED",
+    "alphaProfile": "Defensive-Growth",
+    "investmentDecision": "Value with Stabilization"
+  },
+  {
+    "dayNumber": 18,
+    "isoWeek": "2026-W51",
+    "stateName": "Sokoto",
+    "zone": "North-West",
+    "psi": 6.0,
+    "sis": 4.3,
+    "focus": "NEMA & State Assessment of 620-Shop Illela Market Fire",
+    "dailyBrief": "Joint NEMA and Sokoto State officials assessed the Illela Market fire caused by solar panels, which destroyed 620 shops and over 200 extensions blocking fire access.",
+    "psiSignalLevel": "MODERATE SIGNAL",
+    "psiMomentum": "Stabilizing",
+    "sisStatus": "MONITORED",
+    "alphaProfile": "Defensive-Growth",
+    "investmentDecision": "Value with Stabilization"
+  },
+  {
+    "dayNumber": 18,
+    "isoWeek": "2026-W51",
+    "stateName": "Adamawa",
+    "zone": "North-East",
+    "psi": 3.0,
+    "sis": 3.1,
+    "focus": "Routine Civil Service Continuity & Baseline Bureaucracy",
+    "dailyBrief": "Routine administrative cycle maintained across state ministries and agencies with no verified strategic executive interventions recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "MONITORED",
+    "alphaProfile": "Defensive-Growth",
+    "investmentDecision": "Value with Stabilization"
+  },
+  {
+    "dayNumber": 18,
+    "isoWeek": "2026-W51",
+    "stateName": "Akwa Ibom",
+    "zone": "South-South",
+    "psi": 3.0,
+    "sis": 1.8,
+    "focus": "Routine Civil Service Continuity & Baseline Bureaucracy",
+    "dailyBrief": "Routine administrative cycle maintained across state ministries and agencies with no verified strategic executive interventions recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Growth-Oriented",
+    "investmentDecision": "Growth Beta Opportunity"
+  },
+  {
+    "dayNumber": 18,
+    "isoWeek": "2026-W51",
+    "stateName": "Anambra",
+    "zone": "South-East",
+    "psi": 3.0,
+    "sis": 3.1,
+    "focus": "Routine Civil Service Continuity & Baseline Bureaucracy",
+    "dailyBrief": "Routine administrative cycle maintained across state ministries and agencies with no verified strategic executive interventions recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "MONITORED",
+    "alphaProfile": "Growth-Oriented",
+    "investmentDecision": "Expansion with Optimization"
+  },
+  {
+    "dayNumber": 18,
+    "isoWeek": "2026-W51",
+    "stateName": "Bauchi",
+    "zone": "North-East",
+    "psi": 3.0,
+    "sis": 2.3,
+    "focus": "Routine Civil Service Continuity & Baseline Bureaucracy",
+    "dailyBrief": "Routine administrative cycle maintained across state ministries and agencies with no verified strategic executive interventions recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Defensive-Growth",
+    "investmentDecision": "Emerging Gamma Opportunity"
+  },
+  {
+    "dayNumber": 18,
+    "isoWeek": "2026-W51",
+    "stateName": "Benue",
+    "zone": "North-Central",
+    "psi": 3.0,
+    "sis": 3.9,
+    "focus": "Routine Civil Service Continuity & Baseline Bureaucracy",
+    "dailyBrief": "Routine administrative cycle maintained across state ministries and agencies with no verified strategic executive interventions recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "MONITORED",
+    "alphaProfile": "Defensive-Growth",
+    "investmentDecision": "Value with Stabilization"
+  },
+  {
+    "dayNumber": 18,
+    "isoWeek": "2026-W51",
+    "stateName": "Borno",
+    "zone": "North-East",
+    "psi": 3.0,
+    "sis": 5.2,
+    "focus": "Routine Civil Service Continuity & Baseline Bureaucracy",
+    "dailyBrief": "Routine administrative cycle maintained across state ministries and agencies with no verified strategic executive interventions recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "MONITORED",
+    "alphaProfile": "Defensive-Growth",
+    "investmentDecision": "Value with Stabilization"
+  },
+  {
+    "dayNumber": 18,
+    "isoWeek": "2026-W51",
+    "stateName": "Ebonyi",
+    "zone": "South-East",
+    "psi": 3.0,
+    "sis": 2.5,
+    "focus": "Routine Civil Service Continuity & Baseline Bureaucracy",
+    "dailyBrief": "Routine administrative cycle maintained across state ministries and agencies with no verified strategic executive interventions recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Defensive-Growth",
+    "investmentDecision": "Emerging Gamma Opportunity"
+  },
+  {
+    "dayNumber": 18,
+    "isoWeek": "2026-W51",
+    "stateName": "Ekiti",
+    "zone": "South-West",
+    "psi": 3.0,
+    "sis": 1.5,
+    "focus": "Routine Civil Service Continuity & Baseline Bureaucracy",
+    "dailyBrief": "Routine administrative cycle maintained across state ministries and agencies with no verified strategic executive interventions recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Defensive-Growth",
+    "investmentDecision": "Emerging Gamma Opportunity"
+  },
+  {
+    "dayNumber": 18,
+    "isoWeek": "2026-W51",
+    "stateName": "Enugu",
+    "zone": "South-East",
+    "psi": 3.0,
+    "sis": 2.2,
+    "focus": "Routine Civil Service Continuity & Baseline Bureaucracy",
+    "dailyBrief": "Routine administrative cycle maintained across state ministries and agencies with no verified strategic executive interventions recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Growth-Oriented",
+    "investmentDecision": "Growth Beta Opportunity"
+  },
+  {
+    "dayNumber": 18,
+    "isoWeek": "2026-W51",
+    "stateName": "FCT Abuja",
+    "zone": "North-Central",
+    "psi": 3.0,
+    "sis": 1.5,
+    "focus": "Routine Civil Service Continuity & Baseline Bureaucracy",
+    "dailyBrief": "Routine administrative cycle maintained across state ministries and agencies with no verified strategic executive interventions recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "SECURE",
+    "alphaProfile": "High-Alpha",
+    "investmentDecision": "Prime Alpha Opportunity"
+  },
+  {
+    "dayNumber": 18,
+    "isoWeek": "2026-W51",
+    "stateName": "Jigawa",
+    "zone": "North-West",
+    "psi": 3.0,
+    "sis": 1.8,
+    "focus": "Routine Civil Service Continuity & Baseline Bureaucracy",
+    "dailyBrief": "Routine administrative cycle maintained across state ministries and agencies with no verified strategic executive interventions recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Growth-Oriented",
+    "investmentDecision": "Growth Beta Opportunity"
+  },
+  {
+    "dayNumber": 18,
+    "isoWeek": "2026-W51",
+    "stateName": "Kano",
+    "zone": "North-West",
+    "psi": 3.0,
+    "sis": 2.1,
+    "focus": "Routine Civil Service Continuity & Baseline Bureaucracy",
+    "dailyBrief": "Routine administrative cycle maintained across state ministries and agencies with no verified strategic executive interventions recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Growth-Oriented",
+    "investmentDecision": "Growth Beta Opportunity"
+  },
+  {
+    "dayNumber": 18,
+    "isoWeek": "2026-W51",
+    "stateName": "Katsina",
+    "zone": "North-West",
+    "psi": 3.0,
+    "sis": 4.1,
+    "focus": "Routine Civil Service Continuity & Baseline Bureaucracy",
+    "dailyBrief": "Routine administrative cycle maintained across state ministries and agencies with no verified strategic executive interventions recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "MONITORED",
+    "alphaProfile": "Growth-Oriented",
+    "investmentDecision": "Expansion with Optimization"
+  },
+  {
+    "dayNumber": 18,
+    "isoWeek": "2026-W51",
+    "stateName": "Kebbi",
+    "zone": "North-West",
+    "psi": 3.0,
+    "sis": 2.7,
+    "focus": "Routine Civil Service Continuity & Baseline Bureaucracy",
+    "dailyBrief": "Routine administrative cycle maintained across state ministries and agencies with no verified strategic executive interventions recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Defensive-Growth",
+    "investmentDecision": "Emerging Gamma Opportunity"
+  },
+  {
+    "dayNumber": 18,
+    "isoWeek": "2026-W51",
+    "stateName": "Kogi",
+    "zone": "North-Central",
+    "psi": 3.0,
+    "sis": 2.8,
+    "focus": "Routine Civil Service Continuity & Baseline Bureaucracy",
+    "dailyBrief": "Routine administrative cycle maintained across state ministries and agencies with no verified strategic executive interventions recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Defensive-Growth",
+    "investmentDecision": "Emerging Gamma Opportunity"
+  },
+  {
+    "dayNumber": 18,
+    "isoWeek": "2026-W51",
+    "stateName": "Kwara",
+    "zone": "North-Central",
+    "psi": 3.0,
+    "sis": 1.7,
+    "focus": "Routine Civil Service Continuity & Baseline Bureaucracy",
+    "dailyBrief": "Routine administrative cycle maintained across state ministries and agencies with no verified strategic executive interventions recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Growth-Oriented",
+    "investmentDecision": "Growth Beta Opportunity"
+  },
+  {
+    "dayNumber": 18,
+    "isoWeek": "2026-W51",
+    "stateName": "Niger",
+    "zone": "North-Central",
+    "psi": 3.0,
+    "sis": 3.9,
+    "focus": "Routine Civil Service Continuity & Baseline Bureaucracy",
+    "dailyBrief": "Routine administrative cycle maintained across state ministries and agencies with no verified strategic executive interventions recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "MONITORED",
+    "alphaProfile": "Defensive-Growth",
+    "investmentDecision": "Value with Stabilization"
+  },
+  {
+    "dayNumber": 18,
+    "isoWeek": "2026-W51",
+    "stateName": "Ogun",
+    "zone": "South-West",
+    "psi": 3.0,
+    "sis": 1.4,
+    "focus": "Routine Civil Service Continuity & Baseline Bureaucracy",
+    "dailyBrief": "Routine administrative cycle maintained across state ministries and agencies with no verified strategic executive interventions recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "SECURE",
+    "alphaProfile": "High-Alpha",
+    "investmentDecision": "Prime Alpha Opportunity"
+  },
+  {
+    "dayNumber": 18,
+    "isoWeek": "2026-W51",
+    "stateName": "Ondo",
+    "zone": "South-West",
+    "psi": 3.0,
+    "sis": 1.6,
+    "focus": "Routine Civil Service Continuity & Baseline Bureaucracy",
+    "dailyBrief": "Routine administrative cycle maintained across state ministries and agencies with no verified strategic executive interventions recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Growth-Oriented",
+    "investmentDecision": "Growth Beta Opportunity"
+  },
+  {
+    "dayNumber": 18,
+    "isoWeek": "2026-W51",
+    "stateName": "Osun",
+    "zone": "South-West",
+    "psi": 3.0,
+    "sis": 2.1,
+    "focus": "Routine Civil Service Continuity & Baseline Bureaucracy",
+    "dailyBrief": "Routine administrative cycle maintained across state ministries and agencies with no verified strategic executive interventions recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Growth-Oriented",
+    "investmentDecision": "Growth Beta Opportunity"
+  },
+  {
+    "dayNumber": 18,
+    "isoWeek": "2026-W51",
+    "stateName": "Oyo",
+    "zone": "South-West",
+    "psi": 3.0,
+    "sis": 1.7,
+    "focus": "Routine Civil Service Continuity & Baseline Bureaucracy",
+    "dailyBrief": "Routine administrative cycle maintained across state ministries and agencies with no verified strategic executive interventions recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Growth-Oriented",
+    "investmentDecision": "Growth Beta Opportunity"
+  },
+  {
+    "dayNumber": 18,
+    "isoWeek": "2026-W51",
+    "stateName": "Rivers",
+    "zone": "South-South",
+    "psi": 3.0,
+    "sis": 2.8,
+    "focus": "Routine Civil Service Continuity & Baseline Bureaucracy",
+    "dailyBrief": "Routine administrative cycle maintained across state ministries and agencies with no verified strategic executive interventions recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "SECURE",
+    "alphaProfile": "High-Alpha",
+    "investmentDecision": "Prime Alpha Opportunity"
+  },
+  {
+    "dayNumber": 18,
+    "isoWeek": "2026-W51",
+    "stateName": "Yobe",
+    "zone": "North-East",
+    "psi": 3.0,
+    "sis": 4.5,
+    "focus": "Routine Civil Service Continuity & Baseline Bureaucracy",
+    "dailyBrief": "Routine administrative cycle maintained across state ministries and agencies with no verified strategic executive interventions recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "MONITORED",
+    "alphaProfile": "Defensive-Growth",
+    "investmentDecision": "Value with Stabilization"
+  },
+  {
+    "dayNumber": 18,
+    "isoWeek": "2026-W51",
+    "stateName": "Zamfara",
+    "zone": "North-West",
+    "psi": 3.0,
+    "sis": 4.6,
+    "focus": "Routine Civil Service Continuity & Baseline Bureaucracy",
+    "dailyBrief": "Routine administrative cycle maintained across state ministries and agencies with no verified strategic executive interventions recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "MONITORED",
+    "alphaProfile": "Defensive-Growth",
+    "investmentDecision": "Value with Stabilization"
+  }
   ]
 }
