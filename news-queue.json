@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at_utc": "2026-12-18T11:25:14.431Z",
+  "updated_at_utc": "2026-12-19T01:26:20.999Z",
   "newsReports": [
     {
       "type": "scored_brief",
@@ -35,7 +35,7 @@
       "summary": "Umo Eno drives Akwa Ibom's session-leading +5.8 PSI movement to 8.8, while Ondo (9.2 PSI) retains the national top rank.",
       "lead_narrative": "Session momentum centered on Akwa Ibom (Umo Eno) on 2026-12-11, where a +5.8 PSI shift lifted the jurisdiction to 8.8 PSI in the <a href=\"https://governancescore.diplomantimes.com/\">Diploman Governance Score</a> index, even as Ondo (Lucky Aiyedatiwa) held first place overall at 9.2 PSI.",
       "story_body": [
-        "Ondo anchored the session as Governor Aiyedatiwa Presents \u20a6937.24 Billion 2027 Budget With 67.31 Percent Capital Allocation, while Akwa Ibom (Umo Eno) recorded the day's sharpest net movement at +5.8 PSI.",
+        "Ondo anchored the session as Governor Aiyedatiwa Presents ₦937.24 Billion 2027 Budget With 67.31 Percent Capital Allocation, while Akwa Ibom (Umo Eno) recorded the day's sharpest net movement at +5.8 PSI.",
         "Across geopolitical zones, mean Policy Strength Index readings ranked South-West (6.80 avg PSI), South-South (5.78 avg PSI), North-Central (5.46 avg PSI), North-East (4.93 avg PSI), North-West (4.23 avg PSI), South-East (3.00 avg PSI), while State Instability Score levels held between 1.0 SIS (Lagos) and 5.2 SIS (Borno).",
         "Full 37-jurisdiction daily metrics and institutional trackers are archived on <a href=\"https://governancescore.diplomantimes.com/\">Diploman Governance Score</a>."
       ],
@@ -100,7 +100,7 @@
         "On the Monday-through-Friday chart-toppers leaderboard, Lagos held first place on the back of Governor Sanwo-Olu Commissions 24 Red Line Coaches, Hosts EIFO Denmark and Trains Lab Staff, while Katsina (40.5 weekly cumulative, -0.8 weekly net) and Oyo (40.1 weekly cumulative, +2.0 weekly net) completed the top three. Akwa Ibom (Governor Umo Eno) posted the sharpest net weekly climb at +2.7 PSI across the five sessions to close Friday at 8.8 PSI (6.92 weekly average).",
         "Across the weekly State Instability Score watch, average instability readings stood at 2.20 SIS in Lagos and 2.20 SIS in Sokoto, indicating contained security-and-disruption pressure across the federation during 2026-W50.",
         "Lower-ranked administrations on the 2026-W50 five-session average table include Sokoto (6.00 avg PSI, -2.9 weekly net), FCT (6.00 avg PSI, -1.8 weekly net), and Anambra (6.00 avg PSI, +0.0 weekly net), highlighting the weekly gap between active project delivery and baseline continuity.",
-        "Geopolitical zone weekly averages rank SW (7.29 avg PSI), NW (6.99 avg PSI), SS (6.90 avg PSI), SE (6.67 avg PSI), NE (6.65 avg PSI), NC (6.60 avg PSI) across all 37 jurisdictions. Inspect the full Monday\u2013Friday chart-toppers ledger on <a href=\"https://governancescore.diplomantimes.com/\">Diploman Governance Score</a>."
+        "Geopolitical zone weekly averages rank SW (7.29 avg PSI), NW (6.99 avg PSI), SS (6.90 avg PSI), SE (6.67 avg PSI), NE (6.65 avg PSI), NC (6.60 avg PSI) across all 37 jurisdictions. Inspect the full Monday–Friday chart-toppers ledger on <a href=\"https://governancescore.diplomantimes.com/\">Diploman Governance Score</a>."
       ],
       "labels": [
         "News Report",
@@ -282,7 +282,7 @@
       "selected_angle_name": "single_day_breakout_surge",
       "family": "baseline_deviations",
       "opening_class": "entity_first",
-      "headline_skeleton": "[State] Posts +[\u0394] Policy Surge to [Score] PSI Following [Fiscal/Policy Event]",
+      "headline_skeleton": "[State] Posts +[Δ] Policy Surge to [Score] PSI Following [Fiscal/Policy Event]",
       "lede_rule": "Sentence 1 states the exact breakout score and positive delta alongside the concrete real-world trigger; Sentence 2 provides the secondary contrast metric or runner-up context.",
       "state": "Katsina",
       "executive": "Dikko Radda",
@@ -338,7 +338,7 @@
       "selected_angle_name": "execution_rescue_or_sweep_milestone",
       "family": "operational_event_triggers",
       "opening_class": "entity_first",
-      "headline_skeleton": "Project Commissioning Lifts [State] Execution Score by [\u0394] to [Score] PSI",
+      "headline_skeleton": "Project Commissioning Lifts [State] Execution Score by [Δ] to [Score] PSI",
       "lede_rule": "Sentence 1 leads with the concrete commissioning, rescue/recovery count, or two-half sweep result; Sentence 2 cites the resulting score or table standing.",
       "state": "Abia",
       "executive": "Alex Otti",
@@ -460,7 +460,7 @@
       "summary": "3 of 6 geopolitical zones record net positive PSI movement on 2026-12-18; South-South posts the widest collective gain (+0.70 avg PSI) while South-South retains the regional lead (6.58 avg PSI).",
       "lead_narrative": "Collective regional momentum on 2026-12-18 centered on the South-South geopolitical zone, which averaged a +0.70 net PSI shift across its 6 jurisdictions in the <a href=\"https://governancescore.diplomantimes.com/\">Diploman Governance Score</a> index, even as South-South (6.58 avg PSI) held the top zonal ranking ahead of South-East (5.12 avg PSI).",
       "story_body": [
-        "Across Nigeria's six geopolitical zones on 2026-12-18, mean Policy Strength Index standings ranked South-South (6.58 avg PSI, +0.70 \u0394), South-East (5.12 avg PSI, -0.80 \u0394), North-East (4.23 avg PSI, -1.33 \u0394), North-Central (4.20 avg PSI, +0.47 \u0394), North-West (4.03 avg PSI, +0.24 \u0394), South-West (3.98 avg PSI, -1.47 \u0394), creating a 2.60-point spread between South-South and South-West.",
+        "Across Nigeria's six geopolitical zones on 2026-12-18, mean Policy Strength Index standings ranked South-South (6.58 avg PSI, +0.70 Δ), South-East (5.12 avg PSI, -0.80 Δ), North-East (4.23 avg PSI, -1.33 Δ), North-Central (4.20 avg PSI, +0.47 Δ), North-West (4.03 avg PSI, +0.24 Δ), South-West (3.98 avg PSI, -1.47 Δ), creating a 2.60-point spread between South-South and South-West.",
         "In collective daily momentum, South-South recorded the widest average regional shift at +0.70 PSI across its 6 jurisdictions, while zonal State Instability Score averages held between 1.58 SIS (South-West) and 3.45 SIS (North-East).",
         "Individual state leaders anchoring the top of the table include Edo (9.3 PSI) and Cross River (+4.8 daily shift). Inspect the full 37-jurisdiction individual ledger on <a href=\"https://governancescore.diplomantimes.com/\">Diploman Governance Score</a>."
       ],
@@ -484,6 +484,68 @@
       "blogger_post_id": "1139661646430832098",
       "url": "https://www.diplomantimes.com/2026/12/south-south-zone-posts-070-avg-psi.html",
       "permalink": "https://www.diplomantimes.com/2026/12/south-south-zone-posts-070-avg-psi.html"
+    },
+    {
+      "type": "scored_brief",
+      "id": "scored-gov-2026-12-19",
+      "run_date_utc": "2026-12-19",
+      "effective_data_date": "2026-12-18",
+      "cadence_mode": "weekend_weekly_summary",
+      "iso_week": "2026-W51",
+      "month_key": "2026-12",
+      "status": "queued",
+      "published": false,
+      "published_at_utc": null,
+      "published_url": null,
+      "publish_after_utc": "2026-12-19T10:00:00.000Z",
+      "publish_window_utc": "10:00-10:59 UTC",
+      "publish_window_wat": "11:00-11:59 WAT",
+      "prepared_at_utc": "2026-12-19T01:26:20.999Z",
+      "queued_at_utc": "2026-12-19T01:26:20.999Z",
+      "target_url": "https://www.diplomantimes.com",
+      "vertical": "governancescore",
+      "source_domain": "https://governancescore.diplomantimes.com/",
+      "weekend_summary_context": {
+        "summary_type": "weekly_ending_friday",
+        "iso_week": "2026-W51",
+        "week_start_date": "2026-12-14",
+        "week_ending_friday": "2026-12-18",
+        "days_tracked_in_week": 5,
+        "month_key": "2026-12",
+        "days_tracked_in_month": 14
+      },
+      "selected_angle_id": "28",
+      "selected_angle_name": "zonal_and_cross_league_benchmark",
+      "family": "weekend_and_quiet_cycle_synthesis",
+      "opening_class": "cluster_first",
+      "headline_skeleton": "Weekend Deep-Dive: Zonal & Tier Concentration Behind [State] ([Score] PSI)",
+      "lede_rule": "Sentence 1 compares geopolitical zone concentration or cross-league leaders using structural ratios; Sentence 2 names top entities and exact figures.",
+      "state": "Edo",
+      "executive": "Monday Okpebholo",
+      "title": "Edo Clinches 2026-W51 Governance Crown (8.4 Avg PSI) on Weekly Chart-Toppers Table",
+      "summary": "Monday Okpebholo anchors Edo's five-session average lead (8.4 avg PSI, +2.9 weekly net) ahead of Lagos and Abia, while Abia posts the sharpest weekly shift (+6.1 PSI).",
+      "lead_narrative": "Across the five-session 2026-W51 cycle (2026-12-14 to 2026-12-18), Edo (Monday Okpebholo) finished at the top of the 37-jurisdiction Governance Score table with an 8.4 weekly PSI average (+2.9 weekly net shift), edging Lagos (Babajide Sanwo Olu, 8.2 avg PSI) and Abia (Alex Otti, 7.5 avg PSI).",
+      "story_body": [
+        "On the Monday-through-Friday chart-toppers leaderboard, Edo held first place on the back of Edo Commissions 100 Security Patrol Vehicles, Reports Zero Cult Killings and Inspects 146km Roads, while Lagos (8.2 avg PSI, -0.1 weekly net) and Abia (7.5 avg PSI, +6.1 weekly net) completed the top three. Abia (Alex Otti) posted the sharpest net weekly shift at +6.1 PSI across the five sessions to close Friday at 9.1 PSI (7.5 weekly average).",
+        "Across the weekly State Instability Score watch, average instability readings stood at 5.1 SIS in Borno and 1.2 SIS in Lagos, indicating contained security-and-disruption pressure across the federation during 2026-W51.",
+        "Lower-ranked administrations on the 2026-W51 five-session average table include Akwa Ibom (3.0 avg PSI, -5.8 weekly net), Benue (3.0 avg PSI, -4.4 weekly net), and Kogi (3.0 avg PSI, -4.2 weekly net), highlighting the weekly gap between active project delivery and baseline continuity.",
+        "Geopolitical zone weekly averages rank South-South (5.7 avg PSI), South-West (5.1 avg PSI), South-East (5.0 avg PSI), North-Central (4.5 avg PSI), North-West (4.5 avg PSI), North-East (4.5 avg PSI) across all 37 jurisdictions. Inspect the full Monday–Friday chart-toppers ledger on <a href=\"https://governancescore.diplomantimes.com/\">Diploman Governance Score</a>."
+      ],
+      "labels": [
+        "News Report",
+        "Diploman Times",
+        "Governance Score",
+        "Weekly Chart Toppers",
+        "2026-W51",
+        "Edo"
+      ],
+      "featured_image": {
+        "src": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiMsrlznhhYXvck8rLEAURZpDORLZnV-q_zcMm0FzkS2LdN8IZs-kn9rNrMgkzcMPT9ndZWM9VQZY80Wi2zlkmkgrHWYHwkJs26k93uV3o8WxOEqe4NUfMRCQMSiEVyHXvTUHiNFxJ56cC5ealP4QwMJ3GuZ96I1vQIcSoUH62stZzB92lrBqHta74vCeE/s720-rw/Edo%20Governor%20Monday%20Okpebholo.png",
+        "alt": "Edo State Governor Monday Okpebholo",
+        "aria_label": "Edo State Governor Monday Okpebholo Governance Policy Intelligence",
+        "target_url": "https://www.diplomantimes.com"
+      },
+      "social_excerpt": "Edo Clinches 2026-W51 Governance Crown (8.4 Avg PSI) on Weekly Chart-Toppers Table\n\nMonday Okpebholo anchors Edo's five-session average lead (8.4 avg PSI, +2.9 weekly net) ahead of Lagos and Abia, while Abia posts the sharpest weekly shift (+6.1 PSI).\n\nRead the full 37-jurisdiction brief: https://www.diplomantimes.com"
     }
   ]
 }

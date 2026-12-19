@@ -218,6 +218,17 @@
       "angle_name": "friday_weekly_rollover_anchor",
       "family": "temporal_rollover_trajectory",
       "opening_class": "rollover_first"
+    },
+    {
+      "run_date_utc": "2026-12-19",
+      "effective_data_date": "2026-12-18",
+      "cadence_mode": "weekend_weekly_summary",
+      "iso_week": "2026-W51",
+      "vertical": "governancescore",
+      "angle_id": "28",
+      "angle_name": "zonal_and_cross_league_benchmark",
+      "family": "weekend_and_quiet_cycle_synthesis",
+      "opening_class": "cluster_first"
     }
   ]
 }

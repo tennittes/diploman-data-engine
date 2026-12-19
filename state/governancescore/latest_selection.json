@@ -1,35 +1,35 @@
 {
   "schema_version": "2.1.0",
   "angle_bank_size": 31,
-  "run_date_utc": "2026-12-18",
+  "run_date_utc": "2026-12-19",
   "effective_data_date": "2026-12-18",
   "iso_week": "2026-W51",
   "month_key": "2026-12",
-  "cadence_mode": "friday_rollover_anchor",
+  "cadence_mode": "weekend_weekly_summary",
   "vertical": "governancescore",
   "domain": "https://governancescore.diplomantimes.com/",
-  "is_friday_rollover": true,
-  "weekend_carryover_from_friday": false,
-  "is_weekend": false,
-  "is_saturday": false,
+  "is_friday_rollover": false,
+  "weekend_carryover_from_friday": true,
+  "is_weekend": true,
+  "is_saturday": true,
   "is_sunday": false,
   "has_new_match_outcomes": false,
   "is_quiet_weekday_rotation": false,
   "weekend_summary_context": {
-    "summary_type": "none",
+    "summary_type": "weekly_ending_friday",
     "iso_week": "2026-W51",
-    "week_ending_friday": null,
+    "week_ending_friday": "2026-12-18",
     "days_tracked_in_week": 5,
     "month_key": "2026-12",
     "days_tracked_in_month": 14
   },
-  "selected_angle_id": "23",
-  "angle_name": "friday_weekly_rollover_anchor",
-  "family": "temporal_rollover_trajectory",
-  "role": "friday_anchor",
-  "opening_class": "rollover_first",
-  "headline_skeleton": "Weekly Governance Rollover: [State] Closes Window at [Score] PSI as [State B] Leads Stability",
-  "lede_rule": "Sentence 1 summarizes the 7-day window close or Friday rollover headline result; Sentence 2 highlights the top performer and key metric divergence.",
+  "selected_angle_id": "28",
+  "angle_name": "zonal_and_cross_league_benchmark",
+  "family": "weekend_and_quiet_cycle_synthesis",
+  "role": "saturday_deep_dive",
+  "opening_class": "cluster_first",
+  "headline_skeleton": "Weekend Deep-Dive: Zonal & Tier Concentration Behind [State] ([Score] PSI)",
+  "lede_rule": "Sentence 1 compares geopolitical zone concentration or cross-league leaders using structural ratios; Sentence 2 names top entities and exact figures.",
   "weak_points_context": {
     "has_divergence": false,
     "top_club": null,
@@ -38,15 +38,7 @@
     "min_weak_points": 0
   },
   "excluded_recent_ids": [
-    "02",
-    "05",
-    "12",
-    "22",
     "23",
-    "14",
-    "20",
-    "10",
-    "11",
     "30",
     "06",
     "13",
@@ -60,7 +52,7 @@
     "08"
   ],
   "excluded_recent_families": [
-    "operational_event_triggers",
-    "paired_metric_tension"
+    "paired_metric_tension",
+    "temporal_rollover_trajectory"
   ]
 }
