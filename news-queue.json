@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at_utc": "2026-12-19T01:26:20.999Z",
+  "updated_at_utc": "2026-12-19T03:44:10.170Z",
   "newsReports": [
     {
       "type": "scored_brief",
@@ -500,9 +500,10 @@
       "publish_after_utc": "2026-12-19T10:00:00.000Z",
       "publish_window_utc": "10:00-10:59 UTC",
       "publish_window_wat": "11:00-11:59 WAT",
-      "prepared_at_utc": "2026-12-19T01:26:20.999Z",
-      "queued_at_utc": "2026-12-19T01:26:20.999Z",
+      "prepared_at_utc": "2026-12-19T03:44:10.170Z",
+      "queued_at_utc": "2026-12-19T03:44:10.170Z",
       "target_url": "https://www.diplomantimes.com",
+      "target_portal": "main",
       "vertical": "governancescore",
       "source_domain": "https://governancescore.diplomantimes.com/",
       "weekend_summary_context": {
@@ -522,22 +523,21 @@
       "lede_rule": "Sentence 1 compares geopolitical zone concentration or cross-league leaders using structural ratios; Sentence 2 names top entities and exact figures.",
       "state": "Edo",
       "executive": "Monday Okpebholo",
-      "title": "Edo Clinches 2026-W51 Governance Crown (8.4 Avg PSI) on Weekly Chart-Toppers Table",
-      "summary": "Monday Okpebholo anchors Edo's five-session average lead (8.4 avg PSI, +2.9 weekly net) ahead of Lagos and Abia, while Abia posts the sharpest weekly shift (+6.1 PSI).",
-      "lead_narrative": "Across the five-session 2026-W51 cycle (2026-12-14 to 2026-12-18), Edo (Monday Okpebholo) finished at the top of the 37-jurisdiction Governance Score table with an 8.4 weekly PSI average (+2.9 weekly net shift), edging Lagos (Babajide Sanwo Olu, 8.2 avg PSI) and Abia (Alex Otti, 7.5 avg PSI).",
+      "title": "6-Zone Weekly Governance Synthesis (2026-W51, 2026-12-14–2026-12-18): South-South Leads at 5.7 Avg PSI",
+      "summary": "Weekly 6-zone rollup for 2026-W51: South-South leads regional averages (5.7 avg PSI) ahead of South-South (5.7 avg PSI), South-West (5.1 avg PSI), South-East (5.0 avg PSI), North-Central (4.5 avg PSI), North-West (4.5 avg PSI), North-East (4.5 avg PSI), while Edo anchors the 37-jurisdiction table.",
+      "lead_narrative": "Across the five-session 2026-W51 cycle (2026-12-14 to 2026-12-18), regional aggregation on <a href=\"https://governancescore.diplomantimes.com/\">Diploman Governance Score</a> places South-South at the top of Nigeria's six geopolitical zones (5.7 avg PSI), framing South-South (5.7 avg PSI), South-West (5.1 avg PSI), South-East (5.0 avg PSI), North-Central (4.5 avg PSI), North-West (4.5 avg PSI), North-East (4.5 avg PSI).",
       "story_body": [
-        "On the Monday-through-Friday chart-toppers leaderboard, Edo held first place on the back of Edo Commissions 100 Security Patrol Vehicles, Reports Zero Cult Killings and Inspects 146km Roads, while Lagos (8.2 avg PSI, -0.1 weekly net) and Abia (7.5 avg PSI, +6.1 weekly net) completed the top three. Abia (Alex Otti) posted the sharpest net weekly shift at +6.1 PSI across the five sessions to close Friday at 9.1 PSI (7.5 weekly average).",
-        "Across the weekly State Instability Score watch, average instability readings stood at 5.1 SIS in Borno and 1.2 SIS in Lagos, indicating contained security-and-disruption pressure across the federation during 2026-W51.",
-        "Lower-ranked administrations on the 2026-W51 five-session average table include Akwa Ibom (3.0 avg PSI, -5.8 weekly net), Benue (3.0 avg PSI, -4.4 weekly net), and Kogi (3.0 avg PSI, -4.2 weekly net), highlighting the weekly gap between active project delivery and baseline continuity.",
-        "Geopolitical zone weekly averages rank South-South (5.7 avg PSI), South-West (5.1 avg PSI), South-East (5.0 avg PSI), North-Central (4.5 avg PSI), North-West (4.5 avg PSI), North-East (4.5 avg PSI) across all 37 jurisdictions. Inspect the full Monday–Friday chart-toppers ledger on <a href=\"https://governancescore.diplomantimes.com/\">Diploman Governance Score</a>."
+        "Geopolitical zone five-session averages rank South-South (5.7 avg PSI), South-West (5.1 avg PSI), South-East (5.0 avg PSI), North-Central (4.5 avg PSI), North-West (4.5 avg PSI), North-East (4.5 avg PSI) across all 37 jurisdictions, with South-South pacing the federation ahead of baseline zone North-East (4.5 avg PSI).",
+        "Individual chart-toppers supporting the weekly synthesis include Edo (8.4 avg PSI, +2.9 weekly net), Lagos (8.2), and Abia (+6.1 weekly shift).",
+        "Inspect the full Monday–Friday 37-jurisdiction ledger on <a href=\"https://governancescore.diplomantimes.com/\">Diploman Governance Score</a>."
       ],
       "labels": [
         "News Report",
         "Diploman Times",
         "Governance Score",
+        "Macro Synthesis",
         "Weekly Chart Toppers",
-        "2026-W51",
-        "Edo"
+        "2026-W51"
       ],
       "featured_image": {
         "src": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiMsrlznhhYXvck8rLEAURZpDORLZnV-q_zcMm0FzkS2LdN8IZs-kn9rNrMgkzcMPT9ndZWM9VQZY80Wi2zlkmkgrHWYHwkJs26k93uV3o8WxOEqe4NUfMRCQMSiEVyHXvTUHiNFxJ56cC5ealP4QwMJ3GuZ96I1vQIcSoUH62stZzB92lrBqHta74vCeE/s720-rw/Edo%20Governor%20Monday%20Okpebholo.png",
@@ -545,7 +545,7 @@
         "aria_label": "Edo State Governor Monday Okpebholo Governance Policy Intelligence",
         "target_url": "https://www.diplomantimes.com"
       },
-      "social_excerpt": "Edo Clinches 2026-W51 Governance Crown (8.4 Avg PSI) on Weekly Chart-Toppers Table\n\nMonday Okpebholo anchors Edo's five-session average lead (8.4 avg PSI, +2.9 weekly net) ahead of Lagos and Abia, while Abia posts the sharpest weekly shift (+6.1 PSI).\n\nRead the full 37-jurisdiction brief: https://www.diplomantimes.com"
+      "social_excerpt": "6-Zone Weekly Governance Synthesis (2026-W51, 2026-12-14–2026-12-18): South-South Leads at 5.7 Avg PSI\n\nWeekly 6-zone rollup for 2026-W51: South-South leads regional averages (5.7 avg PSI) ahead of South-South (5.7 avg PSI), South-West (5.1 avg PSI), South-East (5.0 avg PSI), North-Central (4.5 avg PSI), North-West (4.5 avg PSI), North-East (4.5 avg PSI), while Edo anchors the 37-jurisdiction table.\n\nRead the full 37-jurisdiction brief: https://www.diplomantimes.com"
     }
   ]
 }

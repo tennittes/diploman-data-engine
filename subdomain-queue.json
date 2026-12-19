@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at_utc": "2026-12-19T01:26:20.999Z",
+  "updated_at_utc": "2026-12-19T03:44:10.170Z",
   "newsReports": [
     {
       "type": "subdomain_dispatch",
@@ -499,8 +499,8 @@
       "publish_after_utc": "2026-12-19T07:00:00.000Z",
       "publish_window_utc": "07:00-07:59 UTC",
       "publish_window_wat": "08:00-08:59 WAT",
-      "prepared_at_utc": "2026-12-19T01:26:20.999Z",
-      "queued_at_utc": "2026-12-19T01:26:20.999Z",
+      "prepared_at_utc": "2026-12-19T03:44:10.170Z",
+      "queued_at_utc": "2026-12-19T03:44:10.170Z",
       "target_url": "https://governancescore.diplomantimes.com",
       "target_portal": "subdomain",
       "subdomain_domain": "https://governancescore.diplomantimes.com",
@@ -523,9 +523,9 @@
       "lede_rule": "Sentence 1 compares geopolitical zone concentration or cross-league leaders using structural ratios; Sentence 2 names top entities and exact figures.",
       "state": "Edo",
       "executive": "Monday Okpebholo",
-      "title": "37-Jurisdiction Mon–Fri PSI Ledger (2026-W51, 2026-12-14–2026-12-18): South-South Leads Zonal Weekly Chart-Toppers",
-      "summary": "Complete 5-session dataset for 2026-W51: South-South leads geopolitical zones (5.7 avg PSI) while Edo (8.4) and Lagos (8.2) pace the 37-jurisdiction table.",
-      "lead_narrative": "Compiled from 5 consecutive tracking sessions (2026-12-14 through 2026-12-18), the <a href=\"https://governancescore.diplomantimes.com/\">Diploman Governance Score</a> 2026-W51 ledger records South-South as the highest-performing geopolitical zone at 5.7 average PSI, with Edo (8.4 avg PSI, +2.9 net), Lagos (8.2), and Abia (7.5) topping the national standings.",
+      "title": "37-Jurisdiction Mon–Fri PSI Ledger (2026-W51): Edo Clinches Weekly Crown (8.4 Avg PSI)",
+      "summary": "Monday Okpebholo anchors Edo's five-session average lead (8.4 avg PSI, +2.9 weekly net) ahead of Lagos and Abia, while Abia posts the sharpest weekly shift (+6.1 PSI).",
+      "lead_narrative": "Compiled from 5 consecutive tracking sessions (2026-12-14 through 2026-12-18), the <a href=\"https://governancescore.diplomantimes.com/\">Diploman Governance Score</a> 2026-W51 ledger records Edo (Monday Okpebholo) at #1 with 8.4 average PSI (+2.9 net), ahead of Lagos (8.2) and Abia (7.5).",
       "story_body": [
         "Telemetry logged in the <a href=\"https://governancescore.diplomantimes.com/p/daily-macro-intelligence-terminal.html\">Daily Macro Intelligence Terminal</a> shows Abia (Alex Otti) recording the cycle's widest positive shift at +6.1 PSI to close Friday at 9.1 PSI, contrasting with lower-tier averages in Akwa Ibom (3.0) and Benue (3.0).",
         "Cross-referenced against the <a href=\"https://governancescore.diplomantimes.com/p/daily-policy-tracker.html\">Daily Policy Tracker</a>, five-day State Instability Score averages ranged from 1.2 SIS (Lagos) to 5.1 SIS (Borno). The complete 37-jurisdiction 2026-W51 dataset is tabulated below."
@@ -544,7 +544,7 @@
         "aria_label": "Edo State Governor Monday Okpebholo Governance Policy Intelligence",
         "target_url": "https://governancescore.diplomantimes.com/"
       },
-      "social_excerpt": "37-Jurisdiction Mon–Fri PSI Ledger (2026-W51, 2026-12-14–2026-12-18): South-South Leads Zonal Weekly Chart-Toppers\n\nComplete 5-session dataset for 2026-W51: South-South leads geopolitical zones (5.7 avg PSI) while Edo (8.4) and Lagos (8.2) pace the 37-jurisdiction table.\n\nRead the full 37-jurisdiction brief: https://governancescore.diplomantimes.com"
+      "social_excerpt": "37-Jurisdiction Mon–Fri PSI Ledger (2026-W51): Edo Clinches Weekly Crown (8.4 Avg PSI)\n\nMonday Okpebholo anchors Edo's five-session average lead (8.4 avg PSI, +2.9 weekly net) ahead of Lagos and Abia, while Abia posts the sharpest weekly shift (+6.1 PSI).\n\nRead the full 37-jurisdiction brief: https://governancescore.diplomantimes.com"
     }
   ]
 }
