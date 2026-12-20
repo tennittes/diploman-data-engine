@@ -1,35 +1,35 @@
 {
   "schema_version": "2.1.0",
   "angle_bank_size": 31,
-  "run_date_utc": "2026-12-19",
+  "run_date_utc": "2026-12-20",
   "effective_data_date": "2026-12-18",
   "iso_week": "2026-W51",
   "month_key": "2026-12",
-  "cadence_mode": "weekend_weekly_summary",
+  "cadence_mode": "weekend_monthly_cumulative",
   "vertical": "governancescore",
   "domain": "https://governancescore.diplomantimes.com/",
   "is_friday_rollover": false,
   "weekend_carryover_from_friday": true,
   "is_weekend": true,
-  "is_saturday": true,
-  "is_sunday": false,
+  "is_saturday": false,
+  "is_sunday": true,
   "has_new_match_outcomes": false,
   "is_quiet_weekday_rotation": false,
   "weekend_summary_context": {
-    "summary_type": "weekly_ending_friday",
+    "summary_type": "monthly_cumulative_mtd",
     "iso_week": "2026-W51",
     "week_ending_friday": "2026-12-18",
     "days_tracked_in_week": 5,
     "month_key": "2026-12",
     "days_tracked_in_month": 14
   },
-  "selected_angle_id": "28",
-  "angle_name": "zonal_and_cross_league_benchmark",
+  "selected_angle_id": "29",
+  "angle_name": "weekly_balance_synthesis",
   "family": "weekend_and_quiet_cycle_synthesis",
-  "role": "saturday_deep_dive",
-  "opening_class": "cluster_first",
-  "headline_skeleton": "Weekend Deep-Dive: Zonal & Tier Concentration Behind [State] ([Score] PSI)",
-  "lede_rule": "Sentence 1 compares geopolitical zone concentration or cross-league leaders using structural ratios; Sentence 2 names top entities and exact figures.",
+  "role": "sunday_synthesis",
+  "opening_class": "qualifier_first",
+  "headline_skeleton": "Weekly Synthesis: [State] ([Score] PSI) Leads 37-Jurisdiction Governance Board",
+  "lede_rule": "Sentence 1 synthesizes the full-week standing balance across primary and secondary indicators; Sentence 2 highlights the net leader and runner-up margin.",
   "weak_points_context": {
     "has_divergence": false,
     "top_club": null,
@@ -38,21 +38,22 @@
     "min_weak_points": 0
   },
   "excluded_recent_ids": [
-    "23",
     "30",
     "06",
     "13",
     "24",
     "17",
+    "23",
     "26",
     "31",
     "07",
     "03",
     "19",
-    "08"
+    "08",
+    "28"
   ],
   "excluded_recent_families": [
-    "paired_metric_tension",
-    "temporal_rollover_trajectory"
+    "temporal_rollover_trajectory",
+    "weekend_and_quiet_cycle_synthesis"
   ]
 }

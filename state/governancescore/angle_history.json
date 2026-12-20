@@ -229,6 +229,17 @@
       "angle_name": "zonal_and_cross_league_benchmark",
       "family": "weekend_and_quiet_cycle_synthesis",
       "opening_class": "cluster_first"
+    },
+    {
+      "run_date_utc": "2026-12-20",
+      "effective_data_date": "2026-12-18",
+      "cadence_mode": "weekend_monthly_cumulative",
+      "iso_week": "2026-W51",
+      "vertical": "governancescore",
+      "angle_id": "29",
+      "angle_name": "weekly_balance_synthesis",
+      "family": "weekend_and_quiet_cycle_synthesis",
+      "opening_class": "qualifier_first"
     }
   ]
 }

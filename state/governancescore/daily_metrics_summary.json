@@ -1,10 +1,10 @@
 {
   "schema_version": "2.1.0",
-  "run_date_utc": "2026-12-19",
+  "run_date_utc": "2026-12-20",
   "effective_data_date": "2026-12-18",
   "iso_week": "2026-W51",
   "month_key": "2026-12",
-  "cadence_mode": "weekend_weekly_summary",
+  "cadence_mode": "weekend_monthly_cumulative",
   "weekend_carryover_from_friday": true,
   "vertical": "governancescore",
   "jurisdiction_count": 37,
