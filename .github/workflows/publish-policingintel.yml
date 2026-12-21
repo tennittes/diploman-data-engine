@@ -2,7 +2,7 @@ name: Publish Single Daily Brief — Policing Intel (10am-11am WAT)
 
 on:
   schedule:
-    # Slot 5 (Main Domain www.diplomantimes.com): 10:00-10:59 WAT => 09:00-09:59 UTC
+    # Slot 5 (Subdomain policingintel.diplomantimes.com): 10:00-10:59 WAT => 09:00-09:59 UTC
     # Triggers at 09:05 UTC (10:05 WAT), safely after publishAfterTimeUtc ("09:00:00.000Z")
     - cron: "5 9 * * *"
   workflow_dispatch:
@@ -60,10 +60,15 @@ jobs:
           BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
           BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
           BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
-          BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
+          BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID_POL }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
+          if [ -z "$BLOGGER_BLOG_ID" ]; then
+            echo "ERROR: Secret BLOGGER_BLOG_ID_POL is missing in diploman-data-engine."
+            exit 1
+          fi
+
           EXTRA_ARGS="--respect-publish-after"
           if [ "${{ inputs.draft }}" = "true" ]; then
             EXTRA_ARGS="$EXTRA_ARGS --draft"
