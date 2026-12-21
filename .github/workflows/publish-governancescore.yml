@@ -2,7 +2,7 @@ name: Publish Single Daily Brief — Governance Score (11am-12pm WAT)
 
 on:
   schedule:
-    # Slot 6 (Main Domain www.diplomantimes.com): 11:00-11:59 WAT => 10:00-10:59 UTC
+    # Slot 6 (Subdomain governancescore.diplomantimes.com): 11:00-11:59 WAT => 10:00-10:59 UTC
     # Triggers at 10:05 UTC (11:05 WAT), safely after publishAfterTimeUtc ("10:00:00.000Z")
     - cron: "5 10 * * *"
   workflow_dispatch:
@@ -54,10 +54,15 @@ jobs:
           BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
           BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
           BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
-          BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
+          BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID_GOV }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
+          if [ -z "$BLOGGER_BLOG_ID" ]; then
+            echo "ERROR: Secret BLOGGER_BLOG_ID_GOV is missing."
+            exit 1
+          fi
+
           ARGS=(
             --repo-dirs central
             --vertical governancescore
