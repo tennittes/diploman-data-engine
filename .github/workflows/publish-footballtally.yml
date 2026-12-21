@@ -2,7 +2,7 @@ name: Publish Single Daily Brief — Football Tally (9am-10am WAT)
 
 on:
   schedule:
-    # Slot 4 (Main Domain www.diplomantimes.com): 09:00-09:59 WAT => 08:00-08:59 UTC
+    # Slot 4 (Subdomain footballtally.diplomantimes.com): 09:00-09:59 WAT => 08:00-08:59 UTC
     # Triggers at 08:05 UTC (09:05 WAT), safely after publishAfterTimeUtc ("08:00:00.000Z")
     - cron: "5 8 * * *"
   workflow_dispatch:
@@ -61,7 +61,7 @@ jobs:
           BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
           BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
           BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
-          BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
+          BLOGGER_BLOG_ID_FTB: ${{ secrets.BLOGGER_BLOG_ID_FTB }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           MEDIA_GITHUB_TOKEN: ${{ secrets.MEDIA_GITHUB_TOKEN }}
@@ -84,6 +84,7 @@ jobs:
           python central/scripts/publish_diploman_times.py \
             --repo-dirs central repos/football \
             --vertical footballtally \
+            --blog-id-env BLOGGER_BLOG_ID_FTB \
             --limit 1 \
             --stagger-minutes 0 \
             $EXTRA_ARGS
