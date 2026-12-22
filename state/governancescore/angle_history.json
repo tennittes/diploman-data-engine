@@ -251,6 +251,17 @@
       "angle_name": "oversight_audit_or_accountability_event",
       "family": "operational_event_triggers",
       "opening_class": "process_first"
+    },
+    {
+      "run_date_utc": "2026-12-22",
+      "effective_data_date": "2026-12-22",
+      "cadence_mode": "weekday_active",
+      "iso_week": "2026-W52",
+      "vertical": "governancescore",
+      "angle_id": "25",
+      "angle_name": "month_to_date_baseline_recalibration",
+      "family": "temporal_rollover_trajectory",
+      "opening_class": "qualifier_first"
     }
   ]
 }

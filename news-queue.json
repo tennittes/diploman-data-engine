@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at_utc": "2026-12-21T23:15:03.956Z",
+  "updated_at_utc": "2026-12-22T08:12:57.161Z",
   "newsReports": [
     {
       "type": "scored_brief",
@@ -677,6 +677,60 @@
       "blogger_post_id": "7568816833893752617",
       "url": "https://www.diplomantimes.com/2026/12/south-west-zone-posts-265-avg-psi-shift.html",
       "permalink": "https://www.diplomantimes.com/2026/12/south-west-zone-posts-265-avg-psi-shift.html"
+    },
+    {
+      "type": "scored_brief",
+      "id": "scored-gov-2026-12-22",
+      "run_date_utc": "2026-12-22",
+      "effective_data_date": "2026-12-22",
+      "cadence_mode": "weekday_active",
+      "iso_week": "2026-W52",
+      "month_key": "2026-12",
+      "status": "queued",
+      "published": false,
+      "published_at_utc": null,
+      "published_url": null,
+      "publish_after_utc": "2026-12-22T10:00:00.000Z",
+      "publish_window_utc": "10:00-10:59 UTC",
+      "publish_window_wat": "11:00-11:59 WAT",
+      "prepared_at_utc": "2026-12-22T08:12:57.161Z",
+      "queued_at_utc": "2026-12-22T08:12:57.161Z",
+      "target_url": "https://www.diplomantimes.com",
+      "target_portal": "main",
+      "vertical": "governancescore",
+      "source_domain": "https://governancescore.diplomantimes.com/",
+      "weekend_summary_context": null,
+      "selected_angle_id": "25",
+      "selected_angle_name": "month_to_date_baseline_recalibration",
+      "family": "temporal_rollover_trajectory",
+      "opening_class": "qualifier_first",
+      "headline_skeleton": "Month-to-Date Telemetry: [State] Leads Policy Gains With +[Δ] Net Surge",
+      "lede_rule": "Sentence 1 presents the month-to-date cumulative leader and net monthly movement; Sentence 2 notes the baseline recalibration or secondary metric standing.",
+      "state": "Ogun",
+      "executive": "Dapo Abiodun",
+      "title": "Regional Governance Spread (2026-12-22): South-West (5.58) vs. South-South (4.80) Avg PSI",
+      "summary": "A 0.78-point gap separates leading zone South-West from runner-up South-South on 2026-12-22, while zonal State Instability Score means span 1.50 (South-West) to 3.48 (North-East).",
+      "lead_narrative": "A 0.78-point average Policy Strength Index margin separated South-West (5.58 avg PSI) from South-South (4.80 avg PSI) in the 2026-12-22 <a href=\"https://governancescore.diplomantimes.com/\">Diploman Governance Score</a> regional audit, framing a 1.78-point band across all six geopolitical zones.",
+      "story_body": [
+        "Across Nigeria's six geopolitical zones on 2026-12-22, mean Policy Strength Index standings ranked South-West (5.58 avg PSI, -1.05 Δ), South-South (4.80 avg PSI, -2.08 Δ), North-Central (4.74 avg PSI, -0.59 Δ), North-West (4.64 avg PSI, -0.17 Δ), North-East (4.13 avg PSI, -0.20 Δ), South-East (3.80 avg PSI, -3.20 Δ), creating a 1.78-point spread between South-West and South-East.",
+        "In collective daily momentum, North-West recorded the widest average regional shift at -0.17 PSI across its 7 jurisdictions, while zonal State Instability Score averages held between 1.50 SIS (South-West) and 3.48 SIS (North-East).",
+        "Individual state leaders anchoring the top of the table include Kaduna (9.1 PSI) and Jigawa (+5.4 daily shift). Inspect the full 37-jurisdiction individual ledger on <a href=\"https://governancescore.diplomantimes.com/\">Diploman Governance Score</a>."
+      ],
+      "labels": [
+        "News Report",
+        "Diploman Times",
+        "Governance Score",
+        "Macro Synthesis",
+        "Zonal Assessment",
+        "2026-12-22"
+      ],
+      "featured_image": {
+        "src": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj_VK3P3e9LBFj37Bj7hQtDYDDvyxhwSx6qBoV3_33Qh5npkQD8Jn5vMbbByot7yyy3Qfwn1c7X9aAS0hpcYuDTsp8DwYAlDbOEZ0R0VTGb056An9P1nbOn29O5-b8mhmJD9NvwvDGi33EEVH_uKANbXxEGRtWrq9vF6mdHLMt_ojIpIPP-WgKO0IjpYhQ/s720-rw/Ogun%20Governor%20Dapo%20Abiodun.png",
+        "alt": "Ogun State Governor Dapo Abiodun",
+        "aria_label": "Ogun State Governor Dapo Abiodun Governance Policy Intelligence",
+        "target_url": "https://www.diplomantimes.com"
+      },
+      "social_excerpt": "Regional Governance Spread (2026-12-22): South-West (5.58) vs. South-South (4.80) Avg PSI\n\nA 0.78-point gap separates leading zone South-West from runner-up South-South on 2026-12-22, while zonal State Instability Score means span 1.50 (South-West) to 3.48 (North-East).\n\nRead the full brief: https://www.diplomantimes.com"
     }
   ]
 }
