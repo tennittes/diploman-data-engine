@@ -18,7 +18,7 @@ on:
         description: "Publish as Blogger draft instead of live post"
         type: boolean
         required: false
-        default: false
+        default: true
       ignore_publish_after:
         description: "Bypass publish_after_utc timestamp gate"
         type: boolean
