@@ -2,7 +2,7 @@ name: Publish Single Daily Brief — Football Tally (9am-10am WAT)
 
 on:
   schedule:
-    # Slot 4 (Diploman Times diplomantimes.com): 09:00-09:59 WAT => 08:00-08:59 UTC
+    # Slot 4 (Subdomain footballtally.diplomantimes.com): 09:00-09:59 WAT => 08:00-08:59 UTC
     # Triggers at 08:05 UTC (09:05 WAT), safely after publishAfterTimeUtc ("08:00:00.000Z")
     - cron: "5 8 * * *"
   workflow_dispatch:
