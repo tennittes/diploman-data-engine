@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at_utc": "2026-12-22T23:18:47.342Z",
+  "updated_at_utc": "2026-12-23T10:40:23.593Z",
   "newsReports": [
     {
       "type": "scored_brief",
@@ -733,6 +733,60 @@
       "social_excerpt": "Regional Governance Spread (2026-12-22): South-West (5.58) vs. South-South (4.80) Avg PSI\n\nA 0.78-point gap separates leading zone South-West from runner-up South-South on 2026-12-22, while zonal State Instability Score means span 1.50 (South-West) to 3.48 (North-East).\n\nRead the full brief: https://www.diplomantimes.com",
       "skipped_duplicate_daily": true,
       "published_utc_date": "2026-12-22"
+    },
+    {
+      "type": "scored_brief",
+      "id": "scored-gov-2026-12-23",
+      "run_date_utc": "2026-12-23",
+      "effective_data_date": "2026-12-23",
+      "cadence_mode": "weekday_active",
+      "iso_week": "2026-W52",
+      "month_key": "2026-12",
+      "status": "queued",
+      "published": false,
+      "published_at_utc": null,
+      "published_url": null,
+      "publish_after_utc": "2026-12-23T10:00:00.000Z",
+      "publish_window_utc": "10:00-10:59 UTC",
+      "publish_window_wat": "11:00-11:59 WAT",
+      "prepared_at_utc": "2026-12-23T10:40:23.593Z",
+      "queued_at_utc": "2026-12-23T10:40:23.593Z",
+      "target_url": "https://www.diplomantimes.com",
+      "target_portal": "main",
+      "vertical": "governancescore",
+      "source_domain": "https://governancescore.diplomantimes.com/",
+      "weekend_summary_context": null,
+      "selected_angle_id": "12",
+      "selected_angle_name": "corridor_or_derby_spillover",
+      "family": "zonal_tier_league_clusters",
+      "opening_class": "process_first",
+      "headline_skeleton": "Cross-Border Infrastructure Push Lifts [State A] and [State B] Policy Scores",
+      "lede_rule": "Sentence 1 names the shared corridor, border, or rival fixture linking the movers; Sentence 2 provides the exact scores or standings impact.",
+      "state": "Kwara",
+      "executive": "Abdulrahman Abdulrazaq",
+      "title": "North-Central, South-South Lead 6-Zone Governance Standings (2026-12-23) as 5/6 Zones Advance",
+      "summary": "North-Central (6.73 avg PSI) tops all six geopolitical zones on 2026-12-23 ahead of South-South (6.27), with 5 of 6 zones posting positive net daily shifts.",
+      "lead_narrative": "Regional aggregation on 2026-12-23 places North-Central at the top of Nigeria's six geopolitical zones with a 6.73 average PSI (+1.99 zonal shift) in the <a href=\"https://governancescore.diplomantimes.com/\">Diploman Governance Score</a> index, followed by South-South (6.27 avg PSI) across all 37 tracked jurisdictions.",
+      "story_body": [
+        "Across Nigeria's six geopolitical zones on 2026-12-23, mean Policy Strength Index standings ranked North-Central (6.73 avg PSI, +1.99 Δ), South-South (6.27 avg PSI, +1.47 Δ), North-West (5.60 avg PSI, +0.96 Δ), South-East (5.38 avg PSI, +1.58 Δ), North-East (4.92 avg PSI, +0.78 Δ), South-West (3.95 avg PSI, -1.63 Δ), creating a 2.78-point spread between North-Central and South-West.",
+        "In collective daily momentum, North-Central recorded the widest average regional shift at +1.99 PSI across its 7 jurisdictions, while zonal State Instability Score averages held between 1.50 SIS (South-West) and 3.48 SIS (North-East).",
+        "Individual state leaders anchoring the top of the table include Imo (9.3 PSI) and Imo (+6.3 daily shift). Inspect the full 37-jurisdiction individual ledger on <a href=\"https://governancescore.diplomantimes.com/\">Diploman Governance Score</a>."
+      ],
+      "labels": [
+        "News Report",
+        "Diploman Times",
+        "Governance Score",
+        "Macro Synthesis",
+        "Zonal Assessment",
+        "2026-12-23"
+      ],
+      "featured_image": {
+        "src": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjRxT5jgdkD7MwSl8fuDPu17-zixqirr3ezHBSynXrCzggAxDhIcCLAwRlc1Byq8T1lB3Vxn-k6Pzyy0vuZYW36ELq5Lv5maQKckydOtgHzd2hQUs6Zvkd68hLEeGUsvK_u-StWY8z0pEV6i3OVDnyyXC1pN9GT-7uccYnenQAGtsJFG9wiKFMub2c-gdE/s720-rw/Kwara%20Governor%20Abdulrahman%20Abdulrazaq.png",
+        "alt": "Kwara State Governor Abdulrahman Abdulrazaq",
+        "aria_label": "Kwara State Governor Abdulrahman Abdulrazaq Governance Policy Intelligence",
+        "target_url": "https://www.diplomantimes.com"
+      },
+      "social_excerpt": "North-Central, South-South Lead 6-Zone Governance Standings (2026-12-23) as 5/6 Zones Advance\n\nNorth-Central (6.73 avg PSI) tops all six geopolitical zones on 2026-12-23 ahead of South-South (6.27), with 5 of 6 zones posting positive net daily shifts.\n\nRead the full brief: https://www.diplomantimes.com"
     }
   ]
 }
