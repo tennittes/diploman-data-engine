@@ -108,6 +108,11 @@ function normalizeUtcDate(dateStr, fallbackDate) {
   return fallbackDate;
 }
 
+function sanitizeLabels(labels) {
+  if (!Array.isArray(labels)) return [];
+  return labels.filter((lbl) => !/^\d{4}-\d{2}-\d{2}$/.test(String(lbl ?? "").trim()));
+}
+
 function shiftUtcDays(dateStr, deltaDays) {
   const clean = normalizeUtcDate(dateStr, "2026-01-01");
   const d = new Date(`${clean}T00:00:00Z`);
@@ -810,7 +815,7 @@ function buildGovernanceDraft({ metrics, selection, runDateStr, effectiveDataDat
   if (weekend) {
     const isWeekly = weekend.mode === "saturday_weekly";
     const [first, second, third] = weekend.top3;
-    const [low1, low2, low3] = weekend.bottom3;
+    const [low1, low2] = weekend.bottom3;
     const climber = weekend.topClimber;
     const sisTop = weekend.sisSorted[0] || first;
     const sisLow = weekend.sisSorted[weekend.sisSorted.length - 1] || first;
@@ -825,7 +830,6 @@ function buildGovernanceDraft({ metrics, selection, runDateStr, effectiveDataDat
         ? first.entity
         : climber.entity;
 
-    // FIX: Swapped weekend branches so mainPost = 6-zone/matrix synthesis, subdomainPost = 37-state ledger
     const mainFeaturedImage = buildFeaturedImage(weekend.topZone?.topState?.entity || spotlightEntity, govImagesMap, MAIN_DOMAIN_URL);
     const subFeaturedImage = buildFeaturedImage(spotlightEntity, govImagesMap, `${GOV_SUBDOMAIN_URL}/`);
 
@@ -1015,7 +1019,7 @@ function buildGovernanceDraft({ metrics, selection, runDateStr, effectiveDataDat
       summary: angleCopy.mainSummary,
       lead_narrative: angleCopy.mainLead,
       story_body: mainBody,
-      labels: ["News Report", "Diploman Times", "Governance Score", "Macro Synthesis", "Zonal Assessment", effectiveDataDate],
+      labels: ["News Report", "Diploman Times", "Governance Score", "Macro Synthesis", "Zonal Assessment"],
       featured_image: mainFeaturedImage,
       social_excerpt: `${angleCopy.mainTitle}\n\n${angleCopy.mainSummary}\n\nRead the full brief: ${MAIN_DOMAIN_URL}`
     },
@@ -1025,7 +1029,7 @@ function buildGovernanceDraft({ metrics, selection, runDateStr, effectiveDataDat
       lead_narrative: angleCopy.subLead,
       story_body: subBody,
       table_html: buildGovernanceWeekdayTableHtml(sortedPsi, effectiveDataDate),
-      labels: ["Governance Score", "Diploman Governance Score", effectiveDataDate, subSpotlight.entity],
+      labels: ["Governance Score", "Diploman Governance Score", subSpotlight.entity],
       featured_image: subFeaturedImage,
       social_excerpt: `${angleCopy.subTitle}\n\n${angleCopy.subSummary}\n\nRead the full ledger: ${GOV_SUBDOMAIN_URL}`
     }
@@ -1143,10 +1147,15 @@ function upsertQueueItemSafe(queuePath, newItem, { slotId, runDate, vertical, no
     };
   }
 
+  const sanitizedItem = {
+    ...newItem,
+    labels: sanitizeLabels(newItem?.labels)
+  };
+
   const remaining = promotedList.filter(
     (item) => !(isSameVerticalAndDate(item, slotId, runDate, vertical, expectedType) && !item.published)
   );
-  const updatedReports = writeContainer([newItem, ...remaining]);
+  const updatedReports = writeContainer([sanitizedItem, ...remaining]);
 
   return {
     skippedPublished: false,
@@ -1276,7 +1285,7 @@ function queueScoredBrief({
     lead_narrative: draft.subdomainPost.lead_narrative,
     story_body: draft.subdomainPost.story_body,
     table_html: draft.subdomainPost.table_html,
-    labels: draft.subdomainPost.labels,
+    labels: sanitizeLabels(draft.subdomainPost.labels),
     featured_image: draft.subdomainPost.featured_image,
     social_excerpt: draft.subdomainPost.social_excerpt
   };
@@ -1325,7 +1334,7 @@ function queueScoredBrief({
     summary: draft.mainPost.summary,
     lead_narrative: draft.mainPost.lead_narrative,
     story_body: draft.mainPost.story_body,
-    labels: draft.mainPost.labels,
+    labels: sanitizeLabels(draft.mainPost.labels),
     featured_image: draft.mainPost.featured_image,
     social_excerpt: draft.mainPost.social_excerpt
   };
