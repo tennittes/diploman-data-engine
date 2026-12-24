@@ -208,8 +208,11 @@ def upload_png_to_github_cdn(png_bytes, filename_slug="diploman-chart.png"):
         with urllib.request.urlopen(get_req, timeout=10) as resp:
             existing_data = json.loads(resp.read().decode("utf-8"))
             existing_sha = existing_data.get("sha")
-    except Exception:
-        pass
+    except urllib.error.HTTPError as e:
+        if e.code != 404:
+            print(f"[chart-cdn] Lookup warning for {repo_path}: HTTP {e.code}")
+    except Exception as e:
+        print(f"[chart-cdn] Lookup warning for {repo_path}: {e}")
 
     payload_dict = {
         "message": f"chore(media): upload chart {filename_slug}",
@@ -231,6 +234,10 @@ def upload_png_to_github_cdn(png_bytes, filename_slug="diploman-chart.png"):
                 cdn_url = f"https://cdn.jsdelivr.net/gh/{media_repo}@main/{repo_path}"
                 print(f"[chart-cdn] Hosted chart image -> {cdn_url}")
                 return cdn_url
+            print(f"[chart-cdn] Unexpected HTTP status {resp.status} uploading {repo_path}")
+    except urllib.error.HTTPError as e:
+        err_body = e.read().decode("utf-8", errors="replace")
+        print(f"[chart-cdn] Warning: GitHub media upload HTTP {e.code}: {err_body}")
     except Exception as e:
         print(f"[chart-cdn] Warning: GitHub media upload failed ({e}).")
     return None
@@ -670,18 +677,23 @@ def _parse_iso_utc(iso_str):
 
 def get_live_post_state_for_utc_date(service, target_utc_date, blog_id_env="BLOGGER_BLOG_ID"):
     """
-    Queries the latest Blogger posts to find:
-      1) Which verticals already published on target_utc_date (YYYY-MM-DD)
-      2) The most recent live post timestamp (datetime in UTC) on target_utc_date
+    Queries the latest Blogger posts in a single read to return:
+      1) already_live: set of vertical keys published on target_utc_date (YYYY-MM-DD)
+      2) latest_published_dt: most recent live post UTC datetime on target_utc_date
+      3) live_titles: normalized set of recent post titles for duplicate guarding
     """
     already_live = set()
     latest_published_dt = None
+    live_titles = set()
     blog_id = _env(blog_id_env)
     if not blog_id:
-        return already_live, latest_published_dt
+        return already_live, latest_published_dt, live_titles
     try:
         res = service.posts().list(blogId=blog_id, maxResults=25, fetchBodies=False).execute(num_retries=3)
         for post in res.get("items", []):
+            p_title = str(post.get("title") or "").strip().lower()
+            if p_title:
+                live_titles.add(p_title)
             pub_raw = str(post.get("published", ""))
             if not pub_raw.startswith(target_utc_date):
                 continue
@@ -694,7 +706,7 @@ def get_live_post_state_for_utc_date(service, target_utc_date, blog_id_env="BLOG
                     already_live.add(v_key)
     except Exception as e:
         print(f"Warning: Could not verify existing live posts via Blogger API ({blog_id_env}): {e}")
-    return already_live, latest_published_dt
+    return already_live, latest_published_dt, live_titles
 
 
 def optimize_blogger_images(html_content):
@@ -724,8 +736,8 @@ def replace_iso_dates_in_text(text, fallback_iso_date=None):
         lambda m: format_human_date(m.group(0)),
         str(text),
     )
-    if fallback_iso_date and re.search(r"\b\d{4}-\d{2}-\d{2}\b", result) is None:
-        return result
+    if not result and fallback_iso_date:
+        return format_human_date(fallback_iso_date)
     return result
 
 
@@ -772,7 +784,7 @@ def load_commissioners_registry(search_roots=None):
     return _load_registry_file("commissioners-registry.json", search_roots=search_roots)
 
 
-def is_image_url_working(url):
+def is_image_url_working(url, timeout=2.0):
     """Tests if an image URL is reachable and returns HTTP 200 (blocks legacy GitHub code-repo paths)."""
     if not url or not str(url).startswith("http"):
         return False
@@ -782,8 +794,19 @@ def is_image_url_working(url):
         req = urllib.request.Request(
             url,
             headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"},
+            method="HEAD",
         )
-        with urllib.request.urlopen(req, timeout=4) as response:
+        with urllib.request.urlopen(req, timeout=timeout) as response:
+            if response.status == 200:
+                return True
+    except Exception:
+        pass
+    try:
+        req = urllib.request.Request(
+            url,
+            headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"},
+        )
+        with urllib.request.urlopen(req, timeout=timeout) as response:
             return response.status == 200
     except Exception:
         return False
@@ -836,7 +859,9 @@ def resolve_vertical_labels(item):
         labels = [
             str(lbl).strip()
             for lbl in provided
-            if lbl and not re.fullmatch(r"angle\s*\d+", str(lbl).strip(), flags=re.IGNORECASE)
+            if lbl
+            and not re.fullmatch(r"angle\s*\d+", str(lbl).strip(), flags=re.IGNORECASE)
+            and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(lbl).strip())
         ]
     else:
         labels = ["News Report", "Diploman Times", v_cfg["label"]]
@@ -992,8 +1017,10 @@ def build_news_report_html(item, governors_registry=None, commissioners_registry
                 item["featured_image"]["alt"] = img_alt
                 item["featured_image"]["target_url"] = target_url
             else:
-                b64_str = base64.b64encode(png_bytes).decode("ascii")
-                img_src = f"data:image/png;base64,{b64_str}"
+                # Avoid embedding massive base64 data URIs that break Blogger thumbnails/OG scrapers.
+                print("[chart-cdn] Skipping inline base64 fallback; falling back to queue/homepage image if valid.")
+                if queue_img_src and is_image_url_working(queue_img_src):
+                    img_src = queue_img_src
     elif queue_img_src and is_image_url_working(queue_img_src):
         img_src = queue_img_src
     elif v_key == "policingintel" and commissioners_registry:
@@ -1165,12 +1192,6 @@ def _is_item_due(
     is_subdomain=False,
     target_date=None,
 ):
-    """
-    When target_date (YYYY-MM-DD) is provided, strictly matches ONLY unpublished
-    items scheduled for that exact date so backlog days can be cleared one by one.
-    Otherwise, any unpublished item whose schedule date (<= today_utc) and
-    publish_after_utc timestamp (<= now_utc) have elapsed is eligible.
-    """
     if not is_allowed_vertical(item) or item.get("published", False):
         return False
 
@@ -1241,20 +1262,27 @@ def find_queue_file_in_repo(
         except Exception:
             return False
 
+    # Prefer the target/current month folder first when target_date or override_folder is set.
+    if (target_date or override_folder) and os.path.exists(dynamic_target) and has_due_unpublished(dynamic_target):
+        return dynamic_target
     if os.path.exists(root_target) and has_due_unpublished(root_target):
         return root_target
     if os.path.exists(dynamic_target) and has_due_unpublished(dynamic_target):
         return dynamic_target
 
-    all_queues = sorted(glob.glob(os.path.join(repo_dir, "**", queue_filename), recursive=True), reverse=True)
+    all_queues = sorted(
+        glob.glob(os.path.join(repo_dir, "**", queue_filename), recursive=True),
+        key=lambda p: (os.path.getmtime(p) if os.path.exists(p) else 0.0, p),
+        reverse=True,
+    )
     for q_path in all_queues:
         if has_due_unpublished(q_path):
             return q_path
 
-    if os.path.exists(root_target):
-        return root_target
     if os.path.exists(dynamic_target):
         return dynamic_target
+    if os.path.exists(root_target):
+        return root_target
     return all_queues[0] if all_queues else None
 
 
@@ -1443,19 +1471,9 @@ def publish_across_repos(
 
     if not is_draft:
         state_service = get_blogger_service()
-        already_live, last_live_post_dt = get_live_post_state_for_utc_date(
+        already_live, last_live_post_dt, live_post_titles_today = get_live_post_state_for_utc_date(
             state_service, effective_check_date, blog_id_env=blog_id_env
         )
-        try:
-            b_id = _env(blog_id_env)
-            if b_id:
-                res = state_service.posts().list(blogId=b_id, maxResults=25, fetchBodies=False).execute(num_retries=3)
-                for p in res.get("items", []):
-                    p_title = str(p.get("title") or "").strip().lower()
-                    if p_title:
-                        live_post_titles_today.add(p_title)
-        except Exception:
-            pass
 
         for v_key in already_live:
             print(
@@ -1685,9 +1703,16 @@ def publish_across_repos(
 
             save_and_push_repo_queue(repo_dir, ctx["queue_path"], ctx["data"], is_subdomain=is_subdomain)
 
+        except urllib.error.HTTPError as post_err:
+            err_body = post_err.read().decode("utf-8", errors="replace") if hasattr(post_err, "read") else ""
+            print(f"Error: HTTP {post_err.code} publishing '{title}' ({blog_id_env}): {err_body or post_err}")
+            if post_err.code == 429:
+                print("Rate limit reached (429). Halting remaining batch execution.")
+                break
+            continue
         except Exception as post_err:
             err_msg = str(post_err)
-            print(f"Warning: Failed to publish '{title}' ({blog_id_env}): {err_msg}")
+            print(f"Error: Failed to publish '{title}' ({blog_id_env}): {err_msg}")
             if "429" in err_msg or "rateLimitExceeded" in err_msg:
                 print("Rate limit reached (429). Halting remaining batch execution.")
                 break
