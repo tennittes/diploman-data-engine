@@ -797,8 +797,8 @@
       "cadence_mode": "weekday_active",
       "iso_week": "2026-W52",
       "month_key": "2026-12",
-      "status": "draft",
-      "published": false,
+      "status": "skipped_duplicate_daily",
+      "published": true,
       "published_at_utc": "2026-12-24T12:42:10Z",
       "published_url": "https://governancescore.diplomantimes.com/",
       "publish_after_utc": "2026-12-24T07:00:00.000Z",
@@ -845,7 +845,8 @@
       "blogger_draft": true,
       "blogger_post_id": "7548027869679501876",
       "url": "https://governancescore.diplomantimes.com/",
-      "permalink": "https://governancescore.diplomantimes.com/"
+      "permalink": "https://governancescore.diplomantimes.com/",
+      "skipped_duplicate_daily": true
     }
   ]
 }
