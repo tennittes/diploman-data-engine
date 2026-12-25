@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-24",
+  "lastUpdated": "2026-12-25",
   "activeMonth": "December 2026",
   "globalCodeData_B1": [
     {
@@ -5934,7 +5934,279 @@
         "whyItMatters": "This 4.8 PSI Baseline Signal institutional event preserves morale and mentorship continuity within the state primary healthcare agency without announcing new capital or policy measures."
       },
       "intent": "Recognising retiring primary healthcare personnel and maintaining institutional mentorship continuity."
-    }
+    },
+    {
+    "dayNumber": 25,
+    "isoWeek": "2026-W52",
+    "stateKey": "EDO",
+    "stateName": "Edo State",
+    "displayDate": "Friday, December 25, 2026",
+    "headline": "Edo Breaks Ground for 120MW Gas Power Plant in Ugbalo, Reopens EBSTV Booster Station",
+    "psi": 9.3,
+    "intensity": "OPTIMUM",
+    "momentum": "Accelerating",
+    "impactMatrix": {
+      "headline": "Edo Breaks Ground for 120MW Gas Power Plant in Ugbalo, Reopens EBSTV Booster Station",
+      "whatHappened": "Governor Monday Okpebholo broke ground for a 120MW gas-fired Esan Power Plant in Ugbalo with NIPOJ Global Services Limited and reopened the EBSTV booster station at Ivue, Uromi, restoring television signals to Edo Central and Edo North after 25 years.",
+      "whyItMatters": "This 9.3 PSI Optimum Signal consolidated record expands regional electricity generation capacity for industrial growth and jobs while reconnecting two senatorial districts to real-time state public broadcasting and information."
+    },
+    "intent": "Expanding electricity generation capacity via PPP power investment and restoring state broadcast coverage across Esanland and Edo North."
+  },
+  {
+    "dayNumber": 25,
+    "isoWeek": "2026-W52",
+    "stateKey": "EKITI",
+    "stateName": "Ekiti State",
+    "displayDate": "Friday, December 25, 2026",
+    "headline": "Ekiti Commissions Automated Ado Central Market and Markets $94.8m Knowledge Zone",
+    "psi": 9.1,
+    "intensity": "OPTIMUM",
+    "momentum": "Accelerating",
+    "impactMatrix": {
+      "headline": "Ekiti Commissions Automated Ado Central Market and Markets $94.8m Knowledge Zone",
+      "whatHappened": "Governor Biodun Oyebanji commissioned Ado Central LCDA’s automated ultra-modern market with e-gates, e-ticketing, and integrated payments, while advancing investor mobilisation for the 208-hectare, $94.8 million Ekiti Knowledge Zone targeting 14,000+ jobs.",
+      "whyItMatters": "This 9.1 PSI Optimum Signal record pairs grassroots local-government financial autonomy and transparent market digitisation with large-scale free-trade zone infrastructure designed to retain Ekiti’s 35,000+ annual graduates."
+    },
+    "intent": "Advancing grassroots local-government market modernisation and attracting partners for the $94.8 million Ekiti Knowledge Zone."
+  },
+  {
+    "dayNumber": 25,
+    "isoWeek": "2026-W52",
+    "stateKey": "FCT ABUJA",
+    "stateName": "FCT Abuja",
+    "displayDate": "Friday, December 25, 2026",
+    "headline": "FCTA Sets Kugbo Bus Terminal Launch for Dec 27, Reports 88 of 110 Projects Completed",
+    "psi": 8.9,
+    "intensity": "HIGH",
+    "momentum": "Advancing",
+    "impactMatrix": {
+      "headline": "FCTA Sets Kugbo Bus Terminal Launch for Dec 27, Reports 88 of 110 Projects Completed",
+      "whatHappened": "FCTA announced 24-hour operations at Kugbo Bus Terminal starting December 27 to collapse AYA–Nyanya–Karu roadside parks with 21 operators and full CCTV, while Minister Wike reported 88 of 110 inherited projects completed and mobilised festive security.",
+      "whyItMatters": "This 8.9 PSI High Signal consolidated delivery formalises passenger transport safety and documentation across Abuja’s eastern corridor while locking in high capital-project completion rates and six-council yuletide security deployment."
+    },
+    "intent": "Formalising urban mass transit safety via Kugbo Terminal and completing inherited infrastructure ahead of 2027."
+  },
+  {
+    "dayNumber": 25,
+    "isoWeek": "2026-W52",
+    "stateKey": "LAGOS",
+    "stateName": "Lagos State",
+    "displayDate": "Friday, December 25, 2026",
+    "headline": "Lagos Unveils Renovated LSCCC Command Centre and Elevates Legal/PPP Adviser to Cabinet",
+    "psi": 8.8,
+    "intensity": "HIGH",
+    "momentum": "Advancing",
+    "impactMatrix": {
+      "headline": "Lagos Unveils Renovated LSCCC Command Centre and Elevates Legal/PPP Adviser to Cabinet",
+      "whatHappened": "Governor Babajide Sanwo-Olu unveiled the renovated Lagos State Command and Control Centre (LSCCC) targeting 3–5 minute emergency response alongside three new market fire stations, and swore in Mrs. Bukola Odoe as cabinet-level Special Adviser on Legal Matters and PPPs.",
+      "whyItMatters": "This 8.8 PSI High Signal consolidated action modernises integrated inter-agency emergency response across Police, LASTMA, Fire, and LASAMBUS while strengthening regulatory governance over major rail, airport, and health PPP concessions."
+    },
+    "intent": "Upgrading emergency response command technology and reinforcing cabinet oversight over public-private partnership transactions."
+  },
+  {
+    "dayNumber": 25,
+    "isoWeek": "2026-W52",
+    "stateKey": "JIGAWA",
+    "stateName": "Jigawa State",
+    "displayDate": "Friday, December 25, 2026",
+    "headline": "Jigawa Commences Thrice-Weekly Rano Air Abuja–Dutse Scheduled Commercial Flights",
+    "psi": 8.6,
+    "intensity": "HIGH",
+    "momentum": "Advancing",
+    "impactMatrix": {
+      "headline": "Jigawa Commences Thrice-Weekly Rano Air Abuja–Dutse Scheduled Commercial Flights",
+      "whatHappened": "Governor Malam Umar Namadi, represented by Deputy Governor Engr. Aminu Usman, inaugurated Rano Air’s thrice-weekly 50-passenger Abuja–Dutse–Abuja commercial flights at Muhammad Nuhu Sanusi International Airport on Mondays, Wednesdays, and Fridays.",
+      "whyItMatters": "This 8.6 PSI High Signal aviation partnership slashes travel time between Dutse and Abuja, unlocking agricultural, solid minerals, tourism, and institutional access for Jigawa as an emerging North-West hub."
+    },
+    "intent": "Expanding commercial air connectivity between Dutse and Abuja to attract agriculture, mineral, and business investment."
+  },
+  {
+    "dayNumber": 25,
+    "isoWeek": "2026-W52",
+    "stateKey": "KWARA",
+    "stateName": "Kwara State",
+    "displayDate": "Friday, December 25, 2026",
+    "headline": "Kwara Launches 10 New CNG Mass Transit Buses and Distributes 25 Sienna Buses",
+    "psi": 8.4,
+    "intensity": "HIGH",
+    "momentum": "Advancing",
+    "impactMatrix": {
+      "headline": "Kwara Launches 10 New CNG Mass Transit Buses and Distributes 25 Sienna Buses",
+      "whatHappened": "The Kwara State Government launched 10 newly procured compressed natural gas (CNG) mass transit buses to expand its public fleet and distributed 25 Sienna buses under KWASSIP to empower small-scale transport entrepreneurs.",
+      "whyItMatters": "This 8.4 PSI High Signal clean-transit intervention accelerates Kwara’s shift from petrol to gas-powered mobility, lowering commuter transport fares while supporting micro-enterprise livelihoods across the state."
+    },
+    "intent": "Transitioning public transit from petrol to CNG to lower transport costs and empowering transport SMEs via KWASSIP."
+  },
+  {
+    "dayNumber": 25,
+    "isoWeek": "2026-W52",
+    "stateKey": "ZAMFARA",
+    "stateName": "Zamfara State",
+    "displayDate": "Friday, December 25, 2026",
+    "headline": "Zamfara Zakat Board Captures 2,323 Beneficiaries in Q4 Wedding, Debt & Grant Drive",
+    "psi": 8.2,
+    "intensity": "HIGH",
+    "momentum": "Advancing",
+    "impactMatrix": {
+      "headline": "Zamfara Zakat Board Captures 2,323 Beneficiaries in Q4 Wedding, Debt & Grant Drive",
+      "whatHappened": "The Zamfara State Zakat and Endowment Board wedded 400 couples (N175k dowry, N25k groom aid), settled debts for 623 litigants across 70 Sharia courts, issued N100k grants to 700 people, graduated 400 trainees, and aided 200 vulnerable households.",
+      "whyItMatters": "This 8.2 PSI High Signal social-protection disbursement targets 2,323 vulnerable citizens with direct capital, vocational skills, and judicial debt relief, easing household hardship across Gusau and the state."
+    },
+    "intent": "Delivering large-scale Q4 social welfare, debt relief, small-business grants, and vocational empowerment via the Zakat Board."
+  },
+  {
+    "dayNumber": 25,
+    "isoWeek": "2026-W52",
+    "stateKey": "PLATEAU",
+    "stateName": "Plateau State",
+    "displayDate": "Friday, December 25, 2026",
+    "headline": "Plateau Disburses N50m to Fallen Heroes’ Widows, Aids Children and Trains PRUWASSA",
+    "psi": 8.1,
+    "intensity": "HIGH",
+    "momentum": "Advancing",
+    "impactMatrix": {
+      "headline": "Plateau Disburses N50m to Fallen Heroes’ Widows, Aids Children and Trains PRUWASSA",
+      "whatHappened": "Plateau disbursed N50 million to Nigerian Legion widows across all 17 LGAs, delivered nutrition formulas and cash to malnourished children at Plateau Specialist Hospital, and conducted a three-day PRUWASSA records-management workshop.",
+      "whyItMatters": "This 8.1 PSI High Signal consolidated record combines direct financial relief for military widows and paediatric malnutrition care with institutional capacity building for rural water and sanitation administration."
+    },
+    "intent": "Supporting widows of fallen heroes and malnourished children while strengthening internal agency documentation systems."
+  },
+  {
+    "dayNumber": 25,
+    "isoWeek": "2026-W52",
+    "stateKey": "NASARAWA",
+    "stateName": "Nasarawa State",
+    "displayDate": "Friday, December 25, 2026",
+    "headline": "Nasarawa Flags Off N-HYPERDEC Empowerment for 2,800+ Women and Youths Across 147 Wards",
+    "psi": 7.7,
+    "intensity": "HIGH",
+    "momentum": "Advancing",
+    "impactMatrix": {
+      "headline": "Nasarawa Flags Off N-HYPERDEC Empowerment for 2,800+ Women and Youths Across 147 Wards",
+      "whatHappened": "Governor Abdullahi Sule flagged off an N-HYPERDEC livelihood empowerment programme providing cash and wrappers to over 2,800 women and youths spanning all 147 electoral wards in Nasarawa State.",
+      "whyItMatters": "This 7.7 PSI High Signal grassroots social intervention channels direct livelihood support evenly across every electoral ward in the state, reinforcing household resilience during the festive period."
+    },
+    "intent": "Delivering ward-level cash and livelihood empowerment to over 2,800 women and youths through N-HYPERDEC."
+  },
+  {
+    "dayNumber": 25,
+    "isoWeek": "2026-W52",
+    "stateKey": "OYO",
+    "stateName": "Oyo State",
+    "displayDate": "Friday, December 25, 2026",
+    "headline": "Oyo Declares Dec 29 Work-Free for LG Elections, Updates Ibadan Airport Upgrade",
+    "psi": 7.4,
+    "intensity": "HIGH",
+    "momentum": "Advancing",
+    "impactMatrix": {
+      "headline": "Oyo Declares Dec 29 Work-Free for LG Elections, Updates Ibadan Airport Upgrade",
+      "whatHappened": "The Oyo State Government declared Tuesday, December 29, 2026 a work-free day with movement restrictions from 7:00 a.m. to 3:00 p.m. for local government elections, and published progress updates on the Samuel Ladoke Akintola Airport upgrade.",
+      "whyItMatters": "This 7.4 PSI High Signal consolidated record establishes clear civic logistics for peaceful local government polls while maintaining public tracking on Ibadan’s aviation infrastructure upgrade."
+    },
+    "intent": "Ensuring peaceful local government election participation and communicating progress on Ibadan airport upgrades."
+  },
+  {
+    "dayNumber": 25,
+    "isoWeek": "2026-W52",
+    "stateKey": "RIVERS",
+    "stateName": "Rivers State",
+    "displayDate": "Friday, December 25, 2026",
+    "headline": "Rivers Pledges Full Support to New NAF 115 SOG Commander and Issues Christmas Message",
+    "psi": 7.2,
+    "intensity": "HIGH",
+    "momentum": "Advancing",
+    "impactMatrix": {
+      "headline": "Rivers Pledges Full Support to New NAF 115 SOG Commander and Issues Christmas Message",
+      "whatHappened": "Governor Siminalayi Fubara assured new NAF 115 Special Operations Group Commander Group Capt. Nelson Okorie of full support for oil-and-gas asset surveillance after commissioning the base runway, and issued a Christmas goodwill message.",
+      "whyItMatters": "This 7.2 PSI High Signal security-coordination engagement sustains aerial surveillance backing for critical national energy infrastructure in Port Harcourt while promoting peaceful yuletide observance statewide."
+    },
+    "intent": "Sustaining Nigerian Air Force operational synergy to protect oil and gas assets and fostering peaceful festive unity."
+  },
+  {
+    "dayNumber": 25,
+    "isoWeek": "2026-W52",
+    "stateKey": "KATSINA",
+    "stateName": "Katsina State",
+    "displayDate": "Friday, December 25, 2026",
+    "headline": "Katsina Governor Radda Hails Elevation of Four Indigenes in Nigeria Customs Service",
+    "psi": 4.9,
+    "intensity": "BASELINE",
+    "momentum": "Stable",
+    "impactMatrix": {
+      "headline": "Katsina Governor Radda Hails Elevation of Four Indigenes in Nigeria Customs Service",
+      "whatHappened": "Governor Dikko Umaru Radda congratulated Nafiu Isyaku on confirmation as Deputy Comptroller-General of Customs and three indigenes promoted to Comptroller, urging stronger border security and revenue generation.",
+      "whyItMatters": "This 4.9 PSI Baseline Signal recognition reinforces state-federal morale in border security and customs compliance without introducing new state fiscal or capital commitments."
+    },
+    "intent": "Recognising senior customs promotions and encouraging border security and revenue diligence."
+  },
+  {
+    "dayNumber": 25,
+    "isoWeek": "2026-W52",
+    "stateKey": "GOMBE",
+    "stateName": "Gombe State",
+    "displayDate": "Friday, December 25, 2026",
+    "headline": "Gombe Governor Inuwa Yahaya Preaches Peace and Responsible Politics in Christmas Address",
+    "psi": 4.7,
+    "intensity": "BASELINE",
+    "momentum": "Stable",
+    "impactMatrix": {
+      "headline": "Gombe Governor Inuwa Yahaya Preaches Peace and Responsible Politics in Christmas Address",
+      "whatHappened": "Governor Muhammadu Inuwa Yahaya issued a 2026 Christmas message urging interfaith harmony, prayers for stability, and restrained, violence-free political conduct ahead of forthcoming general elections.",
+      "whyItMatters": "This 4.7 PSI Baseline Signal civic message reinforces interfaith coexistence and peaceful pre-election norms across Gombe State and the Northern States Governors’ Forum constituency."
+    },
+    "intent": "Promoting interfaith harmony and responsible pre-election political conduct during Christmas."
+  },
+  {
+    "dayNumber": 25,
+    "isoWeek": "2026-W52",
+    "stateKey": "KADUNA",
+    "stateName": "Kaduna State",
+    "displayDate": "Friday, December 25, 2026",
+    "headline": "Kaduna Governor Uba Sani Issues Christmas Message on Unity, Peace and 2027 Outlook",
+    "psi": 4.7,
+    "intensity": "BASELINE",
+    "momentum": "Stable",
+    "impactMatrix": {
+      "headline": "Kaduna Governor Uba Sani Issues Christmas Message on Unity, Peace and 2027 Outlook",
+      "whatHappened": "Governor Uba Sani issued a Christmas address emphasising humility, interfaith respect, empathy for displaced and grieving residents, and inclusive development across all 23 LGAs entering 2027.",
+      "whyItMatters": "This 4.7 PSI Baseline Signal message reinforces social cohesion and peaceful civic dialogue across Kaduna’s diverse communities ahead of the 2027 electioneering year."
+    },
+    "intent": "Advocating interfaith unity, compassion for vulnerable residents, and peaceful civic harmony entering 2027."
+  },
+  {
+    "dayNumber": 25,
+    "isoWeek": "2026-W52",
+    "stateKey": "NIGER",
+    "stateName": "Niger State",
+    "displayDate": "Friday, December 25, 2026",
+    "headline": "Niger Governor Bago Calls for Peaceful Christmas, Security Caution and 2027 Optimism",
+    "psi": 4.6,
+    "intensity": "BASELINE",
+    "momentum": "Stable",
+    "impactMatrix": {
+      "headline": "Niger Governor Bago Calls for Peaceful Christmas, Security Caution and 2027 Optimism",
+      "whatHappened": "Governor Mohammed Umaru Bago urged peaceful Christmas and New Year celebrations, prayers for leaders and elections, and prompt reporting of suspicious movements to security agencies.",
+      "whyItMatters": "This 4.6 PSI Baseline Signal goodwill address sustains public security vigilance and civic reassurance without introducing new statutory or capital programmes."
+    },
+    "intent": "Encouraging peaceful yuletide celebrations, public security vigilance, and inclusive governance expectations for 2027."
+  },
+  {
+    "dayNumber": 25,
+    "isoWeek": "2026-W52",
+    "stateKey": "ONDO",
+    "stateName": "Ondo State",
+    "displayDate": "Friday, December 25, 2026",
+    "headline": "Ondo Governor Aiyedatiwa Urges Love, Unity, Road Safety and Support for Vulnerable",
+    "psi": 4.6,
+    "intensity": "BASELINE",
+    "momentum": "Stable",
+    "impactMatrix": {
+      "headline": "Ondo Governor Aiyedatiwa Urges Love, Unity, Road Safety and Support for Vulnerable",
+      "whatHappened": "Governor Lucky Aiyedatiwa felicitated with Christians and residents on Christmas Day, urging kindness to vulnerable households, road-traffic compliance, and cooperation with security agencies.",
+      "whyItMatters": "This 4.6 PSI Baseline Signal goodwill statement encourages community solidarity and festive public safety without new executive policy enactments."
+    },
+    "intent": "Promoting festive compassion, communal unity, road safety, and public-security cooperation."
+  }
   ],
   "globalCodeData_B2": {
     "1": {
@@ -13300,6 +13572,387 @@
           "policyBreakdown": {
             "category": "Agency Personnel Recognition",
             "body": "The Cross River State Primary Health Care Development Agency (CRSPHCDA) honoured nine retired directors and officers, fostering institutional morale and mentorship continuity, earning a BASELINE SIGNAL (4.8 PSI / Stable Momentum)."
+          },
+          "securityAnalysis": null
+        }
+      ]
+    },
+    "25": {
+      "date": "2026-12-25",
+      "isoWeek": "2026-W52",
+      "formattedDate": "December 25, 2026",
+      "metadata": {
+        "compositePsi": 7.4,
+        "activeJurisdictionsCount": 16,
+        "unlistedJurisdictionsCount": 21,
+        "unlistedNote": "The 21 unlisted jurisdictions remained monitored under baseline administrative maintenance during this active reporting cycle.",
+        "methodologyNote": "Scores are calculated based on direct executive action, fiscal allocation, structural reform scope, and grassroots public impact. Inspect full interactive scorecards and B3 advisory datasets at diplomantimes.com."
+      },
+      "reportTitles": {
+        "headlines": {
+          "title": "Diploman Times • Today’s Governance Intelligence Headlines Editorial for 16 Active Jurisdictions Across Nigeria",
+          "subtitle": "Consolidated Policy Signal Index (PSI) & State Instability Score (SIS) Daily Briefing.",
+          "summary": "Subnational executive momentum on December 25, 2026, posted a 7.4 active PSI average across 16 active jurisdictions, led by Edo’s 120MW gas power plant groundbreaking and EBSTV reopening, Ekiti’s automated market and $94.8m Knowledge Zone drive, FCT’s Kugbo Bus Terminal launch readiness, Lagos’s upgraded LSCCC command centre, Jigawa’s Rano Air flights, and Kwara’s CNG transit buses."
+        },
+        "security": {
+          "title": "Subnational Advisory Profile Highlights Emergency-Response Upgrades Alongside Festive Corridor Deployment",
+          "summary": "Comprehensive subnational risk analysis for December 25, 2026, evaluating State Instability Scores (SIS), Investment Decision Profiles, and operational safety across 16 active Nigerian jurisdictions."
+        },
+        "policy": {
+          "title": "Subnational Executive Momentum Hits 7.4 Active Average Driven by Power, Aviation and CNG Transit Investments",
+          "summary": "Nigeria’s state executives record a 7.4 active PSI composite average on December 25, 2026, propelled by power generation, scheduled commercial aviation, CNG mass transit, automated markets, and targeted social-protection disbursements."
+        }
+      },
+      "macroAnalysis": {
+        "policy": {
+          "introduction": "Subnational executive governance across Nigeria’s 36 States and the Federal Capital Territory registered a 7.4 active composite Policy Signal Index (PSI) average on December 25, 2026, across 16 active jurisdictions. Despite the Christmas Day holiday, the reporting window captured major capital groundbreakings and public-service launches: Edo broke ground for a 120MW gas-fired power plant in Ugbalo and reopened the EBSTV booster station after 25 years; Ekiti commissioned an automated Ado Central LCDA market while mobilising investors for its $94.8 million Knowledge Zone; and Jigawa inaugurated thrice-weekly Rano Air commercial flights between Abuja and Dutse.\n\nConcurrently, urban transit and safety infrastructure advanced across core corridors: FCTA prepared Kugbo Bus Terminal for December 27 launch while reporting 88 of 110 inherited projects completed; Lagos unveiled its renovated LSCCC command centre targeting 3–5 minute emergency response; and Kwara launched 10 CNG mass transit buses plus 25 Sienna buses under KWASSIP.",
+          "emergingPatterns": "The cycle reflects three dominant governance drivers: energy and transit diversification (gas power, CNG buses, scheduled regional flights), digital/automated public facilities (LSCCC command upgrades, e-ticketed markets, CCTV bus terminals), and targeted festive social protection across Zamfara, Plateau, and Nasarawa.",
+          "strategicOutlook": "Heading into the final week of December 2026, execution checkpoints include Kugbo Terminal’s December 27 operational rollout, Oyo’s December 29 local government elections, and early-2027 investor conversion inside the Ekiti Knowledge Zone.",
+          "conclusion": "The December 25, 2026 record combines tangible infrastructure expansion with widespread festive welfare disbursements and civic calls for peaceful coexistence."
+        },
+        "security": {
+          "introduction": "Operational risk assessments for December 25, 2026, separate low-friction SECURE hubs (SIS < 3.0) from active MONITORED corridors (3.0 <= SIS <= 6.5). Stakeholders allocating capital across subnational markets should pair PSI fiscal momentum with verified dynamic State Instability Scores.",
+          "emergingPatterns": "Lagos (1.2 SIS), FCT Abuja (1.5 SIS), Ekiti (1.5 SIS), Kwara (1.7 SIS), Oyo (1.7 SIS), Jigawa (1.8 SIS), and Edo (2.4 SIS) anchor the lowest-risk active profiles. Meanwhile, Rivers (2.8 SIS) reinforced NAF 115 SOG aerial surveillance for oil-and-gas assets, Lagos upgraded LSCCC multi-agency emergency coordination, and northern jurisdictions (Zamfara 4.8 SIS, Katsina 4.1 SIS, Niger 4.0 SIS, Kaduna 3.8 SIS, Plateau 3.6 SIS) sustained festive vigilance.",
+          "strategicOutlook": "Corporate planners should leverage high-alpha stability in Lagos, FCT Abuja, and Rivers while maintaining monitored corridor protocols and verified official transit booking systems along Abuja’s eastern Nyanya–Karu axis and northern highways.",
+          "conclusion": "Pairing verified PSI momentum with dynamic SIS telemetry supports resilient, risk-adjusted investment and operational planning across Nigeria’s subnational economy."
+        }
+      },
+      "corridorGroups": [
+        {
+          "groupTitle": "Power, Broadcast & Commercial Aviation",
+          "states": ["Edo", "Ekiti", "Jigawa", "Oyo"]
+        },
+        {
+          "groupTitle": "Urban Transit, Emergency & PPP Governance",
+          "states": ["FCT Abuja", "Lagos", "Kwara", "Rivers"]
+        },
+        {
+          "groupTitle": "Social Protection & Livelihood Empowerment",
+          "states": ["Zamfara", "Plateau", "Nasarawa"]
+        },
+        {
+          "groupTitle": "Civic Unity, Recognition & Festive Addresses",
+          "states": ["Katsina", "Gombe", "Kaduna", "Niger", "Ondo"]
+        }
+      ],
+      "jurisdictions": [
+        {
+          "state": "Edo",
+          "governor": "Monday Okpebholo",
+          "metrics": {
+            "psiScore": 9.3,
+            "psiSignalLevel": "OPTIMUM SIGNAL",
+            "psiMomentum": "Accelerating",
+            "sisScore": 2.4,
+            "sisStatus": "SECURE",
+            "alphaProfile": "Growth-Oriented",
+            "investmentDecision": "Growth Beta Opportunity"
+          },
+          "headline": "Edo Breaks Ground for 120MW Gas Power Plant in Ugbalo, Reopens EBSTV Booster Station",
+          "impactVector": "Governor Okpebholo broke ground for a 120MW gas-fired power plant in Ugbalo and reopened the EBSTV booster station at Ivue, Uromi after 25 years.",
+          "policyBreakdown": {
+            "category": "Power Infrastructure PPP and Public Broadcast Restoration",
+            "body": "Edo State Governor Monday Okpebholo broke ground for a scalable 120MW gas-fired Esan Power Plant in Ugbalo with NIPOJ Global Services Limited and reopened the EBSTV booster station at Ivue, Uromi, restoring television signals to Edo Central and Edo North after 25 years, earning an OPTIMUM SIGNAL (9.3 PSI / Accelerating Momentum)."
+          },
+          "securityAnalysis": null
+        },
+        {
+          "state": "Ekiti",
+          "governor": "Biodun Oyebanji",
+          "metrics": {
+            "psiScore": 9.1,
+            "psiSignalLevel": "OPTIMUM SIGNAL",
+            "psiMomentum": "Accelerating",
+            "sisScore": 1.5,
+            "sisStatus": "SECURE",
+            "alphaProfile": "Defensive-Growth",
+            "investmentDecision": "Emerging Gamma Opportunity"
+          },
+          "headline": "Ekiti Commissions Automated Ado Central Market and Markets $94.8m Knowledge Zone",
+          "impactVector": "Governor Oyebanji commissioned Ado Central LCDA’s automated market and advanced investor outreach for the 208-hectare, $94.8m Ekiti Knowledge Zone.",
+          "policyBreakdown": {
+            "category": "Automated Local Commerce and Free-Trade Knowledge Zone",
+            "body": "Ekiti State Governor Biodun Oyebanji commissioned the Ado Central LCDA ultra-modern market equipped with e-gates, e-ticketing, and integrated payments, while advancing investor mobilisation for the $94.8 million Ekiti Knowledge Zone targeting over 14,000 jobs, earning an OPTIMUM SIGNAL (9.1 PSI / Accelerating Momentum)."
+          },
+          "securityAnalysis": null
+        },
+        {
+          "state": "FCT Abuja",
+          "governor": "Nyesom Wike",
+          "metrics": {
+            "psiScore": 8.9,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 1.5,
+            "sisStatus": "SECURE",
+            "alphaProfile": "High-Alpha",
+            "investmentDecision": "Prime Alpha Opportunity"
+          },
+          "headline": "FCTA Sets Kugbo Bus Terminal Launch for Dec 27, Reports 88 of 110 Projects Completed",
+          "impactVector": "FCTA scheduled Kugbo Bus Terminal’s 24-hour launch for Dec 27 with 21 operators and full CCTV, while Minister Wike reported 88 of 110 projects completed.",
+          "policyBreakdown": {
+            "category": "Mass Transit Terminal Modernisation and Capital Completion",
+            "body": "FCTA announced Kugbo Bus Terminal opens December 27 to consolidate AYA–Nyanya–Karu roadside parks with full CCTV and documented boarding, while Minister Nyesom Wike reported 88 of 110 inherited projects completed and deployed festive security across all six Area Councils, earning a HIGH SIGNAL (8.9 PSI / Advancing Momentum)."
+          },
+          "securityAnalysis": "FCT Abuja (8.9 PSI / High Signal / SIS 1.5 / SECURE / High-Alpha / Prime Alpha Opportunity) pairs documented terminal transit security with six-council yuletide deployment."
+        },
+        {
+          "state": "Lagos",
+          "governor": "Babajide Sanwo-Olu",
+          "metrics": {
+            "psiScore": 8.8,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 1.2,
+            "sisStatus": "SECURE",
+            "alphaProfile": "High-Alpha",
+            "investmentDecision": "Prime Alpha Opportunity"
+          },
+          "headline": "Lagos Unveils Renovated LSCCC Command Centre and Elevates Legal/PPP Adviser to Cabinet",
+          "impactVector": "Governor Sanwo-Olu unveiled the upgraded LSCCC targeting 3–5 minute emergency response and swore in Mrs. Bukola Odoe as cabinet-level Special Adviser.",
+          "policyBreakdown": {
+            "category": "Emergency Command Infrastructure and Cabinet PPP Oversight",
+            "body": "Lagos State Governor Babajide Sanwo-Olu unveiled the renovated LSCCC integrating Police, LASTMA, Fire, and LASAMBUS alongside three new market fire stations, and swore in Mrs. Bukola Odoe as cabinet Special Adviser on Legal Matters and PPPs, earning a HIGH SIGNAL (8.8 PSI / Advancing Momentum)."
+          },
+          "securityAnalysis": "Lagos State (8.8 PSI / High Signal / SIS 1.2 / SECURE / High-Alpha / Prime Alpha Opportunity) maintains the lowest instability score nationwide among active jurisdictions."
+        },
+        {
+          "state": "Jigawa",
+          "governor": "Umar Namadi",
+          "metrics": {
+            "psiScore": 8.6,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 1.8,
+            "sisStatus": "SECURE",
+            "alphaProfile": "Growth-Oriented",
+            "investmentDecision": "Growth Beta Opportunity"
+          },
+          "headline": "Jigawa Commences Thrice-Weekly Rano Air Abuja–Dutse Scheduled Commercial Flights",
+          "impactVector": "Deputy Governor Aminu Usman inaugurated Rano Air’s thrice-weekly 50-passenger Abuja–Dutse–Abuja flights at Muhammad Nuhu Sanusi International Airport.",
+          "policyBreakdown": {
+            "category": "Commercial Aviation Connectivity and Regional Investment",
+            "body": "Jigawa State launched thrice-weekly Rano Air commercial flights between Abuja and Dutse (Mondays, Wednesdays, Fridays) with a 50-passenger aircraft to stimulate agriculture, solid minerals, tourism, and institutional access, earning a HIGH SIGNAL (8.6 PSI / Advancing Momentum)."
+          },
+          "securityAnalysis": null
+        },
+        {
+          "state": "Kwara",
+          "governor": "AbdulRahman AbdulRazaq",
+          "metrics": {
+            "psiScore": 8.4,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 1.7,
+            "sisStatus": "SECURE",
+            "alphaProfile": "Growth-Oriented",
+            "investmentDecision": "Growth Beta Opportunity"
+          },
+          "headline": "Kwara Launches 10 New CNG Mass Transit Buses and Distributes 25 Sienna Buses",
+          "impactVector": "Kwara launched 10 new CNG mass transit buses and distributed 25 Sienna buses under KWASSIP to empower small-scale transport operators.",
+          "policyBreakdown": {
+            "category": "Clean CNG Public Transit and Micro-Enterprise Support",
+            "body": "Kwara State Government launched 10 compressed natural gas (CNG) mass transit buses to ease public commuting and distributed 25 Sienna buses through KWASSIP to support transport entrepreneurs, earning a HIGH SIGNAL (8.4 PSI / Advancing Momentum)."
+          },
+          "securityAnalysis": null
+        },
+        {
+          "state": "Zamfara",
+          "governor": "Dauda Lawal",
+          "metrics": {
+            "psiScore": 8.2,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 4.8,
+            "sisStatus": "MONITORED",
+            "alphaProfile": "Defensive-Growth",
+            "investmentDecision": "Value with Stabilization"
+          },
+          "headline": "Zamfara Zakat Board Captures 2,323 Beneficiaries in Q4 Wedding, Debt & Grant Drive",
+          "impactVector": "Zakat Board wedded 400 couples, settled 623 Sharia-court debts, gave 700 N100k business grants, graduated 400 trainees, and aided 200 vulnerable persons.",
+          "policyBreakdown": {
+            "category": "Social Protection, Debt Settlement and Business Grants",
+            "body": "Zamfara State Zakat and Endowment Board captured 2,323 beneficiaries in its Q4 programme—wedding 400 couples, settling debts for 623 litigants across 70 Sharia courts, issuing N100,000 grants to 700 persons, and graduating 400 vocational trainees—earning a HIGH SIGNAL (8.2 PSI / Advancing Momentum)."
+          },
+          "securityAnalysis": "Zamfara State (8.2 PSI / High Signal / SIS 4.8 / MONITORED / Defensive-Growth / Value with Stabilization) continues elevated corridor monitoring alongside expanded social welfare."
+        },
+        {
+          "state": "Plateau",
+          "governor": "Caleb Mutfwang",
+          "metrics": {
+            "psiScore": 8.1,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 3.6,
+            "sisStatus": "MONITORED",
+            "alphaProfile": "Defensive-Growth",
+            "investmentDecision": "Value with Stabilization"
+          },
+          "headline": "Plateau Disburses N50m to Fallen Heroes’ Widows, Aids Children and Trains PRUWASSA",
+          "impactVector": "Plateau disbursed N50m to Legion widows across 17 LGAs, aided malnourished children in Jos, and trained PRUWASSA senior staff on documentation.",
+          "policyBreakdown": {
+            "category": "Vulnerable Welfare Relief and Agency Capacity Building",
+            "body": "Plateau State disbursed N50 million to Nigerian Legion widows across all 17 LGAs, provided nutritional formulas and cash to malnourished children at Plateau Specialist Hospital, and trained PRUWASSA managers on file management, earning a HIGH SIGNAL (8.1 PSI / Advancing Momentum)."
+          },
+          "securityAnalysis": null
+        },
+        {
+          "state": "Nasarawa",
+          "governor": "Abdullahi Sule",
+          "metrics": {
+            "psiScore": 7.7,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 2.6,
+            "sisStatus": "SECURE",
+            "alphaProfile": "Defensive-Growth",
+            "investmentDecision": "Emerging Gamma Opportunity"
+          },
+          "headline": "Nasarawa Flags Off N-HYPERDEC Empowerment for 2,800+ Women and Youths Across 147 Wards",
+          "impactVector": "Governor Sule flagged off cash and wrapper empowerment under N-HYPERDEC for over 2,800 women and youths across all 147 electoral wards.",
+          "policyBreakdown": {
+            "category": "Ward-Level Women and Youth Empowerment",
+            "body": "Nasarawa State Governor Abdullahi Sule flagged off an N-HYPERDEC empowerment initiative delivering cash and wrappers to over 2,800 women and youths across all 147 electoral wards, earning a HIGH SIGNAL (7.7 PSI / Advancing Momentum)."
+          },
+          "securityAnalysis": null
+        },
+        {
+          "state": "Oyo",
+          "governor": "Seyi Makinde",
+          "metrics": {
+            "psiScore": 7.4,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 1.7,
+            "sisStatus": "SECURE",
+            "alphaProfile": "Growth-Oriented",
+            "investmentDecision": "Growth Beta Opportunity"
+          },
+          "headline": "Oyo Declares Dec 29 Work-Free for LG Elections, Updates Ibadan Airport Upgrade",
+          "impactVector": "Oyo declared Tuesday, Dec 29 work-free with 7am–3pm movement restrictions for LG polls and published updates on Ibadan Airport’s upgrade.",
+          "policyBreakdown": {
+            "category": "Electoral Logistics and Aviation Upgrade Reporting",
+            "body": "Oyo State Government declared Tuesday, December 29, 2026 a work-free day with vehicular restrictions from 7:00 a.m. to 3:00 p.m. for local government elections while sharing progress on the Samuel Ladoke Akintola Airport upgrade, earning a HIGH SIGNAL (7.4 PSI / Advancing Momentum)."
+          },
+          "securityAnalysis": null
+        },
+        {
+          "state": "Rivers",
+          "governor": "Siminalayi Fubara",
+          "metrics": {
+            "psiScore": 7.2,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 2.8,
+            "sisStatus": "SECURE",
+            "alphaProfile": "High-Alpha",
+            "investmentDecision": "Prime Alpha Opportunity"
+          },
+          "headline": "Rivers Pledges Full Support to New NAF 115 SOG Commander and Issues Christmas Message",
+          "impactVector": "Governor Fubara assured new NAF 115 SOG Commander Group Capt. Nelson Okorie of support for oil/gas asset surveillance and issued a Christmas message.",
+          "policyBreakdown": {
+            "category": "Military Asset-Protection Synergy and Festive Address",
+            "body": "Rivers State Governor Siminalayi Fubara assured new NAF 115 Special Operations Group Commander Group Capt. Nelson Okorie of continued state support for oil-and-gas asset protection following runway commissioning, alongside a Christmas Day goodwill message, earning a HIGH SIGNAL (7.2 PSI / Advancing Momentum)."
+          },
+          "securityAnalysis": "Rivers State (7.2 PSI / High Signal / SIS 2.8 / SECURE / High-Alpha / Prime Alpha Opportunity) sustains Air Force night-operations synergy protecting regional energy infrastructure."
+        },
+        {
+          "state": "Katsina",
+          "governor": "Dikko Umaru Radda",
+          "metrics": {
+            "psiScore": 4.9,
+            "psiSignalLevel": "BASELINE SIGNAL",
+            "psiMomentum": "Stable",
+            "sisScore": 4.1,
+            "sisStatus": "MONITORED",
+            "alphaProfile": "Growth-Oriented",
+            "investmentDecision": "Expansion with Optimization"
+          },
+          "headline": "Katsina Governor Radda Hails Elevation of Four Indigenes in Nigeria Customs Service",
+          "impactVector": "Governor Radda congratulated Nafiu Isyaku (DCG) and three Comptrollers, urging stronger border security and revenue compliance.",
+          "policyBreakdown": {
+            "category": "Federal Service Recognition",
+            "body": "Katsina State Governor Dikko Umaru Radda congratulated four indigenes elevated in the Nigeria Customs Service, encouraging stronger border security and legitimate trade facilitation, earning a BASELINE SIGNAL (4.9 PSI / Stable Momentum)."
+          },
+          "securityAnalysis": null
+        },
+        {
+          "state": "Gombe",
+          "governor": "Muhammadu Inuwa Yahaya",
+          "metrics": {
+            "psiScore": 4.7,
+            "psiSignalLevel": "BASELINE SIGNAL",
+            "psiMomentum": "Stable",
+            "sisScore": 2.1,
+            "sisStatus": "SECURE",
+            "alphaProfile": "Defensive-Growth",
+            "investmentDecision": "Emerging Gamma Opportunity"
+          },
+          "headline": "Gombe Governor Inuwa Yahaya Preaches Peace and Responsible Politics in Christmas Address",
+          "impactVector": "Governor Inuwa Yahaya urged interfaith harmony and violence-free political conduct ahead of forthcoming general elections.",
+          "policyBreakdown": {
+            "category": "Civic Peace and Festive Messaging",
+            "body": "Gombe State Governor Muhammadu Inuwa Yahaya issued a Christmas address emphasising interfaith harmony, prayers for stability, and restrained pre-election politics, earning a BASELINE SIGNAL (4.7 PSI / Stable Momentum)."
+          },
+          "securityAnalysis": null
+        },
+        {
+          "state": "Kaduna",
+          "governor": "Uba Sani",
+          "metrics": {
+            "psiScore": 4.7,
+            "psiSignalLevel": "BASELINE SIGNAL",
+            "psiMomentum": "Stable",
+            "sisScore": 3.8,
+            "sisStatus": "MONITORED",
+            "alphaProfile": "Growth-Oriented",
+            "investmentDecision": "Expansion with Optimization"
+          },
+          "headline": "Kaduna Governor Uba Sani Issues Christmas Message on Unity, Peace and 2027 Outlook",
+          "impactVector": "Governor Uba Sani called for humility, interfaith respect, empathy for displaced residents, and inclusive development across all 23 LGAs in 2027.",
+          "policyBreakdown": {
+            "category": "Civic Unity and Festive Messaging",
+            "body": "Kaduna State Governor Uba Sani issued a Christmas goodwill message reinforcing diversity, mutual respect, compassion for displaced communities, and inclusive development across 23 LGAs in 2027, earning a BASELINE SIGNAL (4.7 PSI / Stable Momentum)."
+          },
+          "securityAnalysis": null
+        },
+        {
+          "state": "Niger",
+          "governor": "Mohammed Umaru Bago",
+          "metrics": {
+            "psiScore": 4.6,
+            "psiSignalLevel": "BASELINE SIGNAL",
+            "psiMomentum": "Stable",
+            "sisScore": 4.0,
+            "sisStatus": "MONITORED",
+            "alphaProfile": "Defensive-Growth",
+            "investmentDecision": "Value with Stabilization"
+          },
+          "headline": "Niger Governor Bago Calls for Peaceful Christmas, Security Caution and 2027 Optimism",
+          "impactVector": "Governor Bago urged peaceful festive celebrations, prayers for elections, and prompt reporting of suspicious activity to security agencies.",
+          "policyBreakdown": {
+            "category": "Festive Security Vigilance Messaging",
+            "body": "Niger State Governor Mohammed Umaru Bago called for peaceful Christmas and New Year celebrations alongside community vigilance and 2027 optimism, earning a BASELINE SIGNAL (4.6 PSI / Stable Momentum)."
+          },
+          "securityAnalysis": null
+        },
+        {
+          "state": "Ondo",
+          "governor": "Lucky Aiyedatiwa",
+          "metrics": {
+            "psiScore": 4.6,
+            "psiSignalLevel": "BASELINE SIGNAL",
+            "psiMomentum": "Stable",
+            "sisScore": 1.6,
+            "sisStatus": "SECURE",
+            "alphaProfile": "Growth-Oriented",
+            "investmentDecision": "Growth Beta Opportunity"
+          },
+          "headline": "Ondo Governor Aiyedatiwa Urges Love, Unity, Road Safety and Support for Vulnerable",
+          "impactVector": "Governor Aiyedatiwa called for compassion toward vulnerable households, traffic compliance, and cooperation with security agencies during Christmas.",
+          "policyBreakdown": {
+            "category": "Festive Goodwill and Public Safety Messaging",
+            "body": "Ondo State Governor Lucky Aiyedatiwa issued a Christmas Day message urging love, unity, traffic safety, and support for vulnerable residents, earning a BASELINE SIGNAL (4.6 PSI / Stable Momentum)."
           },
           "securityAnalysis": null
         }
@@ -23281,6 +23934,561 @@
       "sisStatus": "MONITORED",
       "alphaProfile": "Defensive-Growth",
       "investmentDecision": "Value with Stabilization"
-    }
+    },
+    {
+    "dayNumber": 25,
+    "isoWeek": "2026-W52",
+    "stateName": "Edo",
+    "zone": "South-South",
+    "psi": 9.3,
+    "sis": 2.4,
+    "focus": "120MW Power Plant & EBSTV Booster Reopening",
+    "dailyBrief": "Broke ground for 120MW gas-fired Esan Power Plant in Ugbalo and reopened EBSTV booster station at Ivue, Uromi after 25 years.",
+    "psiSignalLevel": "OPTIMUM SIGNAL",
+    "psiMomentum": "Accelerating",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Growth-Oriented",
+    "investmentDecision": "Growth Beta Opportunity"
+  },
+  {
+    "dayNumber": 25,
+    "isoWeek": "2026-W52",
+    "stateName": "Ekiti",
+    "zone": "South-West",
+    "psi": 9.1,
+    "sis": 1.5,
+    "focus": "Automated Market & $94.8m Knowledge Zone",
+    "dailyBrief": "Commissioned Ado Central LCDA automated market and mobilised investors for 208-hectare, $94.8m Ekiti Knowledge Zone (14,000+ jobs).",
+    "psiSignalLevel": "OPTIMUM SIGNAL",
+    "psiMomentum": "Accelerating",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Defensive-Growth",
+    "investmentDecision": "Emerging Gamma Opportunity"
+  },
+  {
+    "dayNumber": 25,
+    "isoWeek": "2026-W52",
+    "stateName": "FCT Abuja",
+    "zone": "North-Central",
+    "psi": 8.9,
+    "sis": 1.5,
+    "focus": "Kugbo Terminal Dec 27 & 88/110 Projects",
+    "dailyBrief": "Set Kugbo Bus Terminal 24-hour launch for Dec 27 with 21 operators/CCTV; reported 88 of 110 inherited projects completed.",
+    "psiSignalLevel": "HIGH SIGNAL",
+    "psiMomentum": "Advancing",
+    "sisStatus": "SECURE",
+    "alphaProfile": "High-Alpha",
+    "investmentDecision": "Prime Alpha Opportunity"
+  },
+  {
+    "dayNumber": 25,
+    "isoWeek": "2026-W52",
+    "stateName": "Lagos",
+    "zone": "South-West",
+    "psi": 8.8,
+    "sis": 1.2,
+    "focus": "LSCCC Command Upgrade & PPP Adviser",
+    "dailyBrief": "Unveiled renovated LSCCC targeting 3–5 minute emergency response and swore in Mrs. Bukola Odoe as cabinet Legal/PPP Adviser.",
+    "psiSignalLevel": "HIGH SIGNAL",
+    "psiMomentum": "Advancing",
+    "sisStatus": "SECURE",
+    "alphaProfile": "High-Alpha",
+    "investmentDecision": "Prime Alpha Opportunity"
+  },
+  {
+    "dayNumber": 25,
+    "isoWeek": "2026-W52",
+    "stateName": "Jigawa",
+    "zone": "North-West",
+    "psi": 8.6,
+    "sis": 1.8,
+    "focus": "Rano Air Abuja–Dutse Commercial Flights",
+    "dailyBrief": "Inaugurated thrice-weekly Rano Air 50-passenger Abuja–Dutse commercial flights at Muhammad Nuhu Sanusi International Airport.",
+    "psiSignalLevel": "HIGH SIGNAL",
+    "psiMomentum": "Advancing",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Growth-Oriented",
+    "investmentDecision": "Growth Beta Opportunity"
+  },
+  {
+    "dayNumber": 25,
+    "isoWeek": "2026-W52",
+    "stateName": "Kwara",
+    "zone": "North-Central",
+    "psi": 8.4,
+    "sis": 1.7,
+    "focus": "10 CNG Transit Buses & 25 Sienna Buses",
+    "dailyBrief": "Launched 10 new CNG mass transit buses and distributed 25 Sienna buses under KWASSIP to support transport entrepreneurs.",
+    "psiSignalLevel": "HIGH SIGNAL",
+    "psiMomentum": "Advancing",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Growth-Oriented",
+    "investmentDecision": "Growth Beta Opportunity"
+  },
+  {
+    "dayNumber": 25,
+    "isoWeek": "2026-W52",
+    "stateName": "Zamfara",
+    "zone": "North-West",
+    "psi": 8.2,
+    "sis": 4.8,
+    "focus": "Q4 Zakat Drive (2,323 Beneficiaries)",
+    "dailyBrief": "Zakat Board wedded 400 couples, settled 623 court debts, disbursed 700 N100k grants, graduated 400 trainees, and aided 200 vulnerable.",
+    "psiSignalLevel": "HIGH SIGNAL",
+    "psiMomentum": "Advancing",
+    "sisStatus": "MONITORED",
+    "alphaProfile": "Defensive-Growth",
+    "investmentDecision": "Value with Stabilization"
+  },
+  {
+    "dayNumber": 25,
+    "isoWeek": "2026-W52",
+    "stateName": "Plateau",
+    "zone": "North-Central",
+    "psi": 8.1,
+    "sis": 3.6,
+    "focus": "N50m Widows Aid, Child Nutrition & PRUWASSA",
+    "dailyBrief": "Disbursed N50m to Legion widows across 17 LGAs, aided malnourished children in Jos, and trained PRUWASSA staff on records.",
+    "psiSignalLevel": "HIGH SIGNAL",
+    "psiMomentum": "Advancing",
+    "sisStatus": "MONITORED",
+    "alphaProfile": "Defensive-Growth",
+    "investmentDecision": "Value with Stabilization"
+  },
+  {
+    "dayNumber": 25,
+    "isoWeek": "2026-W52",
+    "stateName": "Nasarawa",
+    "zone": "North-Central",
+    "psi": 7.7,
+    "sis": 2.6,
+    "focus": "N-HYPERDEC Empowerment (2,800+ Beneficiaries)",
+    "dailyBrief": "Flagged off cash and wrapper empowerment under N-HYPERDEC for 2,800+ women and youths across all 147 electoral wards.",
+    "psiSignalLevel": "HIGH SIGNAL",
+    "psiMomentum": "Advancing",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Defensive-Growth",
+    "investmentDecision": "Emerging Gamma Opportunity"
+  },
+  {
+    "dayNumber": 25,
+    "isoWeek": "2026-W52",
+    "stateName": "Oyo",
+    "zone": "South-West",
+    "psi": 7.4,
+    "sis": 1.7,
+    "focus": "Dec 29 LG Election Work-Free & Airport Update",
+    "dailyBrief": "Declared Tuesday, Dec 29 work-free (7am–3pm movement restriction) for LG polls; updated Ibadan Airport upgrade progress.",
+    "psiSignalLevel": "HIGH SIGNAL",
+    "psiMomentum": "Advancing",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Growth-Oriented",
+    "investmentDecision": "Growth Beta Opportunity"
+  },
+  {
+    "dayNumber": 25,
+    "isoWeek": "2026-W52",
+    "stateName": "Rivers",
+    "zone": "South-South",
+    "psi": 7.2,
+    "sis": 2.8,
+    "focus": "NAF 115 SOG Synergy & Christmas Message",
+    "dailyBrief": "Assured new NAF 115 SOG Commander of support for oil/gas asset surveillance after runway rehab; issued Christmas goodwill message.",
+    "psiSignalLevel": "HIGH SIGNAL",
+    "psiMomentum": "Advancing",
+    "sisStatus": "SECURE",
+    "alphaProfile": "High-Alpha",
+    "investmentDecision": "Prime Alpha Opportunity"
+  },
+  {
+    "dayNumber": 25,
+    "isoWeek": "2026-W52",
+    "stateName": "Katsina",
+    "zone": "North-West",
+    "psi": 4.9,
+    "sis": 4.1,
+    "focus": "Customs Officers Elevation Recognition",
+    "dailyBrief": "Congratulated four indigenes promoted to DCG and Comptroller of Customs, urging stronger border security and revenue compliance.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "MONITORED",
+    "alphaProfile": "Growth-Oriented",
+    "investmentDecision": "Expansion with Optimization"
+  },
+  {
+    "dayNumber": 25,
+    "isoWeek": "2026-W52",
+    "stateName": "Gombe",
+    "zone": "North-East",
+    "psi": 4.7,
+    "sis": 2.1,
+    "focus": "Christmas Peace & Election Conduct Address",
+    "dailyBrief": "Urged interfaith harmony, prayers for stability, and violence-free political conduct ahead of forthcoming general elections.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Defensive-Growth",
+    "investmentDecision": "Emerging Gamma Opportunity"
+  },
+  {
+    "dayNumber": 25,
+    "isoWeek": "2026-W52",
+    "stateName": "Kaduna",
+    "zone": "North-West",
+    "psi": 4.7,
+    "sis": 3.8,
+    "focus": "Christmas Unity & 2027 Outlook Address",
+    "dailyBrief": "Called for interfaith respect, empathy for displaced residents, and inclusive development across all 23 LGAs entering 2027.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "MONITORED",
+    "alphaProfile": "Growth-Oriented",
+    "investmentDecision": "Expansion with Optimization"
+  },
+  {
+    "dayNumber": 25,
+    "isoWeek": "2026-W52",
+    "stateName": "Niger",
+    "zone": "North-Central",
+    "psi": 4.6,
+    "sis": 4.0,
+    "focus": "Christmas Peace & Security Vigilance Call",
+    "dailyBrief": "Called for peaceful yuletide celebrations, prayers for elections, and prompt reporting of suspicious activity to security agencies.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "MONITORED",
+    "alphaProfile": "Defensive-Growth",
+    "investmentDecision": "Value with Stabilization"
+  },
+  {
+    "dayNumber": 25,
+    "isoWeek": "2026-W52",
+    "stateName": "Ondo",
+    "zone": "South-West",
+    "psi": 4.6,
+    "sis": 1.6,
+    "focus": "Christmas Love, Unity & Road Safety Address",
+    "dailyBrief": "Urged compassion for vulnerable households, traffic compliance, and cooperation with security agencies during Christmas.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Growth-Oriented",
+    "investmentDecision": "Growth Beta Opportunity"
+  },
+  {
+    "dayNumber": 25,
+    "isoWeek": "2026-W52",
+    "stateName": "Abia",
+    "zone": "South-East",
+    "psi": 3.0,
+    "sis": 2.9,
+    "focus": "Routine Administrative Continuity",
+    "dailyBrief": "No verified strategic executive-government action recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Growth-Oriented",
+    "investmentDecision": "Growth Beta Opportunity"
+  },
+  {
+    "dayNumber": 25,
+    "isoWeek": "2026-W52",
+    "stateName": "Adamawa",
+    "zone": "North-East",
+    "psi": 3.0,
+    "sis": 3.2,
+    "focus": "Routine Administrative Continuity",
+    "dailyBrief": "No verified strategic executive-government action recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "MONITORED",
+    "alphaProfile": "Defensive-Growth",
+    "investmentDecision": "Value with Stabilization"
+  },
+  {
+    "dayNumber": 25,
+    "isoWeek": "2026-W52",
+    "stateName": "Akwa Ibom",
+    "zone": "South-South",
+    "psi": 3.0,
+    "sis": 1.8,
+    "focus": "Routine Administrative Continuity",
+    "dailyBrief": "No verified strategic executive-government action recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Growth-Oriented",
+    "investmentDecision": "Growth Beta Opportunity"
+  },
+  {
+    "dayNumber": 25,
+    "isoWeek": "2026-W52",
+    "stateName": "Anambra",
+    "zone": "South-East",
+    "psi": 3.0,
+    "sis": 3.1,
+    "focus": "Routine Administrative Continuity",
+    "dailyBrief": "No verified strategic executive-government action recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "MONITORED",
+    "alphaProfile": "Growth-Oriented",
+    "investmentDecision": "Expansion with Optimization"
+  },
+  {
+    "dayNumber": 25,
+    "isoWeek": "2026-W52",
+    "stateName": "Bauchi",
+    "zone": "North-East",
+    "psi": 3.0,
+    "sis": 2.3,
+    "focus": "Routine Administrative Continuity",
+    "dailyBrief": "No verified strategic executive-government action recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Defensive-Growth",
+    "investmentDecision": "Emerging Gamma Opportunity"
+  },
+  {
+    "dayNumber": 25,
+    "isoWeek": "2026-W52",
+    "stateName": "Bayelsa",
+    "zone": "South-South",
+    "psi": 3.0,
+    "sis": 2.7,
+    "focus": "Routine Administrative Continuity",
+    "dailyBrief": "No verified strategic executive-government action recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Growth-Oriented",
+    "investmentDecision": "Growth Beta Opportunity"
+  },
+  {
+    "dayNumber": 25,
+    "isoWeek": "2026-W52",
+    "stateName": "Benue",
+    "zone": "North-Central",
+    "psi": 3.0,
+    "sis": 3.9,
+    "focus": "Routine Administrative Continuity",
+    "dailyBrief": "No verified strategic executive-government action recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "MONITORED",
+    "alphaProfile": "Defensive-Growth",
+    "investmentDecision": "Value with Stabilization"
+  },
+  {
+    "dayNumber": 25,
+    "isoWeek": "2026-W52",
+    "stateName": "Borno",
+    "zone": "North-East",
+    "psi": 3.0,
+    "sis": 5.2,
+    "focus": "Routine Administrative Continuity",
+    "dailyBrief": "No verified strategic executive-government action recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "MONITORED",
+    "alphaProfile": "Defensive-Growth",
+    "investmentDecision": "Value with Stabilization"
+  },
+  {
+    "dayNumber": 25,
+    "isoWeek": "2026-W52",
+    "stateName": "Cross River",
+    "zone": "South-South",
+    "psi": 3.0,
+    "sis": 1.9,
+    "focus": "Routine Administrative Continuity",
+    "dailyBrief": "No verified strategic executive-government action recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Growth-Oriented",
+    "investmentDecision": "Growth Beta Opportunity"
+  },
+  {
+    "dayNumber": 25,
+    "isoWeek": "2026-W52",
+    "stateName": "Delta",
+    "zone": "South-South",
+    "psi": 3.0,
+    "sis": 2.6,
+    "focus": "Routine Administrative Continuity",
+    "dailyBrief": "No verified strategic executive-government action recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "SECURE",
+    "alphaProfile": "High-Alpha",
+    "investmentDecision": "Prime Alpha Opportunity"
+  },
+  {
+    "dayNumber": 25,
+    "isoWeek": "2026-W52",
+    "stateName": "Ebonyi",
+    "zone": "South-East",
+    "psi": 3.0,
+    "sis": 2.5,
+    "focus": "Routine Administrative Continuity",
+    "dailyBrief": "No verified strategic executive-government action recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Defensive-Growth",
+    "investmentDecision": "Emerging Gamma Opportunity"
+  },
+  {
+    "dayNumber": 25,
+    "isoWeek": "2026-W52",
+    "stateName": "Enugu",
+    "zone": "South-East",
+    "psi": 3.0,
+    "sis": 2.2,
+    "focus": "Routine Administrative Continuity",
+    "dailyBrief": "No verified strategic executive-government action recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Growth-Oriented",
+    "investmentDecision": "Growth Beta Opportunity"
+  },
+  {
+    "dayNumber": 25,
+    "isoWeek": "2026-W52",
+    "stateName": "Imo",
+    "zone": "South-East",
+    "psi": 3.0,
+    "sis": 3.4,
+    "focus": "Routine Administrative Continuity",
+    "dailyBrief": "No verified strategic executive-government action recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "MONITORED",
+    "alphaProfile": "Growth-Oriented",
+    "investmentDecision": "Expansion with Optimization"
+  },
+  {
+    "dayNumber": 25,
+    "isoWeek": "2026-W52",
+    "stateName": "Kano",
+    "zone": "North-West",
+    "psi": 3.0,
+    "sis": 2.1,
+    "focus": "Routine Administrative Continuity",
+    "dailyBrief": "No verified strategic executive-government action recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Growth-Oriented",
+    "investmentDecision": "Growth Beta Opportunity"
+  },
+  {
+    "dayNumber": 25,
+    "isoWeek": "2026-W52",
+    "stateName": "Kebbi",
+    "zone": "North-West",
+    "psi": 3.0,
+    "sis": 2.7,
+    "focus": "Routine Administrative Continuity",
+    "dailyBrief": "No verified strategic executive-government action recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Defensive-Growth",
+    "investmentDecision": "Emerging Gamma Opportunity"
+  },
+  {
+    "dayNumber": 25,
+    "isoWeek": "2026-W52",
+    "stateName": "Kogi",
+    "zone": "North-Central",
+    "psi": 3.0,
+    "sis": 2.8,
+    "focus": "Routine Administrative Continuity",
+    "dailyBrief": "No verified strategic executive-government action recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Defensive-Growth",
+    "investmentDecision": "Emerging Gamma Opportunity"
+  },
+  {
+    "dayNumber": 25,
+    "isoWeek": "2026-W52",
+    "stateName": "Ogun",
+    "zone": "South-West",
+    "psi": 3.0,
+    "sis": 1.4,
+    "focus": "Routine Administrative Continuity",
+    "dailyBrief": "No verified strategic executive-government action recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "SECURE",
+    "alphaProfile": "High-Alpha",
+    "investmentDecision": "Prime Alpha Opportunity"
+  },
+  {
+    "dayNumber": 25,
+    "isoWeek": "2026-W52",
+    "stateName": "Osun",
+    "zone": "South-West",
+    "psi": 3.0,
+    "sis": 1.6,
+    "focus": "Routine Administrative Continuity",
+    "dailyBrief": "No verified strategic executive-government action recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Growth-Oriented",
+    "investmentDecision": "Growth Beta Opportunity"
+  },
+  {
+    "dayNumber": 25,
+    "isoWeek": "2026-W52",
+    "stateName": "Sokoto",
+    "zone": "North-West",
+    "psi": 3.0,
+    "sis": 4.2,
+    "focus": "Routine Administrative Continuity",
+    "dailyBrief": "No verified strategic executive-government action recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "MONITORED",
+    "alphaProfile": "Defensive-Growth",
+    "investmentDecision": "Value with Stabilization"
+  },
+  {
+    "dayNumber": 25,
+    "isoWeek": "2026-W52",
+    "stateName": "Taraba",
+    "zone": "North-East",
+    "psi": 3.0,
+    "sis": 3.6,
+    "focus": "Routine Administrative Continuity",
+    "dailyBrief": "No verified strategic executive-government action recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "MONITORED",
+    "alphaProfile": "Defensive-Growth",
+    "investmentDecision": "Value with Stabilization"
+  },
+  {
+    "dayNumber": 25,
+    "isoWeek": "2026-W52",
+    "stateName": "Yobe",
+    "zone": "North-East",
+    "psi": 3.0,
+    "sis": 4.5,
+    "focus": "Routine Administrative Continuity",
+    "dailyBrief": "No verified strategic executive-government action recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "MONITORED",
+    "alphaProfile": "Defensive-Growth",
+    "investmentDecision": "Value with Stabilization"
+  }
   ]
 }
