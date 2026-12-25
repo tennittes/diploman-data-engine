@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at_utc": "2026-12-25T09:58:12.085Z",
+  "updated_at_utc": "2026-12-25T10:57:49.948Z",
   "newsReports": [
     {
       "type": "scored_brief",
@@ -867,8 +867,8 @@
       "publish_after_utc": "2026-12-25T10:00:00.000Z",
       "publish_window_utc": "10:00-10:59 UTC",
       "publish_window_wat": "11:00-11:59 WAT",
-      "prepared_at_utc": "2026-12-25T09:58:12.085Z",
-      "queued_at_utc": "2026-12-25T09:58:12.085Z",
+      "prepared_at_utc": "2026-12-25T10:57:49.948Z",
+      "queued_at_utc": "2026-12-25T10:57:49.948Z",
       "target_url": "https://www.diplomantimes.com",
       "target_portal": "main",
       "vertical": "governancescore",
