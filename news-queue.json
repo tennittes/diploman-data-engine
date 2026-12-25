@@ -801,8 +801,8 @@
       "cadence_mode": "weekday_active",
       "iso_week": "2026-W52",
       "month_key": "2026-12",
-      "status": "draft",
-      "published": false,
+      "status": "skipped_duplicate_daily",
+      "published": true,
       "published_at_utc": "2026-12-24T17:16:12Z",
       "published_url": "https://www.diplomantimes.com/",
       "publish_after_utc": "2026-12-24T10:00:00.000Z",
@@ -846,11 +846,12 @@
         "target_url": "https://www.diplomantimes.com"
       },
       "social_excerpt": "South-East, South-South Lead 6-Zone Governance Standings (2026-12-24) as 2/6 Zones Advance\n\nSouth-East (6.38 avg PSI) tops all six geopolitical zones on 2026-12-24 ahead of South-South (5.87), with 2 of 6 zones posting positive net daily shifts.\n\nRead the full brief: https://www.diplomantimes.com/",
-      "published_utc_date": "2026-12-24",
+      "published_utc_date": "2026-12-25",
       "blogger_draft": true,
       "blogger_post_id": "7912709796883243237",
       "url": "https://www.diplomantimes.com/",
-      "permalink": "https://www.diplomantimes.com/"
+      "permalink": "https://www.diplomantimes.com/",
+      "skipped_duplicate_daily": true
     },
     {
       "type": "scored_brief",
