@@ -284,6 +284,17 @@
       "angle_name": "baseline_deficit_regression",
       "family": "baseline_deviations",
       "opening_class": "entity_first"
+    },
+    {
+      "run_date_utc": "2026-12-25",
+      "effective_data_date": "2026-12-25",
+      "cadence_mode": "friday_rollover_anchor",
+      "iso_week": "2026-W52",
+      "vertical": "governancescore",
+      "angle_id": "23",
+      "angle_name": "friday_weekly_rollover_anchor",
+      "family": "temporal_rollover_trajectory",
+      "opening_class": "rollover_first"
     }
   ]
 }
