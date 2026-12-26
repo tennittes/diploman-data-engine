@@ -313,7 +313,7 @@ def _extract_chart_rows_from_item(item):
                 parsed_bars.append(
                     (_compact_chart_label(raw_lbl), float(std_val), float(dft_val))
                 )
-            if len(parsed_bars) >= 6:
+            if len(parsed_bars) >= 8:
                 break
         if parsed_bars:
             return parsed_bars
@@ -374,7 +374,7 @@ def _extract_chart_rows_from_item(item):
                         std_val = float(std_m.group(1)) if std_m else dft_val
                         lbl = f"{c_name} ({int(round(dft_val))} pts)" if lg_code else c_name
                         rows.append((_compact_chart_label(lbl), std_val, dft_val))
-                    if len(rows) >= 6:
+                    if len(rows) >= 8:
                         break
                     continue
 
@@ -404,7 +404,7 @@ def _extract_chart_rows_from_item(item):
                 if club_name and std_pts is not None and dft_pts is not None and club_name.lower() not in seen_clubs:
                     seen_clubs.add(club_name.lower())
                     rows.append((_compact_chart_label(f"{club_name} ({int(round(dft_pts))} pts)"), std_pts, dft_pts))
-                if len(rows) >= 6:
+                if len(rows) >= 8:
                     break
 
             if rows:
@@ -425,7 +425,7 @@ def _extract_chart_rows_from_item(item):
             std_val = float(m.group(5))
             label = f"{dft_club} [{lg_code}]"
             rows.append((_compact_chart_label(label), std_val, dft_val))
-            if len(rows) >= 6:
+            if len(rows) >= 8:
                 break
 
     if not rows and full_story:
@@ -443,10 +443,10 @@ def _extract_chart_rows_from_item(item):
                 dft_v, std_v = float(dft_m.group(1)), float(std_m.group(1))
                 rows.append((_compact_chart_label(f"{c_name} ({int(round(dft_v))} pts)"), std_v, dft_v))
                 seen.add(c_name.lower())
-            if len(rows) >= 6:
+            if len(rows) >= 8:
                 break
 
-        if 0 < len(rows) < 6:
+        if 0 < len(rows) < 8:
             extra_matches = re.finditer(
                 r"\b([A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ0-9\s\.\-&']{1,24}?)\s*\(([^)]*(?:\b\d+\s*STD\s*vs\.?\s*\d+\s*DFT|\b\d+\s*DFT,\s*\d+\s*STD)[^)]*)\)",
                 full_story,
@@ -473,7 +473,7 @@ def _extract_chart_rows_from_item(item):
                     dft_v, std_v = float(dft_m.group(1)), float(std_m.group(1))
                     rows.append((_compact_chart_label(f"{c_name} ({int(round(dft_v))} pts)"), std_v, dft_v))
                     seen.add(c_name.lower())
-                if len(rows) >= 6:
+                if len(rows) >= 8:
                     break
 
     if not rows:
@@ -497,7 +497,7 @@ def _extract_chart_rows_from_item(item):
             std_val = float(std_m.group(1)) if std_m else dft_val
         rows.append((_compact_chart_label(f"{club} ({int(round(dft_val))} pts)"), std_val, dft_val))
 
-    return rows[:6]
+    return rows[:8]
 
 
 def generate_football_tally_chart_png(item, run_date=None, is_subdomain=False):
@@ -592,12 +592,12 @@ def generate_football_tally_chart_png(item, run_date=None, is_subdomain=False):
         label_color = palette["accent"] if is_spotlight else "#f1f5f9"
         row_text = f"{idx + 1}. {club_label}"
         while (
-            len(row_text) > 6
+            len(row_text) > 8
             and (draw.textbbox((0, 0), row_text, font=font_row)[2] - draw.textbbox((0, 0), row_text, font=font_row)[0])
             > max_label_px
         ):
             row_text = row_text[:-2].rstrip() + "…"
-        draw.text((86, ry + 6), row_text, fill=label_color, font=font_row)
+        draw.text((86, ry + 8), row_text, fill=label_color, font=font_row)
 
         dft_w = max(8, int((dft_pts / max_pts) * max_bar_w))
         draw.rounded_rectangle([(bar_area_left, ry + 2), (bar_area_left + dft_w, ry + 15)], radius=4, fill="#10b981")
