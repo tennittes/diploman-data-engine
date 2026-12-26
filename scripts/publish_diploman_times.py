@@ -518,7 +518,13 @@ def generate_football_tally_chart_png(item, run_date=None, is_subdomain=False):
         str(item.get("title") or f"{league_name}: {spotlight_club} Telemetry"), run_date
     )
 
-    width, height = 1200, 630
+    rows = _extract_chart_rows_from_item(item)
+    row_count = max(1, len(rows))
+
+    base_height = 630
+    extra_height = max(0, (row_count - 6) * 44)
+    width, height = 1200, base_height + extra_height
+
     img = Image.new("RGB", (width, height), "#07101f")
     draw = ImageDraw.Draw(img)
 
@@ -550,7 +556,7 @@ def generate_football_tally_chart_png(item, run_date=None, is_subdomain=False):
         y_cursor += 38
 
     panel_top = y_cursor + 18
-    panel_bottom = 576
+    panel_bottom = height - 54
     draw.rounded_rectangle(
         [(56, panel_top), (1144, panel_bottom)],
         radius=14,
@@ -566,7 +572,6 @@ def generate_football_tally_chart_png(item, run_date=None, is_subdomain=False):
     draw.rectangle([(950, legend_y + 2), (968, legend_y + 16)], fill=palette["accent"])
     draw.text((976, legend_y), "Standard Pts", fill="#94a3b8", font=font_sub)
 
-    rows = _extract_chart_rows_from_item(item)
     max_pts = max([max(std_p, dft_p) for _, std_p, dft_p in rows] + [10.0])
 
     bar_area_left = 335
@@ -574,8 +579,9 @@ def generate_football_tally_chart_png(item, run_date=None, is_subdomain=False):
     max_bar_w = bar_area_right - bar_area_left
     max_label_px = bar_area_left - 102
     start_y = panel_top + 54
-    available_h = (panel_bottom - 18) - start_y
-    row_step = max(46, available_h // max(1, len(rows)))
+    panel_inner_bottom = panel_bottom - 14
+    available_h = max(1, panel_inner_bottom - start_y)
+    row_step = min(56, max(36, (available_h - 36) // row_count)) if row_count > 1 else available_h
 
     for idx, (club_label, std_pts, dft_pts) in enumerate(rows):
         ry = start_y + idx * row_step
@@ -611,12 +617,11 @@ def generate_football_tally_chart_png(item, run_date=None, is_subdomain=False):
         )
         draw.text((bar_area_left + std_w + 10, ry + 16), f"{int(round(std_pts))} STD", fill="#cbd5e1", font=font_val)
 
-    draw.text((1144, 592), "footballtally.diplomantimes.com", fill="#64748b", font=font_sub, anchor="ra")
+    draw.text((1144, height - 38), "footballtally.diplomantimes.com", fill="#64748b", font=font_sub, anchor="ra")
 
     buf = io.BytesIO()
     img.save(buf, format="PNG", optimize=True)
     return buf.getvalue()
-
 
 def _is_transient_connection_error(err):
     if isinstance(err, (BrokenPipeError, ConnectionResetError, ConnectionAbortedError, TimeoutError)):
