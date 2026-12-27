@@ -306,6 +306,17 @@
       "angle_name": "lower_tier_vulnerability_audit",
       "family": "weekend_and_quiet_cycle_synthesis",
       "opening_class": "entity_first"
+    },
+    {
+      "run_date_utc": "2026-12-27",
+      "effective_data_date": "2026-12-25",
+      "cadence_mode": "weekend_monthly_cumulative",
+      "iso_week": "2026-W52",
+      "vertical": "governancescore",
+      "angle_id": "30",
+      "angle_name": "delivery_and_pressure_audit",
+      "family": "weekend_and_quiet_cycle_synthesis",
+      "opening_class": "process_first"
     }
   ]
 }
