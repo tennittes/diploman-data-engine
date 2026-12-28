@@ -317,6 +317,17 @@
       "angle_name": "delivery_and_pressure_audit",
       "family": "weekend_and_quiet_cycle_synthesis",
       "opening_class": "process_first"
+    },
+    {
+      "run_date_utc": "2026-12-28",
+      "effective_data_date": "2026-12-28",
+      "cadence_mode": "weekday_active",
+      "iso_week": "2026-W53",
+      "vertical": "governancescore",
+      "angle_id": "21",
+      "angle_name": "five_day_progressive_crossover",
+      "family": "temporal_rollover_trajectory",
+      "opening_class": "entity_first"
     }
   ]
 }
