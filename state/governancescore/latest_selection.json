@@ -1,8 +1,8 @@
 {
   "schema_version": "2.1.0",
   "angle_bank_size": 31,
-  "run_date_utc": "2026-12-28",
-  "effective_data_date": "2026-12-28",
+  "run_date_utc": "2026-12-29",
+  "effective_data_date": "2026-12-29",
   "iso_week": "2026-W53",
   "month_key": "2026-12",
   "cadence_mode": "weekday_active",
@@ -19,17 +19,17 @@
     "summary_type": "none",
     "iso_week": "2026-W53",
     "week_ending_friday": null,
-    "days_tracked_in_week": 1,
+    "days_tracked_in_week": 2,
     "month_key": "2026-12",
-    "days_tracked_in_month": 20
+    "days_tracked_in_month": 21
   },
-  "selected_angle_id": "21",
-  "angle_name": "five_day_progressive_crossover",
-  "family": "temporal_rollover_trajectory",
+  "selected_angle_id": "09",
+  "angle_name": "stability_or_containment_led",
+  "family": "paired_metric_tension",
   "role": "standard",
-  "opening_class": "entity_first",
-  "headline_skeleton": "[State] Five-Day Policy Average Crosses [Score] PSI Ahead of Weekly Rollover",
-  "lede_rule": "Sentence 1 reports the 5-day progressive average crossing its prior benchmark; Sentence 2 gives the current score and rolling delta.",
+  "opening_class": "metric_first",
+  "headline_skeleton": "Low Friction Anchors [State] at [Score] SIS as Institutional Stability Holds",
+  "lede_rule": "Sentence 1 leads with the stability, threat containment, or defensive half-control reading; Sentence 2 connects it to the overall ranking or score.",
   "weak_points_context": {
     "has_divergence": false,
     "top_club": null,
@@ -38,7 +38,6 @@
     "min_weak_points": 0
   },
   "excluded_recent_ids": [
-    "11",
     "23",
     "30",
     "06",
@@ -57,9 +56,11 @@
     "25",
     "12",
     "02",
-    "27"
+    "27",
+    "21"
   ],
   "excluded_recent_families": [
-    "weekend_and_quiet_cycle_synthesis"
+    "weekend_and_quiet_cycle_synthesis",
+    "temporal_rollover_trajectory"
   ]
 }
