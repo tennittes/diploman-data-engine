@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-29",
+  "lastUpdated": "2026-12-30",
   "activeMonth": "December 2026",
   "globalCodeData_B1": [
     {
@@ -6699,7 +6699,381 @@
         "whyItMatters": "This 4.8 PSI Baseline Signal traditional-council event promotes youth fitness, civic participation, and peaceful coexistence across Kaltungo Chiefdom."
       },
       "intent": "Advancing community harmony, fitness, and cultural participation through the Kaltungo Mini Marathon."
-    }
+    },
+    {
+    "dayNumber": 30,
+    "isoWeek": "2026-W53",
+    "stateKey": "PLATEAU",
+    "stateName": "Plateau State",
+    "displayDate": "Wednesday, December 30, 2026",
+    "headline": "Plateau Signs ₦751.17bn 2027 Budget, Land Titling Law, Project Fund and Degree Mandates",
+    "psi": 9.4,
+    "intensity": "OPTIMUM",
+    "momentum": "Accelerating",
+    "impactMatrix": {
+      "headline": "Plateau Signs ₦751.17bn 2027 Budget, Land Titling Law, Project Fund and Degree Mandates",
+      "whatHappened": "Governor Caleb Mutfwang signed the ₦751,171,395,912.00 2027 Appropriation Bill alongside the Land Titling and Registration Bill 2026 (following a 50% land fee cut), the State Project Facilitation Fund regulation, and laws granting autonomous degree-awarding status to College of Education Gindiri and BTech alignment to College of Agriculture Garkawa.",
+      "whyItMatters": "This 9.4 PSI Optimum Signal legislative package pairs a 2027 fiscal blueprint with land-administration digitization (targeting low ~27,000 titles), payroll/pension leakage reviews, and expanded tertiary degree authority."
+    },
+    "intent": "Enacting the ₦751.17bn 2027 budget, digitising land titles, establishing a project facilitation fund, and expanding tertiary degree mandates."
+  },
+  {
+    "dayNumber": 30,
+    "isoWeek": "2026-W53",
+    "stateKey": "FCT ABUJA",
+    "stateName": "FCT Abuja",
+    "displayDate": "Wednesday, December 30, 2026",
+    "headline": "President Tinubu Commissions Area 1 ISEX–Ring Road 1 Full Cloverleaf Interchange",
+    "psi": 9.2,
+    "intensity": "OPTIMUM",
+    "momentum": "Accelerating",
+    "impactMatrix": {
+      "headline": "President Tinubu Commissions Area 1 ISEX–Ring Road 1 Full Cloverleaf Interchange",
+      "whatHappened": "Represented by SGF George Akume, President Bola Tinubu commissioned the full cloverleaf interchange linking the Inner Southern Expressway (Goodluck Ebele Jonathan Expressway) and Ring Road 1 (Nnamdi Azikiwe Expressway) at Area 1, featuring 2.6km of slip roads/loops and two four-span bridges built by CGC Nigeria Ltd.",
+      "whyItMatters": "This 9.2 PSI Optimum Signal project completes a key section originally awarded in December 2014, eliminating persistent Area 1 traffic bottlenecks and connecting Central Area with Phases 1 and 2 districts."
+    },
+    "intent": "Commissioning the Area 1 full cloverleaf interchange to decongest Abuja’s southern and central corridors."
+  },
+  {
+    "dayNumber": 30,
+    "isoWeek": "2026-W53",
+    "stateKey": "GOMBE",
+    "stateName": "Gombe State",
+    "displayDate": "Wednesday, December 30, 2026",
+    "headline": "Gombe Launches Free Medical Outreach, Orders Staff Deployment to 13 LCDAs and Gets Ambulance",
+    "psi": 9.1,
+    "intensity": "OPTIMUM",
+    "momentum": "Accelerating",
+    "impactMatrix": {
+      "headline": "Gombe Launches Free Medical Outreach, Orders Staff Deployment to 13 LCDAs and Gets Ambulance",
+      "whatHappened": "Gombe hosted the North-East flag-off of the Renewed Hope Two-Day Weekly Community Medical Outreach (targeting 2,000 beneficiaries daily), Governor Inuwa Yahaya ordered immediate staff deployment to 13 newly built LCDA secretariats (expanding local units from 11 to 24), and received a fully equipped ambulance for Gombe Specialist Hospital alongside plans to recruit 100 nurses and 16 consultants.",
+      "whyItMatters": "This 9.1 PSI Optimum Signal consolidated delivery simultaneously operationalises grassroots council governance across 24 units while expanding free primary care and emergency hospital capacity."
+    },
+    "intent": "Operationalising 13 new LCDAs, launching North-East free medical outreach, and upgrading Specialist Hospital emergency capacity."
+  },
+  {
+    "dayNumber": 30,
+    "isoWeek": "2026-W53",
+    "stateKey": "ANAMBRA",
+    "stateName": "Anambra State",
+    "displayDate": "Wednesday, December 30, 2026",
+    "headline": "Anambra Governor Soludo Signs 2027 Budget, Criminal Law and Two University Bills",
+    "psi": 9.0,
+    "intensity": "OPTIMUM",
+    "momentum": "Accelerating",
+    "impactMatrix": {
+      "headline": "Anambra Governor Soludo Signs 2027 Budget, Criminal Law and Two University Bills",
+      "whatHappened": "Governor Chukwuma Soludo signed four bills at Light House Awka: the Anambra State Appropriation Bill 2027 (effective January 2027), the Criminal Law of Anambra State 2026, the Nwafor Orizu University of STEM Education Nsugbe Bill 2026, and the African University of Medical Sciences and Technology Isuofia Bill 2026.",
+      "whyItMatters": "This 9.0 PSI Optimum Signal legislative cluster overhauls Anambra’s criminal-justice framework, establishes two specialised STEM and medical universities, and locks in on-time 2027 budget execution."
+    },
+    "intent": "Enacting the 2027 budget, modernising criminal law, and establishing two specialised state universities."
+  },
+  {
+    "dayNumber": 30,
+    "isoWeek": "2026-W53",
+    "stateKey": "EDO",
+    "stateName": "Edo State",
+    "displayDate": "Wednesday, December 30, 2026",
+    "headline": "Edo Receives 2,000+ Ex-Cultists in Irrua and Flags Off South-South Free Medical Outreach",
+    "psi": 8.9,
+    "intensity": "HIGH",
+    "momentum": "Advancing",
+    "impactMatrix": {
+      "headline": "Edo Receives 2,000+ Ex-Cultists in Irrua and Flags Off South-South Free Medical Outreach",
+      "whatHappened": "Governor Monday Okpebholo received over 2,000 youths in Irrua who publicly renounced cultism and drug abuse (pledging farmland and bulldozers for reintegration), while Edo flagged off the South-South Renewed Hope Community Medical Outreach at New Era PHC Benin City across all 18 LGAs, recording a free caesarean delivery of a 3.2kg baby girl.",
+      "whyItMatters": "This 8.9 PSI High Signal consolidated record combines large-scale youth anti-cultism disarmament with free surgeries, eye care, and maternal health services across 18 designated PHCs."
+    },
+    "intent": "Reintegrating 2,000+ ex-cultists into agriculture and delivering free zonal medical and surgical outreach across 18 LGAs."
+  },
+  {
+    "dayNumber": 30,
+    "isoWeek": "2026-W53",
+    "stateKey": "SOKOTO",
+    "stateName": "Sokoto State",
+    "displayDate": "Wednesday, December 30, 2026",
+    "headline": "Sokoto Launches Caliphate Air With VP Shettima and Rolls Out Over 200 Tractors",
+    "psi": 8.8,
+    "intensity": "HIGH",
+    "momentum": "Advancing",
+    "impactMatrix": {
+      "headline": "Sokoto Launches Caliphate Air With VP Shettima and Rolls Out Over 200 Tractors",
+      "whatHappened": "Vice President Kashim Shettima inaugurated Caliphate Air (proposed fleet of five Embraer aircraft linking Sokoto via Abuja) at Sultan Abubakar III International Airport alongside Governor Ahmad Aliyu’s deployment of over 200 agricultural tractors witnessed by Governor Dikko Radda and North-West governors.",
+      "whyItMatters": "This 8.8 PSI High Signal dual launch pairs regional passenger/cargo aviation connectivity with mechanised farming capacity to expand food production and investment."
+    },
+    "intent": "Launching state-backed commercial aviation (Caliphate Air) and accelerating farm mechanisation with 200+ tractors."
+  },
+  {
+    "dayNumber": 30,
+    "isoWeek": "2026-W53",
+    "stateKey": "NIGER",
+    "stateName": "Niger State",
+    "displayDate": "Wednesday, December 30, 2026",
+    "headline": "Niger Sets Aside ₦500m for Agwara Victims, Reopens Schools and Test-Runs Rofia Water Scheme",
+    "psi": 8.7,
+    "intensity": "HIGH",
+    "momentum": "Advancing",
+    "impactMatrix": {
+      "headline": "Niger Sets Aside ₦500m for Agwara Victims, Reopens Schools and Test-Runs Rofia Water Scheme",
+      "whatHappened": "Governor Mohammed Umaru Bago earmarked ₦500 million to rebuild homes and livelihoods of Agwara communal-clash victims, ordered closed schools reopened following military battalion deployment, and test-ran the resuscitated Rofia Bi-water scheme under NISTWASSA.",
+      "whyItMatters": "This 8.7 PSI High Signal post-conflict recovery package combines reconstruction capital, Kambari–Fulani peace-pact talks, school reopenings, and restored potable water."
+    },
+    "intent": "Funding Agwara post-clash reconstruction, reopening schools, and restoring potable water via the Rofia Bi-water scheme."
+  },
+  {
+    "dayNumber": 30,
+    "isoWeek": "2026-W53",
+    "stateKey": "BENUE",
+    "stateName": "Benue State",
+    "displayDate": "Wednesday, December 30, 2026",
+    "headline": "Benue Signs ₦720.29bn 2027 Budget (52% Capex) and Condemns Otukpo Killing of Eight",
+    "psi": 8.6,
+    "intensity": "HIGH",
+    "momentum": "Advancing",
+    "impactMatrix": {
+      "headline": "Benue Signs ₦720.29bn 2027 Budget (52% Capex) and Condemns Otukpo Killing of Eight",
+      "whatHappened": "Governor Hyacinth Alia signed the ₦720,291,045,742.80 2027 Appropriation Bill allocating ₦374.55bn (52%) to capital expenditure and ₦345.74bn (48%) to recurrent, while condemning the killing of eight people in Ipom Community, Otukpo LGA, and urging tightened protection across 36 border communities.",
+      "whyItMatters": "This 8.6 PSI High Signal fiscal enactment prioritises capital infrastructure and food security while directing intensified surveillance after the Otukpo attack."
+    },
+    "intent": "Enacting a capital-heavy ₦720.29bn 2027 budget and demanding heightened border-community security after Otukpo killings."
+  },
+  {
+    "dayNumber": 30,
+    "isoWeek": "2026-W53",
+    "stateKey": "OYO",
+    "stateName": "Oyo State",
+    "displayDate": "Wednesday, December 30, 2026",
+    "headline": "Oyo Conducts Third Consecutive Peaceful Local Government Election Under Makinde",
+    "psi": 7.6,
+    "intensity": "HIGH",
+    "momentum": "Advancing",
+    "impactMatrix": {
+      "headline": "Oyo Conducts Third Consecutive Peaceful Local Government Election Under Makinde",
+      "whatHappened": "Governor Seyi Makinde cast his vote in the third consecutive local government election conducted by his administration, reporting peaceful turnout and cooperation across Oyo State.",
+      "whyItMatters": "This 7.6 PSI High Signal democratic milestone marks the first time a single Oyo administration has held three consecutive LG polls, reinforcing grassroots constitutional governance."
+    },
+    "intent": "Sustaining regular, peaceful grassroots democratic elections across Oyo State’s local government areas."
+  },
+  {
+    "dayNumber": 30,
+    "isoWeek": "2026-W53",
+    "stateKey": "TARABA",
+    "stateName": "Taraba State",
+    "displayDate": "Wednesday, December 30, 2026",
+    "headline": "Taraba Flags Off 25km Tudunwada–Bibinu Road in Donga LGA to Unlock Hydropower Access",
+    "psi": 7.5,
+    "intensity": "HIGH",
+    "momentum": "Advancing",
+    "impactMatrix": {
+      "headline": "Taraba Flags Off 25km Tudunwada–Bibinu Road in Donga LGA to Unlock Hydropower Access",
+      "whatHappened": "Governor Agbu Kefas flagged off construction of the 25-kilometre Tudunwada–Bibinu Road in Donga Local Government Area under the #MovingForward agenda to connect rural communities and access Bibinu’s hydropower potential.",
+      "whyItMatters": "This 7.5 PSI High Signal road investment opens agricultural and energy-development corridors across southern Taraba."
+    },
+    "intent": "Constructing the 25km Tudunwada–Bibinu Road to unlock rural commerce and hydropower potential."
+  },
+  {
+    "dayNumber": 30,
+    "isoWeek": "2026-W53",
+    "stateKey": "ADAMAWA",
+    "stateName": "Adamawa State",
+    "displayDate": "Wednesday, December 30, 2026",
+    "headline": "Adamawa Sustains Free Rice Distribution Across 226 Wards and Key Institutions",
+    "psi": 7.2,
+    "intensity": "HIGH",
+    "momentum": "Advancing",
+    "impactMatrix": {
+      "headline": "Adamawa Sustains Free Rice Distribution Across 226 Wards and Key Institutions",
+      "whatHappened": "Coordinated by the Ministry of Agriculture, the Adamawa State Government sustained free rice distribution across all 226 wards, extending allocations to military/paramilitary personnel, labour unions, civil servants, traditional rulers, and religious bodies.",
+      "whyItMatters": "This 7.2 PSI High Signal food-security intervention cushions household inflation pressure statewide through structured ward-level logistics."
+    },
+    "intent": "Alleviating food-price pressures via sustained ward-wide and institutional free rice distribution."
+  },
+  {
+    "dayNumber": 30,
+    "isoWeek": "2026-W53",
+    "stateKey": "OSUN",
+    "stateName": "Osun State",
+    "displayDate": "Wednesday, December 30, 2026",
+    "headline": "Osun Assembly Accuses IGP Disu of Motor Park Takeover Protection, Petitions Tinubu and NASS",
+    "psi": 6.8,
+    "intensity": "MODERATE",
+    "momentum": "Consolidating",
+    "impactMatrix": {
+      "headline": "Osun Assembly Accuses IGP Disu of Motor Park Takeover Protection, Petitions Tinubu and NASS",
+      "whatHappened": "The Osun State House of Assembly formally petitioned President Tinubu, the National Assembly, and PSC, alleging police under IGP Olatunji Disu protected individuals led by Kazeem Oyewale (Asiri Eniba) in taking over motor parks despite the 2026 Park Management Law and August 6 court arrest warrants (Suit No. HOS/14C/2026).",
+      "whyItMatters": "This 6.8 PSI Moderate Signal constitutional dispute spotlights federal-state policing friction over court-order enforcement and subnational revenue laws."
+    },
+    "intent": "Seeking federal intervention to enforce court arrest warrants and restore statutory motor park administration."
+  },
+  {
+    "dayNumber": 30,
+    "isoWeek": "2026-W53",
+    "stateKey": "NASARAWA",
+    "stateName": "Nasarawa State",
+    "displayDate": "Wednesday, December 30, 2026",
+    "headline": "Nasarawa Chairs Security Council on Cultism, Launches 2027 Emblem and Garden/Gallery",
+    "psi": 6.7,
+    "intensity": "MODERATE",
+    "momentum": "Consolidating",
+    "impactMatrix": {
+      "headline": "Nasarawa Chairs Security Council on Cultism, Launches 2027 Emblem and Garden/Gallery",
+      "whatHappened": "Governor Abdullahi Sule presided over a State Security Council meeting addressing rising cult-related activity, launched the 2027 Armed Forces Remembrance Day Emblem, and inaugurated Governor Sule’s Garden and Art Gallery in Lafia (donating ₦10m to the Information Ministry).",
+      "whyItMatters": "This 6.7 PSI Moderate Signal consolidated record balances targeted anti-cultism security coordination with civic remembrance and tourism-ministry upgrades."
+    },
+    "intent": "Reviewing anti-cultism security strategies, honouring armed forces personnel, and opening Lafia recreational facilities."
+  },
+  {
+    "dayNumber": 30,
+    "isoWeek": "2026-W53",
+    "stateKey": "DELTA",
+    "stateName": "Delta State",
+    "displayDate": "Wednesday, December 30, 2026",
+    "headline": "Delta Defends Oko Road Investments, Cites 4.8km Completed and ₦16.9bn Phase 2 Project",
+    "psi": 6.1,
+    "intensity": "MODERATE",
+    "momentum": "Consolidating",
+    "impactMatrix": {
+      "headline": "Delta Defends Oko Road Investments, Cites 4.8km Completed and ₦16.9bn Phase 2 Project",
+      "whatHappened": "Information Commissioner Charles Aniagwu countered criticism by Omoyele Sowore over Oko roads in Oshimili South LGA, citing the inaugurated 4.8km Oko-Amakom/Oko-Obiokpu Road and ongoing ₦16.9bn 5km Phase 2 road construction on a 24-month timeline.",
+      "whyItMatters": "This 6.1 PSI Moderate Signal public-accountability clarification documents active coastal road capital expenditure in Oshimili South."
+    },
+    "intent": "Documenting completed and ongoing Oko community road infrastructure in response to public criticism."
+  },
+  {
+    "dayNumber": 30,
+    "isoWeek": "2026-W53",
+    "stateKey": "IMO",
+    "stateName": "Imo State",
+    "displayDate": "Wednesday, December 30, 2026",
+    "headline": "Imo Governor Uzodimma Visits Plane Crash Survivor at FTH Owerri ICU and Crash Site",
+    "psi": 5.8,
+    "intensity": "MODERATE",
+    "momentum": "Consolidating",
+    "impactMatrix": {
+      "headline": "Imo Governor Uzodimma Visits Plane Crash Survivor at FTH Owerri ICU and Crash Site",
+      "whatHappened": "Governor Hope Uzodimma visited the plane crash survivor receiving care in the Intensive Care Unit at the Federal Teaching Hospital, Owerri, before inspecting the crash site.",
+      "whyItMatters": "This 5.8 PSI Moderate Signal executive response underscores emergency medical monitoring and on-site incident assessment."
+    },
+    "intent": "Monitoring survivor recovery at FTH Owerri and assessing the plane crash site."
+  },
+  {
+    "dayNumber": 30,
+    "isoWeek": "2026-W53",
+    "stateKey": "KATSINA",
+    "stateName": "Katsina State",
+    "displayDate": "Wednesday, December 30, 2026",
+    "headline": "Katsina Governor Radda Mourns 41 Charanchi Victims of Lambata–Lapai Trailer Crash",
+    "psi": 5.4,
+    "intensity": "MODERATE",
+    "momentum": "Consolidating",
+    "impactMatrix": {
+      "headline": "Katsina Governor Radda Mourns 41 Charanchi Victims of Lambata–Lapai Trailer Crash",
+      "whatHappened": "Governor Dikko Umaru Radda extended condolences to families of 41 passengers from Charanchi LGA killed and 71 injured in an articulated-vehicle crash along Lambata–Lapai Road in Niger State while travelling to Lagos.",
+      "whyItMatters": "This 5.4 PSI Moderate Signal condolence response highlights interstate road-safety risks facing mass-transit commuters."
+    },
+    "intent": "Standing in solidarity with bereaved Charanchi families and praying for 71 injured crash survivors."
+  },
+  {
+    "dayNumber": 30,
+    "isoWeek": "2026-W53",
+    "stateKey": "LAGOS",
+    "stateName": "Lagos State",
+    "displayDate": "Wednesday, December 30, 2026",
+    "headline": "Lagos Brings Christmas Outreach to Alimosho GH Patients, Confirms Exit-Replacement Hiring",
+    "psi": 5.2,
+    "intensity": "MODERATE",
+    "momentum": "Consolidating",
+    "impactMatrix": {
+      "headline": "Lagos Brings Christmas Outreach to Alimosho GH Patients, Confirms Exit-Replacement Hiring",
+      "whatHappened": "Represented by Health District IV PS Dr. Bowale Abimbola, Governor Babajide Sanwo-Olu gifted Christmas items to in-patients at Alimosho General Hospital Igando and confirmed standing approval for Health Service Commission exit-replacement recruitment.",
+      "whyItMatters": "This 5.2 PSI Moderate Signal healthcare update pairs patient-centred festive outreach with continuous workforce replenishment."
+    },
+    "intent": "Delivering festive patient care and sustaining ongoing healthcare workforce recruitment."
+  },
+  {
+    "dayNumber": 30,
+    "isoWeek": "2026-W53",
+    "stateKey": "ENUGU",
+    "stateName": "Enugu State",
+    "displayDate": "Wednesday, December 30, 2026",
+    "headline": "Enugu Water Corporation Repairs Multiple Bursts on 600mm Obunofia Supply Pipeline",
+    "psi": 5.1,
+    "intensity": "MODERATE",
+    "momentum": "Consolidating",
+    "impactMatrix": {
+      "headline": "Enugu Water Corporation Repairs Multiple Bursts on 600mm Obunofia Supply Pipeline",
+      "whatHappened": "ENSWC Managing Director Engr. Dr. Mike Nwachukwu notified residents that engineering teams are repairing multiple bursts on the 600mm ductile-iron supply pipeline at Obunofia that occurred on December 24, 2026.",
+      "whyItMatters": "This 5.1 PSI Moderate Signal utility advisory addresses major water-supply disruption while keeping citizens informed on restoration."
+    },
+    "intent": "Repairing the damaged 600mm Obunofia main pipeline and restoring public water supply."
+  },
+  {
+    "dayNumber": 30,
+    "isoWeek": "2026-W53",
+    "stateKey": "EKITI",
+    "stateName": "Ekiti State",
+    "displayDate": "Wednesday, December 30, 2026",
+    "headline": "Ekiti Government Warns Against Indiscriminate Bush Burning, Threatens Legal Action",
+    "psi": 5.0,
+    "intensity": "MODERATE",
+    "momentum": "Consolidating",
+    "impactMatrix": {
+      "headline": "Ekiti Government Warns Against Indiscriminate Bush Burning, Threatens Legal Action",
+      "whatHappened": "The Ekiti State Government warned farmers, hunters, and residents against indiscriminate bush burning, threatening strict enforcement of environmental regulations to protect farmlands and livelihoods.",
+      "whyItMatters": "This 5.0 PSI Moderate Signal dry-season regulatory warning mitigates climate and wildfire risks to agricultural assets."
+    },
+    "intent": "Deterring indiscriminate dry-season bush burning through environmental enforcement threats."
+  },
+  {
+    "dayNumber": 30,
+    "isoWeek": "2026-W53",
+    "stateKey": "BAYELSA",
+    "stateName": "Bayelsa State",
+    "displayDate": "Wednesday, December 30, 2026",
+    "headline": "Bayelsa Governor Diri Appoints Azibola Melford Okilo as Technical Adviser on Ijaw Heroes",
+    "psi": 4.9,
+    "intensity": "BASELINE",
+    "momentum": "Stable",
+    "impactMatrix": {
+      "headline": "Bayelsa Governor Diri Appoints Azibola Melford Okilo as Technical Adviser on Ijaw Heroes",
+      "whatHappened": "Governor Douye Diri appointed Mr. Azibola Melford Okilo—son of former Rivers Governor late Senator Melford Okilo—as Technical Adviser on Ijaw Heroes with immediate effect.",
+      "whyItMatters": "This 4.9 PSI Baseline Signal executive appointment honours Ijaw political heritage in state advisory roles."
+    },
+    "intent": "Preserving Ijaw historical legacy through a dedicated executive technical advisory appointment."
+  },
+  {
+    "dayNumber": 30,
+    "isoWeek": "2026-W53",
+    "stateKey": "CROSS RIVER",
+    "stateName": "Cross River State",
+    "displayDate": "Wednesday, December 30, 2026",
+    "headline": "Cross River Hosts Davido in Calabar for 2026 UJ Esuene Stadium Festivities",
+    "psi": 4.6,
+    "intensity": "BASELINE",
+    "momentum": "Stable",
+    "impactMatrix": {
+      "headline": "Cross River Hosts Davido in Calabar for 2026 UJ Esuene Stadium Festivities",
+      "whatHappened": "Governor Bassey Otu welcomed music star David Adeleke (Davido) in Calabar ahead of his performance at UJ Esuene Stadium as part of the 2026 Season of Sweetness festivities.",
+      "whyItMatters": "This 4.6 PSI Baseline Signal tourism-promotion engagement spotlights Calabar’s year-end creative and hospitality calendar."
+    },
+    "intent": "Promoting Calabar’s tourism, hospitality, and youth entertainment economy."
+  },
+  {
+    "dayNumber": 30,
+    "isoWeek": "2026-W53",
+    "stateKey": "YOBE",
+    "stateName": "Yobe State",
+    "displayDate": "Wednesday, December 30, 2026",
+    "headline": "Yobe Governor Buni Condoles With NUJ Over Passing of State Secretary Abdulaziz Shehu",
+    "psi": 4.2,
+    "intensity": "BASELINE",
+    "momentum": "Stable",
+    "impactMatrix": {
+      "headline": "Yobe Governor Buni Condoles With NUJ Over Passing of State Secretary Abdulaziz Shehu",
+      "whatHappened": "Governor Mai Mala Buni sent condolences to the Nigeria Union of Journalists over the death of newly elected Yobe State Secretary Malam Abdulaziz Mohammed Shehu, urging journalists to uphold ethical reporting.",
+      "whyItMatters": "This 4.2 PSI Baseline Signal state message acknowledges civic media contributions during a moment of institutional loss."
+    },
+    "intent": "Expressing official condolences to Yobe’s journalism community and promoting ethical reporting."
+  }
   ],
   "globalCodeData_B2": {
     "1": {
@@ -15200,6 +15574,507 @@
           "policyBreakdown": {
             "category": "Community Sports and Cultural Cohesion",
             "body": "HRH Mai Kaltungo Engr. Saleh Muhammad Umar flagged off the 2026 Kaltungo Mini Marathon alongside Shongom LGA officials to promote peace, fitness, and togetherness, earning a BASELINE SIGNAL (4.8 PSI / Stable Momentum)."
+          },
+          "securityAnalysis": null
+        }
+      ]
+    },
+    "30": {
+      "date": "2026-12-30",
+      "isoWeek": "2026-W53",
+      "formattedDate": "December 30, 2026",
+      "metadata": {
+        "compositePsi": 6.9,
+        "activeJurisdictionsCount": 22,
+        "unlistedJurisdictionsCount": 15,
+        "unlistedNote": "The 15 unlisted jurisdictions remained monitored under baseline administrative maintenance during this active reporting cycle.",
+        "methodologyNote": "Scores are calculated based on direct executive action, fiscal allocation, structural reform scope, and grassroots public impact. Inspect full interactive scorecards and B3 advisory datasets at diplomantimes.com."
+      },
+      "reportTitles": {
+        "headlines": {
+          "title": "Diploman Times • Today’s Governance Intelligence Headlines Editorial for 22 Active Jurisdictions Across Nigeria",
+          "subtitle": "Consolidated Policy Signal Index (PSI) & State Instability Score (SIS) Daily Briefing.",
+          "summary": "Subnational executive momentum on December 30, 2026, posted a 6.9 active PSI average across 22 active jurisdictions, led by 2027 budget enactments in Plateau (₦751.17bn), Anambra, and Benue (₦720.29bn), Abuja’s Area 1 full cloverleaf interchange commissioning, Sokoto’s Caliphate Air and 200+ tractor rollout, Gombe’s 13-LCDA activation and free medical outreach, and Edo’s 2,000+ ex-cultist renunciation."
+        },
+        "security": {
+          "title": "Subnational Advisory Profile Tracks Edo Ex-Cultists, Osun Police Friction & Agwara Recovery",
+          "summary": "Comprehensive subnational risk analysis for December 30, 2026, evaluating State Instability Scores (SIS), Investment Decision Profiles, and operational safety across 22 active Nigerian jurisdictions."
+        },
+        "policy": {
+          "title": "Subnational Executive Momentum Registers 6.9 Active Average Led by 2027 Budgets, Aviation & Health",
+          "summary": "Nigeria’s state executives record a 6.9 active PSI composite average on December 30, 2026, anchored by triple 2027 budget enactments, federal interchange commissioning, aviation and tractor launches, and grassroots medical outreach."
+        }
+      },
+      "macroAnalysis": {
+        "policy": {
+          "introduction": "Subnational executive governance across Nigeria’s 36 States and the Federal Capital Territory registered a 6.9 active composite Policy Signal Index (PSI) average on December 30, 2026, across 22 active jurisdictions—the broadest reporting slate of the final week of 2026. Year-end legislative and fiscal enactments led the cycle: Plateau signed its ₦751.17bn 2027 budget alongside Land Titling and degree-awarding laws; Anambra signed its 2027 budget, Criminal Law 2026, and two specialised university bills; and Benue assented to its ₦720.29bn 2027 budget (52% capital expenditure).\n\nPhysical delivery matched the legislative pace: President Tinubu commissioned the Area 1 ISEX–Ring Road 1 full cloverleaf interchange in Abuja; Vice President Shettima launched Caliphate Air alongside Sokoto’s 200+ tractor rollout; Gombe activated 13 newly built LCDAs alongside launching free North-East medical outreach; and Edo combined a 2,000+ ex-cultist renunciation in Irrua with the South-South free medical outreach across 18 LGAs.",
+          "emergingPatterns": "Four themes defined the December 30 window: on-time 2027 budget enactment (Plateau, Anambra, Benue), regional infrastructure/aviation launches (FCT interchange, Sokoto Caliphate Air & tractors, Taraba 25km road, Delta Phase 2 road), free federal-state healthcare outreach (Gombe, Edo), and federal-state policing/security friction (Osun Assembly petition against IGP Disu, Nasarawa cultism council, Benue Otukpo attack).",
+          "strategicOutlook": "Entering 2027, focus shifts to immediate January budget implementation in Anambra, Plateau, and Benue, administrative staffing across Gombe’s 13 new LCDAs, Agwara school reopenings and Kambari–Fulani peace pact in Niger, and federal response to the Osun Assembly’s constitutional petition.",
+          "conclusion": "The December 30, 2026 record reflects peak year-end executive activity combining fiscal consolidation, transport and aviation launches, and grassroots social-sector delivery."
+        },
+        "security": {
+          "introduction": "Operational risk assessments for December 30, 2026, separate low-friction SECURE hubs (SIS < 3.0) from active MONITORED corridors (3.0 <= SIS <= 6.5). Stakeholders allocating capital across subnational markets should pair PSI fiscal momentum with verified dynamic State Instability Scores.",
+          "emergingPatterns": "Lagos (1.2 SIS), FCT Abuja (1.5 SIS), Ekiti (1.5 SIS), Osun (1.6 SIS), Oyo (1.7 SIS), and Cross River (1.9 SIS) anchor the lowest-risk active profiles. Meanwhile, Sokoto (4.2 SIS), Niger (4.0 SIS), Katsina (4.1 SIS), Benue (3.9 SIS), and Plateau (3.6 SIS) feature active security-recovery dynamics, including Niger’s ₦500m Agwara rebuilding fund and Benue’s call for reinforced protection across 36 border communities after eight deaths in Otukpo.",
+          "strategicOutlook": "Corporate planners should monitor legal/constitutional developments surrounding Osun’s motor-park administration petition, exercise road-corridor vigilance along northern interstate routes following the Lambata–Lapai crash, and track security stabilization in Agwara (Niger) and Otukpo (Benue).",
+          "conclusion": "Pairing verified PSI momentum with dynamic SIS telemetry supports resilient, risk-adjusted investment and operational planning across Nigeria’s subnational economy."
+        }
+      },
+      "corridorGroups": [
+        {
+          "groupTitle": "2027 Budgets & Landmark Legislation",
+          "states": ["Plateau", "Anambra", "Benue"]
+        },
+        {
+          "groupTitle": "Infrastructure, Aviation & Local Governance",
+          "states": ["FCT Abuja", "Gombe", "Sokoto", "Taraba", "Delta", "Enugu"]
+        },
+        {
+          "groupTitle": "Health Outreach, Food Relief & Social Welfare",
+          "states": ["Edo", "Adamawa", "Lagos", "Ekiti"]
+        },
+        {
+          "groupTitle": "Security, Recovery, Democracy & Civic Events",
+          "states": ["Niger", "Oyo", "Osun", "Nasarawa", "Imo", "Katsina", "Bayelsa", "Cross River", "Yobe"]
+        }
+      ],
+      "jurisdictions": [
+        {
+          "state": "Plateau",
+          "governor": "Caleb Mutfwang",
+          "metrics": {
+            "psiScore": 9.4,
+            "psiSignalLevel": "OPTIMUM SIGNAL",
+            "psiMomentum": "Accelerating",
+            "sisScore": 3.6,
+            "sisStatus": "MONITORED",
+            "alphaProfile": "Defensive-Growth",
+            "investmentDecision": "Value with Stabilization"
+          },
+          "headline": "Plateau Signs ₦751.17bn 2027 Budget, Land Titling Law, Project Fund and Degree Mandates",
+          "impactVector": "Governor Mutfwang signed the ₦751.17bn 2027 budget, Land Titling Bill, Project Facilitation Fund, and degree mandates for Gindiri/Garkawa.",
+          "policyBreakdown": {
+            "category": "2027 Budget Assent, Land Titling and Tertiary Reforms",
+            "body": "Plateau State Governor Caleb Mutfwang signed the ₦751.17bn 2027 budget alongside the Land Titling and Registration Bill 2026 (with 50% fee cut), State Project Facilitation Fund regulation, and autonomous degree mandates for COE Gindiri and College of Agriculture Garkawa, earning an OPTIMUM SIGNAL (9.4 PSI / Accelerating Momentum)."
+          },
+          "securityAnalysis": null
+        },
+        {
+          "state": "FCT Abuja",
+          "governor": "Nyesom Wike",
+          "metrics": {
+            "psiScore": 9.2,
+            "psiSignalLevel": "OPTIMUM SIGNAL",
+            "psiMomentum": "Accelerating",
+            "sisScore": 1.5,
+            "sisStatus": "SECURE",
+            "alphaProfile": "High-Alpha",
+            "investmentDecision": "Prime Alpha Opportunity"
+          },
+          "headline": "President Tinubu Commissions Area 1 ISEX–Ring Road 1 Full Cloverleaf Interchange",
+          "impactVector": "SGF George Akume represented President Tinubu to commission the Area 1 full cloverleaf interchange with 2.6km slip roads and two bridges.",
+          "policyBreakdown": {
+            "category": "Strategic Express Interchange Commissioning",
+            "body": "President Bola Tinubu, represented by SGF George Akume, commissioned the full cloverleaf interchange linking the Inner Southern Expressway and Ring Road 1 at Area 1, Abuja—completing an abandoned Dec 2014 contract to relieve traffic bottlenecks, earning an OPTIMUM SIGNAL (9.2 PSI / Accelerating Momentum)."
+          },
+          "securityAnalysis": null
+        },
+        {
+          "state": "Gombe",
+          "governor": "Muhammadu Inuwa Yahaya",
+          "metrics": {
+            "psiScore": 9.1,
+            "psiSignalLevel": "OPTIMUM SIGNAL",
+            "psiMomentum": "Accelerating",
+            "sisScore": 2.1,
+            "sisStatus": "SECURE",
+            "alphaProfile": "Defensive-Growth",
+            "investmentDecision": "Emerging Gamma Opportunity"
+          },
+          "headline": "Gombe Launches Free Medical Outreach, Orders Staff Deployment to 13 LCDAs and Gets Ambulance",
+          "impactVector": "Gombe launched North-East free medical outreach (2,000/day), ordered staff to 13 new LCDAs, and got a Specialist Hospital ambulance.",
+          "policyBreakdown": {
+            "category": "LCDA Activation, Medical Outreach and Emergency Capacity",
+            "body": "Gombe State hosted the North-East flag-off of the Renewed Hope medical outreach, directed immediate staff deployment to 13 new LCDA secretariats (total 24 local units), and received an equipped ambulance for Gombe Specialist Hospital alongside approved hiring of 100 nurses and 16 consultants, earning an OPTIMUM SIGNAL (9.1 PSI / Accelerating Momentum)."
+          },
+          "securityAnalysis": null
+        },
+        {
+          "state": "Anambra",
+          "governor": "Chukwuma Soludo",
+          "metrics": {
+            "psiScore": 9.0,
+            "psiSignalLevel": "OPTIMUM SIGNAL",
+            "psiMomentum": "Accelerating",
+            "sisScore": 3.1,
+            "sisStatus": "MONITORED",
+            "alphaProfile": "Growth-Oriented",
+            "investmentDecision": "Expansion with Optimization"
+          },
+          "headline": "Anambra Governor Soludo Signs 2027 Budget, Criminal Law and Two University Bills",
+          "impactVector": "Governor Soludo signed the 2027 budget, Criminal Law 2026, and STEM/Medical university laws in Awka.",
+          "policyBreakdown": {
+            "category": "2027 Budget, Criminal Law and University Legislation",
+            "body": "Anambra State Governor Chukwuma Soludo signed four landmark bills at Light House Awka: the 2027 Appropriation Bill, Criminal Law 2026, Nwafor Orizu University of STEM Education Bill, and African University of Medical Sciences and Technology Bill, earning an OPTIMUM SIGNAL (9.0 PSI / Accelerating Momentum)."
+          },
+          "securityAnalysis": null
+        },
+        {
+          "state": "Edo",
+          "governor": "Monday Okpebholo",
+          "metrics": {
+            "psiScore": 8.9,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 2.4,
+            "sisStatus": "SECURE",
+            "alphaProfile": "Growth-Oriented",
+            "investmentDecision": "Growth Beta Opportunity"
+          },
+          "headline": "Edo Receives 2,000+ Ex-Cultists in Irrua and Flags Off South-South Free Medical Outreach",
+          "impactVector": "Over 2,000 youths renounced cultism in Irrua; Edo flagged off South-South free medical outreach across 18 LGAs.",
+          "policyBreakdown": {
+            "category": "Youth Anti-Cultism Reintegration and Free Medical Outreach",
+            "body": "Edo State Governor Monday Okpebholo received over 2,000 youths renouncing cultism and drug abuse in Irrua (pledging farmland/bulldozers) while Edo flagged off the South-South Renewed Hope medical outreach across 18 LGAs with a free CS delivery, earning a HIGH SIGNAL (8.9 PSI / Advancing Momentum)."
+          },
+          "securityAnalysis": "Edo State (8.9 PSI / High Signal / SIS 2.4 / SECURE / Growth-Oriented / Growth Beta Opportunity) reinforces community peace via mass cultism renunciation and agricultural reintegration."
+        },
+        {
+          "state": "Sokoto",
+          "governor": "Ahmad Aliyu",
+          "metrics": {
+            "psiScore": 8.8,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 4.2,
+            "sisStatus": "MONITORED",
+            "alphaProfile": "Defensive-Growth",
+            "investmentDecision": "Value with Stabilization"
+          },
+          "headline": "Sokoto Launches Caliphate Air With VP Shettima and Rolls Out Over 200 Tractors",
+          "impactVector": "VP Shettima inaugurated Caliphate Air (5 Embraer planes proposed) alongside Sokoto’s deployment of 200+ agricultural tractors.",
+          "policyBreakdown": {
+            "category": "Aviation Launch and Agricultural Mechanisation",
+            "body": "Sokoto State inaugurated Caliphate Air (passenger and cargo airline) with Vice President Kashim Shettima and rolled out over 200 tractors to boost food production and regional trade, earning a HIGH SIGNAL (8.8 PSI / Advancing Momentum)."
+          },
+          "securityAnalysis": null
+        },
+        {
+          "state": "Niger",
+          "governor": "Mohammed Umaru Bago",
+          "metrics": {
+            "psiScore": 8.7,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 4.0,
+            "sisStatus": "MONITORED",
+            "alphaProfile": "Defensive-Growth",
+            "investmentDecision": "Value with Stabilization"
+          },
+          "headline": "Niger Sets Aside ₦500m for Agwara Victims, Reopens Schools and Test-Runs Rofia Water Scheme",
+          "impactVector": "Governor Bago allocated ₦500m for Agwara rebuilding, ordered closed schools reopened, and test-ran the Rofia Bi-water scheme.",
+          "policyBreakdown": {
+            "category": "Post-Clash Reconstruction, Schools and Water Restoration",
+            "body": "Niger State Governor Mohammed Umaru Bago earmarked ₦500m for Agwara clash victims, directed reopening of closed schools, and test-ran the resuscitated Rofia Bi-water scheme under NISTWASSA, earning a HIGH SIGNAL (8.7 PSI / Advancing Momentum)."
+          },
+          "securityAnalysis": "Niger State (8.7 PSI / High Signal / SIS 4.0 / MONITORED / Defensive-Growth / Value with Stabilization) leverages a deployed military battalion and Kambari–Fulani peace pact talks to restore Agwara stability."
+        },
+        {
+          "state": "Benue",
+          "governor": "Hyacinth Alia",
+          "metrics": {
+            "psiScore": 8.6,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 3.9,
+            "sisStatus": "MONITORED",
+            "alphaProfile": "Defensive-Growth",
+            "investmentDecision": "Value with Stabilization"
+          },
+          "headline": "Benue Signs ₦720.29bn 2027 Budget (52% Capex) and Condemns Otukpo Killing of Eight",
+          "impactVector": "Governor Alia signed the ₦720.29bn 2027 budget (52% capital) and urged reinforced border security after eight killed in Otukpo.",
+          "policyBreakdown": {
+            "category": "2027 Budget Assent and Border-Security Call",
+            "body": "Benue State Governor Hyacinth Alia signed the ₦720.29bn 2027 budget (₦374.55bn capex / ₦345.74bn recurrent) while condemning the killing of eight people in Ipom Community, Otukpo LGA, earning a HIGH SIGNAL (8.6 PSI / Advancing Momentum)."
+          },
+          "securityAnalysis": "Benue State (8.6 PSI / High Signal / SIS 3.9 / MONITORED / Defensive-Growth / Value with Stabilization) called for heightened surveillance across 36 border communities following the Otukpo attack."
+        },
+        {
+          "state": "Oyo",
+          "governor": "Seyi Makinde",
+          "metrics": {
+            "psiScore": 7.6,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 1.7,
+            "sisStatus": "SECURE",
+            "alphaProfile": "Growth-Oriented",
+            "investmentDecision": "Growth Beta Opportunity"
+          },
+          "headline": "Oyo Conducts Third Consecutive Peaceful Local Government Election Under Makinde",
+          "impactVector": "Governor Makinde voted in the third consecutive LG election held by his administration, citing peaceful turnout statewide.",
+          "policyBreakdown": {
+            "category": "Grassroots Local Government Elections",
+            "body": "Oyo State conducted its third consecutive peaceful local government election under Governor Seyi Makinde—a historical first for a single state administration, earning a HIGH SIGNAL (7.6 PSI / Advancing Momentum)."
+          },
+          "securityAnalysis": null
+        },
+        {
+          "state": "Taraba",
+          "governor": "Agbu Kefas",
+          "metrics": {
+            "psiScore": 7.5,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 3.6,
+            "sisStatus": "MONITORED",
+            "alphaProfile": "Defensive-Growth",
+            "investmentDecision": "Value with Stabilization"
+          },
+          "headline": "Taraba Flags Off 25km Tudunwada–Bibinu Road in Donga LGA to Unlock Hydropower Access",
+          "impactVector": "Governor Kefas flagged off the 25km Tudunwada–Bibinu Road in Donga LGA unlocking local commerce and hydropower potential.",
+          "policyBreakdown": {
+            "category": "Rural Road and Hydropower Corridor Construction",
+            "body": "Taraba State Governor Agbu Kefas flagged off construction of the 25km Tudunwada–Bibinu Road in Donga LGA under the #MovingForward agenda, earning a HIGH SIGNAL (7.5 PSI / Advancing Momentum)."
+          },
+          "securityAnalysis": null
+        },
+        {
+          "state": "Adamawa",
+          "governor": "Ahmadu Umaru Fintiri",
+          "metrics": {
+            "psiScore": 7.2,
+            "psiSignalLevel": "HIGH SIGNAL",
+            "psiMomentum": "Advancing",
+            "sisScore": 3.2,
+            "sisStatus": "MONITORED",
+            "alphaProfile": "Defensive-Growth",
+            "investmentDecision": "Value with Stabilization"
+          },
+          "headline": "Adamawa Sustains Free Rice Distribution Across 226 Wards and Key Institutions",
+          "impactVector": "Adamawa Agriculture Ministry sustained free rice distribution across 226 wards plus security, labour, civil-service, and faith groups.",
+          "policyBreakdown": {
+            "category": "Ward-Wide Free Food Distribution",
+            "body": "The Adamawa State Government sustained free rice distribution across all 226 wards alongside institutional allocations to cushion food inflation, earning a HIGH SIGNAL (7.2 PSI / Advancing Momentum)."
+          },
+          "securityAnalysis": null
+        },
+        {
+          "state": "Osun",
+          "governor": "Ademola Adeleke",
+          "metrics": {
+            "psiScore": 6.8,
+            "psiSignalLevel": "MODERATE SIGNAL",
+            "psiMomentum": "Consolidating",
+            "sisScore": 1.6,
+            "sisStatus": "SECURE",
+            "alphaProfile": "Growth-Oriented",
+            "investmentDecision": "Growth Beta Opportunity"
+          },
+          "headline": "Osun Assembly Accuses IGP Disu of Motor Park Takeover Protection, Petitions Tinubu and NASS",
+          "impactVector": "Osun Assembly petitioned President Tinubu and NASS alleging police protected suspects defying Suit HOS/14C/2026 arrest warrants.",
+          "policyBreakdown": {
+            "category": "Constitutional Dispute and Policing Accountability",
+            "body": "The Osun State House of Assembly petitioned President Tinubu, the National Assembly, and PSC over alleged police protection of individuals taking over motor parks contrary to the 2026 Park Management Law and court arrest warrants, earning a MODERATE SIGNAL (6.8 PSI / Consolidating Momentum)."
+          },
+          "securityAnalysis": "Osun State (6.8 PSI / Moderate Signal / SIS 1.6 / SECURE / Growth-Oriented / Growth Beta Opportunity) faces institutional friction over federal policing enforcement of state park laws."
+        },
+        {
+          "state": "Nasarawa",
+          "governor": "Abdullahi Sule",
+          "metrics": {
+            "psiScore": 6.7,
+            "psiSignalLevel": "MODERATE SIGNAL",
+            "psiMomentum": "Consolidating",
+            "sisScore": 2.6,
+            "sisStatus": "SECURE",
+            "alphaProfile": "Defensive-Growth",
+            "investmentDecision": "Emerging Gamma Opportunity"
+          },
+          "headline": "Nasarawa Chairs Security Council on Cultism, Launches 2027 Emblem and Garden/Gallery",
+          "impactVector": "Governor Sule chaired a security council on cultism, launched the 2027 Armed Forces Emblem, and donated ₦10m opening Lafia garden/gallery.",
+          "policyBreakdown": {
+            "category": "Security Council, Remembrance Emblem and Cultural Gallery",
+            "body": "Nasarawa State Governor Abdullahi Sule chaired a Security Council meeting on rising cultism, launched the 2027 Armed Forces Remembrance Day Emblem, and inaugurated Governor Sule’s Garden and Art Gallery with a ₦10m ministry donation, earning a MODERATE SIGNAL (6.7 PSI / Consolidating Momentum)."
+          },
+          "securityAnalysis": null
+        },
+        {
+          "state": "Delta",
+          "governor": "Sheriff Oborevwori",
+          "metrics": {
+            "psiScore": 6.1,
+            "psiSignalLevel": "MODERATE SIGNAL",
+            "psiMomentum": "Consolidating",
+            "sisScore": 2.6,
+            "sisStatus": "SECURE",
+            "alphaProfile": "High-Alpha",
+            "investmentDecision": "Prime Alpha Opportunity"
+          },
+          "headline": "Delta Defends Oko Road Investments, Cites 4.8km Completed and ₦16.9bn Phase 2 Project",
+          "impactVector": "Commissioner Aniagwu cited the completed 4.8km Oko road and ₦16.9bn 5km Phase 2 construction against Sowore’s criticism.",
+          "policyBreakdown": {
+            "category": "Infrastructure Clarification and Coastal Roads",
+            "body": "Delta State countered criticism from Omoyele Sowore by detailing the inaugurated 4.8km Oko-Amakom/Oko-Obiokpu Road and ongoing ₦16.9bn 5km Phase 2 road project, earning a MODERATE SIGNAL (6.1 PSI / Consolidating Momentum)."
+          },
+          "securityAnalysis": null
+        },
+        {
+          "state": "Imo",
+          "governor": "Hope Uzodimma",
+          "metrics": {
+            "psiScore": 5.8,
+            "psiSignalLevel": "MODERATE SIGNAL",
+            "psiMomentum": "Consolidating",
+            "sisScore": 3.4,
+            "sisStatus": "MONITORED",
+            "alphaProfile": "Growth-Oriented",
+            "investmentDecision": "Expansion with Optimization"
+          },
+          "headline": "Imo Governor Uzodimma Visits Plane Crash Survivor at FTH Owerri ICU and Crash Site",
+          "impactVector": "Governor Uzodimma visited the plane crash survivor in FTH Owerri’s ICU before inspecting the crash site.",
+          "policyBreakdown": {
+            "category": "Emergency Response and Crash-Site Assessment",
+            "body": "Imo State Governor Hope Uzodimma visited the survivor of a plane crash at the FTH Owerri ICU and inspected the crash site, earning a MODERATE SIGNAL (5.8 PSI / Consolidating Momentum)."
+          },
+          "securityAnalysis": null
+        },
+        {
+          "state": "Katsina",
+          "governor": "Dikko Umaru Radda",
+          "metrics": {
+            "psiScore": 5.4,
+            "psiSignalLevel": "MODERATE SIGNAL",
+            "psiMomentum": "Consolidating",
+            "sisScore": 4.1,
+            "sisStatus": "MONITORED",
+            "alphaProfile": "Growth-Oriented",
+            "investmentDecision": "Expansion with Optimization"
+          },
+          "headline": "Katsina Governor Radda Mourns 41 Charanchi Victims of Lambata–Lapai Trailer Crash",
+          "impactVector": "Governor Radda mourned 41 Charanchi passengers killed and 71 injured in the Niger State trailer crash en route to Lagos.",
+          "policyBreakdown": {
+            "category": "Road-Crash Condolences and Mourning",
+            "body": "Katsina State Governor Dikko Umaru Radda condoled with families of 41 Charanchi LGA passengers killed and 71 injured in the Lambata–Lapai Road trailer crash, earning a MODERATE SIGNAL (5.4 PSI / Consolidating Momentum)."
+          },
+          "securityAnalysis": null
+        },
+        {
+          "state": "Lagos",
+          "governor": "Babajide Sanwo-Olu",
+          "metrics": {
+            "psiScore": 5.2,
+            "psiSignalLevel": "MODERATE SIGNAL",
+            "psiMomentum": "Consolidating",
+            "sisScore": 1.2,
+            "sisStatus": "SECURE",
+            "alphaProfile": "High-Alpha",
+            "investmentDecision": "Prime Alpha Opportunity"
+          },
+          "headline": "Lagos Brings Christmas Outreach to Alimosho GH Patients, Confirms Exit-Replacement Hiring",
+          "impactVector": "District IV PS Dr. Abimbola gifted Alimosho GH patients and affirmed standing exit-replacement hiring approval.",
+          "policyBreakdown": {
+            "category": "Patient Outreach and Workforce Replacement",
+            "body": "Lagos State delivered Christmas outreach to Alimosho General Hospital Igando in-patients while confirming standing HSC approval for exit-replacement healthcare hiring, earning a MODERATE SIGNAL (5.2 PSI / Consolidating Momentum)."
+          },
+          "securityAnalysis": null
+        },
+        {
+          "state": "Enugu",
+          "governor": "Peter Mbah",
+          "metrics": {
+            "psiScore": 5.1,
+            "psiSignalLevel": "MODERATE SIGNAL",
+            "psiMomentum": "Consolidating",
+            "sisScore": 2.2,
+            "sisStatus": "SECURE",
+            "alphaProfile": "Growth-Oriented",
+            "investmentDecision": "Growth Beta Opportunity"
+          },
+          "headline": "Enugu Water Corporation Repairs Multiple Bursts on 600mm Obunofia Supply Pipeline",
+          "impactVector": "ENSWC notified residents of emergency repairs on multiple bursts along the 600mm Obunofia ductile-iron pipeline.",
+          "policyBreakdown": {
+            "category": "Public Water Utility Repair Advisory",
+            "body": "Enugu State Water Corporation (ENSWC) updated residents on ongoing engineering repairs following Dec 24 bursts on the 600mm Obunofia main supply pipeline, earning a MODERATE SIGNAL (5.1 PSI / Consolidating Momentum)."
+          },
+          "securityAnalysis": null
+        },
+        {
+          "state": "Ekiti",
+          "governor": "Biodun Oyebanji",
+          "metrics": {
+            "psiScore": 5.0,
+            "psiSignalLevel": "MODERATE SIGNAL",
+            "psiMomentum": "Consolidating",
+            "sisScore": 1.5,
+            "sisStatus": "SECURE",
+            "alphaProfile": "Defensive-Growth",
+            "investmentDecision": "Emerging Gamma Opportunity"
+          },
+          "headline": "Ekiti Government Warns Against Indiscriminate Bush Burning, Threatens Legal Action",
+          "impactVector": "Ekiti threatened legal enforcement against farmers and hunters engaging in indiscriminate dry-season bush burning.",
+          "policyBreakdown": {
+            "category": "Environmental Protection Warning",
+            "body": "The Ekiti State Government warned residents against indiscriminate bush burning and pledged strict environmental enforcement to protect farmlands, earning a MODERATE SIGNAL (5.0 PSI / Consolidating Momentum)."
+          },
+          "securityAnalysis": null
+        },
+        {
+          "state": "Bayelsa",
+          "governor": "Douye Diri",
+          "metrics": {
+            "psiScore": 4.9,
+            "psiSignalLevel": "BASELINE SIGNAL",
+            "psiMomentum": "Stable",
+            "sisScore": 2.7,
+            "sisStatus": "SECURE",
+            "alphaProfile": "Growth-Oriented",
+            "investmentDecision": "Growth Beta Opportunity"
+          },
+          "headline": "Bayelsa Governor Diri Appoints Azibola Melford Okilo as Technical Adviser on Ijaw Heroes",
+          "impactVector": "Governor Diri appointed Azibola Melford Okilo with immediate effect as Technical Adviser on Ijaw Heroes.",
+          "policyBreakdown": {
+            "category": "Executive Heritage Appointment",
+            "body": "Bayelsa State Governor Douye Diri appointed Mr. Azibola Melford Okilo as Technical Adviser on Ijaw Heroes, earning a BASELINE SIGNAL (4.9 PSI / Stable Momentum)."
+          },
+          "securityAnalysis": null
+        },
+        {
+          "state": "Cross River",
+          "governor": "Bassey Otu",
+          "metrics": {
+            "psiScore": 4.6,
+            "psiSignalLevel": "BASELINE SIGNAL",
+            "psiMomentum": "Stable",
+            "sisScore": 1.9,
+            "sisStatus": "SECURE",
+            "alphaProfile": "Growth-Oriented",
+            "investmentDecision": "Growth Beta Opportunity"
+          },
+          "headline": "Cross River Hosts Davido in Calabar for 2026 UJ Esuene Stadium Festivities",
+          "impactVector": "Governor Otu hosted Afrobeats star Davido in Calabar ahead of his UJ Esuene Stadium performance.",
+          "policyBreakdown": {
+            "category": "Tourism and Entertainment Promotion",
+            "body": "Cross River State Governor Bassey Otu welcomed Davido to Calabar for the 2026 Season of Sweetness festivities at UJ Esuene Stadium, earning a BASELINE SIGNAL (4.6 PSI / Stable Momentum)."
+          },
+          "securityAnalysis": null
+        },
+        {
+          "state": "Yobe",
+          "governor": "Mai Mala Buni",
+          "metrics": {
+            "psiScore": 4.2,
+            "psiSignalLevel": "BASELINE SIGNAL",
+            "psiMomentum": "Stable",
+            "sisScore": 4.5,
+            "sisStatus": "MONITORED",
+            "alphaProfile": "Defensive-Growth",
+            "investmentDecision": "Value with Stabilization"
+          },
+          "headline": "Yobe Governor Buni Condoles With NUJ Over Passing of State Secretary Abdulaziz Shehu",
+          "impactVector": "Governor Buni condoled with NUJ Yobe State over the passing of State Secretary Malam Abdulaziz Mohammed Shehu.",
+          "policyBreakdown": {
+            "category": "Official Condolence Message",
+            "body": "Yobe State Governor Mai Mala Buni condoled with the Nigeria Union of Journalists over the death of State Secretary Malam Abdulaziz Mohammed Shehu, earning a BASELINE SIGNAL (4.2 PSI / Stable Momentum)."
           },
           "securityAnalysis": null
         }
@@ -26846,6 +27721,561 @@
       "sisStatus": "MONITORED",
       "alphaProfile": "Defensive-Growth",
       "investmentDecision": "Value with Stabilization"
-    }
+    },
+    {
+    "dayNumber": 30,
+    "isoWeek": "2026-W53",
+    "stateName": "Plateau",
+    "zone": "North-Central",
+    "psi": 9.4,
+    "sis": 3.6,
+    "focus": "₦751.17bn 2027 Budget & Land Titling Law",
+    "dailyBrief": "Signed ₦751.17bn 2027 budget, Land Titling Bill (50% fee cut), Project Fund, and Gindiri/Garkawa degree mandates.",
+    "psiSignalLevel": "OPTIMUM SIGNAL",
+    "psiMomentum": "Accelerating",
+    "sisStatus": "MONITORED",
+    "alphaProfile": "Defensive-Growth",
+    "investmentDecision": "Value with Stabilization"
+  },
+  {
+    "dayNumber": 30,
+    "isoWeek": "2026-W53",
+    "stateName": "FCT Abuja",
+    "zone": "North-Central",
+    "psi": 9.2,
+    "sis": 1.5,
+    "focus": "Area 1 Full Cloverleaf Interchange Launch",
+    "dailyBrief": "Commissioned ISEX–Ring Road 1 full cloverleaf interchange (2.6km loops, two 4-span bridges) built by CGC Nigeria Ltd.",
+    "psiSignalLevel": "OPTIMUM SIGNAL",
+    "psiMomentum": "Accelerating",
+    "sisStatus": "SECURE",
+    "alphaProfile": "High-Alpha",
+    "investmentDecision": "Prime Alpha Opportunity"
+  },
+  {
+    "dayNumber": 30,
+    "isoWeek": "2026-W53",
+    "stateName": "Gombe",
+    "zone": "North-East",
+    "psi": 9.1,
+    "sis": 2.1,
+    "focus": "13 LCDAs Activated & Free Medical Outreach",
+    "dailyBrief": "Flagged off North-East free medical outreach (2,000/day), ordered staff to 13 new LCDAs, and received Specialist ambulance.",
+    "psiSignalLevel": "OPTIMUM SIGNAL",
+    "psiMomentum": "Accelerating",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Defensive-Growth",
+    "investmentDecision": "Emerging Gamma Opportunity"
+  },
+  {
+    "dayNumber": 30,
+    "isoWeek": "2026-W53",
+    "stateName": "Anambra",
+    "zone": "South-East",
+    "psi": 9.0,
+    "sis": 3.1,
+    "focus": "2027 Budget, Criminal Law & 2 Universities",
+    "dailyBrief": "Signed 2027 budget, Criminal Law 2026, Nsugbe STEM Education University Bill, and Isuofia Medical Sciences University Bill.",
+    "psiSignalLevel": "OPTIMUM SIGNAL",
+    "psiMomentum": "Accelerating",
+    "sisStatus": "MONITORED",
+    "alphaProfile": "Growth-Oriented",
+    "investmentDecision": "Expansion with Optimization"
+  },
+  {
+    "dayNumber": 30,
+    "isoWeek": "2026-W53",
+    "stateName": "Edo",
+    "zone": "South-South",
+    "psi": 8.9,
+    "sis": 2.4,
+    "focus": "2,000+ Ex-Cultists & Free Medical Outreach",
+    "dailyBrief": "Received 2,000+ youths renouncing cultism in Irrua; flagged off South-South free medical outreach across 18 LGAs.",
+    "psiSignalLevel": "HIGH SIGNAL",
+    "psiMomentum": "Advancing",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Growth-Oriented",
+    "investmentDecision": "Growth Beta Opportunity"
+  },
+  {
+    "dayNumber": 30,
+    "isoWeek": "2026-W53",
+    "stateName": "Sokoto",
+    "zone": "North-West",
+    "psi": 8.8,
+    "sis": 4.2,
+    "focus": "Caliphate Air & 200+ Tractors Launched",
+    "dailyBrief": "VP Shettima launched Caliphate Air (5 Embraer planes proposed) alongside Gov. Aliyu’s rollout of 200+ tractors.",
+    "psiSignalLevel": "HIGH SIGNAL",
+    "psiMomentum": "Advancing",
+    "sisStatus": "MONITORED",
+    "alphaProfile": "Defensive-Growth",
+    "investmentDecision": "Value with Stabilization"
+  },
+  {
+    "dayNumber": 30,
+    "isoWeek": "2026-W53",
+    "stateName": "Niger",
+    "zone": "North-Central",
+    "psi": 8.7,
+    "sis": 4.0,
+    "focus": "₦500m Agwara Aid & Rofia Water Scheme",
+    "dailyBrief": "Set aside ₦500m for Agwara victims, reopened closed schools, and test-ran the resuscitated Rofia Bi-water scheme.",
+    "psiSignalLevel": "HIGH SIGNAL",
+    "psiMomentum": "Advancing",
+    "sisStatus": "MONITORED",
+    "alphaProfile": "Defensive-Growth",
+    "investmentDecision": "Value with Stabilization"
+  },
+  {
+    "dayNumber": 30,
+    "isoWeek": "2026-W53",
+    "stateName": "Benue",
+    "zone": "North-Central",
+    "psi": 8.6,
+    "sis": 3.9,
+    "focus": "₦720.29bn 2027 Budget & Otukpo Attack",
+    "dailyBrief": "Signed ₦720.29bn 2027 budget (52% capex); condemned killing of eight in Otukpo and urged border security.",
+    "psiSignalLevel": "HIGH SIGNAL",
+    "psiMomentum": "Advancing",
+    "sisStatus": "MONITORED",
+    "alphaProfile": "Defensive-Growth",
+    "investmentDecision": "Value with Stabilization"
+  },
+  {
+    "dayNumber": 30,
+    "isoWeek": "2026-W53",
+    "stateName": "Oyo",
+    "zone": "South-West",
+    "psi": 7.6,
+    "sis": 1.7,
+    "focus": "3rd Consecutive Peaceful LG Election",
+    "dailyBrief": "Gov. Makinde voted in Oyo’s third consecutive peaceful local government election conducted by one administration.",
+    "psiSignalLevel": "HIGH SIGNAL",
+    "psiMomentum": "Advancing",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Growth-Oriented",
+    "investmentDecision": "Growth Beta Opportunity"
+  },
+  {
+    "dayNumber": 30,
+    "isoWeek": "2026-W53",
+    "stateName": "Taraba",
+    "zone": "North-East",
+    "psi": 7.5,
+    "sis": 3.6,
+    "focus": "25km Tudunwada–Bibinu Road Flag-Off",
+    "dailyBrief": "Flagged off 25km Tudunwada–Bibinu Road in Donga LGA to boost rural access and hydropower potential.",
+    "psiSignalLevel": "HIGH SIGNAL",
+    "psiMomentum": "Advancing",
+    "sisStatus": "MONITORED",
+    "alphaProfile": "Defensive-Growth",
+    "investmentDecision": "Value with Stabilization"
+  },
+  {
+    "dayNumber": 30,
+    "isoWeek": "2026-W53",
+    "stateName": "Adamawa",
+    "zone": "North-East",
+    "psi": 7.2,
+    "sis": 3.2,
+    "focus": "Free Rice Distribution Across 226 Wards",
+    "dailyBrief": "Sustained free rice distribution across 226 wards, extending allocations to security, labour, and faith groups.",
+    "psiSignalLevel": "HIGH SIGNAL",
+    "psiMomentum": "Advancing",
+    "sisStatus": "MONITORED",
+    "alphaProfile": "Defensive-Growth",
+    "investmentDecision": "Value with Stabilization"
+  },
+  {
+    "dayNumber": 30,
+    "isoWeek": "2026-W53",
+    "stateName": "Osun",
+    "zone": "South-West",
+    "psi": 6.8,
+    "sis": 1.6,
+    "focus": "Assembly Petitions Tinubu Over IGP Disu",
+    "dailyBrief": "Osun Assembly accused IGP Disu of protecting motor park takeover suspects despite Suit HOS/14C/2026 arrest warrants.",
+    "psiSignalLevel": "MODERATE SIGNAL",
+    "psiMomentum": "Consolidating",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Growth-Oriented",
+    "investmentDecision": "Growth Beta Opportunity"
+  },
+  {
+    "dayNumber": 30,
+    "isoWeek": "2026-W53",
+    "stateName": "Nasarawa",
+    "zone": "North-Central",
+    "psi": 6.7,
+    "sis": 2.6,
+    "focus": "Security Council, Emblem & Lafia Gallery",
+    "dailyBrief": "Chaired cultism security review, launched 2027 Armed Forces Emblem, and opened Lafia garden/gallery with ₦10m gift.",
+    "psiSignalLevel": "MODERATE SIGNAL",
+    "psiMomentum": "Consolidating",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Defensive-Growth",
+    "investmentDecision": "Emerging Gamma Opportunity"
+  },
+  {
+    "dayNumber": 30,
+    "isoWeek": "2026-W53",
+    "stateName": "Delta",
+    "zone": "South-South",
+    "psi": 6.1,
+    "sis": 2.6,
+    "focus": "Oko Roads: 4.8km Done & ₦16.9bn Phase 2",
+    "dailyBrief": "Countered Sowore criticism, citing 4.8km Oko road completion and ongoing ₦16.9bn 5km Phase 2 construction.",
+    "psiSignalLevel": "MODERATE SIGNAL",
+    "psiMomentum": "Consolidating",
+    "sisStatus": "SECURE",
+    "alphaProfile": "High-Alpha",
+    "investmentDecision": "Prime Alpha Opportunity"
+  },
+  {
+    "dayNumber": 30,
+    "isoWeek": "2026-W53",
+    "stateName": "Imo",
+    "zone": "South-East",
+    "psi": 5.8,
+    "sis": 3.4,
+    "focus": "Plane Crash Survivor Visit & Site Check",
+    "dailyBrief": "Gov. Uzodimma visited the plane crash survivor in FTH Owerri’s ICU before inspecting the crash site.",
+    "psiSignalLevel": "MODERATE SIGNAL",
+    "psiMomentum": "Consolidating",
+    "sisStatus": "MONITORED",
+    "alphaProfile": "Growth-Oriented",
+    "investmentDecision": "Expansion with Optimization"
+  },
+  {
+    "dayNumber": 30,
+    "isoWeek": "2026-W53",
+    "stateName": "Katsina",
+    "zone": "North-West",
+    "psi": 5.4,
+    "sis": 4.1,
+    "focus": "Mourning 41 Charanchi Crash Victims",
+    "dailyBrief": "Gov. Radda mourned 41 Charanchi residents killed and 71 injured in the Lambata–Lapai trailer crash in Niger State.",
+    "psiSignalLevel": "MODERATE SIGNAL",
+    "psiMomentum": "Consolidating",
+    "sisStatus": "MONITORED",
+    "alphaProfile": "Growth-Oriented",
+    "investmentDecision": "Expansion with Optimization"
+  },
+  {
+    "dayNumber": 30,
+    "isoWeek": "2026-W53",
+    "stateName": "Lagos",
+    "zone": "South-West",
+    "psi": 5.2,
+    "sis": 1.2,
+    "focus": "Alimosho GH Outreach & Staff Hiring",
+    "dailyBrief": "Gifted Alimosho GH Igando patients and affirmed standing HSC exit-replacement healthcare hiring approval.",
+    "psiSignalLevel": "MODERATE SIGNAL",
+    "psiMomentum": "Consolidating",
+    "sisStatus": "SECURE",
+    "alphaProfile": "High-Alpha",
+    "investmentDecision": "Prime Alpha Opportunity"
+  },
+  {
+    "dayNumber": 30,
+    "isoWeek": "2026-W53",
+    "stateName": "Enugu",
+    "zone": "South-East",
+    "psi": 5.1,
+    "sis": 2.2,
+    "focus": "600mm Obunofia Water Pipe Repairs",
+    "dailyBrief": "ENSWC announced emergency repairs on multiple bursts along the 600mm ductile-iron Obunofia supply pipeline.",
+    "psiSignalLevel": "MODERATE SIGNAL",
+    "psiMomentum": "Consolidating",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Growth-Oriented",
+    "investmentDecision": "Growth Beta Opportunity"
+  },
+  {
+    "dayNumber": 30,
+    "isoWeek": "2026-W53",
+    "stateName": "Ekiti",
+    "zone": "South-West",
+    "psi": 5.0,
+    "sis": 1.5,
+    "focus": "Warning Against Bush Burning",
+    "dailyBrief": "Threatened legal enforcement against farmers and hunters engaging in indiscriminate dry-season bush burning.",
+    "psiSignalLevel": "MODERATE SIGNAL",
+    "psiMomentum": "Consolidating",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Defensive-Growth",
+    "investmentDecision": "Emerging Gamma Opportunity"
+  },
+  {
+    "dayNumber": 30,
+    "isoWeek": "2026-W53",
+    "stateName": "Bayelsa",
+    "zone": "South-South",
+    "psi": 4.9,
+    "sis": 2.7,
+    "focus": "Ijaw Heroes Technical Adviser Named",
+    "dailyBrief": "Appointed Azibola Melford Okilo as Technical Adviser on Ijaw Heroes with immediate effect.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Growth-Oriented",
+    "investmentDecision": "Growth Beta Opportunity"
+  },
+  {
+    "dayNumber": 30,
+    "isoWeek": "2026-W53",
+    "stateName": "Cross River",
+    "zone": "South-South",
+    "psi": 4.6,
+    "sis": 1.9,
+    "focus": "Davido Hosted for Calabar Festivities",
+    "dailyBrief": "Gov. Otu welcomed music star Davido ahead of his 2026 Season of Sweetness performance at UJ Esuene Stadium.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Growth-Oriented",
+    "investmentDecision": "Growth Beta Opportunity"
+  },
+  {
+    "dayNumber": 30,
+    "isoWeek": "2026-W53",
+    "stateName": "Yobe",
+    "zone": "North-East",
+    "psi": 4.2,
+    "sis": 4.5,
+    "focus": "Condolences on NUJ Secretary Passing",
+    "dailyBrief": "Gov. Buni sent condolences to Yobe NUJ over the passing of State Secretary Malam Abdulaziz Mohammed Shehu.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "MONITORED",
+    "alphaProfile": "Defensive-Growth",
+    "investmentDecision": "Value with Stabilization"
+  },
+  {
+    "dayNumber": 30,
+    "isoWeek": "2026-W53",
+    "stateName": "Abia",
+    "zone": "South-East",
+    "psi": 3.0,
+    "sis": 2.9,
+    "focus": "Routine Administrative Continuity",
+    "dailyBrief": "No verified strategic executive-government action recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Growth-Oriented",
+    "investmentDecision": "Growth Beta Opportunity"
+  },
+  {
+    "dayNumber": 30,
+    "isoWeek": "2026-W53",
+    "stateName": "Akwa Ibom",
+    "zone": "South-South",
+    "psi": 3.0,
+    "sis": 1.8,
+    "focus": "Routine Administrative Continuity",
+    "dailyBrief": "No verified strategic executive-government action recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Growth-Oriented",
+    "investmentDecision": "Growth Beta Opportunity"
+  },
+  {
+    "dayNumber": 30,
+    "isoWeek": "2026-W53",
+    "stateName": "Bauchi",
+    "zone": "North-East",
+    "psi": 3.0,
+    "sis": 2.3,
+    "focus": "Routine Administrative Continuity",
+    "dailyBrief": "No verified strategic executive-government action recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Defensive-Growth",
+    "investmentDecision": "Emerging Gamma Opportunity"
+  },
+  {
+    "dayNumber": 30,
+    "isoWeek": "2026-W53",
+    "stateName": "Borno",
+    "zone": "North-East",
+    "psi": 3.0,
+    "sis": 5.2,
+    "focus": "Routine Administrative Continuity",
+    "dailyBrief": "No verified strategic executive-government action recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "MONITORED",
+    "alphaProfile": "Defensive-Growth",
+    "investmentDecision": "Value with Stabilization"
+  },
+  {
+    "dayNumber": 30,
+    "isoWeek": "2026-W53",
+    "stateName": "Ebonyi",
+    "zone": "South-East",
+    "psi": 3.0,
+    "sis": 2.5,
+    "focus": "Routine Administrative Continuity",
+    "dailyBrief": "No verified strategic executive-government action recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Defensive-Growth",
+    "investmentDecision": "Emerging Gamma Opportunity"
+  },
+  {
+    "dayNumber": 30,
+    "isoWeek": "2026-W53",
+    "stateName": "Jigawa",
+    "zone": "North-West",
+    "psi": 3.0,
+    "sis": 1.8,
+    "focus": "Routine Administrative Continuity",
+    "dailyBrief": "No verified strategic executive-government action recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Growth-Oriented",
+    "investmentDecision": "Growth Beta Opportunity"
+  },
+  {
+    "dayNumber": 30,
+    "isoWeek": "2026-W53",
+    "stateName": "Kaduna",
+    "zone": "North-West",
+    "psi": 3.0,
+    "sis": 3.8,
+    "focus": "Routine Administrative Continuity",
+    "dailyBrief": "No verified strategic executive-government action recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "MONITORED",
+    "alphaProfile": "Growth-Oriented",
+    "investmentDecision": "Expansion with Optimization"
+  },
+  {
+    "dayNumber": 30,
+    "isoWeek": "2026-W53",
+    "stateName": "Kano",
+    "zone": "North-West",
+    "psi": 3.0,
+    "sis": 2.1,
+    "focus": "Routine Administrative Continuity",
+    "dailyBrief": "No verified strategic executive-government action recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Growth-Oriented",
+    "investmentDecision": "Growth Beta Opportunity"
+  },
+  {
+    "dayNumber": 30,
+    "isoWeek": "2026-W53",
+    "stateName": "Kebbi",
+    "zone": "North-West",
+    "psi": 3.0,
+    "sis": 2.7,
+    "focus": "Routine Administrative Continuity",
+    "dailyBrief": "No verified strategic executive-government action recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Defensive-Growth",
+    "investmentDecision": "Emerging Gamma Opportunity"
+  },
+  {
+    "dayNumber": 30,
+    "isoWeek": "2026-W53",
+    "stateName": "Kogi",
+    "zone": "North-Central",
+    "psi": 3.0,
+    "sis": 2.8,
+    "focus": "Routine Administrative Continuity",
+    "dailyBrief": "No verified strategic executive-government action recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Defensive-Growth",
+    "investmentDecision": "Emerging Gamma Opportunity"
+  },
+  {
+    "dayNumber": 30,
+    "isoWeek": "2026-W53",
+    "stateName": "Kwara",
+    "zone": "North-Central",
+    "psi": 3.0,
+    "sis": 1.7,
+    "focus": "Routine Administrative Continuity",
+    "dailyBrief": "No verified strategic executive-government action recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Growth-Oriented",
+    "investmentDecision": "Growth Beta Opportunity"
+  },
+  {
+    "dayNumber": 30,
+    "isoWeek": "2026-W53",
+    "stateName": "Ogun",
+    "zone": "South-West",
+    "psi": 3.0,
+    "sis": 1.4,
+    "focus": "Routine Administrative Continuity",
+    "dailyBrief": "No verified strategic executive-government action recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "SECURE",
+    "alphaProfile": "High-Alpha",
+    "investmentDecision": "Prime Alpha Opportunity"
+  },
+  {
+    "dayNumber": 30,
+    "isoWeek": "2026-W53",
+    "stateName": "Ondo",
+    "zone": "South-West",
+    "psi": 3.0,
+    "sis": 1.6,
+    "focus": "Routine Administrative Continuity",
+    "dailyBrief": "No verified strategic executive-government action recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "SECURE",
+    "alphaProfile": "Growth-Oriented",
+    "investmentDecision": "Growth Beta Opportunity"
+  },
+  {
+    "dayNumber": 30,
+    "isoWeek": "2026-W53",
+    "stateName": "Rivers",
+    "zone": "South-South",
+    "psi": 3.0,
+    "sis": 2.8,
+    "focus": "Routine Administrative Continuity",
+    "dailyBrief": "No verified strategic executive-government action recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "SECURE",
+    "alphaProfile": "High-Alpha",
+    "investmentDecision": "Prime Alpha Opportunity"
+  },
+  {
+    "dayNumber": 30,
+    "isoWeek": "2026-W53",
+    "stateName": "Zamfara",
+    "zone": "North-West",
+    "psi": 3.0,
+    "sis": 4.8,
+    "focus": "Routine Administrative Continuity",
+    "dailyBrief": "No verified strategic executive-government action recorded during the active reporting window.",
+    "psiSignalLevel": "BASELINE SIGNAL",
+    "psiMomentum": "Stable",
+    "sisStatus": "MONITORED",
+    "alphaProfile": "Defensive-Growth",
+    "investmentDecision": "Value with Stabilization"
+  }
   ]
 }
