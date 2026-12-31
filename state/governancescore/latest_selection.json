@@ -1,8 +1,8 @@
 {
   "schema_version": "2.1.0",
   "angle_bank_size": 31,
-  "run_date_utc": "2026-12-30",
-  "effective_data_date": "2026-12-30",
+  "run_date_utc": "2026-12-31",
+  "effective_data_date": "2026-12-31",
   "iso_week": "2026-W53",
   "month_key": "2026-12",
   "cadence_mode": "weekday_active",
@@ -19,17 +19,17 @@
     "summary_type": "none",
     "iso_week": "2026-W53",
     "week_ending_friday": null,
-    "days_tracked_in_week": 3,
+    "days_tracked_in_week": 4,
     "month_key": "2026-12",
-    "days_tracked_in_month": 22
+    "days_tracked_in_month": 23
   },
-  "selected_angle_id": "14",
-  "angle_name": "bottom_tier_drag_watch",
-  "family": "zonal_tier_league_clusters",
+  "selected_angle_id": "04",
+  "angle_name": "post_spike_mean_reversion",
+  "family": "baseline_deviations",
   "role": "standard",
-  "opening_class": "cluster_first",
-  "headline_skeleton": "[State A], [State B], and [State C] Trail Subnational Policy Median at Foot of PSI Table",
-  "lede_rule": "Sentence 1 identifies the lowest-ranked entities lagging the baseline or median; Sentence 2 notes the score gap and any secondary indicator.",
+  "opening_class": "entity_first",
+  "headline_skeleton": "[State] Moderates to [Score] PSI Following Prior-Session [Policy/Budget] Spike",
+  "lede_rule": "Sentence 1 notes how the entity cooled or reverted toward baseline after a prior-session spike; Sentence 2 gives the exact current figure and baseline reference.",
   "weak_points_context": {
     "has_divergence": false,
     "top_club": null,
@@ -38,12 +38,12 @@
     "min_weak_points": 0
   },
   "excluded_recent_ids": [
-    "23",
     "30",
     "06",
     "13",
     "24",
     "17",
+    "23",
     "26",
     "31",
     "07",
@@ -58,10 +58,11 @@
     "02",
     "27",
     "21",
-    "09"
+    "09",
+    "14"
   ],
   "excluded_recent_families": [
-    "temporal_rollover_trajectory",
-    "paired_metric_tension"
+    "paired_metric_tension",
+    "zonal_tier_league_clusters"
   ]
 }

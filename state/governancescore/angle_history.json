@@ -350,6 +350,17 @@
       "angle_name": "bottom_tier_drag_watch",
       "family": "zonal_tier_league_clusters",
       "opening_class": "cluster_first"
+    },
+    {
+      "run_date_utc": "2026-12-31",
+      "effective_data_date": "2026-12-31",
+      "cadence_mode": "weekday_active",
+      "iso_week": "2026-W53",
+      "vertical": "governancescore",
+      "angle_id": "04",
+      "angle_name": "post_spike_mean_reversion",
+      "family": "baseline_deviations",
+      "opening_class": "entity_first"
     }
   ]
 }
