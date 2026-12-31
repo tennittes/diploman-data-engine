@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at_utc": "2026-12-31T07:14:36.111Z",
+  "updated_at_utc": "2026-12-31T11:26:30.757Z",
   "newsReports": [
     {
       "type": "subdomain_dispatch",
@@ -1225,8 +1225,8 @@
       "publish_after_utc": "2026-12-31T07:00:00.000Z",
       "publish_window_utc": "07:00-07:59 UTC",
       "publish_window_wat": "08:00-08:59 WAT",
-      "prepared_at_utc": "2026-12-31T07:14:36.111Z",
-      "queued_at_utc": "2026-12-31T07:14:36.111Z",
+      "prepared_at_utc": "2026-12-31T11:26:30.757Z",
+      "queued_at_utc": "2026-12-31T11:26:30.757Z",
       "target_url": "https://governancescore.diplomantimes.com",
       "target_portal": "subdomain",
       "subdomain_domain": "https://governancescore.diplomantimes.com",
