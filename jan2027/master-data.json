@@ -1,6 +1,6 @@
 {
   "activeMonth": "January 2027",
-  "globalCodeData_B1": [
+  "globalCodeData_B1_B2_B3": [
     {
       "date": "2027-01-01",
       "isoWeek": "2026-W53",
@@ -8,7 +8,7 @@
       "displayDate": "Friday, January 1, 2027",
       "formattedDate": "January 1, 2027",
       "metadata": {
-        "compositePsi": 8,
+        "compositePsi": 8.0,
         "activeJurisdictionsCount": 16,
         "unlistedJurisdictionsCount": 21,
         "unlistedNote": "The 21 unlisted jurisdictions remained monitored under baseline administrative maintenance during this active reporting cycle.",
@@ -46,39 +46,19 @@
       "corridorGroups": [
         {
           "groupTitle": "2027 Budget Assents & Fiscal Governance",
-          "states": [
-            "Gombe",
-            "Ogun",
-            "Ondo",
-            "Kaduna",
-            "Osun"
-          ]
+          "states": ["Gombe", "Ogun", "Ondo", "Kaduna", "Osun"]
         },
         {
           "groupTitle": "Healthcare, Education & Workforce Expansion",
-          "states": [
-            "Lagos",
-            "Kano"
-          ]
+          "states": ["Lagos", "Kano"]
         },
         {
           "groupTitle": "Transport, Bridges & Regional Development",
-          "states": [
-            "FCT Abuja",
-            "Abia",
-            "Katsina",
-            "Adamawa",
-            "Oyo"
-          ]
+          "states": ["FCT Abuja", "Abia", "Katsina", "Adamawa", "Oyo"]
         },
         {
           "groupTitle": "Security, Emergency Response & Grassroots Outreach",
-          "states": [
-            "Niger",
-            "Plateau",
-            "Zamfara",
-            "Nasarawa"
-          ]
+          "states": ["Niger", "Plateau", "Zamfara", "Nasarawa"]
         }
       ],
       "jurisdictions": [
@@ -208,7 +188,7 @@
           "zone": "South-West",
           "governor": "Lucky Aiyedatiwa",
           "isActive": true,
-          "psi": 9,
+          "psi": 9.0,
           "sis": 1.6,
           "intensity": "OPTIMUM",
           "psiSignalLevel": "OPTIMUM SIGNAL",
@@ -419,7 +399,7 @@
           "governor": "Mohammed Umaru Bago",
           "isActive": true,
           "psi": 6.6,
-          "sis": 4,
+          "sis": 4.0,
           "intensity": "MODERATE",
           "psiSignalLevel": "MODERATE SIGNAL",
           "psiMomentum": "Consolidating",
@@ -568,7 +548,7 @@
           "zone": "South-South",
           "governor": null,
           "isActive": false,
-          "psi": 3,
+          "psi": 3.0,
           "sis": 1.8,
           "intensity": "BASELINE",
           "psiSignalLevel": "BASELINE SIGNAL",
@@ -591,7 +571,7 @@
           "zone": "South-East",
           "governor": null,
           "isActive": false,
-          "psi": 3,
+          "psi": 3.0,
           "sis": 3.1,
           "intensity": "BASELINE",
           "psiSignalLevel": "BASELINE SIGNAL",
@@ -614,7 +594,7 @@
           "zone": "North-East",
           "governor": null,
           "isActive": false,
-          "psi": 3,
+          "psi": 3.0,
           "sis": 2.3,
           "intensity": "BASELINE",
           "psiSignalLevel": "BASELINE SIGNAL",
@@ -637,7 +617,7 @@
           "zone": "South-South",
           "governor": null,
           "isActive": false,
-          "psi": 3,
+          "psi": 3.0,
           "sis": 2.7,
           "intensity": "BASELINE",
           "psiSignalLevel": "BASELINE SIGNAL",
@@ -660,7 +640,7 @@
           "zone": "North-Central",
           "governor": null,
           "isActive": false,
-          "psi": 3,
+          "psi": 3.0,
           "sis": 3.9,
           "intensity": "BASELINE",
           "psiSignalLevel": "BASELINE SIGNAL",
@@ -683,7 +663,7 @@
           "zone": "North-East",
           "governor": null,
           "isActive": false,
-          "psi": 3,
+          "psi": 3.0,
           "sis": 5.2,
           "intensity": "BASELINE",
           "psiSignalLevel": "BASELINE SIGNAL",
@@ -706,7 +686,7 @@
           "zone": "South-South",
           "governor": null,
           "isActive": false,
-          "psi": 3,
+          "psi": 3.0,
           "sis": 1.9,
           "intensity": "BASELINE",
           "psiSignalLevel": "BASELINE SIGNAL",
@@ -729,7 +709,7 @@
           "zone": "South-South",
           "governor": null,
           "isActive": false,
-          "psi": 3,
+          "psi": 3.0,
           "sis": 2.6,
           "intensity": "BASELINE",
           "psiSignalLevel": "BASELINE SIGNAL",
@@ -752,7 +732,7 @@
           "zone": "South-East",
           "governor": null,
           "isActive": false,
-          "psi": 3,
+          "psi": 3.0,
           "sis": 2.5,
           "intensity": "BASELINE",
           "psiSignalLevel": "BASELINE SIGNAL",
@@ -775,7 +755,7 @@
           "zone": "South-South",
           "governor": null,
           "isActive": false,
-          "psi": 3,
+          "psi": 3.0,
           "sis": 2.4,
           "intensity": "BASELINE",
           "psiSignalLevel": "BASELINE SIGNAL",
@@ -798,7 +778,7 @@
           "zone": "South-West",
           "governor": null,
           "isActive": false,
-          "psi": 3,
+          "psi": 3.0,
           "sis": 1.5,
           "intensity": "BASELINE",
           "psiSignalLevel": "BASELINE SIGNAL",
@@ -821,7 +801,7 @@
           "zone": "South-East",
           "governor": null,
           "isActive": false,
-          "psi": 3,
+          "psi": 3.0,
           "sis": 2.2,
           "intensity": "BASELINE",
           "psiSignalLevel": "BASELINE SIGNAL",
@@ -844,7 +824,7 @@
           "zone": "South-East",
           "governor": null,
           "isActive": false,
-          "psi": 3,
+          "psi": 3.0,
           "sis": 3.4,
           "intensity": "BASELINE",
           "psiSignalLevel": "BASELINE SIGNAL",
@@ -867,7 +847,7 @@
           "zone": "North-West",
           "governor": null,
           "isActive": false,
-          "psi": 3,
+          "psi": 3.0,
           "sis": 1.8,
           "intensity": "BASELINE",
           "psiSignalLevel": "BASELINE SIGNAL",
@@ -890,7 +870,7 @@
           "zone": "North-West",
           "governor": null,
           "isActive": false,
-          "psi": 3,
+          "psi": 3.0,
           "sis": 2.7,
           "intensity": "BASELINE",
           "psiSignalLevel": "BASELINE SIGNAL",
@@ -913,7 +893,7 @@
           "zone": "North-Central",
           "governor": null,
           "isActive": false,
-          "psi": 3,
+          "psi": 3.0,
           "sis": 2.8,
           "intensity": "BASELINE",
           "psiSignalLevel": "BASELINE SIGNAL",
@@ -936,7 +916,7 @@
           "zone": "North-Central",
           "governor": null,
           "isActive": false,
-          "psi": 3,
+          "psi": 3.0,
           "sis": 1.7,
           "intensity": "BASELINE",
           "psiSignalLevel": "BASELINE SIGNAL",
@@ -959,7 +939,7 @@
           "zone": "South-South",
           "governor": null,
           "isActive": false,
-          "psi": 3,
+          "psi": 3.0,
           "sis": 2.8,
           "intensity": "BASELINE",
           "psiSignalLevel": "BASELINE SIGNAL",
@@ -982,7 +962,7 @@
           "zone": "North-West",
           "governor": null,
           "isActive": false,
-          "psi": 3,
+          "psi": 3.0,
           "sis": 4.2,
           "intensity": "BASELINE",
           "psiSignalLevel": "BASELINE SIGNAL",
@@ -1005,7 +985,7 @@
           "zone": "North-East",
           "governor": null,
           "isActive": false,
-          "psi": 3,
+          "psi": 3.0,
           "sis": 3.6,
           "intensity": "BASELINE",
           "psiSignalLevel": "BASELINE SIGNAL",
@@ -1028,7 +1008,7 @@
           "zone": "North-East",
           "governor": null,
           "isActive": false,
-          "psi": 3,
+          "psi": 3.0,
           "sis": 4.5,
           "intensity": "BASELINE",
           "psiSignalLevel": "BASELINE SIGNAL",
@@ -1047,7 +1027,5 @@
         }
       ]
     }
-  ],
-  "globalCodeData_B2": [],
-  "globalCodeData_B3": []
+  ]
 }
