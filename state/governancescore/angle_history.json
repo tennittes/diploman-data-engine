@@ -361,6 +361,17 @@
       "angle_name": "post_spike_mean_reversion",
       "family": "baseline_deviations",
       "opening_class": "entity_first"
+    },
+    {
+      "run_date_utc": "2027-01-01",
+      "effective_data_date": "2027-01-01",
+      "cadence_mode": "friday_rollover_anchor",
+      "iso_week": "2026-W53",
+      "vertical": "governancescore",
+      "angle_id": "23",
+      "angle_name": "friday_weekly_rollover_anchor",
+      "family": "temporal_rollover_trajectory",
+      "opening_class": "rollover_first"
     }
   ]
 }
