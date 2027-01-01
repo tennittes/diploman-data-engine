@@ -218,6 +218,7 @@ function extractRecordsArray(master, vertical) {
   }
   return master.leagues || master.standings || [];
 }
+
 function buildDayMetadataMap(master, rawList, fridayCutoffDate) {
   const dayMeta = new Map();
   const cutoffIso = String(fridayCutoffDate || "").slice(0, 10);
@@ -825,6 +826,7 @@ function buildJurisdictionSummary(vertical, runDateUtc, master, contract, prevMa
     jurisdictions: byPrimary
   };
 }
+
 function computeLeagueStandingsFromMatches(matches, cutoffDateUtc = "") {
   const clubStats = new Map();
 
@@ -1038,12 +1040,23 @@ function extractSummaryFromMaster({ vertical, runDateUtc, masterPath, dataDir, c
   if (vertical === "footballtally") {
     summary = buildFootballSummary(runDateUtc, dataDir || "data");
   } else {
-    const resolvedMasterPath = resolveMasterPathForDate(masterPath, getFridayCutoffDate(runDateUtc));
+    const cutoffDate = getFridayCutoffDate(runDateUtc);
+    const resolvedMasterPath = resolveMasterPathForDate(masterPath, cutoffDate);
     const master = loadJson(resolvedMasterPath, null);
     if (!master) {
       throw new Error(`Missing master data file at: ${resolvedMasterPath}`);
     }
-    summary = buildJurisdictionSummary(vertical, runDateUtc, master, contract);
+
+    // Load previous month's master-data.json for Day 1 cross-month deltas
+    const prevDateStr = shiftUtcDays(cutoffDate, -1);
+    const prevMasterPath = resolveMasterPathForDate("", prevDateStr);
+    const prevMaster =
+      path.resolve(prevMasterPath) !== path.resolve(resolvedMasterPath) &&
+      fs.existsSync(prevMasterPath)
+        ? loadJson(prevMasterPath, null)
+        : null;
+
+    summary = buildJurisdictionSummary(vertical, runDateUtc, master, contract, prevMaster);
   }
 
   saveJson(outputPath, summary);
