@@ -173,6 +173,27 @@ function parseDisplayDateToIso(displayDate, fallbackIso) {
 function extractRecordsArray(master, vertical) {
   if (Array.isArray(master)) return master;
   if (vertical === "governancescore") {
+    // Support unified monthly schema: globalCodeData_B1_B2_B3
+    if (Array.isArray(master.globalCodeData_B1_B2_B3)) {
+      const unpacked = [];
+      for (const dayObj of master.globalCodeData_B1_B2_B3) {
+        if (!dayObj || typeof dayObj !== "object") continue;
+        const rows = Array.isArray(dayObj.jurisdictions) ? dayObj.jurisdictions : [];
+        for (const r of rows) {
+          unpacked.push({
+            ...r,
+            dayNumber: dayObj.dayNumber,
+            date: dayObj.date,
+            displayDate: dayObj.displayDate,
+            formattedDate: dayObj.formattedDate,
+            isoWeek: dayObj.isoWeek,
+            _sourceBlock: r.isActive ? "B1" : "B3"
+          });
+        }
+      }
+      return unpacked;
+    }
+
     const b1 = Array.isArray(master.globalCodeData_B1)
       ? master.globalCodeData_B1
       : (master.governance && (master.governance.jurisdictions || master.governance.states)) ||
@@ -197,7 +218,6 @@ function extractRecordsArray(master, vertical) {
   }
   return master.leagues || master.standings || [];
 }
-
 function buildDayMetadataMap(master, rawList, fridayCutoffDate) {
   const dayMeta = new Map();
   const cutoffIso = String(fridayCutoffDate || "").slice(0, 10);
