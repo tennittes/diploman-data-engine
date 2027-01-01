@@ -10,10 +10,10 @@
       "cadence_mode": "friday_rollover_anchor",
       "iso_week": "2026-W53",
       "month_key": "2027-01",
-      "status": "queued",
+      "status": "draft",
       "published": false,
-      "published_at_utc": null,
-      "published_url": null,
+      "published_at_utc": "2027-01-01T18:40:26Z",
+      "published_url": "https://www.diplomantimes.com/",
       "publish_after_utc": "2027-01-01T10:00:00.000Z",
       "publish_window_utc": "10:00-10:59 UTC",
       "publish_window_wat": "11:00-11:59 WAT",
@@ -36,7 +36,7 @@
       "summary": "3 of 6 geopolitical zones record net positive PSI movement on 2027-01-01; North-West posts the widest collective gain (+0.70 avg PSI) while South-West retains the regional lead (7.30 avg PSI).",
       "lead_narrative": "Collective regional momentum on 2027-01-01 centered on the North-West geopolitical zone, which averaged a +0.70 net PSI shift across its 7 jurisdictions in the <a href=\"https://governancescore.diplomantimes.com/\">Diploman Governance Score</a> index, even as South-West (7.30 avg PSI) held the top zonal ranking ahead of North-West (5.80 avg PSI).",
       "story_body": [
-        "Across Nigeria's six geopolitical zones on 2027-01-01, mean Policy Strength Index standings ranked South-West (7.30 avg PSI, +0.53 Δ), North-West (5.80 avg PSI, +0.70 Δ), North-Central (5.14 avg PSI, +0.46 Δ), North-East (4.77 avg PSI, -0.22 Δ), South-East (4.08 avg PSI, -0.88 Δ), South-South (3.00 avg PSI, -1.52 Δ), creating a 4.30-point spread between South-West and South-South.",
+        "Across Nigeria's six geopolitical zones on 2027-01-01, mean Policy Strength Index standings ranked South-West (7.30 avg PSI, +0.53 \u0394), North-West (5.80 avg PSI, +0.70 \u0394), North-Central (5.14 avg PSI, +0.46 \u0394), North-East (4.77 avg PSI, -0.22 \u0394), South-East (4.08 avg PSI, -0.88 \u0394), South-South (3.00 avg PSI, -1.52 \u0394), creating a 4.30-point spread between South-West and South-South.",
         "In collective daily momentum, North-West recorded the widest average regional shift at +0.70 PSI across its 7 jurisdictions, while zonal State Instability Score averages held between 1.50 SIS (South-West) and 3.48 SIS (North-East).",
         "Individual state leaders anchoring the top of the table include Gombe (9.5 PSI) and Kaduna (+5.9 daily shift). Inspect the full 37-jurisdiction individual ledger on <a href=\"https://governancescore.diplomantimes.com/\">Diploman Governance Score</a>."
       ],
@@ -53,7 +53,12 @@
         "aria_label": "Kaduna State Governor Uba Sani Governance Policy Intelligence",
         "target_url": "https://www.diplomantimes.com"
       },
-      "social_excerpt": "North-West Zone Posts +0.70 Avg PSI Shift as South-West Leads 6-Zone Governance Matrix (7.30)\n\n3 of 6 geopolitical zones record net positive PSI movement on 2027-01-01; North-West posts the widest collective gain (+0.70 avg PSI) while South-West retains the regional lead (7.30 avg PSI).\n\nRead the full brief: https://www.diplomantimes.com"
+      "social_excerpt": "North-West Zone Posts +0.70 Avg PSI Shift as South-West Leads 6-Zone Governance Matrix (7.30)\n\n3 of 6 geopolitical zones record net positive PSI movement on 2027-01-01; North-West posts the widest collective gain (+0.70 avg PSI) while South-West retains the regional lead (7.30 avg PSI).\n\nRead the full brief: https://www.diplomantimes.com/",
+      "published_utc_date": "2027-01-01",
+      "blogger_draft": true,
+      "blogger_post_id": "1954276999644151273",
+      "url": "https://www.diplomantimes.com/",
+      "permalink": "https://www.diplomantimes.com/"
     }
   ]
 }
