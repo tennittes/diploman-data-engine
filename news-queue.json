@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at_utc": "2027-01-01T17:49:19.426Z",
+  "updated_at_utc": "2027-01-01T17:58:15.983Z",
   "newsReports": [
     {
       "type": "scored_brief",
@@ -36,7 +36,7 @@
       "summary": "0 of 6 geopolitical zones record net positive PSI movement on 2027-01-01; South-West posts the widest collective gain (0.00 avg PSI) while South-West retains the regional lead (7.30 avg PSI).",
       "lead_narrative": "Collective regional momentum on 2027-01-01 centered on the South-West geopolitical zone, which averaged a 0.00 net PSI shift across its 6 jurisdictions in the <a href=\"https://governancescore.diplomantimes.com/\">Diploman Governance Score</a> index, even as South-West (7.30 avg PSI) held the top zonal ranking ahead of North-West (5.80 avg PSI).",
       "story_body": [
-        "Across Nigeria's six geopolitical zones on 2027-01-01, mean Policy Strength Index standings ranked South-West (7.30 avg PSI, 0.00 \u0394), North-West (5.80 avg PSI, 0.00 \u0394), North-Central (5.14 avg PSI, 0.00 \u0394), North-East (4.77 avg PSI, 0.00 \u0394), South-East (4.08 avg PSI, 0.00 \u0394), South-South (3.00 avg PSI, 0.00 \u0394), creating a 4.30-point spread between South-West and South-South.",
+        "Across Nigeria's six geopolitical zones on 2027-01-01, mean Policy Strength Index standings ranked South-West (7.30 avg PSI, 0.00 Δ), North-West (5.80 avg PSI, 0.00 Δ), North-Central (5.14 avg PSI, 0.00 Δ), North-East (4.77 avg PSI, 0.00 Δ), South-East (4.08 avg PSI, 0.00 Δ), South-South (3.00 avg PSI, 0.00 Δ), creating a 4.30-point spread between South-West and South-South.",
         "In collective daily momentum, South-West recorded the widest average regional shift at 0.00 PSI across its 6 jurisdictions, while zonal State Instability Score averages held between 1.50 SIS (South-West) and 3.48 SIS (North-East).",
         "Individual state leaders anchoring the top of the table include Gombe (9.5 PSI) and Gombe (0.0 daily shift). Inspect the full 37-jurisdiction individual ledger on <a href=\"https://governancescore.diplomantimes.com/\">Diploman Governance Score</a>."
       ],
