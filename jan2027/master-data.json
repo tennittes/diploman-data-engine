@@ -1,8 +1,6 @@
 {
   "activeMonth": "January 2027",
-  "globalCodeData_B1", 
-  "globalCodeData_B2",
-  "globalCodeData_B3": [ 
+  "globalCodeData_B1": [
     {
       "date": "2027-01-01",
       "isoWeek": "2026-W53",
@@ -1027,102 +1025,7 @@
           "policyBreakdown": null,
           "securityAnalysis": null
         }
-      ]
-    }
-  ]
+     ],
+  "globalCodeData_B2": [],
+  "globalCodeData_B3": []
 }
-
-export function normalizeStateKey(input = "") {
-  const cleaned = String(input).trim().toUpperCase().replace(/\s+STATE$/i, "");
-  return cleaned === "FCT" ? "FCT ABUJA" : cleaned;
-}
-
-export function toB1View(bundle = globalGovernanceIntel_2026_12_23) {
-  return bundle.jurisdictions
-    .filter((j) => j.isActive)
-    .map((j) => ({
-      dayNumber: bundle.dayNumber,
-      isoWeek: bundle.isoWeek,
-      stateKey: j.stateKey,
-      stateName: j.stateName,
-      displayDate: bundle.displayDate,
-      headline: j.headline,
-      psi: j.psi,
-      intensity: j.intensity,
-      momentum: j.psiMomentum,
-      impactMatrix: j.impactMatrix,
-      intent: j.intent,
-    }));
-}
-
-export function toB2View(bundle = globalGovernanceIntel_2026_12_23) {
-  const [, mm, dd] = bundle.date.split("-");
-  return {
-    [mm]: {
-      [dd]: {
-        date: bundle.date,
-        isoWeek: bundle.isoWeek,
-        formattedDate: bundle.formattedDate,
-        metadata: bundle.metadata,
-        reportTitles: bundle.reportTitles,
-        macroAnalysis: bundle.macroAnalysis,
-        corridorGroups: bundle.corridorGroups,
-        jurisdictions: bundle.jurisdictions
-          .filter((j) => j.isActive)
-          .map((j) => ({
-            state: j.stateName.replace(/\s+State$/i, ""),
-            governor: j.governor,
-            metrics: {
-              psiScore: j.psi,
-              psiSignalLevel: j.psiSignalLevel,
-              psiMomentum: j.psiMomentum,
-              sisScore: j.sis,
-              sisStatus: j.sisStatus,
-              alphaProfile: j.alphaProfile,
-              investmentDecision: j.investmentDecision,
-            },
-            headline: j.headline,
-            impactVector: j.impactVector,
-            policyBreakdown: j.policyBreakdown,
-            securityAnalysis: j.securityAnalysis ?? null,
-          })),
-      },
-    },
-  };
-}
-
-export function toB3View(bundle = globalGovernanceIntel_2026_12_23) {
-  return bundle.jurisdictions.map((j) => ({
-    dayNumber: bundle.dayNumber,
-    isoWeek: bundle.isoWeek,
-    stateName: j.stateName.replace(/\s+State$/i, ""),
-    zone: j.zone,
-    psi: j.psi,
-    sis: j.sis,
-    focus: j.focus,
-    dailyBrief: j.dailyBrief,
-    psiSignalLevel: j.psiSignalLevel,
-    psiMomentum: j.psiMomentum,
-    sisStatus: j.sisStatus,
-    alphaProfile: j.alphaProfile,
-    investmentDecision: j.investmentDecision,
-  }));
-}
-
-export function getGovernanceSlice(slice, bundle = globalGovernanceIntel_2026_12_23) {
-  switch (String(slice).toUpperCase()) {
-    case "B1":
-      return toB1View(bundle);
-    case "B2":
-      return toB2View(bundle);
-    case "B3":
-      return toB3View(bundle);
-    default:
-      return bundle;
-  }
-}
-
-// Legacy global compatibility aliases (derived views, zero duplicated data)
-export const globalCodeStructureB1_2026_12_23 = toB1View(globalGovernanceIntel_2026_12_23);
-export const globalCodeStructureB2_2026_12_23 = toB2View(globalGovernanceIntel_2026_12_23);
-export const globalCodeStructureB3_2026_12_23 = toB3View(globalGovernanceIntel_2026_12_23);
