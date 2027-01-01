@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at_utc": "2027-01-01T18:04:38.976Z",
+  "updated_at_utc": "2027-01-01T18:15:01.556Z",
   "newsReports": [
     {
       "type": "scored_brief",
@@ -17,8 +17,8 @@
       "publish_after_utc": "2027-01-01T10:00:00.000Z",
       "publish_window_utc": "10:00-10:59 UTC",
       "publish_window_wat": "11:00-11:59 WAT",
-      "prepared_at_utc": "2027-01-01T18:04:38.976Z",
-      "queued_at_utc": "2027-01-01T18:04:38.976Z",
+      "prepared_at_utc": "2027-01-01T18:15:01.556Z",
+      "queued_at_utc": "2027-01-01T18:15:01.556Z",
       "target_url": "https://www.diplomantimes.com",
       "target_portal": "main",
       "vertical": "governancescore",
@@ -30,15 +30,15 @@
       "opening_class": "rollover_first",
       "headline_skeleton": "Weekly Governance Rollover: [State] Closes Window at [Score] PSI as [State B] Leads Stability",
       "lede_rule": "Sentence 1 summarizes the 7-day window close or Friday rollover headline result; Sentence 2 highlights the top performer and key metric divergence.",
-      "state": "Lagos",
-      "executive": "Babajide Sanwo Olu",
-      "title": "South-West Zone Posts 0.00 Avg PSI Shift as South-West Leads 6-Zone Governance Matrix (7.30)",
-      "summary": "0 of 6 geopolitical zones record net positive PSI movement on 2027-01-01; South-West posts the widest collective gain (0.00 avg PSI) while South-West retains the regional lead (7.30 avg PSI).",
-      "lead_narrative": "Collective regional momentum on 2027-01-01 centered on the South-West geopolitical zone, which averaged a 0.00 net PSI shift across its 6 jurisdictions in the <a href=\"https://governancescore.diplomantimes.com/\">Diploman Governance Score</a> index, even as South-West (7.30 avg PSI) held the top zonal ranking ahead of North-West (5.80 avg PSI).",
+      "state": "Kaduna",
+      "executive": "Uba Sani",
+      "title": "North-West Zone Posts +0.70 Avg PSI Shift as South-West Leads 6-Zone Governance Matrix (7.30)",
+      "summary": "3 of 6 geopolitical zones record net positive PSI movement on 2027-01-01; North-West posts the widest collective gain (+0.70 avg PSI) while South-West retains the regional lead (7.30 avg PSI).",
+      "lead_narrative": "Collective regional momentum on 2027-01-01 centered on the North-West geopolitical zone, which averaged a +0.70 net PSI shift across its 7 jurisdictions in the <a href=\"https://governancescore.diplomantimes.com/\">Diploman Governance Score</a> index, even as South-West (7.30 avg PSI) held the top zonal ranking ahead of North-West (5.80 avg PSI).",
       "story_body": [
-        "Across Nigeria's six geopolitical zones on 2027-01-01, mean Policy Strength Index standings ranked South-West (7.30 avg PSI, 0.00 Δ), North-West (5.80 avg PSI, 0.00 Δ), North-Central (5.14 avg PSI, 0.00 Δ), North-East (4.77 avg PSI, 0.00 Δ), South-East (4.08 avg PSI, 0.00 Δ), South-South (3.00 avg PSI, 0.00 Δ), creating a 4.30-point spread between South-West and South-South.",
-        "In collective daily momentum, South-West recorded the widest average regional shift at 0.00 PSI across its 6 jurisdictions, while zonal State Instability Score averages held between 1.50 SIS (South-West) and 3.48 SIS (North-East).",
-        "Individual state leaders anchoring the top of the table include Gombe (9.5 PSI) and Gombe (0.0 daily shift). Inspect the full 37-jurisdiction individual ledger on <a href=\"https://governancescore.diplomantimes.com/\">Diploman Governance Score</a>."
+        "Across Nigeria's six geopolitical zones on 2027-01-01, mean Policy Strength Index standings ranked South-West (7.30 avg PSI, +0.53 Δ), North-West (5.80 avg PSI, +0.70 Δ), North-Central (5.14 avg PSI, +0.46 Δ), North-East (4.77 avg PSI, -0.22 Δ), South-East (4.08 avg PSI, -0.88 Δ), South-South (3.00 avg PSI, -1.52 Δ), creating a 4.30-point spread between South-West and South-South.",
+        "In collective daily momentum, North-West recorded the widest average regional shift at +0.70 PSI across its 7 jurisdictions, while zonal State Instability Score averages held between 1.50 SIS (South-West) and 3.48 SIS (North-East).",
+        "Individual state leaders anchoring the top of the table include Gombe (9.5 PSI) and Kaduna (+5.9 daily shift). Inspect the full 37-jurisdiction individual ledger on <a href=\"https://governancescore.diplomantimes.com/\">Diploman Governance Score</a>."
       ],
       "labels": [
         "News Report",
@@ -48,12 +48,12 @@
         "Zonal Assessment"
       ],
       "featured_image": {
-        "src": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjgzwOe8R8Ri1Ytj0gjjcId86U5mspgOT5Tm0049oXbgXscatcaWmvIMgd0KAk8TiysoiF616VHnrZqr_tJhOTbhjCZLIXZkmOOvUTLXJwTWQuIN8DbK1COLgyQMgIbOhkHgBcXvhlefK_oXen8TEyexTXhig9UDAZ1NZBk8th2KE2emAKl4v4VbZUt7LM/s600-rw/Lagos%20Governor%20Babajide%20Sanwo%20Olu.png",
-        "alt": "Lagos State Governor Babajide Sanwo Olu",
-        "aria_label": "Lagos State Governor Babajide Sanwo Olu Governance Policy Intelligence",
+        "src": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgJN5KUFBjpRZbYP4hdIdD7ZAui1Roi-hELC_xBitASusSsFaP1_e1C1DQ_i5n6S2HAkdRRcg0sHNXUxf6Cwr9G-vDk_WEti3Qf8lD5DvdncV2P0RYg5t3IRTZTH-I-PSR17twsGnRy7ycpmBtSkbg4vZqk2YcK66KNgMuuoUkGFzY8paz_fMIPXi6ppYY/s720-rw/Kaduna%20Governor%20Uba%20Sani.png",
+        "alt": "Kaduna State Governor Uba Sani",
+        "aria_label": "Kaduna State Governor Uba Sani Governance Policy Intelligence",
         "target_url": "https://www.diplomantimes.com"
       },
-      "social_excerpt": "South-West Zone Posts 0.00 Avg PSI Shift as South-West Leads 6-Zone Governance Matrix (7.30)\n\n0 of 6 geopolitical zones record net positive PSI movement on 2027-01-01; South-West posts the widest collective gain (0.00 avg PSI) while South-West retains the regional lead (7.30 avg PSI).\n\nRead the full brief: https://www.diplomantimes.com"
+      "social_excerpt": "North-West Zone Posts +0.70 Avg PSI Shift as South-West Leads 6-Zone Governance Matrix (7.30)\n\n3 of 6 geopolitical zones record net positive PSI movement on 2027-01-01; North-West posts the widest collective gain (+0.70 avg PSI) while South-West retains the regional lead (7.30 avg PSI).\n\nRead the full brief: https://www.diplomantimes.com"
     }
   ]
 }

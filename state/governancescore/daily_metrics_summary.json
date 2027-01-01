@@ -10,8 +10,8 @@
   "jurisdiction_count": 37,
   "top_primary_entity": "Gombe",
   "top_primary_score": 9.5,
-  "maxPositiveDelta": 0,
-  "maxNegativeDelta": 0,
+  "maxPositiveDelta": 5.9,
+  "maxNegativeDelta": -6.4,
   "flatTopWatchCount": 3,
   "hasPostSpikeReversion": false,
   "creepStreakDays": 1,
@@ -20,16 +20,16 @@
   "hasThroughputGap": false,
   "hasStabilityLead": true,
   "hasDualTopTier": true,
-  "maxZoneClusterCount": 0,
+  "maxZoneClusterCount": 3,
   "hasCorridorOrDerbyDriver": false,
   "isTopMarginTight": true,
   "hasBottomTierDrag": true,
-  "hasTierCrossover": false,
+  "hasTierCrossover": true,
   "hasFiscalOrFundingTrigger": true,
   "hasLeadershipOrTacticalShift": false,
   "hasAccountabilityOrDisciplineEvent": false,
-  "hasExecutionOrSweepMilestone": false,
-  "hasFrictionOrLateShock": false,
+  "hasExecutionOrSweepMilestone": true,
+  "hasFrictionOrLateShock": true,
   "hasFiveDayCrossover": false,
   "hasMidweekShift": false,
   "leaderStreakRuns": 1,
@@ -45,13 +45,13 @@
         "entity": "Lagos",
         "zone": "South-West",
         "score": 9.4,
-        "delta": 0
+        "delta": 0.1
       },
       {
         "entity": "Ogun",
         "zone": "South-West",
         "score": 9.3,
-        "delta": 0
+        "delta": 2
       }
     ],
     "secondary_top3": [
@@ -1197,7 +1197,7 @@
       "focus": "University of Medicine & Health Sciences Law",
       "psiSignalLevel": "OPTIMUM SIGNAL",
       "PSI": 9.4,
-      "PSI_delta": 0,
+      "PSI_delta": 0.1,
       "SIS": 1.2,
       "SIS_delta": 0
     },
@@ -1208,7 +1208,7 @@
       "focus": "₦2.086trn 2027 Budget & 7 Permanent Secretaries",
       "psiSignalLevel": "OPTIMUM SIGNAL",
       "PSI": 9.3,
-      "PSI_delta": 0,
+      "PSI_delta": 2,
       "SIS": 1.4,
       "SIS_delta": 0
     },
@@ -1230,7 +1230,7 @@
       "focus": "₦989.49bn 2027 Budget (₦430.95bn Infrastructure)",
       "psiSignalLevel": "OPTIMUM SIGNAL",
       "PSI": 9,
-      "PSI_delta": 0,
+      "PSI_delta": 4.1,
       "SIS": 1.6,
       "SIS_delta": 0
     },
@@ -1241,7 +1241,7 @@
       "focus": "₦990.73bn 2027 Budget & Monarch Appeal Panel",
       "psiSignalLevel": "HIGH SIGNAL",
       "PSI": 8.9,
-      "PSI_delta": 0,
+      "PSI_delta": 5.9,
       "SIS": 3.8,
       "SIS_delta": 0
     },
@@ -1252,7 +1252,7 @@
       "focus": "NWDC Quick Impact Intervention Launch",
       "psiSignalLevel": "HIGH SIGNAL",
       "PSI": 8.7,
-      "PSI_delta": 0,
+      "PSI_delta": 1.7,
       "SIS": 4.1,
       "SIS_delta": 0
     },
@@ -1263,7 +1263,7 @@
       "focus": "2027 Appropriation Law Assent",
       "psiSignalLevel": "HIGH SIGNAL",
       "PSI": 8.6,
-      "PSI_delta": 0,
+      "PSI_delta": 0.7,
       "SIS": 1.6,
       "SIS_delta": 0
     },
@@ -1274,7 +1274,7 @@
       "focus": "Abia Green Shuttle Fleet Hits 70 Electric Buses",
       "psiSignalLevel": "HIGH SIGNAL",
       "PSI": 8.4,
-      "PSI_delta": 0,
+      "PSI_delta": 5.4,
       "SIS": 2.9,
       "SIS_delta": 0
     },
@@ -1285,7 +1285,7 @@
       "focus": "3,000+ Additional Health Workers Approved",
       "psiSignalLevel": "HIGH SIGNAL",
       "PSI": 8.2,
-      "PSI_delta": 0,
+      "PSI_delta": 5.2,
       "SIS": 2.1,
       "SIS_delta": 0
     },
@@ -1296,7 +1296,7 @@
       "focus": "Gombi–Ga’anda Four-Span Bridge Inspection",
       "psiSignalLevel": "HIGH SIGNAL",
       "PSI": 7.1,
-      "PSI_delta": 0,
+      "PSI_delta": -1.3,
       "SIS": 3.2,
       "SIS_delta": 0
     },
@@ -1307,7 +1307,7 @@
       "focus": "Nigerian Army Partnership & Veteran Registry",
       "psiSignalLevel": "MODERATE SIGNAL",
       "PSI": 6.6,
-      "PSI_delta": 0,
+      "PSI_delta": 3.6,
       "SIS": 4,
       "SIS_delta": 0
     },
@@ -1318,7 +1318,7 @@
       "focus": "Jos Tanker Crash Investigation & Anti-Vandalism",
       "psiSignalLevel": "MODERATE SIGNAL",
       "PSI": 6.1,
-      "PSI_delta": 0,
+      "PSI_delta": 3.1,
       "SIS": 3.6,
       "SIS_delta": 0
     },
@@ -1329,7 +1329,7 @@
       "focus": "Anti-Violence Political Campaign Warning",
       "psiSignalLevel": "MODERATE SIGNAL",
       "PSI": 5.8,
-      "PSI_delta": 0,
+      "PSI_delta": -2.3,
       "SIS": 4.8,
       "SIS_delta": 0
     },
@@ -1340,7 +1340,7 @@
       "focus": "₦10m Nasarawa Eggon Women Empowerment",
       "psiSignalLevel": "MODERATE SIGNAL",
       "PSI": 5.2,
-      "PSI_delta": 0,
+      "PSI_delta": -3.5,
       "SIS": 2.6,
       "SIS_delta": 0
     },
@@ -1351,7 +1351,7 @@
       "focus": "Government House Reconstruction Project",
       "psiSignalLevel": "BASELINE SIGNAL",
       "PSI": 4.5,
-      "PSI_delta": 0,
+      "PSI_delta": -3.7,
       "SIS": 1.7,
       "SIS_delta": 0
     },
@@ -1428,7 +1428,7 @@
       "focus": "Routine Administrative Continuity",
       "psiSignalLevel": "BASELINE SIGNAL",
       "PSI": 3,
-      "PSI_delta": 0,
+      "PSI_delta": -3.2,
       "SIS": 1.9,
       "SIS_delta": 0
     },
@@ -1461,7 +1461,7 @@
       "focus": "Routine Administrative Continuity",
       "psiSignalLevel": "BASELINE SIGNAL",
       "PSI": 3,
-      "PSI_delta": 0,
+      "PSI_delta": -5.9,
       "SIS": 2.4,
       "SIS_delta": 0
     },
@@ -1483,7 +1483,7 @@
       "focus": "Routine Administrative Continuity",
       "psiSignalLevel": "BASELINE SIGNAL",
       "PSI": 3,
-      "PSI_delta": 0,
+      "PSI_delta": -6.4,
       "SIS": 2.2,
       "SIS_delta": 0
     },
@@ -1494,7 +1494,7 @@
       "focus": "Routine Administrative Continuity",
       "psiSignalLevel": "BASELINE SIGNAL",
       "PSI": 3,
-      "PSI_delta": 0,
+      "PSI_delta": -3.4,
       "SIS": 3.4,
       "SIS_delta": 0
     },
@@ -1516,7 +1516,7 @@
       "focus": "Routine Administrative Continuity",
       "psiSignalLevel": "BASELINE SIGNAL",
       "PSI": 3,
-      "PSI_delta": 0,
+      "PSI_delta": -5.6,
       "SIS": 2.7,
       "SIS_delta": 0
     },
