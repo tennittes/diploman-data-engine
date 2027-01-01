@@ -671,7 +671,7 @@ function buildWeekendRollups({
   };
 }
 
-function buildJurisdictionSummary(vertical, runDateUtc, master, contract) {
+function buildJurisdictionSummary(vertical, runDateUtc, master, contract, prevMaster = null) {
   const rawList = extractRecordsArray(master, vertical);
   const isPolicing = vertical === "policingintel";
   const primaryKey = isPolicing ? "SPS" : "PSI";
@@ -692,7 +692,17 @@ function buildJurisdictionSummary(vertical, runDateUtc, master, contract) {
     : rawList.reduce((acc, item) => Math.max(acc, toNum(item.dayNumber, 0)), 0);
 
   const latestRows = maxDayNum > 0 ? getRowsForDayWithB3Fallback(rawList, maxDayNum, isPolicing) : rawList;
-  const priorRows = maxDayNum > 1 ? getRowsForDayWithB3Fallback(rawList, maxDayNum - 1, isPolicing) : [];
+
+  let priorRows = [];
+  if (maxDayNum > 1) {
+    priorRows = getRowsForDayWithB3Fallback(rawList, maxDayNum - 1, isPolicing);
+  } else if (prevMaster) {
+    const prevRawList = extractRecordsArray(prevMaster, vertical);
+    const prevMaxDayNum = prevRawList.reduce((acc, item) => Math.max(acc, toNum(item.dayNumber, 0)), 0);
+    if (prevMaxDayNum > 0) {
+      priorRows = getRowsForDayWithB3Fallback(prevRawList, prevMaxDayNum, isPolicing);
+    }
+  }
 
   const expectedEntities =
     (contract.coverage && Array.isArray(contract.coverage.entities) && contract.coverage.entities.length === 37)
@@ -815,7 +825,6 @@ function buildJurisdictionSummary(vertical, runDateUtc, master, contract) {
     jurisdictions: byPrimary
   };
 }
-
 function computeLeagueStandingsFromMatches(matches, cutoffDateUtc = "") {
   const clubStats = new Map();
 
