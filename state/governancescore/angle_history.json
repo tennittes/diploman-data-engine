@@ -372,6 +372,17 @@
       "angle_name": "friday_weekly_rollover_anchor",
       "family": "temporal_rollover_trajectory",
       "opening_class": "rollover_first"
+    },
+    {
+      "run_date_utc": "2027-01-02",
+      "effective_data_date": "2027-01-01",
+      "cadence_mode": "weekend_weekly_summary",
+      "iso_week": "2026-W53",
+      "vertical": "governancescore",
+      "angle_id": "26",
+      "angle_name": "structural_asymmetry_deep_dive",
+      "family": "weekend_and_quiet_cycle_synthesis",
+      "opening_class": "contrast_first"
     }
   ]
 }

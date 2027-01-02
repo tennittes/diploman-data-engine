@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at_utc": "2027-01-01T18:15:01.556Z",
+  "updated_at_utc": "2027-01-02T10:42:31.345Z",
   "newsReports": [
     {
       "type": "scored_brief",
@@ -36,7 +36,7 @@
       "summary": "3 of 6 geopolitical zones record net positive PSI movement on 2027-01-01; North-West posts the widest collective gain (+0.70 avg PSI) while South-West retains the regional lead (7.30 avg PSI).",
       "lead_narrative": "Collective regional momentum on 2027-01-01 centered on the North-West geopolitical zone, which averaged a +0.70 net PSI shift across its 7 jurisdictions in the <a href=\"https://governancescore.diplomantimes.com/\">Diploman Governance Score</a> index, even as South-West (7.30 avg PSI) held the top zonal ranking ahead of North-West (5.80 avg PSI).",
       "story_body": [
-        "Across Nigeria's six geopolitical zones on 2027-01-01, mean Policy Strength Index standings ranked South-West (7.30 avg PSI, +0.53 \u0394), North-West (5.80 avg PSI, +0.70 \u0394), North-Central (5.14 avg PSI, +0.46 \u0394), North-East (4.77 avg PSI, -0.22 \u0394), South-East (4.08 avg PSI, -0.88 \u0394), South-South (3.00 avg PSI, -1.52 \u0394), creating a 4.30-point spread between South-West and South-South.",
+        "Across Nigeria's six geopolitical zones on 2027-01-01, mean Policy Strength Index standings ranked South-West (7.30 avg PSI, +0.53 Δ), North-West (5.80 avg PSI, +0.70 Δ), North-Central (5.14 avg PSI, +0.46 Δ), North-East (4.77 avg PSI, -0.22 Δ), South-East (4.08 avg PSI, -0.88 Δ), South-South (3.00 avg PSI, -1.52 Δ), creating a 4.30-point spread between South-West and South-South.",
         "In collective daily momentum, North-West recorded the widest average regional shift at +0.70 PSI across its 7 jurisdictions, while zonal State Instability Score averages held between 1.50 SIS (South-West) and 3.48 SIS (North-East).",
         "Individual state leaders anchoring the top of the table include Gombe (9.5 PSI) and Kaduna (+5.9 daily shift). Inspect the full 37-jurisdiction individual ledger on <a href=\"https://governancescore.diplomantimes.com/\">Diploman Governance Score</a>."
       ],
@@ -59,6 +59,68 @@
       "blogger_post_id": "1954276999644151273",
       "url": "https://www.diplomantimes.com/",
       "permalink": "https://www.diplomantimes.com/"
+    },
+    {
+      "type": "scored_brief",
+      "id": "scored-gov-2027-01-02",
+      "run_date_utc": "2027-01-02",
+      "effective_data_date": "2027-01-01",
+      "cadence_mode": "weekend_weekly_summary",
+      "iso_week": "2026-W53",
+      "month_key": "2027-01",
+      "status": "queued",
+      "published": false,
+      "published_at_utc": null,
+      "published_url": null,
+      "publish_after_utc": "2027-01-02T10:00:00.000Z",
+      "publish_window_utc": "10:00-10:59 UTC",
+      "publish_window_wat": "11:00-11:59 WAT",
+      "prepared_at_utc": "2027-01-02T10:42:31.345Z",
+      "queued_at_utc": "2027-01-02T10:42:31.345Z",
+      "target_url": "https://www.diplomantimes.com",
+      "target_portal": "main",
+      "vertical": "governancescore",
+      "source_domain": "https://governancescore.diplomantimes.com/",
+      "weekend_summary_context": {
+        "summary_type": "weekly_ending_friday",
+        "iso_week": "2026-W53",
+        "week_start_date": "2027-01-01",
+        "week_ending_friday": "2027-01-01",
+        "days_tracked_in_week": 1,
+        "month_key": "2027-01",
+        "days_tracked_in_month": 1
+      },
+      "selected_angle_id": "26",
+      "selected_angle_name": "structural_asymmetry_deep_dive",
+      "family": "weekend_and_quiet_cycle_synthesis",
+      "opening_class": "contrast_first",
+      "headline_skeleton": "Weekend Deep-Dive: [State] ([Score] PSI) vs. [State B] ([Score] SIS) Structural Split",
+      "lede_rule": "Sentence 1 examines structural divergence between primary leaders and secondary pressure or Weak Points without repeating Friday's headline; Sentence 2 cites exact comparative readings.",
+      "state": "Gombe",
+      "executive": "Inuwa Yahaya",
+      "title": "6-Zone Weekly Governance Synthesis (2026-W53, 2027-01-01–2027-01-01): South-West Leads at 7.3 Avg PSI",
+      "summary": "Weekly 6-zone rollup for 2026-W53: South-West leads regional averages (7.3 avg PSI) ahead of South-West (7.3 avg PSI), North-West (5.8 avg PSI), North-Central (5.1 avg PSI), North-East (4.8 avg PSI), South-East (4.1 avg PSI), South-South (3.0 avg PSI), while Gombe anchors the 37-jurisdiction table.",
+      "lead_narrative": "Across the five-session 2026-W53 cycle (2027-01-01 to 2027-01-01), regional aggregation on <a href=\"https://governancescore.diplomantimes.com/\">Diploman Governance Score</a> places South-West at the top of Nigeria's six geopolitical zones (7.3 avg PSI), framing South-West (7.3 avg PSI), North-West (5.8 avg PSI), North-Central (5.1 avg PSI), North-East (4.8 avg PSI), South-East (4.1 avg PSI), South-South (3.0 avg PSI).",
+      "story_body": [
+        "Geopolitical zone five-session averages rank South-West (7.3 avg PSI), North-West (5.8 avg PSI), North-Central (5.1 avg PSI), North-East (4.8 avg PSI), South-East (4.1 avg PSI), South-South (3.0 avg PSI) across all 37 jurisdictions, with South-West pacing the federation ahead of baseline zone South-South (3.0 avg PSI).",
+        "Individual chart-toppers supporting the weekly synthesis include Gombe (9.5 avg PSI, 0.0 weekly net), Lagos (9.4), and Gombe (0.0 weekly shift).",
+        "Inspect the full Monday–Friday 37-jurisdiction ledger on <a href=\"https://governancescore.diplomantimes.com/\">Diploman Governance Score</a>."
+      ],
+      "labels": [
+        "News Report",
+        "Diploman Times",
+        "Governance Score",
+        "Macro Synthesis",
+        "Weekly Chart Toppers",
+        "2026-W53"
+      ],
+      "featured_image": {
+        "src": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhtwz54Ar4KrGnWUEVih1PInEJ7J9bhfHNuPO-xEqWeNXMs6sElZkcYmzMuC7USlx4JaYqe68lVyk5yLaM0J8fGu_YOlrUdoy6tRor6X5-3Pj9txu4kP4UYd32TJdFv4cC7DUBlU7IprDzZFCSFmXXtU0_BCs5XdQuGe4svuiGRvC2Zg7wQO1ypbwKGTPM/s720-rw/Gombe%20Governor%20Inuwa%20Yahaya.png",
+        "alt": "Gombe State Governor Muhammad Inuwa Yahaya",
+        "aria_label": "Gombe State Governor Muhammad Inuwa Yahaya Governance Policy Intelligence",
+        "target_url": "https://www.diplomantimes.com"
+      },
+      "social_excerpt": "6-Zone Weekly Governance Synthesis (2026-W53, 2027-01-01–2027-01-01): South-West Leads at 7.3 Avg PSI\n\nWeekly 6-zone rollup for 2026-W53: South-West leads regional averages (7.3 avg PSI) ahead of South-West (7.3 avg PSI), North-West (5.8 avg PSI), North-Central (5.1 avg PSI), North-East (4.8 avg PSI), South-East (4.1 avg PSI), South-South (3.0 avg PSI), while Gombe anchors the 37-jurisdiction table.\n\nRead the full 37-jurisdiction brief: https://www.diplomantimes.com"
     }
   ]
 }
